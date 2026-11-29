@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-12T07:19:21.365Z",
+    "generatedAt": "2026-11-26T04:41:17.883Z",
     "totalDisciplines": 36,
     "totalTopics": 142,
     "totalTags": 4771,
@@ -55,7 +55,7 @@
       "nameRu": "Анатомия и эмбриология",
       "nameEn": "Anatomy & Embryology",
       "icon": "🦴",
-      "count": 222
+      "count": 224
     },
     "physiology": {
       "id": "physiology",
@@ -269,7 +269,7 @@
       "disciplineIcon": "🫀",
       "nameRu": "Аортальный клапан (стеноз, регургитация, TAVI, Ozaki, Ross)",
       "nameEn": "Aortic Valve Disease (AS, AR, TAVI, Ozaki, Ross)",
-      "count": 241
+      "count": 243
     },
     "mitral_valve": {
       "id": "mitral_valve",
@@ -404,7 +404,7 @@
       "disciplineIcon": "🫀",
       "nameRu": "Протезы клапанов: выбор, тромбоз, дисфункция, антикоагуляция",
       "nameEn": "Prosthetic Valve Selection, Thrombosis & Dysfunction",
-      "count": 79
+      "count": 81
     },
     "chd_shunts": {
       "id": "chd_shunts",
@@ -1740,7 +1740,7 @@
         "aortic_valve",
         "prosthetic_valve_mgmt"
       ],
-      "count": 6
+      "count": 8
     },
     "aortic_valve_repair": {
       "id": "aortic_valve_repair",
@@ -1804,7 +1804,7 @@
         "aortic_valve",
         "prosthetic_valve_mgmt"
       ],
-      "count": 8
+      "count": 10
     },
     "conduction_disturbance_after_tavi": {
       "id": "conduction_disturbance_after_tavi",
@@ -7472,7 +7472,7 @@
         "aortic_valve",
         "prosthetic_valve_mgmt"
       ],
-      "count": 6
+      "count": 8
     },
     "balloon_aortic_valvuloplasty": {
       "id": "balloon_aortic_valvuloplasty",
@@ -30044,7 +30044,7 @@
       "topicIds": [
         "single_ventricle"
       ],
-      "count": 2
+      "count": 3
     },
     "va_ecmo_indications": {
       "id": "va_ecmo_indications",
@@ -31094,7 +31094,7 @@
         "aortic_valve",
         "prosthetic_valve_mgmt"
       ],
-      "count": 3
+      "count": 5
     },
     "annular_integrity": {
       "id": "annular_integrity",

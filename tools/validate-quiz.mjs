@@ -222,7 +222,13 @@ function checkManifest(file) {
     // изображения (проверяются, только если папка images есть локально: в git картинок нет)
     if (imageSet) {
       const refs = [...asList(q.image), ...asList(q.images), ...asList(q.explanationImage), ...asList(q.explanationImages)];
-      for (const r of refs) if (!imageSet.has(String(r))) add('warning', 'I001', id, `Файл изображения не найден в ${rel(imagesDir)}: ${r}`);
+      for (const r of refs) {
+        const refStr = String(r);
+        const exists = refStr.startsWith('books/') || refStr.startsWith('assets/')
+          ? fs.existsSync(path.join(ROOT, refStr))
+          : imageSet.has(refStr);
+        if (!exists) add('warning', 'I001', id, `Файл изображения не найден в ${rel(imagesDir)}: ${r}`);
+      }
     }
   });
 

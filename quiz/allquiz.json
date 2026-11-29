@@ -1,8 +1,8 @@
 {
   "meta": {
-    "totalManifests": 22,
-    "totalQuestions": 3618,
-    "updatedAt": "2026-11-12T07:18:26.543Z"
+    "totalManifests": 23,
+    "totalQuestions": 3753,
+    "updatedAt": "2026-11-25T21:55:00.000Z"
   },
   "quizzes": [
     {
@@ -158,6 +158,13 @@
       "title": "Kirklin/Barratt-Boyes Cardiac Surgery (5th ed.)",
       "file": "books/cardiac-surgery/Kirklin5/quiz/quiz-kirklin5.json",
       "totalQuestions": 150
+    },
+    {
+      "num": 23,
+      "id": "quiz-johns-hopkins",
+      "title": "Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.)",
+      "file": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+      "totalQuestions": 135
     }
   ]
 }

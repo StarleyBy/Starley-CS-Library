@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="assets/css/guideline-tables.css?v=1.0">
     <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#0f172a">
+    <meta name="view-transition" content="same-origin">
 </head>
 <body>
     <header>
@@ -97,6 +98,8 @@ if ('serviceWorker' in navigator) {
 </script>
     <script data-goatcounter="https://cs-library.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+    <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+
     <script>
 /* Hamburger navigation toggle */
 (function() {
@@ -141,6 +144,54 @@ if ('serviceWorker' in navigator) {
             closeMenu();
         }
     });
+})();
+</script>
+    <script>
+/* Scroll-reactive header + scroll-to-top */
+(function() {
+    var header = document.querySelector('header');
+    var fab = document.getElementById('scroll-to-top');
+    var lastY = 0;
+    var ticking = false;
+    var HIDE_THRESHOLD = 60;
+    var FAB_THRESHOLD = 300;
+
+    function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function() {
+            var y = window.scrollY;
+
+            /* Header: hide on scroll down, show on scroll up */
+            if (!document.body.classList.contains('nav-open')) {
+                if (y > lastY && y > HIDE_THRESHOLD) {
+                    header.classList.add('header-hidden');
+                } else {
+                    header.classList.remove('header-hidden');
+                }
+            }
+
+            /* Scroll-to-top FAB */
+            if (fab) {
+                if (y > FAB_THRESHOLD) {
+                    fab.classList.add('visible');
+                } else {
+                    fab.classList.remove('visible');
+                }
+            }
+
+            lastY = Math.max(0, y);
+            ticking = false;
+        });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    if (fab) {
+        fab.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 })();
 </script>
 </body>

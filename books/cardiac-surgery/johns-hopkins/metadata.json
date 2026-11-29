@@ -1,0 +1,236 @@
+[
+  {
+    "title": "Johns Hopkins Textbook of Cardiothoracic Surgery, Second Edition",
+    "russian_title": "Учебник кардиоторакальной хирургии Джонса Хопкинса, 2-е издание",
+    "cover_image": "cover.jpg",
+    "category": [
+      "cardiac surgery",
+      "thoracic surgery"
+    ],
+    "authors": [
+      "David D. Yuh, MD, FACC, FACS",
+      "Luca A. Vricella, MD, FACS",
+      "Stephen C. Yang, MD",
+      "John R. Doty, MD"
+    ],
+    "magazine": false,
+    "quiz": true,
+    "quiz_sets": [
+      {
+        "id": "johns-hopkins",
+        "label": "Johns Hopkins Board Review",
+        "file": "quiz/quiz-johns-hopkins.json"
+      }
+    ],
+    "versions": {
+      "original": true,
+      "russian": true,
+      "starley": false,
+      "hebrew": false
+    },
+    "chapters": [
+      {
+        "file": "section-01.md",
+        "title": "🔵 SECTION I: General Thoracic Surgery",
+        "russian": "🔵 РАЗДЕЛ I. Общая торакальная хирургия",
+        "subchapters": [
+          {
+            "file": "chapter-01.md",
+            "title": "1. Preoperative Evaluation of the Thoracic Surgical Patient",
+            "russian": "1. Предоперационная оценка пациента торакального хирургического профиля"
+          },
+          {
+            "file": "chapter-02.md",
+            "title": "2. Thoracic Trauma",
+            "russian": "2. Травма грудной клетки"
+          },
+          {
+            "file": "chapter-03.md",
+            "title": "3. Pulmonary Physiology, Function Tests, and Bronchoscopic Techniques",
+            "russian": "3. Физиология лёгких, функциональные тесты и бронхоскопические методики"
+          },
+          {
+            "file": "chapter-04.md",
+            "title": "4. Congenital Pulmonary Disorders",
+            "russian": "4. Врождённые заболевания лёгких"
+          },
+          {
+            "file": "chapter-05.md",
+            "title": "5. Benign Diffuse Pulmonary Disorders",
+            "russian": "5. Доброкачественные диффузные заболевания лёгких"
+          },
+          {
+            "file": "chapter-06.md",
+            "title": "6. Lung Infections and Interstitial Lung Disease",
+            "russian": "6. Инфекции лёгких и интерстициальные заболевания лёгких"
+          },
+          {
+            "file": "chapter-07.md",
+            "title": "7. Emphysema",
+            "russian": "7. Эмфизема лёгких"
+          },
+          {
+            "file": "chapter-08.md",
+            "title": "8. Tracheal Diseases",
+            "russian": "8. Заболевания трахеи"
+          },
+          {
+            "file": "chapter-09.md",
+            "title": "9. Primary Lung Cancer",
+            "russian": "9. Первичный рак лёгкого"
+          },
+          {
+            "file": "chapter-10.md",
+            "title": "10. Pulmonary Metastasis",
+            "russian": "10. Метастазы в лёгкие"
+          },
+          {
+            "file": "chapter-11.md",
+            "title": "11. Lung and Heart-Lung Transplantation",
+            "russian": "11. Трансплантация лёгких и комплекса «сердце–лёгкие»"
+          },
+          {
+            "file": "chapter-12.md",
+            "title": "12. Esophageal Physiology, Function Tests, and Endoscopic Techniques",
+            "russian": "12. Физиология пищевода, функциональные тесты и эндоскопические методики"
+          },
+          {
+            "file": "chapter-13.md",
+            "title": "13. Congenital Esophageal Anomalies",
+            "russian": "13. Врождённые аномалии пищевода"
+          },
+          {
+            "file": "chapter-14.md",
+            "title": "14. Gastroesophageal Reflux Disease and Esophageal Motility Disorders",
+            "russian": "14. Гастроэзофагеальная рефлюксная болезнь и нарушения моторики пищевода"
+          },
+          {
+            "file": "chapter-15.md",
+            "title": "15. Esophageal Perforation",
+            "russian": "15. Перфорация пищевода"
+          },
+          {
+            "file": "chapter-16.md",
+            "title": "16. Esophageal Cancer",
+            "russian": "16. Рак пищевода"
+          },
+          {
+            "file": "chapter-17.md",
+            "title": "17. Mediastinal Disease",
+            "russian": "17. Заболевания средостения"
+          },
+          {
+            "file": "chapter-18.md",
+            "title": "18. Chest Wall Tumors",
+            "russian": "18. Опухоли грудной стенки"
+          },
+          {
+            "file": "chapter-19.md",
+            "title": "19. Congenital Chest Wall Anomalies",
+            "russian": "19. Врождённые аномалии грудной стенки"
+          },
+          {
+            "file": "chapter-20.md",
+            "title": "20. Benign Pleural Disorders",
+            "russian": "20. Доброкачественные заболевания плевры"
+          },
+          {
+            "file": "chapter-21.md",
+            "title": "21. Benign and Malignant Pleural Tumors",
+            "russian": "21. Доброкачественные и злокачественные опухоли плевры"
+          },
+          {
+            "file": "chapter-22.md",
+            "title": "22. Diaphragmatic Disorders",
+            "russian": "22. Заболевания диафрагмы"
+          }
+        ]
+      },
+      {
+        "file": "section-02.md",
+        "title": "🔴 SECTION II: Adult Cardiac Surgery",
+        "russian": "🔴 РАЗДЕЛ II. Кардиохирургия у взрослых",
+        "subchapters": [
+          {
+            "file": "chapter-23.md",
+            "title": "23. Cardiovascular Function and Physiology",
+            "russian": "23. Функция и физиология сердечно-сосудистой системы",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-24.md",
+            "title": "24. Cardiopulmonary Bypass",
+            "russian": "24. Искусственное кровообращение",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-25.md",
+            "title": "25. Myocardial Protection",
+            "russian": "25. Защита миокарда",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-26.md",
+            "title": "26. Postoperative Management of the Cardiac Surgical Patient",
+            "russian": "26. Послеоперационное ведение кардиохирургического пациента",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-27.md",
+            "title": "27. Primary Coronary Artery Bypass Surgery",
+            "russian": "27. Первичное коронарное шунтирование",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-28.md",
+            "title": "28. Off-Pump Coronary Artery Bypass",
+            "russian": "28. Аортокоронарное шунтирование на работающем сердце (без искусственного кровообращения)",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-29.md",
+            "title": "29. Reoperative Coronary Artery Bypass Surgery",
+            "russian": "29. Повторное аортокоронарное шунтирование",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-30.md",
+            "title": "30. Management of Concomitant Carotid and Coronary Artery Disease",
+            "russian": "30. Ведение сочетанного поражения сонных и коронарных артерий",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          }
+        ]
+      },
+      {
+        "file": "section-03.md",
+        "title": "🟢 SECTION III: Congenital Cardiac Surgery",
+        "russian": "🟢 РАЗДЕЛ III. Хирургия врождённых пороков сердца",
+        "subchapters": []
+      }
+    ]
+  }
+]
