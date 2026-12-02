@@ -222,6 +222,51 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-31.md",
+            "title": "31. Mechanical Complications of Myocardial Infarction",
+            "russian": "31. Механические осложнения инфаркта миокарда",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-32.md",
+            "title": "32. Aortic Valve Replacement",
+            "russian": "32. Протезирование аортального клапана",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-33.md",
+            "title": "33. Aortic Root Replacement",
+            "russian": "33. Протезирование корня аорты",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-34.md",
+            "title": "34. Mitral Valve Pathophysiology",
+            "russian": "34. Патофизиология митрального клапана",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-35.md",
+            "title": "35. Mitral Valve Replacement",
+            "russian": "35. Протезирование митрального клапана",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       },
