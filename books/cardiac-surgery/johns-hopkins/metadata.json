@@ -267,6 +267,42 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-36.md",
+            "title": "36. Mitral Valve Repair for Degenerative Disease",
+            "russian": "36. Пластика митрального клапана при дегенеративном заболевании",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-37.md",
+            "title": "37. Tricuspid Valve Disease",
+            "russian": "37. Заболевания трикуспидального клапана",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-38.md",
+            "title": "38. Surgical Treatment of Endocarditis",
+            "russian": "38. Хирургическое лечение эндокардита",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-39.md",
+            "title": "39. Ascending and Arch Aneurysms of the Aorta",
+            "russian": "39. Аневризмы восходящей аорты и дуги аорты",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       },
