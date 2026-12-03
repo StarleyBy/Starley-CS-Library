@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-08T23:00:26.377Z",
+  "generated": "2026-12-03T18:39:40.380Z",
   "categories": {
     "quiz": {
       "title": "Quiz Questions",
@@ -117,6 +117,16 @@
     },
     "books/cardiac-surgery/may": {
       "title": "may",
+      "category": "cardiac_surgery",
+      "author": ""
+    },
+    "books/cardiac-surgery/carpentier": {
+      "title": "carpentier",
+      "category": "cardiac_surgery",
+      "author": ""
+    },
+    "books/cardiac-surgery/johns-hopkins": {
+      "title": "johns-hopkins",
       "category": "cardiac_surgery",
       "author": ""
     },

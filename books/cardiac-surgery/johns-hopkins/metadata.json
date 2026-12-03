@@ -303,6 +303,33 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-40.md",
+            "title": "40. Thoracoabdominal Aneurysms",
+            "russian": "40. Торакоабдоминальные аневризмы аорты",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-41.md",
+            "title": "41. Aortic Dissection",
+            "russian": "41. Расслоение аорты",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-42.md",
+            "title": "42. Endovascular Repair of Thoracic Aortic Pathology",
+            "russian": "42. Эндоваскулярное лечение патологии грудной аорты",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       },
