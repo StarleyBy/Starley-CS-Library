@@ -330,6 +330,42 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-43.md",
+            "title": "43. Surgical Therapies for Atrial Fibrillation",
+            "russian": "43. Хирургические методы лечения фибрилляции предсердий",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-44.md",
+            "title": "44. Pacemaker and Defibrillator Therapy in Cardiac Surgery Patients",
+            "russian": "44. Электрокардиостимуляторы и имплантируемые кардиовертеры-дефибрилляторы у кардиохирургических пациентов",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-45.md",
+            "title": "45. Surgical Treatment of Chronic Pulmonary Thromboembolic Disease",
+            "russian": "45. Хирургическое лечение хронической тромбоэмболической болезни лёгких",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-46.md",
+            "title": "46. Role of Surgery in Management of Hypertrophic Cardiomyopathy",
+            "russian": "46. Роль хирургии в лечении гипертрофической кардиомиопатии",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       },
