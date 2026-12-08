@@ -366,6 +366,42 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-47.md",
+            "title": "47. Pericardial Disease",
+            "russian": "47. Заболевания перикарда",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-48.md",
+            "title": "48. Primary Cardiac Tumors",
+            "russian": "48. Первичные опухоли сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-49.md",
+            "title": "49. The Immunobiology of Thoracic Transplantation",
+            "russian": "49. Иммунобиология торакальной трансплантации",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-50.md",
+            "title": "50. Cardiac Transplantation",
+            "russian": "50. Трансплантация сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       },
