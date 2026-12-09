@@ -402,6 +402,42 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-51.md",
+            "title": "51. Mechanical Circulatory Support",
+            "russian": "51. Механическая поддержка кровообращения",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-52.md",
+            "title": "52. Surgical Ventricular Remodeling",
+            "russian": "52. Хирургическое ремоделирование левого желудочка",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-53.md",
+            "title": "53. Stem Cells for Cardiac Surgical Disease",
+            "russian": "53. Стволовые клетки в лечении хирургических заболеваний сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-54.md",
+            "title": "54. Minimally Invasive Cardiac Surgery",
+            "russian": "54. Миниинвазивная кардиохирургия",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       },
