@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Invasive Hemodynamics Calculator & Catheterization Curve Atlas</title>
+<style>
+:root{
+  --bg:#0b0f17;--card:#0f172a;--card2:#131c31;--ln:#1e293b;--ln2:#334155;
+  --tx:#e2e8f0;--mu:#94a3b8;--ac:#38bdf8;--ac-bg:rgba(56,189,248,.14);
+  --green:#34d399;--green-bg:rgba(52,211,153,.14);
+  --amber:#fbbf24;--amber-bg:rgba(251,191,36,.14);
+  --red:#f87171;--red-bg:rgba(248,113,113,.15);
+  --purple:#a78bfa;
+}
+[data-theme="oled"]{--bg:#000;--card:#09090b;--card2:#111115;--ln:#1c1c1e;--ln2:#2c2c2e;}
+[data-theme="light"]{
+  --bg:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--ln:#e2e8f0;--ln2:#cbd5e1;
+  --tx:#0f172a;--mu:#64748b;--ac:#0284c7;--ac-bg:rgba(2,132,199,.10);
+  --green:#059669;--green-bg:rgba(5,150,105,.10);
+  --amber:#d97706;--amber-bg:rgba(217,119,6,.10);
+  --red:#dc2626;--red-bg:rgba(220,38,38,.10);
+  --purple:#7c3aed;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  background:var(--bg);color:var(--tx);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+body.embed{padding:4px;background:transparent}
+.w{max-width:1160px;margin:0 auto;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.embed .nm{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:17px;margin:0;font-weight:700;display:flex;align-items:center;gap:8px}
+.sub{color:var(--mu);font-size:12px;margin:2px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{
+  font:inherit;font-size:12px;font-weight:600;color:var(--tx);background:var(--card2);
+  border:1px solid var(--ln2);border-radius:999px;padding:6px 13px;cursor:pointer;
+  min-height:36px;transition:all .15s ease;user-select:none;display:inline-flex;align-items:center;gap:6px;
+}
+@media(pointer:coarse){button{min-height:44px}}
+button:hover{border-color:var(--mu)}
+button.on{border-color:var(--ac);color:var(--ac);background:var(--ac-bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.panel{background:var(--card2);border:1px solid var(--ln);border-radius:12px;padding:12px;display:grid;gap:10px;align-content:start}
+.panel h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);margin:0}
+.field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px}
+.fld{display:grid;gap:4px}
+.fld label{font-size:11px;color:var(--mu);display:flex;justify-content:space-between;gap:4px}
+.fld label b{color:var(--tx);font-variant-numeric:tabular-nums}
+input[type=number],select{
+  width:100%;font:inherit;font-size:13px;font-weight:600;color:var(--tx);background:var(--bg);
+  border:1px solid var(--ln2);border-radius:8px;padding:7px 9px;min-height:36px;
+}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kpi{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 10px}
+.kpi .k-lbl{font-size:11px;color:var(--mu);display:block}
+.kpi .k-val{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.kpi .k-sub{font-size:11px;color:var(--mu);display:block;margin-top:2px}
+.kpi.ok{border-color:var(--green);background:var(--green-bg)}
+.kpi.ok .k-val{color:var(--green)}
+.kpi.warn{border-color:var(--amber);background:var(--amber-bg)}
+.kpi.warn .k-val{color:var(--amber)}
+.kpi.bad{border-color:var(--red);background:var(--red-bg)}
+.kpi.bad .k-val{color:var(--red)}
+.formula-box{
+  background:var(--bg);border:1px dashed var(--ln2);border-radius:10px;padding:8px 10px;
+  font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--tx);overflow-x:auto;
+}
+.alert{
+  border-radius:10px;padding:9px 11px;font-size:12.5px;border:1px solid var(--ln2);background:var(--bg);
+}
+.alert.ok{border-color:var(--green);background:var(--green-bg)}
+.alert.warn{border-color:var(--amber);background:var(--amber-bg)}
+.alert.bad{border-color:var(--red);background:var(--red-bg)}
+.sc{overflow-x:auto;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:8px}
+svg{display:block;width:100%;min-width:620px;height:auto;user-select:none}
+svg text{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;fill:var(--mu)}
+.gl{stroke:var(--ln);stroke-dasharray:3 3}
+.gl-mj{stroke:var(--ln2)}
+.zone-lbl{font-weight:700;font-size:12px}
+.dot{cursor:pointer}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--mu);font-size:11px}
+</style>
+</head>
+<body>
+<div class="w" id="app">
+  <header class="card nm bar">
+    <div>
+      <h1 id="hdr-title"></h1>
+      <p class="sub" id="hdr-sub"></p>
+    </div>
+    <div class="btns">
+      <button id="btn-theme-hdr" type="button"></button>
+      <button id="btn-lang-hdr" type="button"></button>
+    </div>
+  </header>
+
+  <section class="card tab-bar">
+    <div class="tabs" id="tab-btns"></div>
+    <div class="btns">
+      <button id="btn-lang" type="button"></button>
+      <button id="btn-theme" type="button"></button>
+    </div>
+  </section>
+
+  <!-- TAB 1: CO, FICK, SVR & PVR -->
+  <section id="pane-co" class="card grid2">
+    <div class="panel">
+      <h2 id="t1-in-h"></h2>
+      <div class="btns" id="t1-presets"></div>
+      <div class="field-grid">
+        <div class="fld">
+          <label><span id="l-vo2-mode"></span></label>
+          <select id="in-vo2-mode">
+            <option value="direct"></option>
+            <option value="weight"></option>
+            <option value="bsa"></option>
+          </select>
+        </div>
+        <div class="fld">
+          <label><span id="l-wt"></span><b id="v-wt"></b></label>
+          <input id="in-wt" type="number" min="30" max="200" step="1" value="75">
+        </div>
+        <div class="fld">
+          <label><span id="l-bsa"></span><b id="v-bsa"></b></label>
+          <input id="in-bsa" type="number" min="1.0" max="3.0" step="0.05" value="1.90">
+        </div>
+        <div class="fld">
+          <label><span id="l-vo2"></span><b id="v-vo2"></b></label>
+          <input id="in-vo2" type="number" min="80" max="600" step="5" value="250">
+        </div>
+        <div class="fld">
+          <label><span id="l-hb"></span><b id="v-hb"></b></label>
+          <input id="in-hb" type="number" min="5" max="22" step="0.1" value="13.5">
+        </div>
+        <div class="fld">
+          <label><span id="l-sao2"></span><b id="v-sao2"></b></label>
+          <input id="in-sao2" type="number" min="50" max="100" step="1" value="98">
+        </div>
+        <div class="fld">
+          <label><span id="l-svo2"></span><b id="v-svo2"></b></label>
+          <input id="in-svo2" type="number" min="20" max="92" step="1" value="70">
+        </div>
+        <div class="fld">
+          <label><span id="l-tdco"></span><b id="v-tdco"></b></label>
+          <input id="in-tdco" type="number" min="1.0" max="14.0" step="0.1" value="4.9">
+        </div>
+      </div>
+
+      <h2 id="t1-pr-h" style="margin-top:4px"></h2>
+      <div class="field-grid">
+        <div class="fld">
+          <label><span id="l-map"></span><b id="v-map"></b></label>
+          <input id="in-map" type="number" min="35" max="160" step="1" value="88">
+        </div>
+        <div class="fld">
+          <label><span id="l-ra"></span><b id="v-ra"></b></label>
+          <input id="in-ra" type="number" min="0" max="35" step="1" value="5">
+        </div>
+        <div class="fld">
+          <label><span id="l-mpap"></span><b id="v-mpap"></b></label>
+          <input id="in-mpap" type="number" min="8" max="90" step="1" value="15">
+        </div>
+        <div class="fld">
+          <label><span id="l-pcwp"></span><b id="v-pcwp"></b></label>
+          <input id="in-pcwp" type="number" min="2" max="45" step="1" value="10">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="t1-out-h"></h2>
+      <div class="kpi-grid" id="t1-kpis"></div>
+      <div class="formula-box" id="t1-formula"></div>
+      <div class="alert" id="t1-alert"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SHUNT Qp/Qs -->
+  <section id="pane-shunt" class="card grid2 hidden">
+    <div class="panel">
+      <h2 id="t2-in-h"></h2>
+      <div class="btns" id="t2-presets"></div>
+      <div class="field-grid">
+        <div class="fld">
+          <label><span id="l-svc"></span><b id="v-svc"></b></label>
+          <input id="in-svc" type="range" min="35" max="95" step="1" value="70">
+        </div>
+        <div class="fld">
+          <label><span id="l-ivc"></span><b id="v-ivc"></b></label>
+          <input id="in-ivc" type="range" min="35" max="95" step="1" value="74">
+        </div>
+        <div class="fld">
+          <label><span id="l-pa"></span><b id="v-pa"></b></label>
+          <input id="in-pa" type="range" min="35" max="98" step="1" value="71">
+        </div>
+        <div class="fld">
+          <label><span id="l-art"></span><b id="v-art"></b></label>
+          <input id="in-art" type="range" min="65" max="100" step="1" value="98">
+        </div>
+        <div class="fld">
+          <label><span id="l-pv"></span><b id="v-pv"></b></label>
+          <input id="in-pv" type="range" min="85" max="100" step="1" value="98">
+        </div>
+      </div>
+      <div class="formula-box" id="t2-formula"></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="t2-out-h"></h2>
+      <div class="kpi-grid" id="t2-kpis"></div>
+      <div class="alert" id="t2-alert"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: AORTIC VALVE AREA (MODIFIED HAKKI & GRADIENTS) -->
+  <section id="pane-ava" class="card grid2 hidden">
+    <div class="panel">
+      <h2 id="t3-in-h"></h2>
+      <div class="btns" id="t3-presets"></div>
+      <div class="field-grid">
+        <div class="fld">
+          <label><span id="l-lvp"></span><b id="v-lvp"></b></label>
+          <input id="in-lvp" type="range" min="90" max="240" step="2" value="182">
+        </div>
+        <div class="fld">
+          <label><span id="l-aop"></span><b id="v-aop"></b></label>
+          <input id="in-aop" type="range" min="70" max="180" step="2" value="112">
+        </div>
+        <div class="fld">
+          <label><span id="l-av-co"></span><b id="v-av-co"></b></label>
+          <input id="in-av-co" type="range" min="2.0" max="8.0" step="0.1" value="4.5">
+        </div>
+        <div class="fld">
+          <label><span id="l-mg"></span><b id="v-mg"></b></label>
+          <input id="in-mg" type="range" min="5" max="100" step="1" value="62">
+        </div>
+        <div class="fld">
+          <label><span id="l-vel"></span><b id="v-vel"></b></label>
+          <input id="in-vel" type="range" min="1.5" max="6.0" step="0.1" value="4.3">
+        </div>
+        <div class="fld">
+          <label><span id="l-grad-method"></span></label>
+          <select id="in-grad-method">
+            <option value="simultaneous"></option>
+            <option value="pullback"></option>
+            <option value="peak2peak"></option>
+          </select>
+        </div>
+      </div>
+      <div class="formula-box" id="t3-formula"></div>
+    </div>
+
+    <div class="panel">
+      <h2 id="t3-out-h"></h2>
+      <div class="kpi-grid" id="t3-kpis"></div>
+      <div class="alert" id="t3-alert"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CATHETER PULLBACK PRESSURE WAVEFORMS -->
+  <section id="pane-wave" class="card hidden" style="display:grid;gap:10px">
+    <div class="bar">
+      <div class="btns" id="t4-scenarios"></div>
+    </div>
+    <div class="sc">
+      <svg id="wave-svg" viewBox="0 0 960 330" role="img"></svg>
+    </div>
+    <div class="alert" id="t4-info"></div>
+  </section>
+
+  <footer class="nm" id="ft-text"></footer>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+  let activeTab = Q.get('tab') || 'co';
+  let activeWave = 'normal';
+
+  const D = {
+    title: ['Калькулятор инвазивной гемодинамики и атлас кривых катетеризации', 'Invasive Hemodynamics Calculator & Catheterization Pressure Atlas'],
+    sub: ['Формула Фика, термодилюция, расчёт шунта Qp/Qs, модифицированное уравнение Хакки и PVR (гл. 55 Johns Hopkins).', 'Fick cardiac output, thermodilution, Qp/Qs shunt step-up, modified Hakki AVA & Wood unit PVR (Johns Hopkins Ch. 55).'],
+    tabs: {
+      co: ['СВ, Фик, PVR/SVR', 'CO, Fick & PVR/SVR'],
+      shunt: ['Шунт Qp/Qs', 'Shunt Qp/Qs'],
+      ava: ['Аортальный стеноз (Хакки)', 'Aortic Valve (Hakki)'],
+      wave: ['Кривые давления RHC/LHC', 'RHC/LHC Pressure Pullback']
+    },
+    t1In: ['Исходные параметры (Правые и левые отделы)', 'Input Parameters (Right & Left Heart)'],
+    t1Pr: ['Давления в камерах (мм рт. ст.)', 'Chamber Pressures (mm Hg)'],
+    t1Out: ['Расчётные показатели гемодинамики', 'Computed Hemodynamics'],
+    t2In: ['Сатурация кислорода по камерам (%)', 'Chamber Oxygen Saturations (%)'],
+    t2Out: ['Оценка внутрисердечного сброса (Qp/Qs)', 'Intracardiac Shunt Assessment (Qp/Qs)'],
+    t3In: ['Инвазивные градиенты АК и выброс', 'Invasive Aortic Gradients & Output'],
+    t3Out: ['Площадь АК (Хакки) и тяжесть стеноза', 'Modified Hakki AVA & Severity'],
+    vo2Modes: {
+      direct: ['VO₂ задано напрямую (маска)', 'VO₂ direct (gas mask)'],
+      weight: ['Оценка VO₂ по весу (3,0 × кг)', 'VO₂ by body weight (3.0 × kg)'],
+      bsa: ['Оценка VO₂ по ППТ (125 × BSA)', 'VO₂ by BSA (125 × BSA)']
+    },
+    gradMethods: {
+      simultaneous: ['Одновременное ЛЖ + Ао (двухпросветный — точнее всего)', 'Simultaneous LV + Ao (double-lumen — most accurate)'],
+      pullback: ['Обратная тракция (pull-back ЛЖ → Ао)', 'Pull-back method (LV → Ao)'],
+      peak2peak: ['Градиент «пик-к-пику» (LV peak − Ao peak)', 'Peak-to-peak gradient (LV peak − Ao peak)']
+    },
+    labels: {
+      vo2Mode: ['Источник VO₂', 'VO₂ Source'],
+      wt: ['Масса (кг)', 'Weight (kg)'],
+      bsa: ['ППТ (м²)', 'BSA (m²)'],
+      vo2: ['Потребление O₂ (мл/мин)', 'O₂ Consumption (mL/min)'],
+      hb: ['Гемоглобин (г/дл)', 'Hemoglobin (g/dL)'],
+      sao2: ['Артериальная SaO₂ (%)', 'Arterial SaO₂ (%)'],
+      svo2: ['Смеш. вен. / ЛА SvO₂ (%)', 'Mixed Venous / PA SvO₂ (%)'],
+      tdco: ['СВ термодилюцией (л/мин)', 'Thermodilution CO (L/min)'],
+      map: ['Среднее АД (мм рт. ст.)', 'MAP (mm Hg)'],
+      ra: ['Давление ПП (мм рт. ст.)', 'RA Pressure (mm Hg)'],
+      mpap: ['Среднее ДЛА (мм рт. ст.)', 'Mean PA (mm Hg)'],
+      pcwp: ['ДЗЛК / PCWP (мм рт. ст.)', 'PCWP (mm Hg)'],
+      svc: ['Сатурация ВПВ (SVC, %)', 'SVC Sat (%)'],
+      ivc: ['Сатурация НПВ (IVC, %)', 'IVC Sat (%)'],
+      pa: ['Сатурация ЛА (PA, %)', 'PA Sat (%)'],
+      art: ['Артериальная SaO₂ (%)', 'Arterial O₂ Sat (%)'],
+      pv: ['Лёгочная вена SpvO₂ (%)', 'Pulm Vein O₂ Sat (%)'],
+      lvp: ['Пиковое систол. давление ЛЖ', 'LV Peak Systolic (mm Hg)'],
+      aop: ['Пиковое систол. давление Ао', 'Ao Peak Systolic (mm Hg)'],
+      avco: ['Сердечный выброс (л/мин)', 'Cardiac Output (L/min)'],
+      mg: ['Средний градиент (мм рт. ст.)', 'Mean Gradient (mm Hg)'],
+      vel: ['Скорость струи Vmax (м/с)', 'Jet Velocity (m/s)'],
+      gm: ['Метод измерения градиента', 'Gradient Method']
+    },
+    presets1: [
+      { id:'norm', l:['Норма покоя','Normal Rest'], v:{mode:'direct',wt:75,bsa:1.9,vo2:250,hb:13.5,sa:98,sv:70,td:4.9,map:88,ra:5,mpap:15,pcwp:10} },
+      { id:'low', l:['Низкий СВ / Шок','Low Output / Shock'], v:{mode:'direct',wt:75,bsa:1.9,vo2:240,hb:11.5,sa:95,sv:48,td:2.7,map:62,ra:14,mpap:32,pcwp:24} },
+      { id:'ph', l:['ЛГ перед пересадкой (PVR > 4)','Pre-Tx PH (PVR > 4 WU)'], v:{mode:'direct',wt:78,bsa:1.95,vo2:245,hb:13.0,sa:96,sv:60,td:3.4,map:78,ra:11,mpap:42,pcwp:20} },
+      { id:'hi', l:['Гипердинамия / Сепсис','High-Output State'], v:{mode:'direct',wt:80,bsa:2.0,vo2:310,hb:10.5,sa:97,sv:78,td:8.1,map:68,ra:8,mpap:22,pcwp:12} }
+    ],
+    presets2: [
+      { id:'norm', l:['Без шунта','No Shunt'], v:{svc:70,ivc:74,pa:71,art:98,pv:98} },
+      { id:'asd', l:['ДМПП (Qp/Qs > 1,5:1)','Secundum ASD (> 1.5:1)'], v:{svc:68,ivc:72,pa:84,art:98,pv:98} },
+      { id:'eisen', l:['ЛСС тяжёлое (< 0,7:1)','Severe PVD (< 0.7:1)'], v:{svc:66,ivc:70,pa:64,art:82,pv:97} }
+    ],
+    presets3: [
+      { id:'mod', l:['Умеренный АС','Moderate AS'], v:{lvp:158,aop:122,co:4.8,mg:32,vel:3.4,m:'simultaneous'} },
+      { id:'crit', l:['Критический АС (< 0,6 см²)','Critical AS (< 0.6 cm²)'], v:{lvp:196,aop:104,co:4.1,mg:66,vel:4.6,m:'simultaneous'} },
+      { id:'lowflow', l:['Низкий градиент / Низкий СВ','Low-Flow / Low-Gradient'], v:{lvp:132,aop:96,co:2.9,mg:24,vel:3.0,m:'simultaneous'} }
+    ],
+    waves: {
+      normal: {
+        l: ['Норма (ПП→ПЖ→ЛА→ДЗЛК→ЛЖ→Ао)', 'Normal Pullback (RA→RV→PA→PCWP→LV→Ao)'],
+        desc: [
+          'Нормальные ориентиры по гл. 55: ПП 5 мм рт. ст., ПЖ 25/5, ЛА 25/10, ДЗЛК (PCWP) 10, ЛЖ 120/10, Ао 120/80 мм рт. ст. Нет систолического градиента через АК и диастолического градиента между ДЗЛК и ЛЖ.',
+          'Normal Ch. 55 pressures: RA 5 mm Hg, RV 25/5, PA 25/10, PCWP 10, LV 120/10, Ao 120/80 mm Hg. No systolic LV–Ao gradient and no diastolic PCWP–LV gradient.'
+        ],
+        ra:[8,4,6], rv:[25,0,5], pa:[25,10], pcwp:[12,8,10], lv:[120,0,10], ao:[120,80]
+      },
+      as: {
+        l: ['Тяжёлый аортальный стеноз', 'Severe Aortic Stenosis'],
+        desc: [
+          'Высокое пиковое систолическое давление в ЛЖ (195 мм рт. ст.) при сниженном давлении в аорте (110/70 мм рт. ст.) → выраженный градиент «пик-к-пику» 85 мм рт. ст. и повышение КДД ЛЖ (18 мм рт. ст.) из-за концентрической гипертрофии.',
+          'Marked LV systolic hypertension (195 mm Hg) against systemic Ao (110/70 mm Hg) yielding an 85 mm Hg peak-to-peak gradient, plus elevated LVEDP (18 mm Hg) from concentric hypertrophy.'
+        ],
+        ra:[7,4,5], rv:[30,2,6], pa:[30,13], pcwp:[17,12,15], lv:[195,4,18], ao:[110,70]
+      },
+      ms: {
+        l: ['Ревматический митральный стеноз', 'Rheumatic Mitral Stenosis'],
+        desc: [
+          'Хроническая лёгочная гипертензия (ПЖ и ЛА 58/26 мм рт. ст.), высокое ДЗЛК (26 мм рт. ст.) и диастолический трансмитральный градиент между ДЗЛК и КДД ЛЖ (10 мм рт. ст.). При неинформативности ЭхоКГ ДЗЛК используют как оценку давления в ЛП.',
+          'Secondary pulmonary hypertension (RV/PA 58/26 mm Hg), elevated PCWP (26 mm Hg), and a prominent diastolic PCWP-to-LVEDP gradient (LVEDP 10 mm Hg). PCWP estimates LA pressure without transseptal puncture.'
+        ],
+        ra:[10,6,8], rv:[58,4,9], pa:[58,26], pcwp:[30,22,26], lv:[118,2,10], ao:[118,76]
+      },
+      tamp: {
+        l: ['Тампонада / Выравнивание диаст. давлений', 'Tamponade / Diastolic Equalization'],
+        desc: [
+          'Выравнивание повышенных диастолических давлений во всех камерах (ПП ≈ КДД ПЖ ≈ ДЛАд ≈ ДЗЛК ≈ КДД ЛЖ ≈ 18–20 мм рт. ст.) и снижение пульсового/систолического АД. Показан экстренный субксифоидальный перикардиоцентез.',
+          'Elevated near-equalization of diastolic pressures across chambers (RA ≈ RVEDP ≈ PAd ≈ PCWP ≈ LVEDP ≈ 18–20 mm Hg) with narrowed aortic pulse pressure. Emergent subxiphoid pericardiocentesis indicated.'
+        ],
+        ra:[20,16,18], rv:[34,15,19], pa:[34,20], pcwp:[22,17,20], lv:[92,15,20], ao:[92,68]
+      }
+    },
+    ft: [
+      'Справочный учебный калькулятор по гл. 55 Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.). Погрешность инвазивного СВ ~ 15%. Не заменяет клиническую оценку.',
+      'Teaching reference calculator aligned with Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 55. Invasive CO error ~ 15%. Not a substitute for clinical judgment.'
+    ]
+  };
+
+  const t = a => a[lang === 'ru' ? 0 : 1];
+  const $ = id => document.getElementById(id);
+
+  function syncThemeFromParent() {
+    if (Q.get('theme')) {
+      setTheme(Q.get('theme'));
+      return;
+    }
+    try {
+      if (window.parent && window.parent !== window) {
+        const pt = window.parent.document.documentElement.getAttribute('data-theme') ||
+                   window.parent.document.body.getAttribute('data-theme');
+        if (pt) setTheme(pt);
+      }
+    } catch (e) {}
+  }
+
+  function setTheme(name) {
+    if (!name || name === 'dark') {
+      document.documentElement.removeAttribute('data-theme');
+      document.body.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', name);
+      document.body.setAttribute('data-theme', name);
+    }
+    updateThemeBtn();
+  }
+
+  function cycleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    setTheme(cur === 'dark' ? 'light' : cur === 'light' ? 'oled' : 'dark');
+  }
+
+  function updateThemeBtn() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    const txt = cur === 'light' ? 'Theme: Light' : cur === 'oled' ? 'Theme: OLED' : 'Theme: Dark';
+    const b1 = $('btn-theme'), b2 = $('btn-theme-hdr');
+    if (b1) b1.textContent = txt;
+    if (b2) b2.textContent = txt;
+  }
+
+  function postHeight() {
+    if (window.top === window.self) return;
+    const h = Math.ceil(document.documentElement.scrollHeight || document.body.scrollHeight || 520);
+    window.parent.postMessage({ iabpHeight: h, interactiveHeight: h, id: 'cath-hemodynamics-calculator' }, '*');
+  }
+
+  function renderTabs() {
+    const ids = ['co', 'shunt', 'ava', 'wave'];
+    $('tab-btns').innerHTML = ids.map(id =>
+      `<button type="button" class="${activeTab === id ? 'on' : ''}" data-tab="${id}">${t(D.tabs[id])}</button>`
+    ).join('');
+    ids.forEach(id => {
+      $('pane-' + id).classList.toggle('hidden', activeTab !== id);
+    });
+    $('tab-btns').querySelectorAll('button').forEach(btn => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        renderTabs();
+        if (activeTab === 'wave') renderWave();
+        postHeight();
+      };
+    });
+  }
+
+  function calcCO() {
+    const mode = $('in-vo2-mode').value;
+    const wt = +$('in-wt').value || 75;
+    const bsa = +$('in-bsa').value || 1.9;
+    if (mode === 'weight') $('in-vo2').value = Math.round(3 * wt);
+    if (mode === 'bsa') $('in-vo2').value = Math.round(125 * bsa);
+    $('in-vo2').readOnly = mode !== 'direct';
+
+    const vo2 = +$('in-vo2').value || 250;
+    const hb = +$('in-hb').value || 13.5;
+    const sao2 = +$('in-sao2').value || 98;
+    const svo2 = +$('in-svo2').value || 70;
+    const td = +$('in-tdco').value || 4.9;
+    const map = +$('in-map').value || 88;
+    const ra = +$('in-ra').value || 5;
+    const mpap = +$('in-mpap').value || 15;
+    const pcwp = +$('in-pcwp').value || 10;
+
+    $('v-wt').textContent = wt + ' kg';
+    $('v-bsa').textContent = bsa.toFixed(2) + ' m²';
+    $('v-vo2').textContent = vo2 + ' mL/min';
+    $('v-hb').textContent = hb.toFixed(1) + ' g/dL';
+    $('v-sao2').textContent = sao2 + '%';
+    $('v-svo2').textContent = svo2 + '%';
+    $('v-tdco').textContent = td.toFixed(1) + ' L/min';
+    $('v-map').textContent = map + ' mm Hg';
+    $('v-ra').textContent = ra + ' mm Hg';
+    $('v-mpap').textContent = mpap + ' mm Hg';
+    $('v-pcwp').textContent = pcwp + ' mm Hg';
+
+    const avSat = Math.max(0.01, (sao2 - svo2) / 100);
+    const avO2 = avSat * hb * 1.36 * 10; // mL O2 / L
+    const fickCO = vo2 / avO2;
+    const fickCI = fickCO / bsa;
+    const pvrWU = (mpap - pcwp) / fickCO;
+    const pvrDyn = pvrWU * 80;
+    const svrWU = (map - ra) / fickCO;
+    const svrDyn = svrWU * 80;
+
+    const coCls = fickCO < 3.2 ? 'bad' : fickCO > 7.0 ? 'warn' : 'ok';
+    const svCls = svo2 < 65 ? 'bad' : 'ok';
+    const pvrCls = pvrWU > 4.0 ? 'bad' : pvrWU > 2.5 ? 'warn' : 'ok';
+
+    $('t1-kpis').innerHTML = `
+      <div class="kpi ${coCls}">
+        <span class="k-lbl">${lang === 'ru' ? 'СВ по Фику' : 'Fick Cardiac Output'}</span>
+        <span class="k-val">${fickCO.toFixed(2)} ${lang === 'ru' ? 'л/мин' : 'L/min'}</span>
+        <span class="k-sub">CI: ${fickCI.toFixed(2)} L/min/m² · ±15% err</span>
+      </div>
+      <div class="kpi ${svCls}">
+        <span class="k-lbl">${lang === 'ru' ? 'Сатурация ЛА (SvO₂)' : 'PA O₂ Sat (SvO₂)'}</span>
+        <span class="k-val">${svo2}%</span>
+        <span class="k-sub">${svo2 < 65 ? (lang === 'ru' ? '< 65% → низкий выброс!' : '< 65% → low output!') : (lang === 'ru' ? 'Адекватная экстракция O₂' : 'Adequate O₂ delivery')}</span>
+      </div>
+      <div class="kpi ${pvrCls}">
+        <span class="k-lbl">${lang === 'ru' ? 'ЛСС (PVR, ед. Вуда)' : 'PVR (Wood Units)'}</span>
+        <span class="k-val">${pvrWU.toFixed(2)} WU</span>
+        <span class="k-sub">${Math.round(pvrDyn)} dyn·s·cm⁻⁵</span>
+      </div>
+      <div class="kpi">
+        <span class="k-lbl">${lang === 'ru' ? 'ОПСС (SVR)' : 'Systemic VR (SVR)'}</span>
+        <span class="k-val">${Math.round(svrDyn)}</span>
+        <span class="k-sub">${svrWU.toFixed(1)} WU · dyn·s·cm⁻⁵</span>
+      </div>
+    `;
+
+    $('t1-formula').innerHTML =
+      `CO<sub>Fick</sub> = ${vo2} / [(${(sao2/100).toFixed(2)} − ${(svo2/100).toFixed(2)}) × ${hb.toFixed(1)} × 1.36 × 10] = ${vo2} / ${avO2.toFixed(1)} = <b>${fickCO.toFixed(2)} L/min</b><br>` +
+      `PVR = (mPAP ${mpap} − PCWP ${pcwp}) / ${fickCO.toFixed(2)} = <b>${pvrWU.toFixed(2)} Wood units</b> (${Math.round(pvrDyn)} dyn·s·cm⁻⁵)`;
+
+    const msgs = [];
+    let aCls = 'ok';
+    if (pvrWU > 4.0) {
+      aCls = 'bad';
+      msgs.push(lang === 'ru'
+        ? `<b>⛔ Противопоказание к трансплантации сердца:</b> ЛСС = ${pvrWU.toFixed(2)} ед. Вуда (&gt; 4 Wood units). При необратимой лёгочной гипертензии резко возрастает риск правожелудочковой недостаточности трансплантата; рассмотрите LVAD.`
+        : `<b>⛔ Contraindication to Heart Transplantation:</b> PVR = ${pvrWU.toFixed(2)} Wood units (&gt; 4 WU). Irreversible PH carries high postoperative mortality; consider LVAD.`);
+    }
+    if (svo2 < 65 || fickCO < 3.2) {
+      if (aCls !== 'bad') aCls = 'warn';
+      msgs.push(lang === 'ru'
+        ? `<b>Низкий сердечный выброс (SvO₂ &lt; 65%):</b> по гл. 55 метод Фика точнее термодилюции при низком СВ и фибрилляции предсердий (а термодилюция точнее при высоком СВ и неточна при ТР/ПР/аритмиях).`
+        : `<b>Low-Output State (PA sat &lt; 65%):</b> Per Ch. 55, Fick CO is more accurate than thermodilution in low-output states and AF (thermodilution is preferred at high output but inaccurate in TR/PR/arrhythmias).`);
+    } else if (fickCO > 6.5 || td > 6.5) {
+      msgs.push(lang === 'ru'
+        ? `<b>Высокий сердечный выброс:</b> по гл. 55 метод термодилюции (${td.toFixed(1)} л/мин) точнее метода Фика при гиперкинетических состояниях (если нет ТР/ПР или аритмии).`
+        : `<b>High-Output State:</b> Per Ch. 55, thermodilution (${td.toFixed(1)} L/min) is more accurate than Fick at high-output states (provided no TR, PR, or irregular rhythm).`);
+    } else {
+      msgs.push(lang === 'ru'
+        ? `<b>Гемодинамика сбалансирована:</b> расхождение Фик (${fickCO.toFixed(2)} л/мин) vs термодилюция (${td.toFixed(1)} л/мин) = ${Math.abs(fickCO - td).toFixed(2)} л/мин (порог погрешности ~ 15%).`
+        : `<b>Balanced Hemodynamics:</b> Fick (${fickCO.toFixed(2)} L/min) vs Thermodilution (${td.toFixed(1)} L/min) Δ = ${Math.abs(fickCO - td).toFixed(2)} L/min (expected invasive error ~ 15%).`);
+    }
+    $('t1-alert').className = 'alert ' + aCls;
+    $('t1-alert').innerHTML = msgs.join('<br>');
+  }
+
+  function calcShunt() {
+    const svc = +$('in-svc').value;
+    const ivc = +$('in-ivc').value;
+    const pa = +$('in-pa').value;
+    const art = +$('in-art').value;
+    const pv = +$('in-pv').value;
+
+    $('v-svc').textContent = svc + '%';
+    $('v-ivc').textContent = ivc + '%';
+    $('v-pa').textContent = pa + '%';
+    $('v-art').textContent = art + '%';
+    $('v-pv').textContent = pv + '%';
+
+    const mv = (3 * svc + 1 * ivc) / 4;
+    const denom = Math.max(0.5, pv - pa);
+    const num = art - mv;
+    const qpqs = num / denom;
+    const stepUp = pa - mv;
+
+    let cls = 'ok', verdict = '';
+    if (qpqs < 0.7) {
+      cls = 'bad';
+      verdict = lang === 'ru'
+        ? `<b>⛔ Противопоказано (Qp/Qs = ${qpqs.toFixed(2)}:1 &lt; 0,7:1):</b> тяжёлая лёгочная сосудистая болезнь (сброс справа налево). Закрытие вторичного ДМПП противопоказано.`
+        : `<b>⛔ Contraindicated (Qp/Qs = ${qpqs.toFixed(2)}:1 &lt; 0.7:1):</b> Severe pulmonary vascular disease (right-to-left shunting). Secundum ASD closure is contraindicated.`;
+    } else if (qpqs > 1.5) {
+      cls = 'warn';
+      verdict = lang === 'ru'
+        ? `<b>Значимый лево-правый сброс (Qp/Qs = ${qpqs.toFixed(2)}:1 &gt; 1,5:1):</b> показано хирургическое или чрескожное закрытие вторичного ДМПП (скачок сатурации PA − MV = ${stepUp >= 0 ? '+' : ''}${stepUp.toFixed(1)}%).`
+        : `<b>Significant Left-to-Right Shunt (Qp/Qs = ${qpqs.toFixed(2)}:1 &gt; 1.5:1):</b> Surgical or percutaneous secundum ASD closure is indicated (O₂ step-up PA − MV = ${stepUp >= 0 ? '+' : ''}${stepUp.toFixed(1)}%).`;
+    } else {
+      verdict = lang === 'ru'
+        ? `<b>Малый / пограничный сброс (Qp/Qs = ${qpqs.toFixed(2)}:1 &lt; 1,5:1):</b> закрытие дефекта целесообразно при парадоксальной эмболии с учётом низкой морбидности и летальности процедуры.`
+        : `<b>Small / Borderline Shunt (Qp/Qs = ${qpqs.toFixed(2)}:1 &lt; 1.5:1):</b> Repair is reasonable if paradoxical emboli have occurred, given the low procedural morbidity and mortality.`;
+    }
+
+    $('t2-kpis').innerHTML = `
+      <div class="kpi">
+        <span class="k-lbl">${lang === 'ru' ? 'Смеш. венозная сат.' : 'Mixed Venous Sat'}</span>
+        <span class="k-val">${mv.toFixed(1)}%</span>
+        <span class="k-sub">(3×${svc} + 1×${ivc}) / 4</span>
+      </div>
+      <div class="kpi ${stepUp >= 5 ? 'warn' : ''}">
+        <span class="k-lbl">${lang === 'ru' ? '«Скачок» O₂ (ЛА − MV)' : 'O₂ Step-Up (PA − MV)'}</span>
+        <span class="k-val">${stepUp >= 0 ? '+' : ''}${stepUp.toFixed(1)}%</span>
+        <span class="k-sub">${stepUp >= 5 ? (lang === 'ru' ? 'Подозрение на сброс' : 'Shunt step-up detected') : (lang === 'ru' ? 'Без явного скачка' : 'No significant step-up')}</span>
+      </div>
+      <div class="kpi ${cls}">
+        <span class="k-lbl">Qp / Qs</span>
+        <span class="k-val">${qpqs.toFixed(2)} : 1</span>
+        <span class="k-sub">${qpqs > 1.5 ? '> 1.5:1' : qpqs < 0.7 ? '< 0.7:1' : '0.7–1.5:1'}</span>
+      </div>
+    `;
+    $('t2-formula').innerHTML =
+      `Mixed Venous = (3×${svc} + ${ivc}) / 4 = <b>${mv.toFixed(1)}%</b><br>` +
+      `Qp/Qs = (${art} − ${mv.toFixed(1)}) / (${pv} − ${pa}) = <b>${qpqs.toFixed(2)}:1</b>`;
+    $('t2-alert').className = 'alert ' + cls;
+    $('t2-alert').innerHTML = verdict;
+  }
+
+  function calcAVA() {
+    const lvp = +$('in-lvp').value;
+    const aop = +$('in-aop').value;
+    const co = +$('in-av-co').value;
+    const mg = +$('in-mg').value;
+    const vel = +$('in-vel').value;
+    const method = $('in-grad-method').value;
+
+    $('v-lvp').textContent = lvp + ' mm Hg';
+    $('v-aop').textContent = aop + ' mm Hg';
+    $('v-av-co').textContent = co.toFixed(1) + ' L/min';
+    $('v-mg').textContent = mg + ' mm Hg';
+    $('v-vel').textContent = vel.toFixed(1) + ' m/s';
+
+    const p2p = Math.max(1, lvp - aop);
+    const ava = co / Math.sqrt(p2p);
+
+    let cls = 'ok', stage = '';
+    if (ava < 0.6 && mg > 60 && vel > 4.0) {
+      cls = 'bad';
+      stage = lang === 'ru'
+        ? `<b>Критический аортальный стеноз (AVA &lt; 0,6 см², ср. градиент &gt; 60 мм рт. ст., Vmax &gt; 4,0 м/с):</b> по гл. 55 протезирование АК целесообразно даже у бессимптомных больных при операционной летальности &lt; 1%. У симптомных пациентов средняя выживаемость без лечения — 2–3 года.`
+        : `<b>Critical Aortic Stenosis (AVA &lt; 0.6 cm², mean gradient &gt; 60 mm Hg, jet &gt; 4.0 m/s):</b> Per Ch. 55, AVR is reasonable even in asymptomatic patients if operative mortality &lt; 1%. Symptomatic untreated survival averages 2–3 years.`;
+    } else if (ava < 1.0 || mg > 40 || vel >= 4.0) {
+      cls = 'warn';
+      stage = lang === 'ru'
+        ? `<b>Тяжёлый аортальный стеноз (AVA &lt; 1,0 см²):</b> показано ПАК при наличии симптомов (стенокардия, СН, синкопе), ФВ ЛЖ &lt; 50% или сопутствующем КШ. БАВ редко увеличивает AVA &gt; 1,0 см² (рестеноз за 6–12 мес); при высоком/неоперабельном риске — TAVR.`
+        : `<b>Severe Aortic Stenosis (AVA &lt; 1.0 cm²):</b> AVR indicated for symptoms, LVEF &lt; 50%, or concomitant CABG. BAV rarely yields AVA &gt; 1.0 cm² (restenosis 6–12 mo); consider TAVR in high/prohibitive surgical risk.`;
+    } else if (ava <= 1.5 || mg >= 25 || vel > 3.0) {
+      cls = 'warn';
+      stage = lang === 'ru'
+        ? `<b>Умеренный аортальный стеноз (AVA 1,0–1,5 см², ср. градиент 25–40 мм рт. ст., Vmax &gt; 3,0 м/с):</b> в среднем прогрессирует со скоростью −0,1 см²/год, +0,3 м/с/год и +7 мм рт. ст./год (внезапная смерть бессимптомно &lt; 1%).`
+        : `<b>Moderate Aortic Stenosis (AVA 1.0–1.5 cm², mean gradient 25–40 mm Hg, jet &gt; 3.0 m/s):</b> Progresses ~ −0.1 cm²/yr, +0.3 m/s/yr, and +7 mm Hg/yr (asymptomatic sudden death &lt; 1%).`;
+    } else {
+      stage = lang === 'ru'
+        ? `<b>Лёгкий стеноз / сохранная площадь АК (&gt; 1,5 см²):</b> гемодинамически значимая обструкция отсутствует.`
+        : `<b>Mild / Non-severe AS (AVA &gt; 1.5 cm²):</b> No hemodynamically severe aortic valve obstruction.`;
+    }
+
+    const methNote = method === 'simultaneous'
+      ? (lang === 'ru' ? 'Двухпросветный катетер (эталон)' : 'Double-lumen simultaneous (gold standard)')
+      : method === 'pullback'
+      ? (lang === 'ru' ? 'Pull-back катетеризация (возможен артефакт при АР/аритмии)' : 'Pull-back (subject to beat-to-beat variation)')
+      : (lang === 'ru' ? 'Пик-к-пику (пик ЛЖ − пик Ао)' : 'Peak LV − Peak Ao');
+
+    $('t3-kpis').innerHTML = `
+      <div class="kpi ${cls}">
+        <span class="k-lbl">${lang === 'ru' ? 'Площадь АК (Хакки)' : 'Modified Hakki AVA'}</span>
+        <span class="k-val">${ava.toFixed(2)} cm²</span>
+        <span class="k-sub">CO / √ΔP<sub>p-p</sub></span>
+      </div>
+      <div class="kpi">
+        <span class="k-lbl">${lang === 'ru' ? 'Градиент пик-к-пику' : 'Peak-to-Peak ΔP'}</span>
+        <span class="k-val">${p2p} mm Hg</span>
+        <span class="k-sub">${lvp} − ${aop} mm Hg</span>
+      </div>
+      <div class="kpi">
+        <span class="k-lbl">${lang === 'ru' ? 'Ср. градиент / Vmax' : 'Mean ΔP / Vmax'}</span>
+        <span class="k-val">${mg} / ${vel.toFixed(1)}</span>
+        <span class="k-sub">mm Hg · m/s</span>
+      </div>
+    `;
+    $('t3-formula').innerHTML =
+      `AVA<sub>Hakki</sub> = ${co.toFixed(1)} / √(${lvp} − ${aop}) = ${co.toFixed(1)} / √${p2p} = <b>${ava.toFixed(2)} cm²</b> · [${methNote}]`;
+    $('t3-alert').className = 'alert ' + cls;
+    $('t3-alert').innerHTML = stage;
+  }
+
+  function buildWaveformSvg(scKey) {
+    const w = D.waves[scKey];
+    const xZones = [
+      { key:'RA', x0:70, x1:205, col:'#38bdf8' },
+      { key:'RV', x0:205, x1:365, col:'#34d399' },
+      { key:'PA', x0:365, x1:505, col:'#a78bfa' },
+      { key:'PCWP', x0:505, x1:625, col:'#fbbf24' },
+      { key:'LV', x0:625, x1:785, col:'#f87171' },
+      { key:'Ao', x0:785, x1:935, col:'#f472b6' }
+    ];
+    const maxP = 200;
+    const Y = p => 285 - (p / maxP) * 245;
+
+    let s = '';
+    for (let p = 0; p <= 200; p += 25) {
+      s += `<line x1="60" x2="940" y1="${Y(p)}" y2="${Y(p)}" class="${p % 50 === 0 ? 'gl-mj' : 'gl'}"/>`;
+      s += `<text x="52" y="${Y(p)+4}" text-anchor="end">${p}</text>`;
+    }
+    s += `<text x="16" y="165" text-anchor="middle" transform="rotate(-90 16 165)">mm Hg</text>`;
+
+    // Zone dividers + labels
+    xZones.forEach(z => {
+      s += `<rect x="${z.x0}" y="26" width="${z.x1-z.x0}" height="260" fill="${z.col}" opacity=".05"/>`;
+      s += `<line x1="${z.x0}" x2="${z.x0}" y1="26" y2="290" stroke="var(--ln2)" stroke-dasharray="4 4"/>`;
+      s += `<text x="${(z.x0+z.x1)/2}" y="20" text-anchor="middle" class="zone-lbl" style="fill:${z.col}">${z.key}</text>`;
+    });
+
+    // Generate synthetic physiologically accurate waveforms across zones
+    let path = '';
+    const addPt = (x, p) => { path += (path ? ` L${x.toFixed(1)},${Y(p).toFixed(1)}` : `M${x.toFixed(1)},${Y(p).toFixed(1)}`); };
+    // RA (2 waves: a, c, v)
+    const [raHi, raLo, raM] = w.ra;
+    [70, 138].forEach(bx => {
+      addPt(bx, raM); addPt(bx+14, raHi); addPt(bx+26, raLo+1); addPt(bx+34, (raHi+raM)/2); addPt(bx+46, raLo); addPt(bx+58, raM+1); addPt(bx+66, raLo);
+    });
+    // RV (2 beats: systolic spike + rapid filling dip-to-EDP)
+    const [rvS, rvMin, rvEDP] = w.rv;
+    [208, 286].forEach(bx => {
+      addPt(bx, rvEDP); addPt(bx+16, rvS); addPt(bx+34, rvS-2); addPt(bx+46, rvMin); addPt(bx+74, rvEDP);
+    });
+    // PA (systolic + dicrotic notch + diastolic runoff)
+    const [paS, paD] = w.pa;
+    [368, 436].forEach(bx => {
+      addPt(bx, paD); addPt(bx+16, paS); addPt(bx+32, (paS+paD)/2+2); addPt(bx+37, (paS+paD)/2+4); addPt(bx+64, paD);
+    });
+    // PCWP (a, v damped waves)
+    const [pwHi, pwLo, pwM] = w.pcwp;
+    [508, 566].forEach(bx => {
+      addPt(bx, pwM); addPt(bx+14, pwHi); addPt(bx+26, pwLo); addPt(bx+42, pwHi-1); addPt(bx+56, pwLo+1);
+    });
+    // LV (2 beats)
+    const [lvS, lvMin, lvEDP] = w.lv;
+    [628, 706].forEach(bx => {
+      addPt(bx, lvEDP); addPt(bx+18, lvS); addPt(bx+36, lvS-4); addPt(bx+48, lvMin); addPt(bx+75, lvEDP);
+    });
+    // Ao (2 beats with dicrotic notch)
+    const [aoS, aoD] = w.ao;
+    [788, 862].forEach(bx => {
+      addPt(bx, aoD); addPt(bx+18, aoS); addPt(bx+36, (aoS+aoD)/2+4); addPt(bx+42, (aoS+aoD)/2+9); addPt(bx+70, aoD);
+    });
+    addPt(935, aoD);
+
+    s += `<path d="${path}" fill="none" stroke="var(--ac)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+
+    // Direct readout badges at bottom of each chamber
+    const readouts = [
+      `${w.ra[2]}`, `${w.rv[0]}/${w.rv[2]}`, `${w.pa[0]}/${w.pa[1]}`,
+      `${w.pcwp[2]}`, `${w.lv[0]}/${w.lv[2]}`, `${w.ao[0]}/${w.ao[1]}`
+    ];
+    xZones.forEach((z, i) => {
+      s += `<text x="${(z.x0+z.x1)/2}" y="314" text-anchor="middle" style="fill:${z.col};font-weight:700">${readouts[i]}</text>`;
+    });
+    return s;
+  }
+
+  function renderWave() {
+    $('t4-scenarios').innerHTML = Object.keys(D.waves).map(k =>
+      `<button type="button" class="${activeWave === k ? 'on' : ''}" data-w="${k}">${t(D.waves[k].l)}</button>`
+    ).join('');
+    $('t4-scenarios').querySelectorAll('button').forEach(b => {
+      b.onclick = () => { activeWave = b.dataset.w; renderWave(); postHeight(); };
+    });
+    $('wave-svg').innerHTML = buildWaveformSvg(activeWave);
+    $('t4-info').className = 'alert ' + (activeWave === 'normal' ? 'ok' : activeWave === 'tamp' ? 'bad' : 'warn');
+    $('t4-info').innerHTML = t(D.waves[activeWave].desc);
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t(D.title);
+    $('hdr-title').textContent = t(D.title);
+    $('hdr-sub').textContent = t(D.sub);
+    $('ft-text').textContent = t(D.ft);
+    const ltxt = lang === 'ru' ? 'EN' : 'RU';
+    $('btn-lang').textContent = ltxt;
+    $('btn-lang-hdr').textContent = ltxt;
+
+    $('t1-in-h').textContent = t(D.t1In);
+    $('t1-pr-h').textContent = t(D.t1Pr);
+    $('t1-out-h').textContent = t(D.t1Out);
+    $('t2-in-h').textContent = t(D.t2In);
+    $('t2-out-h').textContent = t(D.t2Out);
+    $('t3-in-h').textContent = t(D.t3In);
+    $('t3-out-h').textContent = t(D.t3Out);
+
+    const lblMap = {
+      'l-vo2-mode':'vo2Mode','l-wt':'wt','l-bsa':'bsa','l-vo2':'vo2','l-hb':'hb','l-sao2':'sao2','l-svo2':'svo2','l-tdco':'tdco',
+      'l-map':'map','l-ra':'ra','l-mpap':'mpap','l-pcwp':'pcwp',
+      'l-svc':'svc','l-ivc':'ivc','l-pa':'pa','l-art':'art','l-pv':'pv',
+      'l-lvp':'lvp','l-aop':'aop','l-av-co':'avco','l-mg':'mg','l-vel':'vel','l-grad-method':'gm'
+    };
+    Object.entries(lblMap).forEach(([id, k]) => { $(id).textContent = t(D.labels[k]); });
+
+    const vo2Sel = $('in-vo2-mode');
+    ['direct','weight','bsa'].forEach((k, i) => vo2Sel.options[i].textContent = t(D.vo2Modes[k]));
+    const gmSel = $('in-grad-method');
+    ['simultaneous','pullback','peak2peak'].forEach((k, i) => gmSel.options[i].textContent = t(D.gradMethods[k]));
+
+    $('t1-presets').innerHTML = D.presets1.map(p => `<button type="button" data-p1="${p.id}">${t(p.l)}</button>`).join('');
+    $('t1-presets').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        const v = D.presets1.find(x => x.id === b.dataset.p1).v;
+        $('in-vo2-mode').value = v.mode; $('in-wt').value = v.wt; $('in-bsa').value = v.bsa;
+        $('in-vo2').value = v.vo2; $('in-hb').value = v.hb; $('in-sao2').value = v.sa;
+        $('in-svo2').value = v.sv; $('in-tdco').value = v.td; $('in-map').value = v.map;
+        $('in-ra').value = v.ra; $('in-mpap').value = v.mpap; $('in-pcwp').value = v.pcwp;
+        calcCO(); postHeight();
+      };
+    });
+
+    $('t2-presets').innerHTML = D.presets2.map(p => `<button type="button" data-p2="${p.id}">${t(p.l)}</button>`).join('');
+    $('t2-presets').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        const v = D.presets2.find(x => x.id === b.dataset.p2).v;
+        $('in-svc').value = v.svc; $('in-ivc').value = v.ivc; $('in-pa').value = v.pa;
+        $('in-art').value = v.art; $('in-pv').value = v.pv;
+        calcShunt(); postHeight();
+      };
+    });
+
+    $('t3-presets').innerHTML = D.presets3.map(p => `<button type="button" data-p3="${p.id}">${t(p.l)}</button>`).join('');
+    $('t3-presets').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        const v = D.presets3.find(x => x.id === b.dataset.p3).v;
+        $('in-lvp').value = v.lvp; $('in-aop').value = v.aop; $('in-av-co').value = v.co;
+        $('in-mg').value = v.mg; $('in-vel').value = v.vel; $('in-grad-method').value = v.m;
+        calcAVA(); postHeight();
+      };
+    });
+
+    renderTabs();
+    calcCO();
+    calcShunt();
+    calcAVA();
+    renderWave();
+    updateThemeBtn();
+    postHeight();
+  }
+
+  // Bind inputs
+  ['in-vo2-mode','in-wt','in-bsa','in-vo2','in-hb','in-sao2','in-svo2','in-tdco','in-map','in-ra','in-mpap','in-pcwp']
+    .forEach(id => $(id).addEventListener('input', () => { calcCO(); postHeight(); }));
+  ['in-svc','in-ivc','in-pa','in-art','in-pv']
+    .forEach(id => $(id).addEventListener('input', () => { calcShunt(); postHeight(); }));
+  ['in-lvp','in-aop','in-av-co','in-mg','in-vel','in-grad-method']
+    .forEach(id => $(id).addEventListener('input', () => { calcAVA(); postHeight(); }));
+
+  const toggleLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  $('btn-lang').onclick = toggleLang;
+  $('btn-lang-hdr').onclick = toggleLang;
+  $('btn-theme').onclick = cycleTheme;
+  $('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

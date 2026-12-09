@@ -220,6 +220,16 @@ Schreuder и соавт. дополнительно изучили биомех�
 
 Группа из Кливлендской клиники изучила влияние хирургического ремоделирования на нейроэндокринную ось: оценивались плазменные уровни норэпинефрина, ренина и ангиотензина II до и через 1 год после SVR, а также мозгового натрийуретического пептида (BNP) до и через 3 месяца после операции. Было показано, что SVR снижает уровень норэпинефрина на 56%, ангиотензина II — на 60%, активность ренина — на 56% и концентрацию BNP — на 36%.
 
+<details class="med-details"><summary>
+
+#### 🎛️ Симулятор петель «давление–объём» (P/V) и напряжения стенки по Лапласу до/после SVR
+
+</summary><div class="details-content">
+
+<iframe src="../../../../assets/interactive/svr-pv-laplace-simulator.html?embed=1&lang=ru" style="width:100%;border:none;min-height:680px;border-radius:12px;display:block;background:transparent;" loading="lazy"></iframe>
+
+</div></details>
+
 </div></details>
 
 <details class="med-details"><summary>

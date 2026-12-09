@@ -220,6 +220,16 @@ The incidence of ventricular arrhythmias following SVR has been reported by mult
 
 The group at the Cleveland Clinic investigated the impact of ventricular remodeling on the neuroendocrine axis following SVR. Several markers of the neurohormonal axis are elevated in CHF. This group investigated the plasma levels of norepinephrine, renin, and angiotensin II before and 1 year following SVR as well as brain natriuretic peptide before and 3 months following SVR. They found that SVR reduced norepinephrine by 56 percent, angiotensin II by 60 percent, renin activity by 56 percent, and brain natriuretic peptide by 36 percent.
 
+<details class="med-details"><summary>
+
+#### 🎛️ SVR Pressure–Volume Loop & Law of Laplace Wall Stress Simulator
+
+</summary><div class="details-content">
+
+<iframe src="../../../../assets/interactive/svr-pv-laplace-simulator.html?embed=1&lang=en" style="width:100%;border:none;min-height:680px;border-radius:12px;display:block;background:transparent;" loading="lazy"></iframe>
+
+</div></details>
+
 </div></details>
 
 <details class="med-details"><summary>

@@ -438,6 +438,15 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-55.md",
+            "title": "55. Cardiac Catheterization and Interventions",
+            "russian": "55. Катетеризация сердца и чрескожные вмешательства",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       },

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SVR Pressure-Volume Loop &amp; Laplace Wall Stress Simulator</title>
+<style>
+:root{
+  --bg:#0b0f17;--card:#0f172a;--card2:#131c31;--ln:#1e293b;--ln2:#334155;
+  --tx:#e2e8f0;--mu:#94a3b8;--ac:#38bdf8;--ac-bg:rgba(56,189,248,.14);
+  --pre:#a78bfa;--post:#f59e0b;--norm:#34d399;--red:#f87171;
+  --green:#34d399;--green-bg:rgba(52,211,153,.14);
+  --amber:#fbbf24;--amber-bg:rgba(251,191,36,.14);
+  --red-bg:rgba(248,113,113,.15);
+}
+[data-theme="oled"]{--bg:#000;--card:#09090b;--card2:#111115;--ln:#1c1c1e;--ln2:#2c2c2e;}
+[data-theme="light"]{
+  --bg:#f8fafc;--card:#ffffff;--card2:#f1f5f9;--ln:#e2e8f0;--ln2:#cbd5e1;
+  --tx:#0f172a;--mu:#64748b;--ac:#0284c7;--ac-bg:rgba(2,132,199,.10);
+  --pre:#7c3aed;--post:#d97706;--norm:#059669;--red:#dc2626;
+  --green:#059669;--green-bg:rgba(5,150,105,.10);
+  --amber:#d97706;--amber-bg:rgba(217,119,6,.10);
+  --red-bg:rgba(220,38,38,.10);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));
+  background:var(--bg);color:var(--tx);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+body.embed{padding:4px;background:transparent}
+.w{max-width:1180px;margin:0 auto;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 14px}
+.embed .nm{display:none!important}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+h1{font-size:17px;margin:0;font-weight:700}
+.sub{color:var(--mu);font-size:12px;margin:2px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button{
+  font:inherit;font-size:12px;font-weight:600;color:var(--tx);background:var(--card2);
+  border:1px solid var(--ln2);border-radius:999px;padding:6px 13px;cursor:pointer;
+  min-height:36px;transition:all .15s ease;user-select:none;display:inline-flex;align-items:center;gap:6px;
+}
+@media(pointer:coarse){button{min-height:44px}}
+button:hover{border-color:var(--mu)}
+button.on{border-color:var(--ac);color:var(--ac);background:var(--ac-bg)}
+.main-viz{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+@media(max-width:900px){.main-viz{grid-template-columns:1fr}}
+.sc{overflow-x:auto;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:8px}
+svg{display:block;width:100%;height:auto;user-select:none}
+#pv-svg{min-width:460px}
+#geo-svg{min-width:300px}
+svg text{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;fill:var(--mu)}
+.gl{stroke:var(--ln);stroke-dasharray:3 3}
+.gl-mj{stroke:var(--ln2)}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.panel{background:var(--card2);border:1px solid var(--ln);border-radius:12px;padding:11px 12px;display:grid;gap:8px;align-content:start}
+.panel h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu);margin:0}
+.fld{display:grid;gap:3px}
+.fld label{font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;gap:6px}
+.fld label b{color:var(--tx);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.kpi{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:9px 10px}
+.kpi .k-lbl{font-size:11px;color:var(--mu);display:block}
+.kpi .k-val{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.kpi .k-sub{font-size:11px;color:var(--mu);display:block;margin-top:2px}
+.kpi.ok{border-color:var(--green);background:var(--green-bg)}.kpi.ok .k-val{color:var(--green)}
+.kpi.warn{border-color:var(--amber);background:var(--amber-bg)}.kpi.warn .k-val{color:var(--amber)}
+.kpi.bad{border-color:var(--red);background:var(--red-bg)}.kpi.bad .k-val{color:var(--red)}
+.alert{border-radius:10px;padding:10px 12px;font-size:12.5px;border:1px solid var(--ln2);background:var(--bg)}
+.alert.ok{border-color:var(--green);background:var(--green-bg)}
+.alert.warn{border-color:var(--amber);background:var(--amber-bg)}
+.alert.bad{border-color:var(--red);background:var(--red-bg)}
+.formula-box{
+  background:var(--bg);border:1px dashed var(--ln2);border-radius:10px;padding:8px 10px;
+  font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--tx);overflow-x:auto;
+}
+.sw{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle}
+footer{text-align:center;color:var(--mu);font-size:11px}
+</style>
+</head>
+<body>
+<div class="w" id="app">
+  <header class="card nm bar">
+    <div>
+      <h1 id="hdr-title"></h1>
+      <p class="sub" id="hdr-sub"></p>
+    </div>
+    <div class="btns">
+      <button id="btn-theme-hdr" type="button"></button>
+      <button id="btn-lang-hdr" type="button"></button>
+    </div>
+  </header>
+
+  <section class="card bar">
+    <div class="btns" id="presets-bar"></div>
+    <div class="btns">
+      <button id="tog-espvr" type="button"></button>
+      <button id="tog-energy" type="button"></button>
+      <button id="tog-norm" type="button"></button>
+      <button id="btn-lang" type="button"></button>
+      <button id="btn-theme" type="button"></button>
+    </div>
+  </section>
+
+  <section class="card main-viz">
+    <div class="sc">
+      <svg id="pv-svg" viewBox="0 0 580 390" role="img"></svg>
+    </div>
+    <div class="sc">
+      <svg id="geo-svg" viewBox="0 0 380 390" role="img"></svg>
+    </div>
+  </section>
+
+  <section class="card controls">
+    <div class="panel">
+      <h2 id="h-pre"></h2>
+      <div class="fld">
+        <label><span id="l-edvi"></span><b id="v-edvi"></b></label>
+        <input id="in-edvi" type="range" min="110" max="260" step="2" value="202">
+      </div>
+      <div class="fld">
+        <label><span id="l-esvi"></span><b id="v-esvi"></b></label>
+        <input id="in-esvi" type="range" min="65" max="200" step="2" value="144">
+      </div>
+      <div class="fld">
+        <label><span id="l-sbp"></span><b id="v-sbp"></b></label>
+        <input id="in-sbp" type="range" min="85" max="155" step="2" value="115">
+      </div>
+      <div class="fld">
+        <label><span id="l-rad"></span><b id="v-rad"></b></label>
+        <input id="in-rad" type="range" min="2.4" max="4.6" step="0.05" value="3.80">
+      </div>
+      <div class="fld">
+        <label><span id="l-thk"></span><b id="v-thk"></b></label>
+        <input id="in-thk" type="range" min="0.60" max="1.35" step="0.05" value="0.85">
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="h-svr"></h2>
+      <div class="fld">
+        <label><span id="l-red"></span><b id="v-red"></b></label>
+        <input id="in-red" type="range" min="5" max="65" step="1" value="52">
+      </div>
+      <div class="fld">
+        <label><span id="l-ell"></span><b id="v-ell"></b></label>
+        <input id="in-ell" type="range" min="0" max="100" step="5" value="85">
+      </div>
+      <div class="fld">
+        <label><span id="l-stiff"></span><b id="v-stiff"></b></label>
+        <input id="in-stiff" type="range" min="0" max="100" step="5" value="25">
+      </div>
+      <div class="formula-box" id="laplace-box"></div>
+    </div>
+  </section>
+
+  <section class="card" style="display:grid;gap:10px">
+    <div class="kpi-grid" id="kpi-row"></div>
+    <div class="alert" id="clin-alert"></div>
+  </section>
+
+  <footer class="nm" id="ft-text"></footer>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+  let activePreset = 'didonato';
+  let showEspvr = true;
+  let showEnergy = true;
+  let showNorm = false;
+
+  const PRESETS = {
+    didonato: {
+      l: ['DiDonato (гл. 52, n=30)', 'DiDonato Cohort (Ch. 52, n=30)'],
+      edvi: 202, esvi: 144, sbp: 115, rad: 3.80, thk: 0.85, red: 52, ell: 85, stiff: 20
+    },
+    type1: {
+      l: ['Тип 1: Истинная аневризма', 'Type 1: True Aneurysm (2 Hinges)'],
+      edvi: 186, esvi: 120, sbp: 118, rad: 3.65, thk: 0.90, red: 50, ell: 95, stiff: 15
+    },
+    type3: {
+      l: ['Тип 3: Глобальная ИКМП', 'Type 3: Global ICM (0 Hinges)'],
+      edvi: 230, esvi: 168, sbp: 102, rad: 4.20, thk: 0.75, red: 34, ell: 55, stiff: 65
+    },
+    stich: {
+      l: ['STICH H2 (субопт. −19%)', 'STICH H2 (Suboptimal −19%)'],
+      edvi: 148, esvi: 95, sbp: 112, rad: 3.40, thk: 0.90, red: 19, ell: 30, stiff: 25
+    }
+  };
+
+  const D = {
+    title: ['Симулятор петель P/V и напряжения стенки ЛЖ по Лапласу до/после SVR', 'SVR Pressure-Volume Loop & Law of Laplace Wall Stress Simulator'],
+    sub: ['Влияние хирургического ремоделирования ЛЖ (операция Дора) на сдвиг петли P/V влево, энергетическую эффективность и напряжение стенки (гл. 52 Johns Hopkins).', 'Impact of Surgical Ventricular Remodeling (Dor procedure) on leftward P/V loop shift, myocardial energetics, and wall stress (Johns Hopkins Ch. 52, Fig. 52-11).'],
+    hPre: ['Исходный ЛЖ (до SVR)', 'Pre-SVR Ventricle (Baseline ICM)'],
+    hSvr: ['Параметры хирургической реконструкции (SVR)', 'Surgical Reconstruction Parameters (SVR)'],
+    edvi: ['ИКДО до SVR (LVEDVI)', 'Pre-SVR LVEDVI'],
+    esvi: ['ИКСО до SVR (LVESVI)', 'Pre-SVR LVESVI'],
+    sbp: ['Сист. давление ЛЖ (мм рт. ст.)', 'Peak LV Systolic P (mm Hg)'],
+    rad: ['Радиус полости r (см)', 'Cavity Radius r (cm)'],
+    thk: ['Толщина стенки h (см)', 'Wall Thickness h (cm)'],
+    red: ['Снижение ИКСО (% ΔLVESVI)', 'Target LVESVI Reduction (%)'],
+    ell: ['Восстановление эллипса (%)', 'Elliptical Shape Restoration (%)'],
+    stiff: ['Жёсткость стенки / риск рестрикции', 'Chamber Stiffness / Restriction Risk'],
+    espvr: ['Линии ESPVR / EDPVR', 'ESPVR / EDPVR'],
+    energy: ['Работа (SW) и эффективность', 'Stroke Work / PVA'],
+    norm: ['Референс нормы', 'Normal Loop Ref'],
+    ft: [
+      'Симулятор основан на данных DiDonato и соавт. (Fig. 52-11: ИКДО 202→122, ИКСО 144→69 мл/м², ФВ 30→45%), Schreuder (−37% КДО, +36% эффективность, +42% +dP/dtmax) и анализе STICH Hypothesis 2 (глава 52).',
+      'Model grounded in DiDonato et al. (Fig. 52-11: LVEDVI 202→122, LVESVI 144→69 mL/m², EF 30→45%), Schreuder (−37% EDV, +36% LV efficiency, +42% +dP/dtmax), and STICH Hypothesis 2 thresholds (Ch. 52).'
+    ]
+  };
+
+  const t = a => a[lang === 'ru' ? 0 : 1];
+  const $ = id => document.getElementById(id);
+
+  function syncThemeFromParent() {
+    if (Q.get('theme')) { setTheme(Q.get('theme')); return; }
+    try {
+      if (window.parent && window.parent !== window) {
+        const pt = window.parent.document.documentElement.getAttribute('data-theme') ||
+                   window.parent.document.body.getAttribute('data-theme');
+        if (pt) setTheme(pt);
+      }
+    } catch (e) {}
+  }
+
+  function setTheme(name) {
+    if (!name || name === 'dark') {
+      document.documentElement.removeAttribute('data-theme');
+      document.body.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', name);
+      document.body.setAttribute('data-theme', name);
+    }
+    updateThemeBtn();
+  }
+
+  function cycleTheme() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    setTheme(cur === 'dark' ? 'light' : cur === 'light' ? 'oled' : 'dark');
+  }
+
+  function updateThemeBtn() {
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    const txt = cur === 'light' ? 'Theme: Light' : cur === 'oled' ? 'Theme: OLED' : 'Theme: Dark';
+    if ($('btn-theme')) $('btn-theme').textContent = txt;
+    if ($('btn-theme-hdr')) $('btn-theme-hdr').textContent = txt;
+  }
+
+  function postHeight() {
+    if (window.top === window.self) return;
+    const h = Math.ceil(document.documentElement.scrollHeight || document.body.scrollHeight || 620);
+    window.parent.postMessage({ iabpHeight: h, interactiveHeight: h, id: 'svr-pv-laplace-simulator' }, '*');
+  }
+
+  function polySmoothPath(pts) {
+    const n = pts.length;
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 0; i < n; i++) {
+      const p0 = pts[(i - 1 + n) % n];
+      const p1 = pts[i];
+      const p2 = pts[(i + 1) % n];
+      const p3 = pts[(i + 2) % n];
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += `C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    return d + 'Z';
+  }
+
+  function computeState() {
+    let preEDVI = +$('in-edvi').value;
+    let preESVI = +$('in-esvi').value;
+    if (preESVI >= preEDVI - 18) {
+      preESVI = preEDVI - 18;
+      $('in-esvi').value = preESVI;
+    }
+    const preSBP = +$('in-sbp').value;
+    const preR = +$('in-rad').value;
+    const preH = +$('in-thk').value;
+    const redPct = +$('in-red').value;
+    const ellPct = +$('in-ell').value;
+    const stiffPct = +$('in-stiff').value;
+
+    const preSVI = preEDVI - preESVI;
+    const preEF = (preSVI / preEDVI) * 100;
+    const preEDP = Math.round(14 + (preEDVI - 110) * 0.09);
+
+    // Post-SVR volumes: LVESVI reduced by redPct; LVEDVI drops slightly less so SVI is preserved or improved via Frank-Starling & elliptical recruitment
+    const postESVI = Math.max(28, Math.round(preESVI * (1 - redPct / 100)));
+    const svGainFactor = 1 + (ellPct / 100) * 0.14 - (stiffPct / 100) * 0.18;
+    const postSVI = Math.max(24, Math.round(preSVI * svGainFactor));
+    const postEDVI = Math.max(postESVI + 24, postESVI + postSVI);
+    const postEF = Math.min(72, (postSVI / postEDVI) * 100);
+
+    // Post-SVR pressure dynamics: systolic generation improves with scar exclusion; LVEDP falls unless stiff/restrictive
+    const postSBP = Math.min(155, Math.round(preSBP + (redPct * 0.16) * (ellPct / 100)));
+    const postEDP = Math.max(8, Math.round(preEDP - (redPct / 100) * 12 + (stiffPct / 100) * 10));
+
+    // Geometry & Law of Laplace (sigma = P * r / (2 * h))
+    // Effective radius drops proportionally to (V_post / V_pre)^(1/3) + elliptical curvature factor
+    const volRatio = Math.pow(postEDVI / preEDVI, 1 / 3);
+    const postR = Math.max(1.9, preR * volRatio * (1 - 0.08 * (ellPct / 100)));
+    // Effective contractile wall thickness increases slightly after excluding thinned scar
+    const postH = Math.min(1.45, preH * (1 + 0.24 * (redPct / 65)));
+
+    // Convert mm Hg -> kdyn/cm² (1 mm Hg = 1.33322 kdyn/cm² * 0.1? Actually 1 mm Hg = 1333.22 dyn/cm² = 1.33322 kdyn/cm²)
+    const MMHG_TO_KDYN = 0.133322; // Wait: 100 mmHg * 0.133322 = 13.33 kPa (= 133.3 kdyn/cm^2). Let's display kdyn/cm^2 accurately: 1 mmHg = 1.333 kdyn/cm^2 -> sigma = P*1.333*r / (2*h) kdyn/cm^2!
+    const factor = 1.33322;
+    const preStressSys = (preSBP * factor * preR) / (2 * preH);
+    const postStressSys = (postSBP * factor * postR) / (2 * postH);
+    const preStressED = (preEDP * factor * preR) / (2 * preH);
+    const postStressED = (postEDP * factor * postR) / (2 * postH);
+    const stressDropPct = ((preStressSys - postStressSys) / preStressSys) * 100;
+
+    // Energetics (SW ≈ (SBP - EDP) * SVI; PE ≈ 0.5 * SBP * (ESVI - V0))
+    const v0Pre = Math.max(5, Math.round(preESVI * 0.25));
+    const v0Post = Math.max(5, Math.round(postESVI * 0.22));
+    const preSW = (preSBP - preEDP) * preSVI;
+    const prePE = 0.5 * preSBP * Math.max(10, preESVI - v0Pre);
+    const preEff = (preSW / (preSW + prePE)) * 100;
+
+    const postSW = (postSBP - postEDP) * postSVI;
+    const postPE = 0.5 * postSBP * Math.max(10, postESVI - v0Post);
+    const postEff = (postSW / (postSW + postPE)) * 100;
+
+    return {
+      preEDVI, preESVI, preSVI, preEF, preSBP, preEDP, preR, preH,
+      postEDVI, postESVI, postSVI, postEF, postSBP, postEDP, postR, postH,
+      redPct, ellPct, stiffPct,
+      preStressSys, postStressSys, preStressED, postStressED, stressDropPct,
+      preEff, postEff, v0Pre, v0Post
+    };
+  }
+
+  function renderPV(st) {
+    // Coords: V [20..270] -> X [65..555], P [0..160] -> Y [340..28]
+    const X = v => 65 + ((v - 20) / 250) * 490;
+    const Y = p => 340 - (p / 160) * 312;
+
+    let s = '';
+    for (let p = 0; p <= 160; p += 20) {
+      s += `<line x1="65" x2="555" y1="${Y(p)}" y2="${Y(p)}" class="${p % 40 === 0 ? 'gl-mj' : 'gl'}"/>`;
+      s += `<text x="56" y="${Y(p)+4}" text-anchor="end">${p}</text>`;
+    }
+    for (let v = 20; v <= 260; v += 30) {
+      s += `<line x1="${X(v)}" x2="${X(v)}" y1="28" y2="340" class="${v % 60 === 0 ? 'gl-mj' : 'gl'}"/>`;
+      s += `<text x="${X(v)}" y="357" text-anchor="middle">${v}</text>`;
+    }
+    s += `<text x="16" y="185" text-anchor="middle" transform="rotate(-90 16 185)">${lang === 'ru' ? 'Давление ЛЖ, мм рт. ст.' : 'LV Pressure, mm Hg'}</text>`;
+    s += `<text x="310" y="380" text-anchor="middle">${lang === 'ru' ? 'Индекс объёма ЛЖ, мл/м²' : 'LV Volume Index, mL/m²'}</text>`;
+
+    // Build Pre-SVR deformed / rightward tilted loop (replicates Ch. 52 Fig 52-11)
+    const preDysShift = Math.max(8, st.preSVI * 0.22);
+    const prePts = [
+      [X(st.preEDVI), Y(st.preEDP)],
+      [X(st.preEDVI - preDysShift * 0.45), Y(st.preSBP * 0.62)],
+      [X(st.preESVI + preDysShift * 0.65), Y(st.preSBP)],
+      [X(st.preESVI), Y(st.preSBP * 0.94)],
+      [X(st.preESVI + preDysShift * 0.55), Y(st.preSBP * 0.40)],
+      [X(st.preESVI + preDysShift * 0.85), Y(Math.max(4, st.preEDP * 0.45))]
+    ];
+
+    // Build Post-SVR normalized rectangular loop shifted leftward (replicates Fig 52-11)
+    const sq = 1 - st.ellPct / 100; // residual tilt if suboptimal
+    const pShift = st.postSVI * 0.16 * sq;
+    const postPts = [
+      [X(st.postEDVI), Y(st.postEDP)],
+      [X(st.postEDVI - pShift * 0.35), Y(st.postSBP * 0.68)],
+      [X(st.postEDVI - st.postSVI * 0.35), Y(st.postSBP)],
+      [X(st.postESVI), Y(st.postSBP * 0.97)],
+      [X(st.postESVI + pShift * 0.3), Y(st.postSBP * 0.42)],
+      [X(st.postESVI + st.postSVI * 0.15), Y(Math.max(5, st.postEDP * 0.65))]
+    ];
+
+    // Energetics Potential Energy triangle & Stroke Work fill
+    if (showEnergy) {
+      s += `<polygon points="${X(st.v0Pre)},${Y(0)} ${X(st.preESVI)},${Y(st.preSBP*0.94)} ${X(st.preESVI)},${Y(0)}" fill="var(--pre)" opacity=".12"/>`;
+      s += `<polygon points="${X(st.v0Post)},${Y(0)} ${X(st.postESVI)},${Y(st.postSBP*0.97)} ${X(st.postESVI)},${Y(0)}" fill="var(--post)" opacity=".14"/>`;
+    }
+
+    // ESPVR & EDPVR
+    if (showEspvr) {
+      const slopePre = (st.preSBP * 0.94) / Math.max(15, st.preESVI - st.v0Pre);
+      const slopePost = (st.postSBP * 0.97) / Math.max(15, st.postESVI - st.v0Post);
+      const vTopPre = Math.min(265, st.v0Pre + 150 / slopePre);
+      const vTopPost = Math.min(265, st.v0Post + 150 / slopePost);
+      s += `<line x1="${X(st.v0Pre)}" y1="${Y(0)}" x2="${X(vTopPre)}" y2="${Y(Math.min(150, slopePre*(vTopPre-st.v0Pre)))}" stroke="var(--pre)" stroke-width="1.4" stroke-dasharray="4 4" opacity=".8"/>`;
+      s += `<line x1="${X(st.v0Post)}" y1="${Y(0)}" x2="${X(vTopPost)}" y2="${Y(Math.min(150, slopePost*(vTopPost-st.v0Post)))}" stroke="var(--post)" stroke-width="1.6" stroke-dasharray="4 4" opacity=".9"/>`;
+
+      // EDPVR curves (exponential compliance)
+      let edPreD = '', edPostD = '';
+      for (let v = 35; v <= 260; v += 10) {
+        const pPre = Math.min(55, 2.5 * Math.exp((v - 60) / 88));
+        const kPost = 82 - (st.stiffPct / 100) * 34; // steeper if restrictive
+        const pPost = Math.min(60, 2.8 * Math.exp((v - 42) / kPost));
+        edPreD += (edPreD ? 'L' : 'M') + `${X(v).toFixed(1)},${Y(pPre).toFixed(1)}`;
+        if (v <= 200) edPostD += (edPostD ? 'L' : 'M') + `${X(v).toFixed(1)},${Y(pPost).toFixed(1)}`;
+      }
+      s += `<path d="${edPreD}" fill="none" stroke="var(--pre)" stroke-width="1.2" opacity=".55"/>`;
+      s += `<path d="${edPostD}" fill="none" stroke="var(--post)" stroke-width="1.3" opacity=".65"/>`;
+      s += `<text x="${X(vTopPost)-4}" y="${Y(Math.min(148, slopePost*(vTopPost-st.v0Post)))+14}" text-anchor="end" style="fill:var(--post)">ESPVR post</text>`;
+    }
+
+    // Normal reference loop
+    if (showNorm) {
+      const normPts = [
+        [X(70), Y(8)], [X(70), Y(82)], [X(55), Y(120)],
+        [X(25), Y(116)], [X(25), Y(40)], [X(32), Y(5)]
+      ];
+      s += `<path d="${polySmoothPath(normPts)}" fill="var(--norm)" fill-opacity=".10" stroke="var(--norm)" stroke-width="1.8" stroke-dasharray="3 3"/>`;
+      s += `<text x="${X(47)}" y="${Y(126)}" text-anchor="middle" style="fill:var(--norm)">${lang==='ru'?'Норма':'Normal'}</text>`;
+    }
+
+    // Pre-SVR loop (purple solid)
+    s += `<path d="${polySmoothPath(prePts)}" fill="var(--pre)" fill-opacity="${showEnergy?'.18':'.06'}" stroke="var(--pre)" stroke-width="2.8"/>`;
+    // Post-SVR loop (amber dashed)
+    s += `<path d="${polySmoothPath(postPts)}" fill="var(--post)" fill-opacity="${showEnergy?'.20':'.07'}" stroke="var(--post)" stroke-width="2.8" stroke-dasharray="7 4"/>`;
+
+    // Leftward shift arrow
+    const midY = Y((st.postSBP + st.postEDP) / 2);
+    const arrX1 = X(st.preESVI) - 6;
+    const arrX2 = X(st.postEDVI) + 8;
+    if (arrX1 > arrX2 + 16) {
+      s += `<line x1="${arrX1}" x2="${arrX2}" y1="${midY}" y2="${midY}" stroke="var(--ac)" stroke-width="2" marker-end="url(#arr)"/>`;
+      s += `<defs><marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="var(--ac)"/></marker></defs>`;
+    }
+
+    // Labels
+    s += `<text x="${X(st.preEDVI)}" y="${Y(st.preSBP)-8}" text-anchor="middle" style="fill:var(--pre);font-weight:700">${lang==='ru'?'До SVR':'Pre-SVR'} (EF ${st.preEF.toFixed(0)}%)</text>`;
+    s += `<text x="${X(st.postESVI + st.postSVI/2)}" y="${Y(st.postSBP)-10}" text-anchor="middle" style="fill:var(--post);font-weight:700">${lang==='ru'?'После SVR':'Post-SVR'} (EF ${st.postEF.toFixed(0)}%)</text>`;
+
+    return s;
+  }
+
+  function renderGeometry(st) {
+    // Compare LV spherical dilation (left/bg dashed) vs restored elliptical LV (inner) with wall stress arrows
+    const cx = 190, topY = 58;
+    const scale = 33; // px per cm radius
+    const preRx = st.preR * scale;
+    const preRy = preRx * 1.18; // more spherical (length/width ratio ~1.18)
+    const postRx = st.postR * scale;
+    const postRy = postRx * (1.25 + 0.45 * (st.ellPct / 100)); // more elliptical!
+
+    let s = '';
+    s += `<text x="190" y="22" text-anchor="middle" style="fill:var(--tx);font-weight:700">${lang === 'ru' ? 'Геометрия ЛЖ и закон Лапласа' : 'LV Geometry & Law of Laplace'}</text>`;
+    s += `<text x="190" y="38" text-anchor="middle">σ = (P × r) / (2 × h)</text>`;
+
+    // Pre-SVR dilated + aneurysmal apex bulge
+    const prePath = `M ${cx - preRx*0.82},${topY}
+      C ${cx - preRx*1.12},${topY + preRy*0.65} ${cx - preRx*1.15},${topY + preRy*1.55} ${cx},${topY + preRy*2.0}
+      C ${cx + preRx*1.15},${topY + preRy*1.55} ${cx + preRx*1.12},${topY + preRy*0.65} ${cx + preRx*0.82},${topY} Z`;
+
+    // Post-SVR elliptical restored chamber + Dor patch line at apex
+    const postPath = `M ${cx - postRx*0.80},${topY}
+      C ${cx - postRx*1.02},${topY + postRy*0.65} ${cx - postRx*0.95},${topY + postRy*1.45} ${cx},${topY + postRy*1.85}
+      C ${cx + postRx*0.95},${topY + postRy*1.45} ${cx + postRx*1.02},${topY + postRy*0.65} ${cx + postRx*0.80},${topY} Z`;
+
+    // Outer myocardial wall thickness indicator (pre vs post)
+    s += `<path d="${prePath}" fill="var(--pre)" fill-opacity=".14" stroke="var(--pre)" stroke-width="${Math.max(4, st.preH*6)}" stroke-dasharray="6 4"/>`;
+    s += `<path d="${postPath}" fill="var(--post)" fill-opacity=".22" stroke="var(--post)" stroke-width="${Math.max(5, st.postH*7)}"/>`;
+
+    // Dor circular patch exclusion highlight at apex
+    const patchY = topY + postRy * 1.72;
+    s += `<path d="M ${cx - postRx*0.42},${patchY - 8} Q ${cx},${patchY + 10} ${cx + postRx*0.42},${patchY - 8}" fill="none" stroke="var(--ac)" stroke-width="4" stroke-linecap="round"/>`;
+    s += `<text x="${cx}" y="${patchY + 22}" text-anchor="middle" style="fill:var(--ac);font-weight:700">${lang==='ru'?'Заплата (зона исключения)':'Excluded Scar / Patch'}</text>`;
+
+    // Radius double arrow lines
+    const rLineY = topY + postRy * 0.85;
+    s += `<line x1="${cx}" y1="${rLineY}" x2="${cx + preRx}" y2="${rLineY}" stroke="var(--pre)" stroke-width="1.6" stroke-dasharray="3 2"/>`;
+    s += `<text x="${cx + preRx + 6}" y="${rLineY + 4}" style="fill:var(--pre)">r₁=${st.preR.toFixed(2)}</text>`;
+    s += `<line x1="${cx}" y1="${rLineY + 18}" x2="${cx - postRx}" y2="${rLineY + 18}" stroke="var(--post)" stroke-width="2"/>`;
+    s += `<text x="${cx - postRx - 6}" y="${rLineY + 22}" text-anchor="end" style="fill:var(--post)">r₂=${st.postR.toFixed(2)}</text>`;
+
+    // Bottom metrics inside Geometry SVG
+    s += `<rect x="18" y="330" width="344" height="50" rx="10" fill="var(--card2)" stroke="var(--ln)"/>`;
+    s += `<text x="104" y="350" text-anchor="middle" style="fill:var(--pre);font-weight:700">σ₁ = ${st.preStressSys.toFixed(0)} kdyn/cm²</text>`;
+    s += `<text x="276" y="350" text-anchor="middle" style="fill:var(--post);font-weight:700">σ₂ = ${st.postStressSys.toFixed(0)} kdyn/cm²</text>`;
+    s += `<text x="190" y="370" text-anchor="middle" style="fill:${st.stressDropPct>=25?'var(--green)':'var(--amber)'};font-weight:700">Δσ = −${st.stressDropPct.toFixed(1)}% (${lang==='ru'?'снижение постнагрузки стенки':'wall stress reduction'})</text>`;
+
+    return s;
+  }
+
+  function updateUI() {
+    const st = computeState();
+    $('v-edvi').textContent = st.preEDVI + ' mL/m²';
+    $('v-esvi').textContent = st.preESVI + ' mL/m²';
+    $('v-sbp').textContent = st.preSBP + ' mm Hg';
+    $('v-rad').textContent = st.preR.toFixed(2) + ' cm';
+    $('v-thk').textContent = st.preH.toFixed(2) + ' cm';
+    $('v-red').textContent = '−' + st.redPct + '%';
+    $('v-ell').textContent = st.ellPct + '%';
+    $('v-stiff').textContent = st.stiffPct + '%';
+
+    $('pv-svg').innerHTML = renderPV(st);
+    $('geo-svg').innerHTML = renderGeometry(st);
+
+    $('laplace-box').innerHTML =
+      `σ<sub>pre</sub> = (${st.preSBP}×1.333×${st.preR.toFixed(2)}) / (2×${st.preH.toFixed(2)}) = <b>${st.preStressSys.toFixed(1)}</b> kdyn/cm² (ED: ${st.preStressED.toFixed(1)})<br>` +
+      `σ<sub>post</sub> = (${st.postSBP}×1.333×${st.postR.toFixed(2)}) / (2×${st.postH.toFixed(2)}) = <b>${st.postStressSys.toFixed(1)}</b> kdyn/cm² (ED: ${st.postStressED.toFixed(1)}) · <b>−${st.stressDropPct.toFixed(1)}%</b>`;
+
+    const esviTierCls = st.postESVI <= 60 ? 'ok' : st.postESVI <= 90 ? 'warn' : 'bad';
+    const redCls = st.redPct >= 30 ? 'ok' : 'warn';
+    const arrCls = st.postESVI < 100 ? 'ok' : st.postESVI <= 120 ? 'warn' : 'bad';
+
+    $('kpi-row').innerHTML = `
+      <div class="kpi ${esviTierCls}">
+        <span class="k-lbl">${lang === 'ru' ? 'ИКСО после SVR (DiDonato/STICH)' : 'Post-SVR LVESVI Tier'}</span>
+        <span class="k-val">${st.postESVI} mL/m²</span>
+        <span class="k-sub">${st.postESVI <= 60 ? (lang==='ru'?'≤ 60 (оптимально)':'≤ 60 (optimal)') : st.postESVI <= 90 ? '60–90 (intermediate)' : '> 90 (high risk)'}</span>
+      </div>
+      <div class="kpi ${redCls}">
+        <span class="k-lbl">${lang === 'ru' ? 'ФВ и ИКДО → после SVR' : 'LVEF & LVEDVI Shift'}</span>
+        <span class="k-val">${st.preEF.toFixed(0)}% → ${st.postEF.toFixed(0)}%</span>
+        <span class="k-sub">${st.preEDVI} → ${st.postEDVI} mL/m² (ΔESVI −${st.redPct}%)</span>
+      </div>
+      <div class="kpi ${st.stressDropPct >= 25 ? 'ok' : 'warn'}">
+        <span class="k-lbl">${lang === 'ru' ? 'Эффективность (SW/PVA) и Δσ' : 'Mechanical Eff. & Stress Δσ'}</span>
+        <span class="k-val">+${Math.max(0, st.postEff - st.preEff).toFixed(0)}% Eff</span>
+        <span class="k-sub">${st.preEff.toFixed(0)}% → ${st.postEff.toFixed(0)}% · σ −${st.stressDropPct.toFixed(1)}%</span>
+      </div>
+      <div class="kpi ${arrCls}">
+        <span class="k-lbl">${lang === 'ru' ? 'Аритмогенный риск (ИКСО)' : 'Arrhythmic Potential (LVESVI)'}</span>
+        <span class="k-val">${st.postESVI < 100 ? (lang==='ru'?'Низкий':'Low') : st.postESVI <= 120 ? (lang==='ru'?'Индуц.':'Inducible') : (lang==='ru'?'Спонт. ЖТ':'Spontaneous')}</span>
+        <span class="k-sub">${lang==='ru'?'Пороги гл. 52: <100 / >100 / >120':'Ch. 52 tiers: <100 / >100 / >120'}</span>
+      </div>
+    `;
+
+    let aCls = 'ok', msg = [];
+    if (st.redPct < 30) {
+      aCls = 'warn';
+      msg.push(lang === 'ru'
+        ? `<b>⚠️ Субоптимальная редукция объёма (−${st.redPct}% &lt; 30%):</b> аналогично исследованию STICH Hypothesis 2 (среднее снижение 19%), недостаточное уменьшение ИКСО и радиуса оставляет высокое напряжение стенки по Лапласу (${st.postStressSys.toFixed(0)} kdyn/cm²).`
+        : `<b>⚠️ Suboptimal Volume Reduction (−${st.redPct}% &lt; 30%):</b> As criticized in STICH Hypothesis 2 (mean 19% reduction), insufficient LVESVI reduction preserves elevated Laplace wall stress (${st.postStressSys.toFixed(0)} kdyn/cm²).`);
+    } else {
+      msg.push(lang === 'ru'
+        ? `<b>✅ Адекватное ремоделирование (−${st.redPct}% ИКСО):</b> сдвиг петли P/V влево снижает систолическое напряжение стенки по Лапласу на <b>${st.stressDropPct.toFixed(1)}%</b> и повышает механическую эффективность на <b>+${Math.max(0, st.postEff - st.preEff).toFixed(0)} п.п.</b>.`
+        : `<b>✅ Effective Remodeling (−${st.redPct}% LVESVI):</b> Leftward P/V loop shift reduces peak Laplace wall stress by <b>${st.stressDropPct.toFixed(1)}%</b> and improves mechanical efficiency by <b>+${Math.max(0, st.postEff - st.preEff).toFixed(0)} pts</b>.`);
+    }
+    if (st.stiffPct >= 50) {
+      if (aCls !== 'bad') aCls = 'warn';
+      msg.push(lang === 'ru'
+        ? `<b>Риск рестриктивного наполнения:</b> при исходной глобальной дилатации и высокой жёсткости EDPVR возрастает до 22% риск поздней диастолической дисфункции (гл. 52).`
+        : `<b>Restrictive Filling Warning:</b> Preexisting global dilation and steepened EDPVR carry ~ 22% late restrictive physiology risk at 7 months (Ch. 52).`);
+    }
+    $('clin-alert').className = 'alert ' + aCls;
+    $('clin-alert').innerHTML = msg.join('<br>');
+    postHeight();
+  }
+
+  function applyPreset(key) {
+    activePreset = key;
+    const p = PRESETS[key];
+    $('in-edvi').value = p.edvi;
+    $('in-esvi').value = p.esvi;
+    $('in-sbp').value = p.sbp;
+    $('in-rad').value = p.rad;
+    $('in-thk').value = p.thk;
+    $('in-red').value = p.red;
+    $('in-ell').value = p.ell;
+    $('in-stiff').value = p.stiff;
+    renderPresetButtons();
+    updateUI();
+  }
+
+  function renderPresetButtons() {
+    $('presets-bar').innerHTML = Object.keys(PRESETS).map(k =>
+      `<button type="button" class="${activePreset === k ? 'on' : ''}" data-k="${k}">${t(PRESETS[k].l)}</button>`
+    ).join('');
+    $('presets-bar').querySelectorAll('button').forEach(b => {
+      b.onclick = () => applyPreset(b.dataset.k);
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.title = t(D.title);
+    $('hdr-title').textContent = t(D.title);
+    $('hdr-sub').textContent = t(D.sub);
+    $('ft-text').textContent = t(D.ft);
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    $('btn-lang').textContent = lt;
+    $('btn-lang-hdr').textContent = lt;
+
+    $('h-pre').textContent = t(D.hPre);
+    $('h-svr').textContent = t(D.hSvr);
+    $('l-edvi').textContent = t(D.edvi);
+    $('l-esvi').textContent = t(D.esvi);
+    $('l-sbp').textContent = t(D.sbp);
+    $('l-rad').textContent = t(D.rad);
+    $('l-thk').textContent = t(D.thk);
+    $('l-red').textContent = t(D.red);
+    $('l-ell').textContent = t(D.ell);
+    $('l-stiff').textContent = t(D.stiff);
+
+    $('tog-espvr').textContent = t(D.espvr);
+    $('tog-espvr').classList.toggle('on', showEspvr);
+    $('tog-energy').textContent = t(D.energy);
+    $('tog-energy').classList.toggle('on', showEnergy);
+    $('tog-norm').textContent = t(D.norm);
+    $('tog-norm').classList.toggle('on', showNorm);
+
+    renderPresetButtons();
+    updateThemeBtn();
+    updateUI();
+  }
+
+  ['in-edvi','in-esvi','in-sbp','in-rad','in-thk','in-red','in-ell','in-stiff'].forEach(id => {
+    $(id).addEventListener('input', () => { activePreset = ''; renderPresetButtons(); updateUI(); });
+  });
+  $('tog-espvr').onclick = () => { showEspvr = !showEspvr; $('tog-espvr').classList.toggle('on', showEspvr); updateUI(); };
+  $('tog-energy').onclick = () => { showEnergy = !showEnergy; $('tog-energy').classList.toggle('on', showEnergy); updateUI(); };
+  $('tog-norm').onclick = () => { showNorm = !showNorm; $('tog-norm').classList.toggle('on', showNorm); updateUI(); };
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  $('btn-lang').onclick = togLang;
+  $('btn-lang-hdr').onclick = togLang;
+  $('btn-theme').onclick = cycleTheme;
+  $('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('preset') && PRESETS[Q.get('preset')]) activePreset = Q.get('preset');
+  syncThemeFromParent();
+  applyPreset(activePreset);
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

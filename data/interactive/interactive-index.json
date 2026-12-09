@@ -209,5 +209,69 @@
         "titleEn": "SAM Mechanisms & Surgical Prevention Simulator"
       }
     ]
+  },
+  {
+    "id": "cath-hemodynamics-calculator",
+    "titleRu": "Калькулятор инвазивной гемодинамики и атлас кривых катетеризации",
+    "titleEn": "Invasive Hemodynamics Calculator & Catheterization Pressure Atlas",
+    "descriptionRu": "Интерактивный калькулятор для катетеризации правых и левых отделов сердца: сердечный выброс по Фику и термодилюции, ЛСС (PVR в единицах Вуда и дин·с·см⁻⁵) и ОПСС, оценка внутрисердечного шунта Qp/Qs и смешанной венозной сатурации (3 SVC + 1 IVC)/4, модифицированное уравнение Хакки для площади аортального клапана и визуализатор кривых давления (норма, АС, МС, тампонада).",
+    "descriptionEn": "Interactive right- and left-heart catheterization hemodynamic calculator: Fick vs thermodilution cardiac output, PVR (Wood units and dyn·s·cm⁻⁵) & SVR, intracardiac shunt Qp/Qs & mixed venous saturation (3 SVC + 1 IVC)/4, modified Hakki aortic valve area & pull-back/simultaneous gradients, and chamber pressure pullback curves (normal, severe AS, MS, tamponade).",
+    "path": "assets/interactive/cath-hemodynamics-calculator.html",
+    "badge": "🎛️",
+    "category": "icu_cardiac",
+    "tags": [
+      "cardiac_catheterization",
+      "fick",
+      "thermodilution",
+      "qp_qs",
+      "hakki_equation",
+      "pvr",
+      "hemodynamics"
+    ],
+    "sources": [
+      "Dorfman TA, Resar JR. Cardiac Catheterization and Interventions. Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 55"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-55",
+        "section": "INVASIVE HEMODYNAMICS",
+        "titleRu": "Калькулятор инвазивной гемодинамики и атлас кривых катетеризации",
+        "titleEn": "Invasive Hemodynamics Calculator & Catheterization Pressure Atlas"
+      }
+    ]
+  },
+  {
+    "id": "svr-pv-laplace-simulator",
+    "titleRu": "Симулятор петель P/V и напряжения стенки по Лапласу до/после SVR",
+    "titleEn": "SVR Pressure-Volume Loop & Law of Laplace Wall Stress Simulator",
+    "descriptionRu": "Интерактивный биомеханический симулятор физиологических изменений после хирургического ремоделирования ЛЖ (операции Дора, Fig. 52-11): смещение петли «давление–объём» (P/V) влево, линии ESPVR и EDPVR, энергетическая эффективность (SW/PVA), геометрическое восстановление эллипса и расчёт систолического/диастолического напряжения стенки ЛЖ по закону Лапласа (σ = P·r / 2h) с когортными пресетами DiDonato, Type 1/Type 3 и STICH H2.",
+    "descriptionEn": "Interactive biomechanical simulator of physiological changes following Surgical Ventricular Remodeling (Dor procedure, Fig. 52-11): leftward P/V loop shift, ESPVR/EDPVR curves, myocardial energetics (SW/PVA), elliptical geometry restoration, and Law of Laplace wall stress calculation (σ = P·r / 2h) with DiDonato, Type 1/Type 3, and STICH Hypothesis 2 presets.",
+    "path": "assets/interactive/svr-pv-laplace-simulator.html",
+    "badge": "🎛️",
+    "category": "cardiac_surgery",
+    "tags": [
+      "svr",
+      "dor_procedure",
+      "pv_loop",
+      "laplace_law",
+      "wall_stress",
+      "ventricular_remodeling",
+      "ischemic_cardiomyopathy"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 52 (Surgical Ventricular Remodeling, Fig. 52-11; DiDonato et al., Schreuder et al.)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-52",
+        "section": "PHYSIOLOGICAL CHANGES AFTER SURGICAL VENTRICULAR REMODELING",
+        "titleRu": "Симулятор петель P/V и напряжения стенки по Лапласу до/после SVR",
+        "titleEn": "SVR Pressure-Volume Loop & Law of Laplace Wall Stress Simulator"
+      }
+    ]
   }
 ]
