@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0f17">
+    <title>Presentations — Starley Medical Library</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="assets/css/slides.css">
+</head>
+<body class="slides-body">
+    <div id="slides-app" class="slides-app">
+        <!-- Top Header -->
+        <header id="slides-header" class="slides-header">
+            <div class="slides-header-left">
+                <button id="btn-back" class="sl-btn sl-btn-icon" type="button" title="Back" aria-label="Back">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="slides-title-wrap">
+                    <h1 id="deck-title" class="deck-title">Presentations</h1>
+                    <p id="deck-subtitle" class="deck-subtitle">Starley Medical Library</p>
+                </div>
+            </div>
+
+            <div class="slides-header-controls">
+                <button id="btn-lang" class="sl-btn sl-btn-pill" type="button" title="Switch language (EN/RU)" aria-label="Switch language">EN</button>
+                <button id="btn-card-mode" class="sl-btn sl-btn-icon player-only" type="button" title="Toggle Text Card / Slide Image (T)" aria-label="Toggle text card mode" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="7" y1="9" x2="17" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="13" x2="15" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="7" y1="17" x2="12" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                <button id="btn-theme" class="sl-btn sl-btn-icon" type="button" title="Theme: Dark / OLED / Light" aria-label="Cycle theme">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+                </button>
+                <button id="btn-dimmer" class="sl-btn sl-btn-icon player-only" type="button" title="Dim bright slides (D)" aria-label="Toggle slide dimmer" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button id="btn-contrast" class="sl-btn sl-btn-icon player-only" type="button" title="Contrast boost for Echo/Angio (C)" aria-label="Toggle contrast boost" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18z"/></svg>
+                </button>
+                <button id="btn-grid" class="sl-btn sl-btn-icon player-only" type="button" title="All slides grid (G)" aria-label="Open slide grid" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+                <button id="btn-notes" class="sl-btn sl-btn-icon player-only" type="button" title="Speaker notes (N)" aria-label="Toggle speaker notes" aria-expanded="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="13" x2="16" y2="13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="17" x2="13" y2="17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                <button id="btn-fullscreen" class="sl-btn sl-btn-icon player-only" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                </button>
+                <a id="btn-open-editor" class="sl-btn sl-btn-icon" href="slides-editor.html" data-role="admin" title="Open Slides Editor" aria-label="Open Slides Editor">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 20h9"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </a>
+                <span id="slide-counter" class="slide-counter player-only" aria-live="polite">0 / 0</span>
+            </div>
+        </header>
+
+        <!-- Hub View (when no deck selected) -->
+        <main id="slides-hub" class="slides-hub hidden">
+            <div class="hub-toolbar">
+                <div class="hub-search-wrap">
+                    <input id="hub-search" class="hub-search" type="search" placeholder="Search presentations..." autocomplete="off">
+                </div>
+                <div id="hub-categories" class="hub-categories" role="tablist" aria-label="Categories"></div>
+            </div>
+            <div id="hub-grid" class="hub-grid"></div>
+            <div id="hub-empty" class="hub-empty hidden">
+                <div class="hub-empty-icon">🎞️</div>
+                <h2 id="hub-empty-title">No presentations published yet</h2>
+                <p id="hub-empty-desc">Use Slide-Master to import a PPTX/PDF lecture or synthesize a deck from library chapters.</p>
+                <a class="sl-btn sl-btn-primary" href="index.html">Back to Library</a>
+            </div>
+        </main>
+
+        <!-- Player View -->
+        <main id="slides-player" class="slides-player hidden">
+            <div class="player-workspace">
+                <!-- Stage Area -->
+                <section id="slide-stage" class="slide-stage" aria-label="Slide viewport">
+                    <div id="slide-viewport" class="slide-viewport">
+                        <div id="slide-transform-layer" class="slide-transform-layer"></div>
+                    </div>
+
+                    <button id="btn-prev-slide" class="stage-nav stage-nav-prev" type="button" title="Previous slide (←)" aria-label="Previous slide">
+                        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><polyline points="15 18 9 12 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <button id="btn-next-slide" class="stage-nav stage-nav-next" type="button" title="Next slide (→)" aria-label="Next slide">
+                        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+
+                    <!-- Floating Zoom Bar -->
+                    <div id="zoom-toolbar" class="zoom-toolbar" role="group" aria-label="Zoom controls">
+                        <button id="btn-zoom-out" class="sl-btn sl-btn-icon" type="button" title="Zoom out" aria-label="Zoom out">−</button>
+                        <span id="zoom-level" class="zoom-level">100%</span>
+                        <button id="btn-zoom-in" class="sl-btn sl-btn-icon" type="button" title="Zoom in" aria-label="Zoom in">+</button>
+                        <button id="btn-zoom-reset" class="sl-btn sl-btn-icon" type="button" title="Reset zoom" aria-label="Reset zoom">⟲</button>
+                    </div>
+
+                    <!-- Section & Progress HUD -->
+                    <div id="section-bar" class="section-bar">
+                        <div id="section-chips" class="section-chips"></div>
+                        <div id="progress-track" class="progress-track" role="slider" aria-label="Slide progress" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" tabindex="0">
+                            <div id="progress-fill" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Speaker Notes & References Drawer -->
+                <aside id="notes-panel" class="notes-panel" aria-label="Speaker notes and clinical links">
+                    <div class="notes-panel-header">
+                        <span id="notes-section-badge" class="notes-section-badge"></span>
+                        <h2 id="notes-slide-title" class="notes-slide-title"></h2>
+                    </div>
+                    <ul id="notes-bullets" class="notes-bullets hidden"></ul>
+                    <div id="notes-body" class="notes-body"></div>
+                    <div id="notes-refs" class="notes-refs hidden"></div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Slide Thumbnails Grid Overlay -->
+        <div id="grid-overlay" class="grid-overlay hidden" role="dialog" aria-modal="true" aria-label="All slides">
+            <div class="grid-overlay-header">
+                <h2 id="grid-title">All Slides</h2>
+                <button id="btn-grid-close" class="sl-btn sl-btn-icon" type="button" aria-label="Close slide grid">✕</button>
+            </div>
+            <div id="grid-list" class="grid-list"></div>
+        </div>
+
+        <!-- Status / Error Overlay -->
+        <div id="slides-status" class="slides-status hidden">
+            <div class="status-card">
+                <div class="status-spinner" id="status-spinner"></div>
+                <h2 id="status-title">Loading presentation...</h2>
+                <p id="status-desc"></p>
+                <div id="status-actions" class="status-actions hidden">
+                    <button id="btn-retry" class="sl-btn sl-btn-primary" type="button">Retry</button>
+                    <a id="btn-status-hub" class="sl-btn" href="slides.html">All Presentations</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/slides.js"></script>
+</body>
+</html>

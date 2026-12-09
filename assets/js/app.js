@@ -366,7 +366,7 @@ function renderBookCard(bookPath, bookMeta, visibility = 'all') {
     // Подготовка бейджей версий
     let badgesHtml = '';
     const versions = bookMeta.versions || {};
-    if (versions.original || versions.russian || versions.starley || versions.hebrew || bookMeta.magazine || bookMeta.quiz) {
+    if (versions.original || versions.russian || versions.starley || versions.hebrew || bookMeta.magazine || bookMeta.quiz || bookMeta.slides) {
         badgesHtml = '<div class="version-badges">';
         if (versions.original) badgesHtml += '<span class="version-badge en">EN</span>';
         if (versions.russian)  badgesHtml += '<span class="version-badge ru">RU</span>';
@@ -376,6 +376,7 @@ function renderBookCard(bookPath, bookMeta, visibility = 'all') {
         // Значки функций
         if (bookMeta.magazine) badgesHtml += '<span class="version-badge magazine" title="Visual Magazine">📰</span>';
         if (bookMeta.quiz)     badgesHtml += '<span class="version-badge quiz" title="Clinical Quiz">🧠</span>';
+        if (bookMeta.slides)   badgesHtml += '<span class="version-badge slides" title="Presentations">🎞️</span>';
         
         badgesHtml += '</div>';
     }

@@ -1,0 +1,415 @@
+{
+  "id": "tga-overview",
+  "title": "Transposition of the Great Arteries (TGA): Architecture, Surgery & Lifelong Management",
+  "titleRu": "Транспозиция магистральных артерий (ТМА / TGA): архитектура, хирургия и пожизненный менеджмент",
+  "subtitle": "Visual review for cardiologists and cardiac surgeons (d-TGA & ccTGA)",
+  "subtitleRu": "Комплексный визуальный обзор для кардиологов и кардиохирургов (d-TGA и ccTGA)",
+  "authors": [
+    "Starley Medical Library"
+  ],
+  "category": "cardiac_surgery",
+  "keywords": ["TGA", "ТМА"],
+  "sourceType": "pptx",
+  "aspectRatio": "16:9",
+  "sources": [
+    "Source PPTX: Транспозиция_магистральных_артерий.pptx (14 slides)",
+    "Kirklin/Barratt-Boyes Cardiac Surgery, 5th ed., Ch. 44 & Ch. 47",
+    "Key Questions in Congenital Cardiac Surgery, Ch. 23 & Ch. 24"
+  ],
+  "sections": [
+    {
+      "id": "morphology",
+      "title": "Morphology & Hemodynamics",
+      "titleRu": "Морфология и гемодинамика",
+      "startSlide": 1
+    },
+    {
+      "id": "stabilization",
+      "title": "Diagnostics & Stabilization",
+      "titleRu": "Диагностика и стабилизация",
+      "startSlide": 4
+    },
+    {
+      "id": "d_tga_surgery",
+      "title": "d-TGA Surgery (ASO / Rastelli / Nikaidoh)",
+      "titleRu": "Хирургия d-TGA (ASO / Растелли / Никайдо)",
+      "startSlide": 7
+    },
+    {
+      "id": "cctga_achd",
+      "title": "ccTGA & Lifelong ACHD Care",
+      "titleRu": "ccTGA и пожизненное наблюдение ACHD",
+      "startSlide": 10
+    }
+  ],
+  "slides": [
+    {
+      "index": 1,
+      "type": "image",
+      "src": "slides/images/slide-001.webp",
+      "thumb": "slides/images/thumb-001.webp",
+      "sectionId": "morphology",
+      "title": "Transposition of the Great Arteries (TGA): Overview",
+      "titleRu": "Транспозиция магистральных артерий (TGA): обзор",
+      "bullets": [
+        "Architecture, surgical correction, and lifelong management",
+        "Comprehensive visual review for cardiologists and cardiac surgeons",
+        "Covers both complete (d-TGA) and congenitally corrected (ccTGA / l-TGA) forms"
+      ],
+      "bulletsRu": [
+        "Архитектура порока, хирургическая коррекция и пожизненный менеджмент",
+        "Комплексный визуальный обзор для кардиологов и кардиохирургов",
+        "Охватывает простую (d-TGA) и корригированную (ccTGA / l-TGA) формы"
+      ],
+      "callout": "Note: Original slide graphics are in Russian; switch to Card Mode (T) or use this panel for full English breakdown.",
+      "calloutRu": "Примечание редакции: на иллюстрации титульного слайда присутствует опечатка источника («Deoxygenated bloro» вместо «Deoxygenated blood»).",
+      "notes": "Title slide. Note: the embedded diagram contains a minor typographical artifact ('Deoxygenated bloro' instead of 'Deoxygenated blood'). Use the T button to toggle between the original slide graphic and the English text card.",
+      "notesRu": "Титульный слайд презентации. На исходном рисунке справа имеется мелкая опечатка в подписи («Deoxygenated bloro» вместо «Deoxygenated blood»).",
+      "refs": [
+        {
+          "label": "Kirklin 5th Ed. — Ch. 44: Transposition of the Great Arteries",
+          "labelRu": "Kirklin 5-е изд. — Гл. 44: Транспозиция магистральных артерий",
+          "href": "reader.html?book=books/cardiac-surgery/Kirklin5&chapter=chapter-44"
+        },
+        {
+          "label": "Key Questions in Congenital Cardiac Surgery — Ch. 23: TGA",
+          "labelRu": "Key Questions in Congenital — Гл. 23: ТМА",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-congenital-cardiac-surgery&chapter=chapter-23"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "type": "image",
+      "src": "slides/images/slide-002.webp",
+      "thumb": "slides/images/thumb-002.webp",
+      "sectionId": "morphology",
+      "title": "Morphological Foundation: Sequential Chamber Connections",
+      "titleRu": "Морфологический фундамент: секвенция соединений",
+      "bullets": [
+        "Normal: RA → RV → PA and LA → LV → Aorta (AV concordance + VA concordance)",
+        "Simple TGA (d-TGA): RA → RV → Aorta and LA → LV → PA (AV concordance + VA discordance)",
+        "Congenitally corrected TGA (ccTGA / l-TGA): RA → LV → PA and LA → RV → Aorta (double discordance: AV and VA)"
+      ],
+      "bulletsRu": [
+        "Норма: ПП → ПЖ → ЛА и ЛП → ЛЖ → Аорта (АВ-конкордантность + ВА-конкордантность)",
+        "Простая ТМА (d-TGA): ПП → ПЖ → Аорта и ЛП → ЛЖ → ЛА (АВ-конкордантность + ВА-дискордантность)",
+        "Корригированная ТМА (ccTGA / l-TGA): ПП → ЛЖ → ЛА и ЛП → ПЖ → Аорта (двойная дискордантность: АВ и ВА)"
+      ],
+      "notes": "Sequential segmental analysis distinguishes d-TGA (isolated ventriculoarterial discordance) from ccTGA (both atrioventricular and ventriculoarterial discordance).",
+      "notesRu": "Последовательный сегментарный анализ разграничивает d-TGA (АВ-конкордантность + ВА-дискордантность) и ccTGA (двойная дискордантность: АВ и ВА)."
+    },
+    {
+      "index": 3,
+      "type": "image",
+      "src": "slides/images/slide-003.webp",
+      "thumb": "slides/images/thumb-003.webp",
+      "sectionId": "morphology",
+      "title": "Hemodynamic Paradigms: Parallel vs. In-Series Circuits",
+      "titleRu": "Гемодинамические парадигмы: d-TGA против ccTGA",
+      "bullets": [
+        "d-TGA: Parallel systemic and pulmonary circuits — incompatible with life without intercirculatory mixing (PFO/ASD, PDA, or VSD)",
+        "ccTGA: In-series physiology preserved despite abnormal topology — deoxygenated blood reaches lungs, oxygenated blood reaches body",
+        "ccTGA red flag: Morphological RV pumps chronically against high systemic vascular resistance (SVR)"
+      ],
+      "bulletsRu": [
+        "d-TGA (параллельные круги): несовместимо с жизнью без смешивания крови через ООО (PFO) и ОАП (PDA)",
+        "ccTGA (последовательные круги): топология нарушена, но физиология кровообращения сохранена",
+        "Красный флаг ccTGA: морфологический ПЖ качает кровь против высокого ОПСС"
+      ],
+      "notes": "In d-TGA, survival depends entirely on adequate mixing between the two parallel circulations. In ccTGA, oxygenation is normal, so patients often present later with systemic RV failure or conduction disease.",
+      "notesRu": "При d-TGA выживание зависит от адекватного смешивания на уровне предсердий (ООО) или артериального протока (ОАП). При ccTGA сатурация нормальная, но системный ПЖ перегружен давлением большого круга."
+    },
+    {
+      "index": 4,
+      "type": "image",
+      "src": "slides/images/slide-004.webp",
+      "thumb": "slides/images/thumb-004.webp",
+      "sectionId": "stabilization",
+      "title": "Diagnostic Echocardiography Markers",
+      "titleRu": "Диагностические маркеры (ЭхоКГ)",
+      "bullets": [
+        "Loss of normal great-vessel crossover: parallel course of aorta and pulmonary artery on long-axis/subcostal views",
+        "Aorta positioned anteriorly and to the right of the pulmonary artery in classic d-TGA",
+        "Critical surgical checklist: define coronary anatomy before ASO (most common pattern: 1LCx-2R)"
+      ],
+      "bulletsRu": [
+        "Отсутствие нормального перекреста магистральных сосудов (параллельный ход)",
+        "Аорта расположена кпереди и справа от лёгочной артерии (d-TGA)",
+        "Критический чек-лист хирурга: оценка коронарной анатомии (наиболее частый паттерн 1LCx-2R), определяющая тактику ASO"
+      ],
+      "notes": "In the Leiden convention, 1LCx-2R (left anterior descending and circumflex from sinus 1, right coronary from sinus 2) is the usual coronary pattern in d-TGA. Preoperative echo must verify coronary origins and branching.",
+      "notesRu": "На ЭхоКГ ключевые признаки d-TGA — параллельный ход магистральных сосудов без перекреста и передне-правое положение аорты. Обязательна предоперационная оценка коронарной анатомии (стандартный паттерн по Leiden — 1LCx-2R)."
+    },
+    {
+      "index": 5,
+      "type": "image",
+      "src": "slides/images/slide-005.webp",
+      "thumb": "slides/images/thumb-005.webp",
+      "sectionId": "stabilization",
+      "title": "Clinical Variants of d-TGA & Risk Stratification",
+      "titleRu": "Клинические варианты d-TGA и стратификация риска",
+      "bullets": [
+        "Simple TGA (intact IVS, ~50%): high risk of rapid decompensation as PDA closes; requires early surgery in week 1",
+        "TGA with VSD: risk of congestive heart failure from pulmonary overcirculation",
+        "TGA with VSD + LVOTO: mimics Tetralogy of Fallot physiology (cyanosis); classical ASO impossible — requires Rastelli or Nikaidoh"
+      ],
+      "bulletsRu": [
+        "Простая ТМА с интактной МЖП (~50% случаев): риск быстрой декомпенсации при закрытии ОАП; требует ранней операции на первой неделе жизни",
+        "ТМА с ДМЖП: риск застойной сердечной недостаточности из-за гиперволемии малого круга",
+        "ТМА с ДМЖП и обструкцией ВТЛЖ (LVOTO): имитирует физиологию тетрады Фалло (цианоз); классический свитч невозможен, показаны операции Растелли или Никайдо"
+      ],
+      "notes": "Surgical complexity and approach escalate from simple d-TGA (early ASO) to d-TGA + VSD (ASO + VSD closure) to d-TGA + VSD + LVOTO (Rastelli / Nikaidoh / REV).",
+      "notesRu": "Стратификация риска по трём основным клинико-анатомическим вариантам d-TGA определяет сроки вмешательства и выбор хирургической методики.",
+      "refs": [
+        {
+          "label": "Spray 6th Ed. — Ch. 53: TGA with LVOTO",
+          "labelRu": "Spray 6-е изд. — Гл. 53: ТМА с обструкцией ВТЛЖ",
+          "href": "reader.html?book=books/cardiac-surgery/Spray6&chapter=chapter-53"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "type": "image",
+      "src": "slides/images/slide-006.webp",
+      "thumb": "slides/images/thumb-006.webp",
+      "sectionId": "stabilization",
+      "title": "Emergency Neonatal Stabilization",
+      "titleRu": "Неотложная неонатальная стабилизация",
+      "bullets": [
+        "Step 1 (Pharmacologic bridge): Prostaglandin E1 infusion to maintain ductal patency (PDA) and mixing",
+        "Step 2 (Response monitoring): Assess mixing adequacy (oxygen saturation, arterial lactate)",
+        "Step 3 (Interventional rescue): If atrial communication is restrictive -> echo-guided Rashkind Balloon Atrial Septostomy (BAS)"
+      ],
+      "bulletsRu": [
+        "Шаг 1 (Фармакологический мост): инфузия простагландина E1 для сохранения ОАП и поддержания смешивания",
+        "Шаг 2 (Мониторинг ответа): оценка адекватности смешивания (насыщение кислородом, уровень лактата)",
+        "Шаг 3 (Интервенционное спасение): при рестриктивном сообщении → баллонная атриосептостомия (процедура Рашкинда / BAS) под ЭхоКГ-контролем"
+      ],
+      "notes": "Values shown on the monitor schematic (SpO2 85%, lactate 1.2 mmol/L) illustrate adequate post-stabilization response. Restrictive PFO with persistent hypoxemia/acidosis despite PGE1 is an indication for urgent Rashkind BAS.",
+      "notesRu": "Показатели на схеме монитора (SpO2 85%, лактат 1,2 ммоль/л) иллюстрируют адекватный ответ на стабилизацию. Рестриктивное межпредсердное сообщение при сохраняющейся гипоксемии на фоне PGE1 требует экстренной процедуры Рашкинда."
+    },
+    {
+      "index": 7,
+      "type": "image",
+      "src": "slides/images/slide-007.webp",
+      "thumb": "slides/images/thumb-007.webp",
+      "sectionId": "d_tga_surgery",
+      "title": "Evolution of TGA Surgery: Atrial Switch to ASO",
+      "titleRu": "Эволюция хирургии ТМА: от Mustard/Senning к ASO",
+      "bullets": [
+        "Atrial Switch Era (Mustard / Senning, 1950s–1980s): intra-atrial baffles provide physiologic correction; RV stays systemic -> late CHF & arrhythmias",
+        "Arterial Switch Era (ASO, 1990s–present): anatomic correction and gold standard",
+        "ASO restores the LV as the true systemic ventricle, dramatically improving long-term survival"
+      ],
+      "bulletsRu": [
+        "Эра предсердного переключения (Mustard / Senning): внутрипредсердные бафлы; физиологическая коррекция, ПЖ остаётся системным; поздние осложнения — ХСН и аритмии",
+        "Эра артериального переключения (ASO): анатомическая коррекция и современный золотой стандарт",
+        "ASO возвращает ЛЖ роль истинного системного желудочка и радикально улучшает выживаемость"
+      ],
+      "notes": "Historical shift from physiological atrial baffle procedures (Mustard/Senning) to anatomical Arterial Switch Operation (Jatene) in the 1980s–1990s.",
+      "notesRu": "Переход от физиологических предсердных коррекций (Mustard/Senning) к анатомической операции артериального переключения (ASO) стал переломным моментом в детской кардиохирургии.",
+      "refs": [
+        {
+          "label": "Spray 6th Ed. — Ch. 55: Anatomical Repair (ASO)",
+          "labelRu": "Spray 6-е изд. — Гл. 55: Анатомическая коррекция (ASO)",
+          "href": "reader.html?book=books/cardiac-surgery/Spray6&chapter=chapter-55"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "type": "image",
+      "src": "slides/images/slide-008.webp",
+      "thumb": "slides/images/thumb-008.webp",
+      "sectionId": "d_tga_surgery",
+      "title": "Anatomy of Success: Arterial Switch Operation (ASO)",
+      "titleRu": "Анатомия успеха: операция артериального переключения (ASO)",
+      "bullets": [
+        "Step 1: Transection of the great vessels (aorta and pulmonary artery)",
+        "Step 2: Lecompte maneuver — bringing the pulmonary artery bifurcation anterior to the ascending aorta",
+        "Step 3: Coronary artery transfer — trapdoor technique is the most critical step to avoid kinking and fatal myocardial ischemia"
+      ],
+      "bulletsRu": [
+        "Шаг 1: Транссекция магистральных сосудов",
+        "Шаг 2: Манёвр Леконта — перемещение лёгочной артерии кпереди от аорты",
+        "Шаг 3: Трансплантация коронарных артерий; Trapdoor-техника — самый критический этап (без идеальной геометрии возникает фатальная ишемия)"
+      ],
+      "notes": "Precision coronary button harvesting and trapdoor reimplantation into the neoaortic root determine early survival after ASO.",
+      "notesRu": "Идеальная геометрия реимплантации устьев коронарных артерий (в том числе с использованием trapdoor-техники) и манёвр Леконта — ключевые хирургические этапы ASO.",
+      "refs": [
+        {
+          "label": "Atlas of Pediatric Cardiac Surgery (Mavroudis/Spray) — Ch. 55",
+          "labelRu": "Spray 6-е изд. — Гл. 55: Техника ASO",
+          "href": "reader.html?book=books/cardiac-surgery/Spray6&chapter=chapter-55"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "type": "image",
+      "src": "slides/images/slide-009.webp",
+      "thumb": "slides/images/thumb-009.webp",
+      "sectionId": "d_tga_surgery",
+      "title": "Complex Forms: d-TGA + VSD + LVOTO",
+      "titleRu": "Сложные формы: d-TGA + ДМЖП + LVOTO",
+      "bullets": [
+        "Path A — Rastelli procedure: intraventricular baffle (VSD to Aorta) + extracardiac RV-to-PA conduit; limitation: conduit does not grow and requires re-replacements",
+        "Path B — Nikaidoh / Lecompte (REV) option: aortic root translocation (Nikaidoh) creates a straighter LV-to-aorta outflow tract",
+        "Choice depends on complex spatial geometry of the VSD, conal septum, and coronary anatomy"
+      ],
+      "bulletsRu": [
+        "Путь А — Операция Растелли (Rastelli): внутрижелудочковый туннель (ДМЖП к аорте) + экстракардиальный кондуит (ПЖ → ЛА); ограничение: кондуит не растёт и требует повторных замен",
+        "Путь Б — Операция Никайдо / опция Леконта: транслокация корня аорты (Никайдо) обеспечивает более прямолинейный путь из ЛЖ в аорту",
+        "Выбор зависит от сложной пространственной геометрии дефектов"
+      ],
+      "notes": "Editorial note: On the slide, 'Nikaidoh / Lecompte option' groups aortic root translocation (Nikaidoh) with the Lecompte/REV concept; technically REV (Reparation a l'Etage Ventriculaire) and Nikaidoh are distinct procedures with different root-mobilization requirements.",
+      "notesRu": "Примечание редакции: на слайде в одном столбце указаны операция Никайдо (транслокация корня аорты) и опция Леконта (REV); технически это разные хирургические техники, объединяемые альтернативой операции Растелли при сложной геометрии ВТЛЖ.",
+      "refs": [
+        {
+          "label": "Spray 6th Ed. — Ch. 53: TGA with LVOTO",
+          "labelRu": "Spray 6-е изд. — Гл. 53: ТМА с обструкцией ВТЛЖ",
+          "href": "reader.html?book=books/cardiac-surgery/Spray6&chapter=chapter-53"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "type": "image",
+      "src": "slides/images/slide-010.webp",
+      "thumb": "slides/images/thumb-010.webp",
+      "sectionId": "cctga_achd",
+      "title": "ccTGA (Congenitally Corrected TGA): The Ticking Clock",
+      "titleRu": "ccTGA (Корригированная ТМА): тикающая бомба",
+      "bullets": [
+        "Natural compensation masks risk: thin-walled RV and tricuspid valve are not built for decades of systemic pressure (~120 mmHg)",
+        "Progressive complete AV block (risk up to ~2% per year)",
+        "Ebstein-like tricuspid valve anomalies -> severe systemic AV valve regurgitation; associated VSD and PS",
+        "Outcome: irreversible systemic RV dysfunction in adult life"
+      ],
+      "bulletsRu": [
+        "Гемодинамика скомпенсирована от природы, но тонкостенный ПЖ и трёхстворчатый клапан не предназначены для системного давления (120 мм рт. ст.) на протяжении десятилетий",
+        "Прогрессирующая АВ-блокада (риск до 2% в год)",
+        "Аномалии трёхстворчатого клапана (тип Эбштейна) → массивная регургитация; возможны ДМЖП и стеноз ЛА",
+        "Исход: необратимая дисфункция системного ПЖ у взрослых пациентов"
+      ],
+      "notes": "Note: The decline curve in the slide graphic is a conceptual schematic illustrating progressive systemic RV attrition rather than an exact Kaplan-Meier dataset.",
+      "notesRu": "Примечание: график на слайде носит концептуальный иллюстративный характер, отражая прогрессирующее истощение системного ПЖ и нарастание трикуспидальной регургитации с возрастом.",
+      "refs": [
+        {
+          "label": "Kirklin 5th Ed. — Ch. 47: Congenitally Corrected TGA",
+          "labelRu": "Kirklin 5-е изд. — Гл. 47: Корригированная ТМА",
+          "href": "reader.html?book=books/cardiac-surgery/Kirklin5&chapter=chapter-47"
+        },
+        {
+          "label": "Key Questions in Congenital — Ch. 24: ccTGA",
+          "labelRu": "Key Questions in Congenital — Гл. 24: ccTGA",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-congenital-cardiac-surgery&chapter=chapter-24"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "type": "image",
+      "src": "slides/images/slide-011.webp",
+      "thumb": "slides/images/thumb-011.webp",
+      "sectionId": "cctga_achd",
+      "title": "Treatment Strategies for ccTGA",
+      "titleRu": "Стратегии лечения ccTGA",
+      "bullets": [
+        "Physiologic repair: VSD closure / valve repair; RV remains systemic -> lower operative risk, poorer long-term prognosis",
+        "Anatomic repair (Double Switch): Atrial switch (Senning) + Arterial switch (ASO) or Rastelli -> restores LV to systemic circulation",
+        "Technical complexity: requires prior LV retraining (PA banding) if not performed in the neonatal period"
+      ],
+      "bulletsRu": [
+        "Физиологическая коррекция: закрытие ДМЖП, пластика клапана; ПЖ остаётся системным → низкий операционный риск, но хуже долгосрочный прогноз",
+        "Анатомическая коррекция (Double Switch): предсердное переключение (Senning) + артериальное переключение (ASO) или Растелли → возвращает ЛЖ в системную циркуляцию",
+        "Высокая техническая сложность: требует предварительной тренировки ЛЖ (суживание ЛА), если выполняется не у новорождённого"
+      ],
+      "notes": "Decision between physiologic repair and Double Switch hinges on LV preparation/mass, presence of VSD/LVOTO, tricuspid valve status, and patient age.",
+      "notesRu": "Выбор между физиологической коррекцией и Double Switch определяется массой и подготовленностью ЛЖ (при необходимости — суживанием ЛА), наличием ДМЖП/обструкции ВТЛЖ и состоянием трикуспидального клапана.",
+      "refs": [
+        {
+          "label": "Spray 6th Ed. — Ch. 56: Congenitally Corrected TGA",
+          "labelRu": "Spray 6-е изд. — Гл. 56: Корригированная ТМА",
+          "href": "reader.html?book=books/cardiac-surgery/Spray6&chapter=chapter-56"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "type": "image",
+      "src": "slides/images/slide-012.webp",
+      "thumb": "slides/images/thumb-012.webp",
+      "sectionId": "cctga_achd",
+      "title": "ACHD Patients (Adults with Congenital Heart Disease)",
+      "titleRu": "Пациенты с ACHD (Взрослые с ВПС)",
+      "bullets": [
+        "Post-Mustard/Senning red flags: systemic RV failure, intra-atrial re-entry tachycardia (IART — very high risk), baffle leaks or baffle stenosis",
+        "Post-ASO red flags: myocardial ischemia (coronary ostial tension/stenosis), neoaortic root dilatation, neoaortic valve regurgitation",
+        "Actionable protocol: regular surveillance with cardiac CT/MRI and Holter monitoring"
+      ],
+      "bulletsRu": [
+        "После Mustard/Senning: отказ системного ПЖ, внутрипредсердные re-entry тахикардии (очень высокий риск), утечки или стенозы бафлов",
+        "После ASO: ишемия миокарда (натяжение устьев коронарных артерий), дилатация корня неоаорты, регургитация на неоаортальном клапане",
+        "Руководство к действию: регулярный скрининг с помощью КТ/МРТ сердца и холтеровского мониторирования"
+      ],
+      "notes": "Adult follow-up must be tailored to the surgical era: baffle and systemic RV complications dominate post-atrial switch, whereas neoaortic root and coronary ostia dominate post-ASO.",
+      "notesRu": "Наблюдение взрослых пациентов зависит от перенесённой операции: после Mustard/Senning на первый план выходят бафлы, аритмии и системный ПЖ; после ASO — корень неоаорты, неоаортальный клапан и коронарные устья."
+    },
+    {
+      "index": 13,
+      "type": "image",
+      "src": "slides/images/slide-013.webp",
+      "thumb": "slides/images/thumb-013.webp",
+      "sectionId": "cctga_achd",
+      "title": "Master Comparison: d-TGA vs. ccTGA",
+      "titleRu": "Мастер-сравнение: d-TGA против ccTGA",
+      "bullets": [
+        "Morphology: VA discordance (d-TGA) vs. Double discordance (ccTGA)",
+        "Initial presentation: neonatal cyanosis & hypoxia (d-TGA) vs. slow CHF / AV block in adulthood (ccTGA)",
+        "Natural RV course: rapid decompensation without mixing (d-TGA) vs. late systemic pressure failure (ccTGA)",
+        "Surgical gold standard: ASO in first days of life (d-TGA) vs. Double Switch with LV training (ccTGA)",
+        "Lifelong surveillance: neoaorta & coronaries (d-TGA) vs. AV node & systemic RV function (ccTGA)"
+      ],
+      "bulletsRu": [
+        "Морфология: ВА-дискордантность (d-TGA) vs двойная дискордантность (ccTGA)",
+        "Первичная клиника: цианоз и гипоксия новорождённых (d-TGA) vs медленная ХСН / блокады у взрослых (ccTGA)",
+        "Естественное течение ПЖ: быстрая декомпенсация без смешивания vs деградация под системной нагрузкой спустя годы",
+        "Золотой стандарт: ASO в первые дни жизни vs Double Switch (с тренировкой ЛЖ)",
+        "Пожизненный мониторинг: неоаорта и коронары vs АВ-узел и функция системного ПЖ"
+      ],
+      "notes": "High-yield side-by-side summary contrasting anatomy, presentation, natural history, definitive surgery, and follow-up targets.",
+      "notesRu": "Сводная сравнительная таблица ключевых отличий простой и корригированной ТМА."
+    },
+    {
+      "index": 14,
+      "type": "image",
+      "src": "slides/images/slide-014.webp",
+      "thumb": "slides/images/thumb-014.webp",
+      "sectionId": "cctga_achd",
+      "title": "Conclusions & Clinical Postulates",
+      "titleRu": "Заключение и клинические постулаты",
+      "bullets": [
+        "Anatomy defines destiny; surgery rewrites it — anatomical repairs (ASO, Double Switch) radically transformed survival and quality of life",
+        "A systemic RV is a temporary solution — in Mustard/Senning or unoperated ccTGA, the morphological RV inevitably deteriorates under systemic load",
+        "Surgically repaired, not cured for life — TGA patients require lifelong ACHD team surveillance of arrhythmias, coronaries, and valves"
+      ],
+      "bulletsRu": [
+        "Анатомия определяет судьбу, хирургия её переписывает: переход к анатомическим коррекциям (ASO, Double Switch) радикально улучшил качество жизни",
+        "Системный ПЖ — временное решение: при любой конфигурации (Mustard, ccTGA) морфологический ПЖ неизбежно деградирует под системной нагрузкой",
+        "Излечены хирургически, но не навсегда: пациенты с ТМА требуют пожизненного ведения командой ACHD-специалистов"
+      ],
+      "notes": "Final take-home messages for lifelong multidisciplinary ACHD care.",
+      "notesRu": "Финальные клинические постулаты о долгосрочном прогнозе и роли команды ACHD.",
+      "refs": [
+        {
+          "label": "May Manual — Ch. 4: Transposition & Conotruncal Malformations",
+          "labelRu": "Руководство May — Гл. 4: ТМА и конотрункулярные пороки",
+          "href": "reader.html?book=books/cardiac-surgery/may&chapter=chapter-04"
+        }
+      ]
+    }
+  ]
+}

@@ -1062,6 +1062,16 @@ a[data-back="true"]:active {
         0 0 20px rgba(26, 188, 156, 0.3);
 }
 
+.version-badge.slides {
+    background: rgba(56, 189, 248, 0.92);
+    color: #fff;
+    text-shadow: 0 0 5px #0284c7;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        0 0 10px rgba(56, 189, 248, 0.55),
+        0 0 20px rgba(56, 189, 248, 0.25);
+}
+
 @keyframes neon-pulse {
     0%, 100% {
         opacity: 1;

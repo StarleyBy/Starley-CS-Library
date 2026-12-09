@@ -49,6 +49,7 @@ const steps = [
   { id: 'i18n', name: 'Локализация квиза (новые отклонения)', script: 'tools/check-quiz-i18n.mjs', args: ['--baseline', '--quiet'] },
   { id: 'sw', name: 'Service Worker и оболочка PWA', script: 'tools/check-sw-shell.mjs', args: ['--quiet'] },
   { id: 'interactive', name: 'Интерактивные схемы и симуляторы', script: 'tools/list-interactive.mjs', args: ['--validate'] },
+  { id: 'presentations', name: 'Презентации и манифесты слайдов', script: 'tools/validate-presentations.mjs', args: [] },
   { id: 'supabase', name: 'Безопасность SQL и Edge Functions Supabase (статическая)', script: 'tools/check-supabase-sql.mjs', args: ['--quiet'], soft: true },
   { id: 'repo', name: 'Гигиена репозитория и секреты', script: 'tools/check-repo-health.mjs', args: ['--quiet'] },
 ];

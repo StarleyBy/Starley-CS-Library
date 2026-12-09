@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b0f17">
+    <title>Slides Editor — Starley Medical Library</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="assets/css/auth.css">
+    <link rel="stylesheet" href="assets/css/slides.css">
+    <link rel="stylesheet" href="assets/css/slides-editor.css">
+</head>
+<body class="se-body">
+    <div id="slides-editor-app" class="se-app">
+        <!-- Header -->
+        <header class="se-header">
+            <div class="se-header-left">
+                <a class="sl-btn sl-btn-icon" href="slides.html" title="Back to Presentations" aria-label="Back to Presentations">←</a>
+                <a class="sl-btn sl-btn-icon" href="index.html" title="Back to Library" aria-label="Back to Library">📚</a>
+                <div class="se-brand">
+                    <h1>🎞️ Slides Editor</h1>
+                    <span id="se-status-pill" class="se-status-pill">Ready</span>
+                </div>
+            </div>
+
+            <div class="se-header-deck">
+                <select id="se-deck-select" class="se-input se-select-deck" aria-label="Select presentation"></select>
+                <button id="se-btn-new-deck" class="sl-btn" type="button">+ New</button>
+                <label class="sl-btn se-file-btn" title="Import local deck.json">
+                    Import JSON
+                    <input id="se-import-file" type="file" accept=".json" hidden>
+                </label>
+            </div>
+
+            <div class="se-header-actions">
+                <button id="se-btn-lang" class="sl-btn sl-btn-pill" type="button" title="Toggle preview language">EN</button>
+                <button id="se-btn-theme" class="sl-btn sl-btn-icon" type="button" title="Cycle theme">☀️</button>
+                <button id="se-btn-save" class="sl-btn sl-btn-primary" type="button">💾 Save Locally</button>
+                <button id="se-btn-download-deck" class="sl-btn" type="button" title="Download deck.json">⬇ deck.json</button>
+                <a id="se-btn-open-player" class="sl-btn" href="slides.html">▶ Player</a>
+            </div>
+        </header>
+
+        <!-- Mobile / Tablet Workbench Tabs -->
+        <nav class="se-mobile-tabs" aria-label="Editor panels">
+            <button type="button" class="se-mob-tab active" data-pane="outline">1. Deck & Slides</button>
+            <button type="button" class="se-mob-tab" data-pane="editor">2. Edit Slide</button>
+            <button type="button" class="se-mob-tab" data-pane="preview">3. Preview</button>
+        </nav>
+
+        <!-- 3-Column Workbench -->
+        <div class="se-workbench" data-active-pane="outline">
+            <!-- Column 1: Deck Meta, Sections & Slide List -->
+            <aside class="se-pane se-pane-outline" aria-label="Deck outline and metadata">
+                <details class="se-accordion" open>
+                    <summary class="se-accordion-head">⚙️ Deck Metadata & Rubric</summary>
+                    <div class="se-accordion-body">
+                        <div class="se-field">
+                            <label for="se-meta-id">Deck ID (slug)</label>
+                            <input id="se-meta-id" class="se-input" type="text" placeholder="e.g. tga-overview">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-category">Rubric (Library Category)</label>
+                            <select id="se-meta-category" class="se-input"></select>
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-title">Title (EN)</label>
+                            <input id="se-meta-title" class="se-input" type="text">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-title-ru">Title (RU)</label>
+                            <input id="se-meta-title-ru" class="se-input" type="text">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-sub">Subtitle (EN)</label>
+                            <input id="se-meta-sub" class="se-input" type="text">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-sub-ru">Subtitle (RU)</label>
+                            <input id="se-meta-sub-ru" class="se-input" type="text">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-keywords">Keywords to highlight (comma-separated)</label>
+                            <input id="se-meta-keywords" class="se-input" type="text" placeholder="TGA, ТМА">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-tags">Tags (comma-separated)</label>
+                            <input id="se-meta-tags" class="se-input" type="text" placeholder="tga, congenital, aso">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-source-type">Source Type</label>
+                            <select id="se-meta-source-type" class="se-input">
+                                <option value="library">library (Synthesized)</option>
+                                <option value="pptx">pptx (PowerPoint)</option>
+                                <option value="pdf">pdf (PDF Deck)</option>
+                            </select>
+                        </div>
+                        <div class="se-field">
+                            <label for="se-meta-deck-path">Target deck.json Path</label>
+                            <input id="se-meta-deck-path" class="se-input se-mono" type="text">
+                        </div>
+                    </div>
+                </details>
+
+                <details class="se-accordion">
+                    <summary class="se-accordion-head">📑 Sections (<span id="se-sections-count">0</span>)</summary>
+                    <div class="se-accordion-body">
+                        <div id="se-sections-list" class="se-mini-list"></div>
+                        <button id="se-btn-add-section" class="sl-btn se-btn-full" type="button">+ Add Section</button>
+                    </div>
+                </details>
+
+                <div class="se-slides-header">
+                    <h2>Slides (<span id="se-slides-count">0</span>)</h2>
+                    <div class="se-slides-add-group">
+                        <button id="se-btn-add-html" class="sl-btn" type="button" title="Add Text Card Slide">+ Card</button>
+                        <button id="se-btn-add-img" class="sl-btn" type="button" title="Add Image Slide">+ Img</button>
+                        <button id="se-btn-add-iframe" class="sl-btn" type="button" title="Add Interactive Slide">+ Sim</button>
+                    </div>
+                </div>
+                <div id="se-slides-list" class="se-slides-list"></div>
+            </aside>
+
+            <!-- Column 2: Active Slide Editor -->
+            <main class="se-pane se-pane-editor" aria-label="Slide content editor">
+                <div class="se-editor-toolbar">
+                    <span id="se-active-slide-badge" class="se-slide-badge">Slide #1</span>
+                    <div class="se-slide-order-btns">
+                        <button id="se-btn-slide-up" class="sl-btn sl-btn-icon" type="button" title="Move slide up">↑</button>
+                        <button id="se-btn-slide-down" class="sl-btn sl-btn-icon" type="button" title="Move slide down">↓</button>
+                        <button id="se-btn-slide-dup" class="sl-btn" type="button" title="Duplicate slide">Duplicate</button>
+                        <button id="se-btn-slide-del" class="sl-btn se-btn-danger" type="button" title="Delete slide">Delete</button>
+                    </div>
+                </div>
+
+                <div class="se-form-grid">
+                    <div class="se-field">
+                        <label for="se-slide-type">Slide Type</label>
+                        <select id="se-slide-type" class="se-input">
+                            <option value="image">Image (WebP / PNG / SVG)</option>
+                            <option value="html">Text Card (Bilingual HTML)</option>
+                            <option value="iframe">Interactive Simulator (iframe)</option>
+                        </select>
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-section">Section</label>
+                        <select id="se-slide-section" class="se-input"></select>
+                    </div>
+                </div>
+
+                <!-- Image-specific fields -->
+                <div id="se-group-image" class="se-card-box">
+                    <div class="se-form-grid">
+                        <div class="se-field">
+                            <label for="se-slide-src">Image Path (EN / Default)</label>
+                            <input id="se-slide-src" class="se-input se-mono" type="text" placeholder="slides/images/slide-001.webp">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-src-ru">Image Path (RU optional override)</label>
+                            <input id="se-slide-src-ru" class="se-input se-mono" type="text" placeholder="Optional: slides/images/slide-001-ru.webp">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-thumb">Thumbnail Path (Default)</label>
+                            <input id="se-slide-thumb" class="se-input se-mono" type="text" placeholder="slides/images/thumb-001.webp">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-thumb-ru">Thumbnail Path (RU optional)</label>
+                            <input id="se-slide-thumb-ru" class="se-input se-mono" type="text" placeholder="Optional RU thumb">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iframe-specific fields -->
+                <div id="se-group-iframe" class="se-card-box hidden">
+                    <div class="se-form-grid">
+                        <div class="se-field">
+                            <label for="se-interactive-preset">Quick Interactive Widget</label>
+                            <select id="se-interactive-preset" class="se-input">
+                                <option value="">Choose registered widget...</option>
+                            </select>
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-iframe">Iframe URL</label>
+                            <input id="se-slide-iframe" class="se-input se-mono" type="text" placeholder="assets/interactive/iabp-atlas.html?embed=1">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HTML Rich Content fields (Formula, Inline Figure, Table JSON) -->
+                <div id="se-group-html" class="se-card-box hidden">
+                    <div class="se-form-grid">
+                        <div class="se-field">
+                            <label for="se-slide-formula">Formula / Equation (EN)</label>
+                            <input id="se-slide-formula" class="se-input se-mono" type="text" placeholder="ΔP = 4V²  |  MVA = 220 / PHT">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-formula-ru">Formula / Equation (RU)</label>
+                            <input id="se-slide-formula-ru" class="se-input se-mono" type="text" placeholder="ΔP = 4V²  |  MVA = 220 / PHT">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-html-src">Inline Figure Path (optional)</label>
+                            <input id="se-html-src" class="se-input se-mono" type="text" placeholder="slides/images/fig-example.webp">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-html-src-ru">Inline Figure Path RU (optional)</label>
+                            <input id="se-html-src-ru" class="se-input se-mono" type="text" placeholder="Optional RU override">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-caption">Figure Caption (EN)</label>
+                            <input id="se-slide-caption" class="se-input" type="text" placeholder="Echo diagram caption...">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-caption-ru">Figure Caption (RU)</label>
+                            <input id="se-slide-caption-ru" class="se-input" type="text" placeholder="Подпись к иллюстрации...">
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-table">Structured Table JSON (EN)</label>
+                            <textarea id="se-slide-table" class="se-input se-textarea se-mono" rows="4" placeholder='{"headers":["Col1","Col2"],"rows":[["A","B"]]}'></textarea>
+                        </div>
+                        <div class="se-field">
+                            <label for="se-slide-table-ru">Structured Table JSON (RU)</label>
+                            <textarea id="se-slide-table-ru" class="se-input se-textarea se-mono" rows="4" placeholder='{"headers":["Кол1","Кол2"],"rows":[["А","Б"]]}'></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bilingual Content -->
+                <div class="se-form-grid">
+                    <div class="se-field">
+                        <label for="se-slide-title">Slide Title (EN)</label>
+                        <input id="se-slide-title" class="se-input" type="text">
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-title-ru">Slide Title (RU)</label>
+                        <input id="se-slide-title-ru" class="se-input" type="text">
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-sub">Subtitle (EN)</label>
+                        <input id="se-slide-sub" class="se-input" type="text">
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-sub-ru">Subtitle (RU)</label>
+                        <input id="se-slide-sub-ru" class="se-input" type="text">
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-bullets">Key Bullets EN (one per line)</label>
+                        <textarea id="se-slide-bullets" class="se-input se-textarea" rows="5"></textarea>
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-bullets-ru">Key Bullets RU (one per line)</label>
+                        <textarea id="se-slide-bullets-ru" class="se-input se-textarea" rows="5"></textarea>
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-callout">Callout / Pearl (EN)</label>
+                        <textarea id="se-slide-callout" class="se-input se-textarea" rows="2"></textarea>
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-callout-ru">Callout / Pearl (RU)</label>
+                        <textarea id="se-slide-callout-ru" class="se-input se-textarea" rows="2"></textarea>
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-notes">Speaker Notes (EN)</label>
+                        <textarea id="se-slide-notes" class="se-input se-textarea" rows="4"></textarea>
+                    </div>
+                    <div class="se-field">
+                        <label for="se-slide-notes-ru">Speaker Notes (RU)</label>
+                        <textarea id="se-slide-notes-ru" class="se-input se-textarea" rows="4"></textarea>
+                    </div>
+                </div>
+
+                <!-- Clinical Links / Refs -->
+                <div class="se-card-box">
+                    <div class="se-refs-head">
+                        <h3>🔗 Clinical Links (Chapters & Guidelines)</h3>
+                        <button id="se-btn-add-ref" class="sl-btn" type="button">+ Add Link</button>
+                    </div>
+                    <div class="se-ref-picker-row">
+                        <select id="se-pick-book" class="se-input"><option value="">Pick book...</option></select>
+                        <select id="se-pick-chapter" class="se-input" disabled><option value="">Pick chapter...</option></select>
+                        <button id="se-btn-insert-chapter" class="sl-btn" type="button" disabled>Insert</button>
+                    </div>
+                    <div id="se-refs-list" class="se-mini-list"></div>
+                </div>
+            </main>
+
+            <!-- Column 3: Live Preview -->
+            <section class="se-pane se-pane-preview" aria-label="Live slide preview">
+                <div class="se-preview-bar">
+                    <span class="se-preview-label">Live Preview</span>
+                    <div class="se-preview-toggles">
+                        <button id="se-prev-card-toggle" class="sl-btn" type="button" aria-pressed="false">T Card View</button>
+                    </div>
+                </div>
+                <div class="se-preview-stage">
+                    <div class="se-preview-header-strip">
+                        <h3 id="se-prev-deck-title" class="se-prev-deck-title"></h3>
+                    </div>
+                    <div id="se-prev-canvas" class="se-prev-canvas"></div>
+                    <div class="se-prev-notes-box">
+                        <div id="se-prev-section" class="notes-section-badge"></div>
+                        <h4 id="se-prev-slide-title" class="se-prev-slide-title"></h4>
+                        <ul id="se-prev-bullets" class="notes-bullets hidden"></ul>
+                        <p id="se-prev-notes" class="notes-body"></p>
+                        <div id="se-prev-refs" class="notes-refs hidden"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/slides.js"></script>
+    <script src="assets/js/slides-editor.js"></script>
+</body>
+</html>

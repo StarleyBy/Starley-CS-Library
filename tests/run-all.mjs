@@ -121,6 +121,17 @@ try {
   assert(false, `Ошибка unit-тестирования MediaInspector/SchemeZoom: ${e.message}`);
 }
 
+// 9. Проверка плеера презентаций (slides-player)
+console.log('\n📋 9. Проверка плеера презентаций (slides-player)...');
+try {
+  const slidesOutput = execSync('node tests/unit/slides-player.test.mjs', { cwd: root, encoding: 'utf8' });
+  assert(slidesOutput.includes('ALL SLIDES PLAYER UNIT TESTS PASSED'), 'Unit-тесты плеера презентаций успешно пройдены');
+  const slidesEdOutput = execSync('node tests/unit/slides-editor.test.mjs', { cwd: root, encoding: 'utf8' });
+  assert(slidesEdOutput.includes('ALL SLIDES EDITOR UNIT TESTS PASSED'), 'Unit-тесты редактора презентаций успешно пройдены');
+} catch (e) {
+  assert(false, `Ошибка unit-тестирования плеера презентаций: ${e.message}`);
+}
+
 console.log(`\n======================================================`);
 console.log(`Итог: Всего проверок: ${totalTests} | Пройдено: ${passedTests} | Провалено: ${failedTests}`);
 console.log(`======================================================\n`);

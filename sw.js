@@ -19,8 +19,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
 } else {
 
-  const CACHE_STATIC = 'static-v37';
-  const CACHE_DYNAMIC = 'dynamic-v37';
+  const CACHE_STATIC = 'static-v38';
+  const CACHE_DYNAMIC = 'dynamic-v38';
 
   const APP_SHELL = [
     './',
@@ -79,8 +79,17 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
     './assets/interactive/carpentier-functional-atlas.html',
     './assets/interactive/carpentier-segmental-map.html',
     './assets/interactive/barlow-fed-comparator.html',
-    './assets/interactive/sam-prevention-simulator.html'
-  ];
+    './assets/interactive/sam-prevention-simulator.html',
+    './assets/interactive/cath-hemodynamics-calculator.html',
+    './assets/interactive/svr-pv-laplace-simulator.html',
+    './slides.html',
+    './assets/css/slides.css',
+    './assets/js/slides.js',
+    './data/presentations/presentations-index.json',
+    './slides-editor.html',
+    './assets/css/slides-editor.css',
+    './assets/js/slides-editor.js'
+];
 
   // Установка
   self.addEventListener('install', event => {

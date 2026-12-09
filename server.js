@@ -122,6 +122,93 @@ const server = http.createServer((req, res) => {
     }
   }
 
+  // 2.5. API Endpoint: Save Presentation deck.json & presentations-index.json
+  if (pathname === '/api/save-presentation' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => {
+      body += chunk;
+      if (body.length > 20 * 1024 * 1024) {
+        req.destroy();
+      }
+    });
+
+    req.on('end', () => {
+      try {
+        const payload = JSON.parse(body);
+        const deckRel = String(payload.deckPath || '').replace(/\\/g, '/').replace(/^\.?\//, '');
+        if (!deckRel.startsWith('books/') || !deckRel.endsWith('/deck.json')) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Invalid deckPath: must be inside books/ and end with /deck.json' }));
+          return;
+        }
+
+        const deckAbs = path.normalize(path.join(ROOT_DIR, deckRel));
+        const booksRoot = path.normalize(path.join(ROOT_DIR, 'books'));
+        if (!deckAbs.startsWith(booksRoot + path.sep)) {
+          res.writeHead(403, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: '403 Forbidden path' }));
+          return;
+        }
+
+        const deck = payload.deck;
+        if (!deck || typeof deck !== 'object' || !deck.id || !Array.isArray(deck.slides) || deck.slides.length === 0) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ success: false, error: 'Invalid deck payload: id and non-empty slides array required' }));
+          return;
+        }
+
+        fs.mkdirSync(path.dirname(deckAbs), { recursive: true });
+        fs.writeFileSync(deckAbs, JSON.stringify(deck, null, 2) + '\n', 'utf-8');
+
+        // Update presentations-index.json
+        const indexPath = path.join(ROOT_DIR, 'data', 'presentations', 'presentations-index.json');
+        let indexData = { version: 1, presentations: [] };
+        if (fs.existsSync(indexPath)) {
+          indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
+          if (!Array.isArray(indexData.presentations)) indexData.presentations = [];
+        }
+
+        const bookPath = String(payload.bookPath || deckRel.replace(/\/slides\/deck\.json$/, '').replace(/\/deck\.json$/, ''));
+        const entry = payload.registryEntry || {
+          id: String(deck.id),
+          title: String(deck.title || ''),
+          titleRu: String(deck.titleRu || deck.title || ''),
+          category: String(deck.category || 'summary'),
+          keywords: Array.isArray(deck.keywords) ? deck.keywords : [],
+          sourceType: String(deck.sourceType || 'library'),
+          bookPath,
+          deckPath: deckRel,
+          slideCount: deck.slides.length,
+          languages: Array.isArray(payload.languages) ? payload.languages : ['en', 'ru'],
+          tags: Array.isArray(payload.tags) ? payload.tags : []
+        };
+
+        const existingIdx = indexData.presentations.findIndex(p => p.id === entry.id);
+        if (existingIdx >= 0) {
+          indexData.presentations[existingIdx] = entry;
+        } else {
+          indexData.presentations.push(entry);
+        }
+
+        fs.mkdirSync(path.dirname(indexPath), { recursive: true });
+        fs.writeFileSync(indexPath, JSON.stringify(indexData, null, 2) + '\n', 'utf-8');
+        console.log(`[LocalServer] Presentation saved to ${deckRel} (${deck.slides.length} slides)`);
+
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({
+          success: true,
+          deckPath: deckRel,
+          slideCount: deck.slides.length
+        }));
+      } catch (err) {
+        console.error('[LocalServer] Error saving presentation:', err);
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ success: false, error: err.message }));
+      }
+    });
+    return;
+  }
+
   // 3. Static File Server
   let relativePath = pathname;
   if (relativePath === '/' || relativePath === '') {

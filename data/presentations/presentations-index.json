@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "presentations": [
+    {
+      "id": "tga-overview",
+      "title": "Transposition of the Great Arteries (TGA): Architecture, Surgery & Lifelong Management",
+      "titleRu": "Транспозиция магистральных артерий (ТМА / TGA): архитектура, хирургия и пожизненный менеджмент",
+      "category": "cardiac_surgery",
+      "keywords": [
+        "TGA",
+        "ТМА"
+      ],
+      "sourceType": "pptx",
+      "bookPath": "books/presentations/cardiac-surgery/tga",
+      "deckPath": "books/presentations/cardiac-surgery/tga/slides/deck.json",
+      "slideCount": 14,
+      "languages": [
+        "ru",
+        "en"
+      ],
+      "tags": [
+        "tga",
+        "d_tga",
+        "cctga",
+        "aso",
+        "double_switch",
+        "congenital",
+        "achd"
+      ]
+    },
+    {
+      "id": "mitral-valve-surgery",
+      "title": "Timing and Indications for Mitral Valve Surgery",
+      "titleRu": "Сроки и показания к хирургии: Митральный клапан",
+      "category": "cardiac_surgery",
+      "keywords": [
+        "Mitral Valve",
+        "Митральный клапан"
+      ],
+      "sourceType": "pptx",
+      "bookPath": "books/presentations/cardiac-surgery/mitral-valve-surgery",
+      "deckPath": "books/presentations/cardiac-surgery/mitral-valve-surgery/slides/deck.json",
+      "slideCount": 43,
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "tags": [
+        "mitral_valve",
+        "mitral_stenosis",
+        "mitral_regurgitation",
+        "wilkins_score",
+        "pisa",
+        "vena_contracta",
+        "pmbc",
+        "teer",
+        "vhd_guidelines"
+      ]
+    }
+  ]
+}

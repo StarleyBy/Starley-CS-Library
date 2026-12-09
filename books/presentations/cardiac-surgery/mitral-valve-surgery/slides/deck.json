@@ -1,0 +1,2550 @@
+{
+  "id": "mitral-valve-surgery",
+  "title": "Timing and Indications for Mitral Valve Surgery",
+  "titleRu": "Сроки и показания к хирургии: Митральный клапан",
+  "subtitle": "Dr. Kailash Kr Goyal (2014 AHA/ACC VHD Baseline · Updated Notes: 2020 ACC/AHA & 2025 ESC/EACTS)",
+  "subtitleRu": "По лекции Dr. Kailash Kr Goyal (база 2014 AHA/ACC · сверка с 2020 ACC/AHA и 2025 ESC/EACTS)",
+  "authors": [
+    "Dr. Kailash Kr Goyal",
+    "Starley Medical Library (Bilingual Remaster)"
+  ],
+  "category": "cardiac_surgery",
+  "keywords": [
+    "Mitral Valve",
+    "Митральный клапан"
+  ],
+  "sourceType": "pptx",
+  "aspectRatio": "16:9",
+  "sources": [
+    "Dr. Kailash Kr Goyal. Timing and Indication of Surgery — Mitral Valve (79 slides)",
+    "Nishimura RA et al. 2014 AHA/ACC Guideline for the Management of Patients With Valvular Heart Disease",
+    "Baumgartner H et al. EAE/ASE Echocardiographic Assessment of Valve Stenosis",
+    "Zoghbi WA et al. ASE Recommendations for Evaluation of Valvular Regurgitation (JASE 2003); Feigenbaum Echocardiography 6th ed.",
+    "Cross-check: 2020 ACC/AHA VHD Guideline & 2025 ESC/EACTS VHD Guidelines (library data/guidelines/)"
+  ],
+  "sections": [
+    {
+      "id": "vhd-overview",
+      "title": "VHD Stages & Surveillance",
+      "titleRu": "Стадии VHD и наблюдение",
+      "startSlide": 1
+    },
+    {
+      "id": "ms-echo",
+      "title": "MS: Echo & Wilkins Score",
+      "titleRu": "МС: ЭхоКГ и шкала Уилкинса",
+      "startSlide": 5
+    },
+    {
+      "id": "ms-management",
+      "title": "MS: Indications & Pregnancy",
+      "titleRu": "МС: показания и беременность",
+      "startSlide": 18
+    },
+    {
+      "id": "mr-anatomy",
+      "title": "MR: Etiology, Carpentier & Stages",
+      "titleRu": "МР: этиология, Карпантье и стадии",
+      "startSlide": 23
+    },
+    {
+      "id": "mr-echo",
+      "title": "MR: Echo Quantification (VC, PISA)",
+      "titleRu": "МР: ЭхоКГ-квантификация",
+      "startSlide": 27
+    },
+    {
+      "id": "mr-indications",
+      "title": "MR: Surgical & TEER Indications",
+      "titleRu": "МР: показания к операции и TEER",
+      "startSlide": 37
+    },
+    {
+      "id": "cad-eval",
+      "title": "Pre-Op CAD Evaluation",
+      "titleRu": "Оценка ИБС перед операцией",
+      "startSlide": 42
+    }
+  ],
+  "slides": [
+    {
+      "sectionId": "vhd-overview",
+      "title": "Timing and Indications for Surgery — Mitral Valve",
+      "titleRu": "Сроки и показания к хирургии — Митральный клапан",
+      "subtitle": "Dr. Kailash Kr Goyal (2014 AHA/ACC VHD Baseline · Cross-Checked with 2020 ACC/AHA & 2025 ESC/EACTS)",
+      "subtitleRu": "Лекция Dr. Kailash Kr Goyal (база 2014 AHA/ACC VHD · сверка с таблицами 2020 ACC/AHA и 2025 ESC/EACTS)",
+      "bullets": [
+        "Remastered bilingual interactive deck (EN / RU) covering VHD staging, Echocardiographic quantification, and Surgical/Interventional timing for Mitral Stenosis & Mitral Regurgitation.",
+        "Slide tables preserve the original lecture criteria (2014 AHA/ACC, EAE/ASE, Zoghbi ASE 2003, Feigenbaum 6th ed.) verbatim.",
+        "Speaker notes integrate verified updates and threshold shifts from ACC/AHA 2020 and ESC/EACTS 2025 VHD guidelines already in this library."
+      ],
+      "bulletsRu": [
+        "Пересобранная двуязычная интерактивная презентация (EN / RU): стадирование пороков, ЭхоКГ-квантификация и сроки вмешательства при митральном стенозе и регургитации.",
+        "На слайдах точно сохранены исходные данные лекции (2014 AHA/ACC, EAE/ASE, Zoghbi ASE 2003, Feigenbaum 6-е изд.).",
+        "В заметках лектора к каждому разделу приведена сверка с актуальными таблицами ACC/AHA 2020 и ESC/EACTS 2025 из базы библиотеки."
+      ],
+      "callout": "Open Speaker Notes (N) on guideline slides to inspect 2014 vs. 2020/2025 threshold and Class shifts.",
+      "calloutRu": "Откройте заметки докладчика (N) на слайдах с гайдлайнами для сверки порогов 2014 vs 2020/2025 гг.",
+      "notes": "Source deck: MITRAL_VALVE-_TIMING_AND_INDICATIONS_FOR_SURGERY_DR_KAILASH.pptx (79 original slides). Guidelines verified against library JSON tables: esc-vhd-2025 and aha-vhd-2020.",
+      "notesRu": "Исходная лекция: MITRAL_VALVE-_TIMING_AND_INDICATIONS_FOR_SURGERY_DR_KAILASH.pptx (79 исходных слайдов). Сверка выполнена по таблицам esc-vhd-2025 и aha-vhd-2020.",
+      "refs": [
+        {
+          "label": "📋 ESC VHD 2025: Mitral Stenosis",
+          "labelRu": "📋 ESC VHD 2025: Митральный стеноз",
+          "href": "index.html#/tables/esc-vhd-2025.rt08-recommendations-mitral-stenosis"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Primary MR",
+          "labelRu": "📋 ESC VHD 2025: Первичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt06-recommendations-severe-pmr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Secondary MR",
+          "labelRu": "📋 ESC VHD 2025: Вторичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt07-recommendations-secondary-mr"
+        },
+        {
+          "label": "Carpentier Ch. 2: Functional Classification",
+          "labelRu": "Карпантье, гл. 2: Функциональная классификация",
+          "href": "reader.html?book=books/cardiac-surgery/carpentier&chapter=chapter-02"
+        }
+      ],
+      "index": 1,
+      "type": "html"
+    },
+    {
+      "sectionId": "vhd-overview",
+      "title": "General Principles: Indications for Intervention in VHD",
+      "titleRu": "Общие принципы: показания к вмешательству при пороках сердца",
+      "subtitle": "Nishimura RA et al. 2014 AHA/ACC VHD Guidelines (Slide 2)",
+      "subtitleRu": "Nishimura RA et al. 2014 AHA/ACC VHD Guidelines (слайд 2)",
+      "bullets": [
+        "Presence or absence of symptoms attributable to the valve lesion.",
+        "Hemodynamic and anatomical severity of valvular heart disease (Stage A–D).",
+        "Response of the left or right ventricle to chronic volume or pressure overload.",
+        "Secondary impact on pulmonary pressures (PH) or systemic circulation.",
+        "Change in cardiac rhythm (e.g., new-onset atrial fibrillation)."
+      ],
+      "bulletsRu": [
+        "Наличие или отсутствие симптомов, связанных с клапанным пороком.",
+        "Гемодинамическая и анатомическая тяжесть порока (стадии A–D).",
+        "Ответ левого или правого желудочка на хроническую перегрузку объёмом или давлением.",
+        "Влияние на малый (лёгочная гипертензия) или большой круг кровообращения.",
+        "Изменение сердечного ритма (например, впервые возникшая фибрилляция предсердий)."
+      ],
+      "notes": "All modern VHD guidelines (2014 AHA/ACC, 2020 ACC/AHA, and 2025 ESC/EACTS) continue to structure timing around these 5 axes, with increasing emphasis on Heart Team evaluation in specialized Heart Valve Centres (see 2020 rt05 / 2025 t05).",
+      "notesRu": "Все современные руководства (2014, 2020 ACC/AHA и 2025 ESC/EACTS) опираются на те же 5 осей оценки, усиливая роль мультидисциплинарной Heart Team и экспертных клапанных центров (см. aha-vhd-2020.rt05, esc-vhd-2025.t05).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Heart Valve Team",
+          "labelRu": "📋 ACC/AHA 2020: Heart Valve Team",
+          "href": "index.html#/tables/aha-vhd-2020.rt05-multidisciplinary-team-heart-valve-centers"
+        }
+      ],
+      "index": 2,
+      "type": "html"
+    },
+    {
+      "sectionId": "vhd-overview",
+      "title": "Stages of Progression of Valvular Heart Disease",
+      "titleRu": "Стадии прогрессирования клапанных пороков сердца (VHD)",
+      "subtitle": "2014 AHA/ACC VHD Classification Framework (Slide 3)",
+      "subtitleRu": "Классификация стадий 2014 AHA/ACC (слайд 3)",
+      "table": {
+        "headers": [
+          "Stage",
+          "Definition",
+          "Description"
+        ],
+        "rows": [
+          [
+            "A",
+            "At risk",
+            "Patients with risk factors for the development of VHD"
+          ],
+          [
+            "B",
+            "Progressive",
+            "Patients with progressive VHD (mild-to-moderate severity and asymptomatic)"
+          ],
+          [
+            "C1",
+            "Asymptomatic severe (compensated)",
+            "Asymptomatic severe VHD in whom the left or right ventricle remains compensated"
+          ],
+          [
+            "C2",
+            "Asymptomatic severe (decompensated)",
+            "Asymptomatic severe VHD with decompensation of the left or right ventricle"
+          ],
+          [
+            "D",
+            "Symptomatic severe",
+            "Patients who have developed symptoms as a result of VHD"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Стадия",
+          "Определение",
+          "Описание (2014 AHA/ACC)"
+        ],
+        "rows": [
+          [
+            "A",
+            "Риск развития порока",
+            "Пациенты с факторами риска формирования клапанного порока"
+          ],
+          [
+            "B",
+            "Прогрессирующий порок",
+            "Прогрессирующий порок лёгкой или умеренной степени без симптомов"
+          ],
+          [
+            "C1",
+            "Бессимптомный тяжёлый (компенсированный)",
+            "Тяжёлый бессимптомный порок с сохранной компенсацией ЛЖ и ПЖ"
+          ],
+          [
+            "C2",
+            "Бессимптомный тяжёлый (декомпенсация)",
+            "Тяжёлый бессимптомный порок с признаками декомпенсации ЛЖ или ПЖ"
+          ],
+          [
+            "D",
+            "Симптомный тяжёлый",
+            "Пациенты, у которых появились симптомы вследствие клапанного порока"
+          ]
+        ]
+      },
+      "notes": "Guideline check (ACC/AHA 2020): The A / B / C1 / C2 / D staging taxonomy remained unchanged as the backbone of the 2020 ACC/AHA VHD guidelines.",
+      "notesRu": "Сверка с ACC/AHA 2020: Система стадирования A / B / C1 / C2 / D сохранена без изменений в руководстве ACC/AHA 2020.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Stages of MS",
+          "labelRu": "📋 ACC/AHA 2020: Стадии МС",
+          "href": "index.html#/tables/aha-vhd-2020.t16-stages-of-ms"
+        },
+        {
+          "label": "📋 ACC/AHA 2020: Stages of Primary MR",
+          "labelRu": "📋 ACC/AHA 2020: Стадии первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.t17-stages-of-chronic-primary-mr"
+        }
+      ],
+      "index": 3,
+      "type": "html"
+    },
+    {
+      "sectionId": "vhd-overview",
+      "title": "Echo Surveillance Frequency in Asymptomatic VHD (Normal LVEF)",
+      "titleRu": "Частота ЭхоКГ-наблюдения при бессимптомных пороках (нормальная ФВ ЛЖ)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines (Slide 4)",
+      "subtitleRu": "Рекомендации 2014 AHA/ACC (слайд 4)",
+      "table": {
+        "headers": [
+          "Stage",
+          "Mitral Stenosis",
+          "Mitral Regurgitation",
+          "Aortic Stenosis",
+          "Aortic Regurgitation"
+        ],
+        "rows": [
+          [
+            "Progressive (Stage B)",
+            "Every 3–5 y (MVA >1.5 cm²)",
+            "Every 3–5 y (mild)\nEvery 1–2 y (moderate)",
+            "Every 3–5 y (mild, Vmax 2.0–2.9 m/s)\nEvery 1–2 y (mod, Vmax 3.0–3.9 m/s)",
+            "Every 3–5 y (mild)\nEvery 1–2 y (moderate)"
+          ],
+          [
+            "Severe (Stage C)",
+            "Every 1–2 y (MVA 1.0–1.5 cm²)\nEvery 1 y (MVA <1 cm²)",
+            "Every 6 mo to 1 y\nMore frequent if LV dilating",
+            "Every 1 y (Vmax ≥4 m/s)",
+            "Every 1 y\nMore frequent if LV dilating"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Стадия",
+          "Митральный стеноз (МС)",
+          "Митральная регургитация (МР)",
+          "Аортальный стеноз (АС)",
+          "Аортальная регургитация (АР)"
+        ],
+        "rows": [
+          [
+            "Прогрессирующий (B)",
+            "Раз в 3–5 лет (MVA >1,5 см²)",
+            "Раз в 3–5 лет (лёгкая)\nРаз в 1–2 года (умеренная)",
+            "Раз в 3–5 лет (Vmax 2,0–2,9 м/с)\nРаз в 1–2 года (Vmax 3,0–3,9 м/с)",
+            "Раз в 3–5 лет (лёгкая)\nРаз в 1–2 года (умеренная)"
+          ],
+          [
+            "Тяжёлый (C)",
+            "Раз в 1–2 года (MVA 1,0–1,5 см²)\nРаз в 1 год (MVA <1 см²)",
+            "Раз в 6–12 мес\nЧаще при дилатации ЛЖ",
+            "Раз в 1 год (Vmax ≥4 м/с)",
+            "Раз в 1 год\nЧаще при дилатации ЛЖ"
+          ]
+        ]
+      },
+      "notes": "Guideline check (ACC/AHA 2020 rt27 / rt06): Surveillance cadence for Stage B/C primary MR (every 6–12 mo in Stage C, or more frequent with progressive LV dilation/EF decline) and MS remains consistent; serial GLS/strain or BNP trend may refine follow-up.",
+      "notesRu": "Сверка с ACC/AHA 2020 (rt27): Для стадии C первичной МР сохранена периодичность ЭхоКГ каждые 6–12 месяцев (и чаще при нарастании размеров ЛЖ или снижении ФВ ЛЖ на >=3 последовательных исследованиях).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Primary MR Follow-Up",
+          "labelRu": "📋 ACC/AHA 2020: Наблюдение при первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.rt27-diagnostic-testing-routine-follow-up-chronic-primary-mr"
+        }
+      ],
+      "index": 4,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Stages of Mitral Stenosis (A–D)",
+      "titleRu": "Стадии митрального стеноза (A–D)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines (Slides 5–7)",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines (слайды 5–7)",
+      "table": {
+        "headers": [
+          "Stage",
+          "Definition",
+          "Anatomy",
+          "Valve Hemodynamics",
+          "Consequences & Symptoms"
+        ],
+        "rows": [
+          [
+            "A",
+            "At risk of MS",
+            "Mild valve doming in diastole",
+            "Normal transmitral flow velocity",
+            "None / Asymptomatic"
+          ],
+          [
+            "B",
+            "Progressive MS",
+            "Rheumatic fusion & doming; planimetered MVA >1.5 cm²",
+            "Increased transmitral velocity; MVA >1.5 cm²; PHT <150 ms",
+            "Mild–mod LA enlargement; normal resting PAP / No symptoms"
+          ],
+          [
+            "C",
+            "Asymptomatic severe MS",
+            "Rheumatic fusion & doming; planimetered MVA ≤1.5 cm² (≤1 cm² very severe)",
+            "MVA ≤1.5 cm² (≤1 cm² very severe); PHT ≥150 ms (≥220 ms very severe)",
+            "Severe LA enlargement; elevated PASP >30 mmHg / Asymptomatic"
+          ],
+          [
+            "D",
+            "Symptomatic severe MS",
+            "Same as Stage C (MVA ≤1.5 cm², very severe ≤1 cm²)",
+            "MVA ≤1.5 cm²; PHT ≥150 ms (≥220 ms very severe)",
+            "Severe LA enlargement; PASP >30 mmHg / ↓ Exercise tolerance, exertional dyspnea"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Стадия",
+          "Определение",
+          "Анатомия",
+          "Гемодинамика",
+          "Последствия и симптомы"
+        ],
+        "rows": [
+          [
+            "A",
+            "Риск МС",
+            "Умеренное диастолическое «парусение» створок",
+            "Нормальная скорость трансмитрального потока",
+            "Последствий и симптомов нет"
+          ],
+          [
+            "B",
+            "Прогрессирующий МС",
+            "Ревматическое спаяние комиссур; планиметрия MVA >1,5 см²",
+            "Повышение скорости потока; MVA >1,5 см²; PHT <150 мс",
+            "Умеренная дилатация ЛП; норм. ДЛА в покое / Без симптомов"
+          ],
+          [
+            "C",
+            "Бессимптомный тяжёлый МС",
+            "Ревматические изменения; MVA ≤1,5 см² (≤1 см² очень тяжёлый)",
+            "MVA ≤1,5 см² (≤1 см² очень тяжёлый); PHT ≥150 мс (≥220 мс очень тяж.)",
+            "Выраженная дилатация ЛП; СДЛА >30 мм рт. ст. / Без симптомов"
+          ],
+          [
+            "D",
+            "Симптомный тяжёлый МС",
+            "Как при стадии C (MVA ≤1,5 см² / ≤1 см²)",
+            "MVA ≤1,5 см²; PHT ≥150 мс (≥220 мс очень тяжёлый)",
+            "Выраженная дилатация ЛП; СДЛА >30 мм рт. ст. / Одышка при нагрузке"
+          ]
+        ]
+      },
+      "notes": "Guideline check (ACC/AHA 2020 t16 & ESC/EACTS 2025): Both continue defining clinically significant/severe MS at MVA ≤1.5 cm² (note 2025 ESC t10/rt08 explicitly addresses both rheumatic and degenerative/MAC MS, and also uses MVA ≤1.5 cm²).",
+      "notesRu": "Сверка с ACC/AHA 2020 (t16) и ESC 2025 (rt08): Порог тяжёлого (клинически значимого) МС по-прежнему составляет MVA <=1,5 см²; ESC 2025 дополнительно выделяет дегенеративный стеноз при выраженном кальцинозе митрального кольца (MAC).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Stages of MS",
+          "labelRu": "📋 ACC/AHA 2020: Стадии МС",
+          "href": "index.html#/tables/aha-vhd-2020.t16-stages-of-ms"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Mitral Stenosis",
+          "labelRu": "📋 ESC VHD 2025: Митральный стеноз",
+          "href": "index.html#/tables/esc-vhd-2025.rt08-recommendations-mitral-stenosis"
+        }
+      ],
+      "index": 5,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Echocardiographic Assessment of Mitral Stenosis",
+      "titleRu": "Эхокардиографическая оценка митрального стеноза",
+      "subtitle": "EAE/ASE Recommendations for Clinical Practice (Slide 8)",
+      "subtitleRu": "Рекомендации EAE/ASE для клинической практики (слайд 8)",
+      "table": {
+        "headers": [
+          "Recommendation Tier",
+          "Echocardiographic Parameter / Method",
+          "Clinical Role"
+        ],
+        "rows": [
+          [
+            "Level 1 (Primary)",
+            "1. Transmitral Pressure Gradient (CW Doppler)\n2. MVA by Planimetry (2D / 3D)\n3. Pressure Half-Time (PHT)",
+            "Core multiparametric routine assessment for every MS patient"
+          ],
+          [
+            "Level 2 (Complementary)",
+            "4. Continuity Equation\n5. Proximal Isovelocity Surface Area (PISA)\n6. Stress Echocardiography",
+            "Used when Level 1 methods conflict, during poor windows, or for symptom-gradient discordance"
+          ],
+          [
+            "Level 3 (Research/Adjunct)",
+            "7. Mitral Valve Resistance (MVR)",
+            "Hemodynamic research / correlation with pulmonary artery pressure"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Уровень рекомендаций",
+          "Метод / Эхо-параметр",
+          "Клиническая роль"
+        ],
+        "rows": [
+          [
+            "Уровень 1 (Базовые)",
+            "1. Трансмитральный градиент давления (CW-допплер)\n2. Планиметрия MVA (2D / 3D)\n3. Время полуспада градиента давления (PHT)",
+            "Обязательный мультипараметрический стандарт при каждом осмотре"
+          ],
+          [
+            "Уровень 2 (Дополнительные)",
+            "4. Уравнение непрерывности потока\n5. Метод PISA\n6. Стресс-эхокардиография",
+            "При несоответствии базовых методов, плохом окне или несовпадении клиники и ЭхоКГ"
+          ],
+          [
+            "Уровень 3 (Вспомогательные)",
+            "7. Сопротивление митрального клапана (MVR)",
+            "Дополнительная гемодинамическая оценка, коррелирует с ДЛА"
+          ]
+        ]
+      },
+      "notes": "Verbatim EAE/ASE hierarchy cited in lecture slides 8 and 28.",
+      "notesRu": "Иерархия методов согласно документу EAE/ASE (Baumgartner et al.), приведённому в лекции (слайды 8 и 28).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: MS Diagnosis & Therapy",
+          "labelRu": "📋 ACC/AHA 2020: Диагностика МС",
+          "href": "index.html#/tables/aha-vhd-2020.rt20-diagnostic-testing-initial-diagnosis-rheumatic-ms"
+        }
+      ],
+      "index": 6,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Transmitral Pressure Gradient (CW Doppler)",
+      "titleRu": "Трансмитральный градиент давления (непрерывно-волновой допплер)",
+      "subtitle": "EAE/ASE MS Assessment · Slides 9–12",
+      "subtitleRu": "Оценка МС по EAE/ASE · слайды 9–12",
+      "formula": "ΔP = 4 · V²   (Simplified Bernoulli Equation)",
+      "formulaRu": "ΔP = 4 · V²   (Упрощённое уравнение Бернулли)",
+      "bullets": [
+        "Measured from the apical window using Continuous Wave (CW) Doppler; use Color Doppler first to align parallel to eccentric jets.",
+        "Mean gradient is the clinically relevant hemodynamic metric (maximal gradient depends heavily on LA compliance & LV diastolic function).",
+        "In Atrial Fibrillation (AF): average ≥5 cardiac cycles with minimal R–R interval variation and document the heart rate (HR).",
+        "Pitfall: Gradient is NOT a standalone marker of MVA — tachycardia, high cardiac output (CO), and concomitant MR overestimate the gradient."
+      ],
+      "bulletsRu": [
+        "Измеряется из апикальной позиции в режиме CW-допплера (предварительно цветной допплер для выравнивания луча по оси эксцентричного потока).",
+        "Средний градиент — ключевой гемодинамический показатель (пиковый сильно зависит от податливости ЛП и диастолической функции ЛЖ).",
+        "При фибрилляции предсердий (ФП): усреднять ≥5 циклов с наименьшим разбросом интервала R–R и обязательно фиксировать ЧСС.",
+        "Ограничение: градиент не является изолированным критерием тяжести МС — тахикардия, высокий СВ и сопутствующая МР завышают градиент."
+      ],
+      "src": "slides/images/fig-ms-cw-gradient.webp",
+      "caption": "CW Doppler tracing across a stenotic MV (beats A & B): Vmax 187–189 cm/s, mean gradient 8 vs 6 mmHg depending on R–R cycle length.",
+      "captionRu": "CW-допплер при МС (циклы A и B): Vmax 187–189 см/с, средний градиент 8 и 6 мм рт. ст. в зависимости от длительности R–R.",
+      "notes": "Guideline threshold context (ESC 2025 / EAE-ASE): Severe MS typically presents with mean transmitral gradient >10 mmHg at normal HR (note gradient alone fluctuates with HR/flow).",
+      "notesRu": "Контекст гайдлайнов (ESC 2025 / EAE-ASE): Выраженный МС обычно соответствует среднему градиенту >10 мм рт. ст. при нормальной ЧСС (но оценка всегда должна дополняться MVA).",
+      "index": 7,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Mitral Valve Area (MVA) by Direct Planimetry",
+      "titleRu": "Площадь митрального отверстия (MVA) методом планиметрии",
+      "subtitle": "Reference Anatomical Measurement · Slides 13–14",
+      "subtitleRu": "Референсное измерение анатомической площади · слайды 13–14",
+      "bullets": [
+        "Planimetry is considered the reference measurement of anatomic MVA.",
+        "Direct tracing of the mitral orifice including opened commissures in the Parasternal Short-Axis (PSAX) view at mid-diastole.",
+        "Cross-sectional area (CSA) MUST be traced precisely at the leaflet tips (narrowest funnel orifice).",
+        "Gain optimization: keep gain just sufficient to delineate orifice contour — excessive gain artificially shrinks traced MVA.",
+        "3D Echocardiography enables multiplanar reconstruction perpendicular to the orifice, improving reproducibility and accuracy."
+      ],
+      "bulletsRu": [
+        "Планиметрия считается эталонным («референсным») методом измерения анатомической MVA.",
+        "Прямая обводка контура митрального отверстия с учётом раскрытых комиссур выполняется в парастернальной позиции по короткой оси (PSAX) в середину диастолы.",
+        "Площадь сечения (CSA) необходимо измерять строго на уровне кончиков створок (самая узкая часть «воронки»).",
+        "Настройка усиления (Gain): достаточная лишь для чёткой визуализации краёв — избыточный Gain искусственно занижает MVA.",
+        "3D-ЭхоКГ (мультиплановая реконструкция строго перпендикулярно потоку) повышает точность и воспроизводимость измерения."
+      ],
+      "src": "slides/images/fig-ms-3d-planimetry.webp",
+      "caption": "3D multiplanar alignment ensuring the cutting plane passes perpendicular to the funnel tips (top) and en-face orifice tracing (bottom).",
+      "captionRu": "3D-мультиплановая ориентация плоскости строго через кончики створок (вверху) и обводка отверстия «en-face» (внизу).",
+      "notes": "Remember oblique PSAX cuts above the leaflet tips systematically overestimate MVA.",
+      "index": 8,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Commissural Opening Patterns on PSAX Planimetry",
+      "titleRu": "Оценка раскрытия комиссур при планиметрии (PSAX)",
+      "subtitle": "Morphologic Assessment of Commissural Splitting · Slide 15",
+      "subtitleRu": "Морфология спаяния и раскрытия комиссур · слайд 15",
+      "bullets": [
+        "Panel A — Bicusp / Both commissures fused: small central oval/fish-mouth orifice before intervention.",
+        "Panel B — Unicommissural opening: one commissure opened/split after balloon valvotomy while the opposite remains fused.",
+        "Panel C — Bicommissural opening: symmetric split of both anterolateral and posteromedial commissures following successful PMBC."
+      ],
+      "bulletsRu": [
+        "A — Обе комиссуры спаяны: малое центральное щелевидное отверстие («рыбий рот») до вмешательства.",
+        "B — Однокомиссуральное раскрытие: раскрыта только одна комиссура после баллонной комиссуротомии.",
+        "C — Двухкомиссуральное раскрытие: симметричное расщепление обеих комиссур при оптимальном результате ЧКМК."
+      ],
+      "src": "slides/images/fig-ms-commissural-fusion.webp",
+      "caption": "A: Both commissures fused · B: Unicommissural opening · C: Bicommissural opening.",
+      "captionRu": "A: обе комиссуры спаяны · B: однокомиссуральное раскрытие · C: двухкомиссуральное раскрытие.",
+      "notes": "Direct planimetry includes the entire opened commissural clefts when tracing MVA.",
+      "index": 9,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Planimetry: Strengths & Clinical Pitfalls",
+      "titleRu": "Планиметрия: преимущества и ограничения метода",
+      "subtitle": "EAE/ASE MS Assessment · Slide 16",
+      "subtitleRu": "Преимущества и ограничения · слайд 16",
+      "bullets": [
+        "Advantages: Direct measurement of MVA; completely independent of flow rate, LA/LV chamber compliance, and concomitant AR or MR.",
+        "Strongest correlation with anatomic valve area measured on explanted mitral valves.",
+        "Disadvantages: Not feasible in poor acoustic windows or severe dense leaflet/commissural calcification (blooming artifact).",
+        "Post-PTMC / CMC pitfall: ragged or asymmetric commissural tears can be difficult to contour accurately immediately after commissurotomy."
+      ],
+      "bulletsRu": [
+        "Преимущества: прямое анатомическое измерение; не зависит от объёмного потока, податливости камер (ЛП/ЛЖ) и сопутствующих АР/МР.",
+        "Наилучшая корреляция с истинной площадью отверстия на эксплантированных клапанах.",
+        "Ограничения: невозможность при плохом акустическом окне и массивном кальцинозе створок/комиссур.",
+        "Ограничение после ЧКМК/закрытой комиссуротомии: неровный край расщеплённых комиссур затрудняет точную обводку."
+      ],
+      "src": "slides/images/fig-ms-planimetry-pitfalls.webp",
+      "caption": "Top: Heavy commissural calcium obscures orifice border. Bottom: Irregular post-PTMC/CMC commissural split complicates planimetry.",
+      "captionRu": "Вверху: кальций в комиссурах маскирует контур отверстия. Внизу: сложная трассировка краёв расщепления после ЧКМК.",
+      "notes": "Always cross-check planimetry against PHT / continuity / gradient when calcification creates acoustic shadowing.",
+      "index": 10,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Pressure Half-Time (PHT): Principle & Formula",
+      "titleRu": "Время полуспада градиента давления (PHT): принцип и формула",
+      "subtitle": "Empirical Relationship Between Pressure Decay & MVA · Slides 17–18",
+      "subtitleRu": "Эмпирическая связь скорости спада давления и MVA · слайды 17–18",
+      "formula": "MVA (cm²) = 220 / PHT (ms)     [at V = Vpeak / √2 ≈ 0.707 · Vpeak]",
+      "formulaRu": "MVA (см²) = 220 / PHT (мс)     [при V = Vpeak / √2 ≈ 0,707 · Vpeak]",
+      "bullets": [
+        "PHT is the time interval (in milliseconds) between peak early diastolic transmitral gradient and the point where the gradient falls to half its initial maximum value.",
+        "Because ΔP = 4V², half the initial pressure gradient corresponds to velocity dropping to Vpeak / √2.",
+        "Measured by tracing the early-to-mid diastolic deceleration slope of the mitral E-wave on CW Doppler.",
+        "Key physiological determinants beyond MVA: net LA & LV compliance and peak transmitral gradient."
+      ],
+      "bulletsRu": [
+        "PHT — интервал времени (в мс), за который максимальный раннедиастолический градиент давления снижается ровно вдвое.",
+        "Поскольку ΔP = 4V², падению градиента в 2 раза соответствует снижение скорости до Vpeak / √2.",
+        "Определяется по наклону линии замедления волны E трансмитрального потока в режиме CW-допплера.",
+        "Физиологические факторы влияния кроме MVA: суммарная податливость (комплаенс) ЛП и ЛЖ, а также начальный пиковый градиент."
+      ],
+      "src": "slides/images/fig-ms-pht-principle.webp",
+      "caption": "Velocity decay from Vpeak to Vpeak / √2 defines Pressure Half-Time (PHT).",
+      "captionRu": "Падение скорости от Vpeak до Vpeak / √2 определяет величину PHT (мс).",
+      "index": 11,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "PHT Measurement on CW Doppler & Clinical Calculation",
+      "titleRu": "Измерение PHT на допплерограмме: пример расчёта MVA",
+      "subtitle": "Doppler Spectral Envelope Tracing · Slides 19–20",
+      "subtitleRu": "Трассировка кривой CW-допплера · слайды 19–20",
+      "formula": "Example: MV PHT = 237.80 ms  →  MVA = 220 / 237.80 = 0.93 cm² (Very Severe MS)",
+      "formulaRu": "Пример: PHT = 237,80 мс  →  MVA = 220 / 237,80 = 0,93 см² (очень тяжёлый МС)",
+      "bullets": [
+        "Align CW Doppler parallel to the stenotic jet from the apical four-chamber window.",
+        "Trace the linear diastolic deceleration slope cleanly from peak E-wave velocity downward.",
+        "In bimodal E-wave slopes (steep early drop followed by flatter linear decay), trace the mid-diastolic slope — NOT the steep early drop!"
+      ],
+      "bulletsRu": [
+        "Направьте CW-допплеровский луч параллельно струе митрального потока из апикальной 4-камерной позиции.",
+        "Трассируйте линейный склон замедления волны E от пика скорости.",
+        "При бимодальной форме волны E (крутой начальный спад и более пологий последующий) измеряйте именно среднедиастолический склон!"
+      ],
+      "src": "slides/images/fig-ms-pht-trace.webp",
+      "caption": "CW Doppler readout showing MV PHT 237.80 ms yielding MVA = 0.93 cm².",
+      "captionRu": "Пример расчёта на допплерограмме: MV PHT 237,80 мс → MVA = 0,93 см².",
+      "index": 12,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "PHT Pitfalls: Bimodal Slope, Chamber Compliance & Post-BMV",
+      "titleRu": "Ошибки PHT: бимодальный склон, комплаенс камер и статус после ЧКМК",
+      "subtitle": "Conditions Causing MVA Overestimation · Slides 20–22",
+      "subtitleRu": "Условия завышения MVA по методу PHT · слайды 20–22",
+      "bullets": [
+        "Bimodal E-wave: tracing the initial rapid drop (\"Direct\" t1/2 = 100 ms → 2.2 cm²) rather than the mid-diastolic line-drawing slope (t1/2 = 180 ms → 1.2 cm²) falsely overestimates MVA.",
+        "Rapid LA pressure decline shortens PHT (overestimates MVA): ASD (LA decompresses into RA) or stiff/non-compliant LA.",
+        "Rapid LV pressure rise shortens PHT (overestimates MVA): concomitant Aortic Regurgitation (LV fills from second source) or stiff/hypertrophied LV.",
+        "Post-BMV (acute balloon valvotomy): PHT is unreliable for the first 48–72 hours due to acute mismatch between gradient fall and net LA/LV compliance recovery."
+      ],
+      "bulletsRu": [
+        "Бимодальный пик E: трассировка начального крутого спуска (t1/2 = 100 мс) вместо среднедиастолического склона (t1/2 = 180 мс) грубо завышает MVA.",
+        "Ускоренное падение давления в ЛП укорачивает PHT (завышает MVA): ДМПП (сброс из ЛП в ПП) или ригидное ЛП.",
+        "Ускоренный рост давления в ЛЖ укорачивает PHT: сопутствующая аортальная регургитация или ригидный гипертрофированный ЛЖ.",
+        "Сразу после ЧКМК (BMV): PHT недостоверен в ближайшие часы/дни из-за дисбаланса между снижением градиента и изменением податливости ЛП/ЛЖ."
+      ],
+      "src": "slides/images/fig-ms-pht-bimodal.webp",
+      "caption": "Left: Erroneous steep early trace (t1/2 = 100 ms). Right: Correct mid-diastolic linear trace (t1/2 = 180 ms).",
+      "captionRu": "Слева: ошибочное измерение по раннему спаду (100 мс). Справа: правильная среднедиастолическая экстраполяция (180 мс).",
+      "index": 13,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Continuity Equation & Mitral Valve Resistance (MVR)",
+      "titleRu": "Уравнение непрерывности потока и сопротивление МК (MVR)",
+      "subtitle": "Level 2 & Level 3 Quantitative Methods · Slides 23–24, 28",
+      "subtitleRu": "Методы 2-го и 3-го уровней · слайды 23–24, 28",
+      "formula": "MVA = [ (π · D² / 4) × VTI_LVOT ] / VTI_MV     |     MVR = ΔP_mean / (SV / DFP)",
+      "formulaRu": "MVA = [ (π · D² / 4) × VTI_LVOT ] / VTI_MV     |     MVR = ΔP_mean / (УО / ДПД)",
+      "bullets": [
+        "Continuity Equation (Level 2): based on conservation of mass — diastolic mitral inflow volume equals aortic (LVOT) stroke volume (or RVOT/PA stroke volume).",
+        "Requires LVOT diameter D (cm), PW-Doppler LVOT VTI, and CW-Doppler MV VTI; prone to compounding measurement errors (especially LVOT D²).",
+        "Cannot be used reliably in Atrial Fibrillation or concomitant significant MR / AR (where mitral vs aortic stroke volumes diverge).",
+        "Mitral Valve Resistance (Level 3): MVR = Mean mitral gradient / transmitral diastolic flow rate (SV / Diastolic Filling Period); correlates well with pulmonary artery pressure."
+      ],
+      "bulletsRu": [
+        "Уравнение непрерывности (Уровень 2): закон сохранения массы — диастолический объём через МК равен ударному объёму в ВТЛЖ (или в лёгочной артерии).",
+        "Недостатки: требует нескольких измерений (квадрат диаметра ВТЛЖ D² усиливает ошибку) и даёт накопление погрешностей.",
+        "Неприменимо при фибрилляции предсердий (ФП), а также при значимой сопутствующей МР или АР.",
+        "Сопротивление митрального клапана (MVR, Уровень 3): отношение среднего градиента к диастолическому потоку (УО / период диастолического наполнения); хорошо коррелирует с ДЛА."
+      ],
+      "src": "slides/images/fig-ms-continuity-eq.webp",
+      "caption": "Continuity equation schematic: MVA = CSA_LVOT (0.785 × D²) × TVI_LVOT / TVI_MV.",
+      "captionRu": "Схема уравнения непрерывности: MVA = (0,785 × D²) × VTI_ВТЛЖ / VTI_МК.",
+      "index": 14,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Proximal Isovelocity Surface Area (PISA) in Mitral Stenosis",
+      "titleRu": "Метод PISA при митральном стенозе: физический принцип",
+      "subtitle": "Level 2 Recommendation · Conservation of Mass · Slides 25–26",
+      "subtitleRu": "Рекомендация уровня 2 · закон сохранения массы · слайды 25–26",
+      "formula": "MVA = (2πr² × V_alias / V_peak_MV) × (α / 180°)",
+      "formulaRu": "MVA = (2πr² × V_alias / V_peak_MV) × (α / 180°)",
+      "bullets": [
+        "Diastolic mitral inflow converges on the atrial side of the stenotic orifice, forming concentric isovelocity shells.",
+        "Flow across the hemisphere of radius r at aliasing velocity V_alias equals flow through the stenotic mitral orifice at peak velocity V_peak_MV.",
+        "Unlike regurgitation (180° flat plane), funnel-shaped stenotic leaflets require geometric correction by leaflet opening angle α / 180°."
+      ],
+      "bulletsRu": [
+        "Диастолический поток ускоряется на предсердной стороне стенозированного клапана, формируя концентрические полусферические изоскоростные оболочки.",
+        "Объёмный поток через полусферу радиусом r на скорости алиасинга равен потоку через отверстие МК на пиковой скорости.",
+        "В отличие от плоской зоны регургитации (180°), воронкообразные створки при МС требуют поправки на угол раскрытия створок α / 180°."
+      ],
+      "src": "slides/images/fig-ms-pisa-shells.webp",
+      "caption": "Isovelocity convergence shells (radius r at velocity Vr) on the proximal (LA) side of the stenotic orifice.",
+      "captionRu": "Оболочки схождения потока (радиус r на границе алиасинга Vr) перед стенозированным отверстием.",
+      "index": 15,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "MS PISA: Angle α Correction & Clinical Advantages",
+      "titleRu": "PISA при МС: поправка на угол α, плюсы и ограничения",
+      "subtitle": "Practical Application in Multi-Valve Disease & AF · Slides 26–27",
+      "subtitleRu": "Применение при сочетанных пороках и ФП · слайды 26–27",
+      "bullets": [
+        "Advantages: remains valid in the presence of concomitant significant MR or AR and differing cardiac rhythms (including AF).",
+        "Unaffected by LA or LV chamber compliance (overcomes major PHT limitations).",
+        "Disadvantage: technically demanding — precise measurement of small convergence radius r and angle α has high inter-observer variability."
+      ],
+      "bulletsRu": [
+        "Преимущества: сохраняет точность при сопутствующей значимой МР, АР и нарушениях ритма (в т.ч. ФП).",
+        "Не зависит от податливости ЛП и ЛЖ (в отличие от PHT).",
+        "Недостатки: техническая сложность — малая ошибка в измерении радиуса r и угла α приводит к существенному разбросу расчёта MVA."
+      ],
+      "src": "slides/images/fig-ms-pisa-angle.webp",
+      "caption": "Apical 4C color convergence zoom showing radius r (green) and mitral leaflet funnel angle α (red).",
+      "captionRu": "Увеличенная апикальная проекция: радиус r зоны схождения (зелёный) и угол воронки створок α (красный).",
+      "index": 16,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-echo",
+      "title": "Wilkins Echocardiographic Score (Valve Morphology for PMBC)",
+      "titleRu": "Эхокардиографическая шкала Уилкинса (отбор на ЧКМК / PMBC)",
+      "subtitle": "4 Components · Grades 1–4 Each (Total Score 4 to 16) · Slides 29–30",
+      "subtitleRu": "4 компонента по 1–4 балла (итоговый балл от 4 до 16) · слайды 29–30",
+      "table": {
+        "headers": [
+          "Grade",
+          "Mobility",
+          "Thickening",
+          "Calcification",
+          "Subvalvular Thickening"
+        ],
+        "rows": [
+          [
+            "1",
+            "Highly mobile valve with only leaflet tips restricted",
+            "Leaflets near normal in thickness (4–5 mm)",
+            "Single area of increased echo brightness",
+            "Minimal thickening just below mitral leaflets"
+          ],
+          [
+            "2",
+            "Leaflet mid and base portions have normal mobility",
+            "Midleaflets normal; considerable margin thickening (5–8 mm)",
+            "Scattered brightness confined to leaflet margins",
+            "Chordal thickening extending to 1/3 of chordal length"
+          ],
+          [
+            "3",
+            "Valve moves forward in diastole mainly from the base",
+            "Thickening extending through entire leaflet (5–8 mm)",
+            "Brightness extending into mid-portions of leaflets",
+            "Thickening extending to distal third of the chords"
+          ],
+          [
+            "4",
+            "No or minimal forward leaflet movement in diastole",
+            "Considerable thickening of all leaflet tissue (>8–10 mm)",
+            "Extensive brightness throughout much of leaflet tissue",
+            "Extensive thickening & shortening of all chords down to papillary muscles"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Балл",
+          "Подвижность (Mobility)",
+          "Утолщение (Thickening)",
+          "Кальциноз (Calcification)",
+          "Подклапанные структуры"
+        ],
+        "rows": [
+          [
+            "1",
+            "Высокая подвижность; ограничены только кончики створок",
+            "Толщина близка к норме (4–5 мм)",
+            "Единичный очаг повышенной эхогенности",
+            "Минимальное утолщение непосредственно под створками"
+          ],
+          [
+            "2",
+            "Середина и основание створок подвижны нормально",
+            "Середина нормальная; выраженное утолщение краёв (5–8 мм)",
+            "Рассеянные очаги по краям створок",
+            "Утолщение хорд на протяжении до 1/3 их длины"
+          ],
+          [
+            "3",
+            "Створки смещаются вперёд в диастолу в основном от основания",
+            "Утолщение всей створки (5–8 мм)",
+            "Кальциноз распространяется на среднюю треть створок",
+            "Утолщение распространяется до дистальной трети хорд"
+          ],
+          [
+            "4",
+            "Движение створок в диастолу минимально или отсутствует",
+            "Резкое утолщение всей ткани створок (>8–10 мм)",
+            "Массивный кальциноз большей части ткани створок",
+            "Тотальное утолщение и укорочение всех хорд до папиллярных мышц"
+          ]
+        ]
+      },
+      "src": "slides/images/fig-ms-wilkins-diagram.webp",
+      "caption": "Wilkins morphologic grading (1–4) across Mobility, Thickening, Chordal involvement, and Calcification.",
+      "captionRu": "Схема балльной оценки по Уилкинсу (1–4 балла по 4 морфологическим признакам).",
+      "callout": "Favorable morphology for PMBC/PMC: Wilkins score ≤8 (with no LA thrombus and less than moderate MR).",
+      "calloutRu": "Благоприятная морфология для ЧКМК (PMBC): сумма баллов по Уилкинсу ≤8 (при отсутствии тромба в ЛП и умеренной/тяжёлой МР).",
+      "notes": "Guideline cross-check (ESC VHD 2025 t10): Contraindications to PMC include MVA >1.5 cm², LA thrombus, more than mild MR, severe or bicommissural calcification, absence of commissural fusion, severe concomitant aortic/tricuspid valve disease requiring surgery, or concomitant CAD requiring CABG.",
+      "notesRu": "Сверка с ESC VHD 2025 (t10): Противопоказания к ЧМК — MVA >1,5 см², тромб в ЛП, МР более лёгкой степени, массивный или двухкомиссуральный кальциноз, отсутствие спаяния комиссур, сочетанный порок АК/ТК или ИБС, требующие открытой операции.",
+      "refs": [
+        {
+          "label": "📋 ESC VHD 2025: PMC Contraindications",
+          "labelRu": "📋 ESC VHD 2025: Противопоказания к ЧМК",
+          "href": "index.html#/tables/esc-vhd-2025.t10-contraindications-pmc"
+        },
+        {
+          "label": "📋 ACC/AHA 2020: Rheumatic MS",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при ревматическом МС",
+          "href": "index.html#/tables/aha-vhd-2020.rt23-intervention-rheumatic-ms"
+        }
+      ],
+      "index": 17,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-management",
+      "title": "Mitral Stenosis: Diagnosis, Follow-Up & Medical Therapy",
+      "titleRu": "Митральный стеноз: диагностика, наблюдение и медикаментозная терапия",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 31–32",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 31–32",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "TTE indicated in signs/symptoms of MS to diagnose, quantify mean gradient, MVA, PAP, concomitant lesions, and valve morphology",
+            "I",
+            "B"
+          ],
+          [
+            "TEE should be performed in patients considered for PMBC to exclude LA thrombus and further evaluate MR severity",
+            "I",
+            "B"
+          ],
+          [
+            "Exercise testing with Doppler or invasive hemodynamics when resting Doppler and clinical symptoms conflict",
+            "I",
+            "C"
+          ],
+          [
+            "Anticoagulation (VKA or heparin) indicated in MS with: (1) AF (paroxysmal/persistent/permanent), (2) prior embolism, or (3) LA thrombus",
+            "I",
+            "B"
+          ],
+          [
+            "Heart rate control can be beneficial in MS with AF and fast ventricular response",
+            "IIa",
+            "C"
+          ],
+          [
+            "Heart rate control may be considered for MS in normal sinus rhythm with exercise-associated symptoms",
+            "IIb",
+            "B"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "ТТЭ показана при признаках/симптомах МС для диагноза, оценки среднего градиента, MVA, ДЛА, сочетанных пороков и морфологии клапана",
+            "I",
+            "B"
+          ],
+          [
+            "ЧПЭ обязательна кандидатам на ЧКМК (PMBC) для исключения тромба в ЛП и уточнения степени МР",
+            "I",
+            "B"
+          ],
+          [
+            "Стресс-ЭхоКГ (допплер) или инвазивная гемодинамика при расхождении между данными покоя и симптомами",
+            "I",
+            "C"
+          ],
+          [
+            "Антикоагуляция (АВК или гепарин) показана при МС и: 1) ФП (любой формы), 2) тромбоэмболии в анамнезе, 3) тромбе в ЛП",
+            "I",
+            "B"
+          ],
+          [
+            "Контроль ЧСС целесообразен при МС с ФП и тахисистолией желудочков",
+            "IIa",
+            "C"
+          ],
+          [
+            "Контроль ЧСС может быть рассмотрен при МС на синусовом ритме с симптомами при нагрузке",
+            "IIb",
+            "B"
+          ]
+        ]
+      },
+      "notes": "Guideline cross-check (ACC/AHA 2020 rt20/rt22 & ESC 2025 rt02): (1) HR control in sinus rhythm with symptomatic resting/exertional sinus tachycardia was UPGRADED from IIb/B (2014) to Class IIa, LOE A in ACC/AHA 2020 (rt22)! (2) VKA (not DOACs) remains mandatory for AF + moderate-to-severe/clinically significant rheumatic MS (ESC 2025 rt02: DOACs are Class III / not recommended).",
+      "notesRu": "Сверка с ACC/AHA 2020 (rt22) и ESC 2025 (rt02): 1) Контроль ЧСС при синусовом ритме и симптомах/тахикардии ПОВЫШЕН с IIb/B (2014) до Класса IIa (LOE A) в ACC/AHA 2020! 2) При ФП и клинически значимом ревматическом МС показаны строго АВК (варфарин); ПОАК противопоказаны (ESC 2025 rt02 — Класс III).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: MS Diagnosis & Therapy",
+          "labelRu": "📋 ACC/AHA 2020: Диагностика МС",
+          "href": "index.html#/tables/aha-vhd-2020.rt20-diagnostic-testing-initial-diagnosis-rheumatic-ms"
+        },
+        {
+          "label": "📋 ACC/AHA 2020: MS Medical Therapy",
+          "labelRu": "📋 ACC/AHA 2020: Медикаментозная терапия МС",
+          "href": "index.html#/tables/aha-vhd-2020.rt22-medical-therapy-rheumatic-ms"
+        },
+        {
+          "label": "📋 ESC VHD 2025: AF in VHD",
+          "labelRu": "📋 ESC VHD 2025: ФП при пороках",
+          "href": "index.html#/tables/esc-vhd-2025.rt02-recommendations-af-in-vhd"
+        }
+      ],
+      "index": 18,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-management",
+      "title": "Mitral Stenosis: Intervention (Class I & IIa)",
+      "titleRu": "Митральный стеноз: показания к вмешательству (Классы I и IIa)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 33–34",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 33–34",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "PMBC recommended for symptomatic severe MS (MVA ≤1.5 cm², Stage D) with favorable valve morphology and no contraindications",
+            "I",
+            "A"
+          ],
+          [
+            "MV surgery indicated in severely symptomatic (NYHA III/IV) severe MS (MVA ≤1.5 cm², Stage D), not high surgical risk, unsuitable for or failed prior PMBC",
+            "I",
+            "B"
+          ],
+          [
+            "Concomitant MV surgery indicated in severe MS (MVA ≤1.5 cm², Stages C or D) undergoing other cardiac surgery",
+            "I",
+            "C"
+          ],
+          [
+            "PMBC reasonable for asymptomatic very severe MS (MVA ≤1 cm², Stage C) with favorable morphology and no contraindications",
+            "IIa",
+            "C"
+          ],
+          [
+            "MV surgery reasonable for severely symptomatic (NYHA III/IV) severe MS (Stage D) provided other operative indications exist",
+            "IIa",
+            "C"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "ЧКМК (PMBC) рекомендована симптомным пациентам с тяжёлым МС (MVA ≤1,5 см², стадия D), благоприятной морфологией и без противопоказаний",
+            "I",
+            "A"
+          ],
+          [
+            "Хирургия МК показана при NYHA III/IV, тяжёлом МС (стадия D), невысоком хирургическом риске, при противопоказаниях или неудаче ЧКМК",
+            "I",
+            "B"
+          ],
+          [
+            "Сопутствующая хирургия МК показана при тяжёлом МС (MVA ≤1,5 см², стадии C–D) во время других кардиохирургических операций",
+            "I",
+            "C"
+          ],
+          [
+            "ЧКМК целесообразна при бессимптомном очень тяжёлом МС (MVA ≤1 см², стадия C) с благоприятной морфологией",
+            "IIa",
+            "C"
+          ],
+          [
+            "Хирургия МК целесообразна при NYHA III/IV и тяжёлом МС (стадия D) при наличии других показаний к открытой операции",
+            "IIa",
+            "C"
+          ]
+        ]
+      },
+      "notes": "Guideline cross-check (ACC/AHA 2020 rt23 & ESC 2025 rt08): (1) ACC/AHA 2020 explicitly includes NYHA II–IV in Class I/A PMBC (at a Comprehensive Valve Center) and specifies Stage C PASP >50 mmHg for IIa PMBC (replacing \"very severe ≤1 cm²\" criterion). (2) ESC 2025 rt08 adds Class I/C for PMC in high-surgical-risk/contraindicated symptomatic patients, IIa/C for PMC in asymptomatic patients with high thromboembolic or decompensation risk (SPAP >50 mmHg, major NCS, pregnancy desire), and IIb/C for TMVI in severe MAC.",
+      "notesRu": "Сверка с ACC/AHA 2020 (rt23) и ESC 2025 (rt08): 1) В ACC/AHA 2020 для ЧКМК (Класс I/A) уточнены классы NYHA II–IV (в экспертном клапанном центре), а критерий IIa в стадии C заменён на СДЛА >50 мм рт. ст. 2) В ESC 2025 добавлен Класс I/C для ЧМК у симптомных пациентов с высоким хирургическим риском, IIa/C при высоком тромбоэмболическом риске/СДЛА >50 мм рт. ст. и IIb/C для ТМВИ при массивном MAC.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Rheumatic MS",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при ревматическом МС",
+          "href": "index.html#/tables/aha-vhd-2020.rt23-intervention-rheumatic-ms"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Mitral Stenosis",
+          "labelRu": "📋 ESC VHD 2025: Митральный стеноз",
+          "href": "index.html#/tables/esc-vhd-2025.rt08-recommendations-mitral-stenosis"
+        }
+      ],
+      "index": 19,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-management",
+      "title": "Mitral Stenosis: Intervention (Class IIb)",
+      "titleRu": "Митральный стеноз: показания к вмешательству (Класс IIb)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 35–36",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 35–36",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "PMBC may be considered for asymptomatic severe MS (MVA ≤1.5 cm², Stage C) with favorable morphology and new-onset AF (no contraindications)",
+            "IIb",
+            "C"
+          ],
+          [
+            "PMBC may be considered for symptomatic patients with MVA >1.5 cm² if hemodynamically significant MS is demonstrated during exercise",
+            "IIb",
+            "C"
+          ],
+          [
+            "PMBC may be considered for severely symptomatic (NYHA III–IV) severe MS (Stage D) with suboptimal anatomy who are inoperable or high surgical risk",
+            "IIb",
+            "C"
+          ],
+          [
+            "Concomitant MV surgery might be considered for moderate MS (MVA 1.6–2.0 cm²) undergoing other cardiac surgery",
+            "IIb",
+            "C"
+          ],
+          [
+            "MV surgery + LAA excision may be considered in severe MS (MVA ≤1.5 cm², Stages C–D) with recurrent embolic events despite adequate anticoagulation",
+            "IIb",
+            "C"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "ЧКМК может быть рассмотрена у бессимптомных с тяжёлым МС (MVA ≤1,5 см², стадия C), благоприятной морфологией и впервые возникшей ФП",
+            "IIb",
+            "C"
+          ],
+          [
+            "ЧКМК может быть рассмотрена у симптомных с MVA >1,5 см² при доказанной гемодинамической значимости МС на нагрузочном тесте",
+            "IIb",
+            "C"
+          ],
+          [
+            "ЧКМК может быть рассмотрена при NYHA III–IV, тяжёлом МС (стадия D), субоптимальной анатомии и высоком риске/неоперабельности",
+            "IIb",
+            "C"
+          ],
+          [
+            "Сопутствующая хирургия МК при умеренном МС (MVA 1,6–2,0 см²) во время другой операции на сердце",
+            "IIb",
+            "C"
+          ],
+          [
+            "Хирургия МК и иссечение ушка ЛП при тяжёлом МС и рецидивирующих эмболиях на фоне адекватной антикоагуляции",
+            "IIb",
+            "C"
+          ]
+        ]
+      },
+      "notes": "Guideline cross-check: (1) ACC/AHA 2020 rt23 specifies exercise PCWP >25 mmHg or mean MV gradient >15 mmHg for MVA >1.5 cm² (IIb/C-LD). (2) ESC 2025 rt08 UPGRADED suboptimal-anatomy symptomatic high-surgical-risk/contraindicated patients to Class I/C (or IIa/C if no unfavorable clinical characteristics), and asymptomatic new-onset AF to IIa/C!",
+      "notesRu": "Сверка: 1) В ACC/AHA 2020 (rt23) при MVA >1,5 см² уточнены нагрузочные пороги: ДЗЛА >25 мм рт. ст. или средний градиент >15 мм рт. ст. (IIb/C-LD). 2) В ESC 2025 (rt08) ЧМК у симптомных пациентов с высоким хирургическим риском повышена до Класса I/C, а впервые возникшая ФП при благоприятной анатомии — до IIa/C.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Rheumatic MS",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при ревматическом МС",
+          "href": "index.html#/tables/aha-vhd-2020.rt23-intervention-rheumatic-ms"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Mitral Stenosis",
+          "labelRu": "📋 ESC VHD 2025: Митральный стеноз",
+          "href": "index.html#/tables/esc-vhd-2025.rt08-recommendations-mitral-stenosis"
+        }
+      ],
+      "index": 20,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-management",
+      "title": "Algorithm: Indications for Intervention in Rheumatic MS",
+      "titleRu": "Алгоритм выбора вмешательства при ревматическом митральном стенозе",
+      "subtitle": "2014 AHA/ACC Decision Flowchart · Slide 37",
+      "subtitleRu": "Схема принятия решений 2014 AHA/ACC · слайд 37",
+      "bullets": [
+        "Very Severe MS (MVA ≤1 cm², T1/2 ≥220 ms): even if asymptomatic (Stage C), favorable morphology without LA clot or >mild MR -> PMBC (Class IIa).",
+        "Severe MS (MVA ≤1.5 cm², T1/2 ≥150 ms) Symptomatic (Stage D): favorable morphology -> PMBC (Class I); unfavorable morphology / NYHA III–IV -> MVR (Class I) unless high surgical risk -> PMBC (Class IIb).",
+        "Asymptomatic Severe MS + New-onset AF + favorable morphology -> PMBC (Class IIb).",
+        "Progressive MS (MVA >1.5 cm², T1/2 <150 ms) symptomatic with no other cause -> exercise PCWP >25 mmHg -> PMBC (Class IIb)."
+      ],
+      "bulletsRu": [
+        "Очень тяжёлый МС (MVA ≤1 см², PHT ≥220 мс): даже при стадии C, благоприятной морфологии, без тромба ЛП и МР >1 ст. → ЧКМК (Класс IIa).",
+        "Тяжёлый симптомный МС (MVA ≤1,5 см², PHT ≥150 мс, стадия D): благоприятная морфология → ЧКМК (Класс I); неблагоприятная (при NYHA III–IV) → хирургия (Класс I) или при высоком риске → ЧКМК (Класс IIb).",
+        "Бессимптомный тяжёлый МС + впервые возникшая ФП + благоприятная морфология → ЧКМК (Класс IIb).",
+        "Прогрессирующий МС (MVA >1,5 см²) с одышкой без иной причины: при ДЗЛА на нагрузке >25 мм рт. ст. → ЧКМК (Класс IIb)."
+      ],
+      "src": "slides/images/fig-ms-algorithm-2014.webp",
+      "caption": "2014 AHA/ACC Rheumatic MS intervention algorithm (Classes I green, IIa yellow, IIb orange).",
+      "captionRu": "Алгоритм тактики при ревматическом МС по гайдлайну 2014 AHA/ACC (зелёный — I, жёлтый — IIa, оранжевый — IIb).",
+      "notes": "Compare with 2020 ACC/AHA rt23 (Comprehensive Valve Center & PASP >50 mmHg trigger) and 2025 ESC rt08.",
+      "notesRu": "Сравнивайте с актуальными показаниями ACC/AHA 2020 (rt23) и ESC/EACTS 2025 (rt08).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Rheumatic MS",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при ревматическом МС",
+          "href": "index.html#/tables/aha-vhd-2020.rt23-intervention-rheumatic-ms"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Mitral Stenosis",
+          "labelRu": "📋 ESC VHD 2025: Митральный стеноз",
+          "href": "index.html#/tables/esc-vhd-2025.rt08-recommendations-mitral-stenosis"
+        }
+      ],
+      "index": 21,
+      "type": "html"
+    },
+    {
+      "sectionId": "ms-management",
+      "title": "Mitral Stenosis in Pregnancy: Pre-Pregnancy & Gestation",
+      "titleRu": "Митральный стеноз при беременности: до зачатия и в гестации",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 39–40",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 39–40",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation (Pregnancy)",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "Before pregnancy: Valve intervention recommended for symptomatic severe MS (MVA ≤1.5 cm², Stage D)",
+            "I",
+            "C"
+          ],
+          [
+            "Before pregnancy: PMBC recommended for asymptomatic severe MS (MVA ≤1.5 cm², Stage C) with favorable valve morphology",
+            "I",
+            "C"
+          ],
+          [
+            "During pregnancy: PMBC reasonable for severe MS (Stage D) with favorable morphology who remain NYHA III–IV despite medical therapy",
+            "IIa",
+            "B"
+          ],
+          [
+            "During pregnancy: Valve intervention reasonable for severe MS (Stage D) with unfavorable morphology ONLY if refractory NYHA IV HF",
+            "IIa",
+            "C"
+          ],
+          [
+            "During pregnancy: Valve operation should NOT be performed in valve stenosis in the absence of severe HF symptoms",
+            "III: Harm",
+            "C"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC (Беременность)",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "До беременности: вмешательство рекомендовано симптомным пациенткам с тяжёлым МС (MVA ≤1,5 см², стадия D)",
+            "I",
+            "C"
+          ],
+          [
+            "До беременности: ЧКМК (PMBC) рекомендована при бессимптомном тяжёлом МС (стадия C) с благоприятной морфологией",
+            "I",
+            "C"
+          ],
+          [
+            "Во время беременности: ЧКМК целесообразна при тяжёлом МС (стадия D), благоприятной морфологии и сохраняющемся NYHA III–IV на терапии",
+            "IIa",
+            "B"
+          ],
+          [
+            "Во время беременности: вмешательство при неблагоприятной морфологии целесообразно ТОЛЬКО при рефрактерной СН NYHA IV",
+            "IIa",
+            "C"
+          ],
+          [
+            "Во время беременности: открытая операция при стенозе НЕ должна выполняться при отсутствии тяжёлой СН",
+            "III: Harm",
+            "C"
+          ]
+        ]
+      },
+      "notes": "Guideline cross-check (ACC/AHA 2020 rt58/rt59 & ESC 2025 rt08): Pre-pregnancy PMBC in ASYMPTOMATIC severe rheumatic MS (Stage C1, MVA ≤1.5 cm²) with favorable morphology changed from Class I/C (2014) to Class IIa/C-LD in ACC/AHA 2020 (rt58) and Class IIa/C in ESC/EACTS 2025 (rt08)! Pre-pregnancy symptomatic VHD stays Class I (I/B-NR).",
+      "notesRu": "Сверка с ACC/AHA 2020 (rt58/59) и ESC 2025 (rt08): Важное изменение — профилактическая ЧКМК до беременности у БЕССИМПТОМНЫХ женщин с тяжёлым МС (стадия C1, MVA ≤1,5 см²) при благоприятной морфологии пересмотрена с Класса I/C (2014) на Класс IIa (IIa/C-LD в ACC/AHA 2020 и IIa/C в ESC 2025). При симптомах до беременности — по-прежнему Класс I.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Pre-Pregnancy VHD",
+          "labelRu": "📋 ACC/AHA 2020: До беременности",
+          "href": "index.html#/tables/aha-vhd-2020.rt58-pre-pregnancy-intervention-women-with-vhd"
+        },
+        {
+          "label": "📋 ACC/AHA 2020: During Pregnancy VHD",
+          "labelRu": "📋 ACC/AHA 2020: Во время беременности",
+          "href": "index.html#/tables/aha-vhd-2020.rt59-intervention-during-pregnancy-women-with-vhd"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Mitral Stenosis",
+          "labelRu": "📋 ESC VHD 2025: Митральный стеноз",
+          "href": "index.html#/tables/esc-vhd-2025.rt08-recommendations-mitral-stenosis"
+        }
+      ],
+      "index": 22,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-anatomy",
+      "title": "Mitral Regurgitation: Organic (Primary) vs. Functional (Secondary)",
+      "titleRu": "Митральная регургитация: органическая (первичная) и функциональная (вторичная)",
+      "subtitle": "Etiological Classification · Slides 41–42",
+      "subtitleRu": "Этиологическая классификация · слайды 41–42",
+      "table": {
+        "headers": [
+          "Primary / Organic (Intrinsic Leaflet/Chordal Pathology)",
+          "Secondary / Functional (Malcoaptation from Myocardial/Atrial Disease)"
+        ],
+        "rows": [
+          [
+            "1. Rheumatic heart disease\n2. Infective Endocarditis (IE)\n3. Ischemic — acute papillary muscle rupture",
+            "1. Ischemic Cardiomyopathy (anterior MI, inferior MI with posterior leaflet tethering)"
+          ],
+          [
+            "4. Degenerative MV disease: Barlow disease, Fibroelastic deficiency (FED), Marfan / Ehlers-Danlos syndromes, Mitral Annular Calcification (MAC)",
+            "2. Non-ischemic Dilated Cardiomyopathy (DCM), Hypertrophic Obstructive Cardiomyopathy (HOCM / SAM)"
+          ],
+          [
+            "5. Infiltrative / Systemic: Amyloidosis, Hypereosinophilic syndrome\n6. Congenital: Cleft Anterior Mitral Leaflet (AML)",
+            "Atrial Functional MR (added in modern VHD classifications: LA/annular dilation in AF / HFpEF with preserved LVEF)"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Органическая / Первичная (поражение створок и хорд)",
+          "Функциональная / Вторичная (нарушение коаптации из-за ремоделирования)"
+        ],
+        "rows": [
+          [
+            "1. Ревматическая болезнь сердца\n2. Инфекционный эндокардит (ИЭ)\n3. Ишемическая — разрыв папиллярной мышцы",
+            "1. Ишемическая (передний ИМ, нижний ИМ с тетерингом задней створки)"
+          ],
+          [
+            "4. Дегенеративная патология: болезнь Барлоу, фиброэластическая недостаточность (FED), синдромы Марфана / Элерса–Данло, кальциноз кольца (MAC)",
+            "2. Неишемическая ДКМП, гипертрофическая обструктивная кардиомиопатия (ГОКМП / SAM)"
+          ],
+          [
+            "5. Инфильтративные: амилоидоз, гиперэозинофильный синдром\n6. Врождённая: расщепление передней створки (Cleft AML)",
+            "Предсердная вторичная МР (выделена в ESC 2025 t08: дилатация ЛП и кольца при ФП / СНсФВ с сохранной ФВ ЛЖ)"
+          ]
+        ]
+      },
+      "notes": "Critical surgical distinction: Primary MR is a valve problem cured by timely MV repair; Ventricular Secondary MR is primarily a LV disease requiring GDMT/CRT/revascularization before MV intervention. In ESC 2025 (t08/rt07), Atrial SMR is separated from Ventricular SMR.",
+      "notesRu": "Ключевое хирургическое разграничение: первичная МР — болезнь клапана (лечится своевременной пластикой); желудочковая вторичная МР — болезнь миокарда ЛЖ (требует ОМТ, СРТ, реваскуляризации). В ESC 2025 (t08) отдельно выделена предсердная вторичная МР.",
+      "refs": [
+        {
+          "label": "Carpentier Ch. 2: Functional Classification",
+          "labelRu": "Карпантье, гл. 2: Функциональная классификация",
+          "href": "reader.html?book=books/cardiac-surgery/carpentier&chapter=chapter-02"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Atrial vs Ventricular SMR",
+          "labelRu": "📋 ESC VHD 2025: Предсердная vs Желудочковая ВМР",
+          "href": "index.html#/tables/esc-vhd-2025.t08-atrial-vs-ventricular-smr"
+        }
+      ],
+      "index": 23,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-anatomy",
+      "type": "iframe",
+      "title": "Interactive Atlas: Carpentier Functional Classification (Type I–IIIb)",
+      "titleRu": "Интерактивный атлас: функциональная классификация Карпантье (Типы I–IIIb)",
+      "iframeUrl": "assets/interactive/carpentier-functional-atlas.html?embed=1",
+      "notes": "Use this live Starley Library simulator to demonstrate Type I (normal leaflet motion — annular dilation/perforation), Type II (excess motion/prolapse/flail -> Primary MR), Type IIIa (restricted diastolic/systolic motion -> Rheumatic), and Type IIIb (systolic restriction/tethering -> Ischemic/Ventricular Secondary MR).",
+      "notesRu": "Интерактивный симулятор библиотеки для демонстрации подвижности створок: Тип I (дилатация кольца/перфорация), Тип II (пролапс/отрыв — первичная МР), Тип IIIa (ревматическое ограничение), Тип IIIb (систолический тетеринг — вторичная МР).",
+      "refs": [
+        {
+          "label": "Carpentier Ch. 2: Functional Classification",
+          "labelRu": "Карпантье, гл. 2: Функциональная классификация",
+          "href": "reader.html?book=books/cardiac-surgery/carpentier&chapter=chapter-02"
+        }
+      ],
+      "index": 24
+    },
+    {
+      "sectionId": "mr-anatomy",
+      "title": "Stages of Chronic Primary Mitral Regurgitation (A–D)",
+      "titleRu": "Стадии хронической первичной митральной регургитации (A–D)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 43–45",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 43–45",
+      "table": {
+        "headers": [
+          "Stage",
+          "Definition",
+          "Anatomy",
+          "Hemodynamics",
+          "LV/LA & Symptoms"
+        ],
+        "rows": [
+          [
+            "A",
+            "At risk of MR",
+            "Mild MVP with normal coaptation; mild thickening/restriction",
+            "No MR jet or small central jet <20% LA; VC <0.3 cm",
+            "None / Asymptomatic"
+          ],
+          [
+            "B",
+            "Progressive MR",
+            "Severe MVP with normal coaptation; rheumatic restriction; prior IE",
+            "Central jet 20–40% LA or late-systolic eccentric; VC <0.7 cm; RVol <60 cc; RF <50%; ERO <0.40 cm²; angio 1–2+",
+            "Mild LA enlargement; no LV dilation; normal PAP / Asymptomatic"
+          ],
+          [
+            "C",
+            "Asymptomatic severe MR",
+            "Severe MVP loss of coaptation or flail leaflet; rheumatic; IE; radiation",
+            "Central jet >40% LA or holosystolic eccentric; VC ≥0.7 cm; RVol ≥60 cc; RF ≥50%; ERO ≥0.40 cm²; angio 3–4+",
+            "C1: LVEF >60% & LVESD <40 mm\nC2: LVEF ≤60% & LVESD ≥40 mm\nMod/severe LAE, LV dilation, ±PH / No symptoms"
+          ],
+          [
+            "D",
+            "Symptomatic severe MR",
+            "Same severe primary leaflet/chordal lesions as Stage C",
+            "VC ≥0.7 cm; RVol ≥60 cc; RF ≥50%; ERO ≥0.40 cm²; angio 3–4+",
+            "Mod/severe LAE, LV dilation, PH present / ↓ Exercise tolerance, exertional dyspnea"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Стадия",
+          "Определение",
+          "Анатомия",
+          "Гемодинамика",
+          "Последствия и симптомы"
+        ],
+        "rows": [
+          [
+            "A",
+            "Риск МР",
+            "Лёгкий ПМК с нормальной коаптацией; минимальное утолщение",
+            "Нет струи или малая <20% площади ЛП; VC <0,3 см",
+            "Последствий и симптомов нет"
+          ],
+          [
+            "B",
+            "Прогрессирующая МР",
+            "Выраженный ПМК без потери коаптации; ревматизм; ИЭ в анамнезе",
+            "Струя 20–40% ЛП или позднесистолическая; VC <0,7 см; RVol <60 мл; RF <50%; ERO <0,40 см²",
+            "Умеренная дилатация ЛП; ЛЖ не расширен; норм. ДЛА / Без симптомов"
+          ],
+          [
+            "C",
+            "Бессимптомная тяжёлая МР",
+            "ПМК с потерей коаптации или флотирующая створка; ревматизм; ИЭ; лучевое поражение",
+            "Центральная струя >40% ЛП или голосистолическая эксцентричная; VC ≥0,7 см; RVol ≥60 мл; RF ≥50%; ERO ≥0,40 см²",
+            "C1: ФВ >60% и КСР <40 мм\nC2: ФВ ≤60% и КСР ≥40 мм\nУвеличение ЛП, ЛЖ, ±ЛГ / Без симптомов"
+          ],
+          [
+            "D",
+            "Симптомная тяжёлая МР",
+            "Те же тяжёлые первичные поражения створок/хорд",
+            "VC ≥0,7 см; RVol ≥60 мл; RF ≥50%; ERO ≥0,40 см²; ангио 3–4+",
+            "Увеличение ЛП и ЛЖ, ЛГ / Снижение толерантности к нагрузке, одышка"
+          ]
+        ]
+      },
+      "notes": "Guideline check (ACC/AHA 2020 t17): Hemodynamic criteria for severe primary MR remain identical (VC ≥0.7 cm, RVol ≥60 mL, RF ≥50%, ERO ≥0.40 cm², C1/C2 split at LVEF 60% / LVESD 40 mm).",
+      "notesRu": "Сверка с ACC/AHA 2020 (t17): Пороги тяжёлой первичной МР полностью сохранились (VC ≥0,7 см, RVol ≥60 мл, RF ≥50%, ERO ≥0,40 см², разграничение C1/C2 по ФВ 60% и КСР 40 мм).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Stages of Primary MR",
+          "labelRu": "📋 ACC/AHA 2020: Стадии первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.t17-stages-of-chronic-primary-mr"
+        }
+      ],
+      "index": 25,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-anatomy",
+      "title": "Stages of Secondary Mitral Regurgitation (2014 AHA/ACC Cutoffs)",
+      "titleRu": "Стадии вторичной митральной регургитации (пороги 2014 AHA/ACC)",
+      "subtitle": "Note Critical 2014 → 2020/2025 Severe SMR Cutoff Shift · Slides 46–49",
+      "subtitleRu": "Важно: изменение порогов тяжёлой ВМР в 2020/2025 гг. · слайды 46–49",
+      "table": {
+        "headers": [
+          "Grade",
+          "Definition",
+          "Valve Anatomy",
+          "2014 Valve Hemodynamics",
+          "Associated LV & Symptoms"
+        ],
+        "rows": [
+          [
+            "A",
+            "At risk of MR",
+            "Normal leaflets/chords/annulus in patient with CAD or CMP",
+            "No MR jet or central jet <20% LA; VC <0.30 cm",
+            "CAD/RWMA or primary myocardial disease / Ischemic or HF symptoms"
+          ],
+          [
+            "B",
+            "Progressive MR",
+            "RWMA with mild leaflet tethering; annular dilation with mild loss of coaptation",
+            "2014: ERO <0.20 cm² · RVol <30 cc",
+            "RWMA / reduced LVEF / dilated LV; ischemia or HF symptoms"
+          ],
+          [
+            "C",
+            "Asymptomatic severe MR",
+            "RWMA &/or LV dilation with severe leaflet tethering; severe coaptation loss",
+            "2014: ERO ≥0.20 cm² · RVol ≥30 cc",
+            "Reduced LVEF / LV dilation; CAD/HF symptoms may respond to revasc & GDMT"
+          ],
+          [
+            "D",
+            "Symptomatic severe MR",
+            "Severe leaflet tethering & annular dilation with severe loss of central coaptation",
+            "2014: ERO ≥0.20 cm² · RVol ≥30 cc",
+            "HF symptoms persist despite revascularization and optimal medical therapy"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Стадия",
+          "Определение",
+          "Анатомия клапана",
+          "Гемодинамика (2014 AHA/ACC)",
+          "Состояние ЛЖ и симптомы"
+        ],
+        "rows": [
+          [
+            "A",
+            "Риск МР",
+            "Интактные створки, хорды и кольцо при ИБС или КМП",
+            "Нет струи или малая центральная <20% ЛП; VC <0,30 см",
+            "ИБС/зоны гипокинеза или первичная КМП"
+          ],
+          [
+            "B",
+            "Прогрессирующая МР",
+            "Локальный гипокинез с лёгким тетерингом; дилатация кольца",
+            "2014: ERO <0,20 см² · RVol <30 мл",
+            "Снижение ФВ ЛЖ и дилатация ЛЖ; симптомы ИБС/СН"
+          ],
+          [
+            "C",
+            "Бессимптомная тяжёлая ВМР",
+            "Дилатация ЛЖ и выраженный тетеринг створок с потерей коаптации",
+            "2014: ERO ≥0,20 см² · RVol ≥30 мл",
+            "Снижение ФВ и дилатация ЛЖ; ответ на реваскуляризацию и ОМТ"
+          ],
+          [
+            "D",
+            "Симптомная тяжёлая ВМР",
+            "Выраженный тетеринг створок и дилатация кольца с грубой потерей коаптации",
+            "2014: ERO ≥0,20 см² · RVol ≥30 мл",
+            "Симптомы СН сохраняются, несмотря на реваскуляризацию и ОМТ"
+          ]
+        ]
+      },
+      "callout": "2020 ACC/AHA UPDATE (t18): Severe secondary MR hemodynamic criteria were revised back to ERO ≥0.40 cm², RVol ≥60 mL, and RF ≥50% (matching primary MR), while noting lower EROA (≥0.30 cm²) in elliptical/low-flow orifices.",
+      "calloutRu": "ОБНОВЛЕНИЕ ACC/AHA 2020 (t18): Пороги тяжёлой вторичной МР возвращены к ERO ≥0,40 см², RVol ≥60 мл и RF ≥50% (как при первичной МР), с оговоркой для эллиптических отверстий и низкого потока.",
+      "notes": "Verified in aha-vhd-2020.t18: Stage B ERO <0.40 cm², RVol <60 mL, RF <50%; Stage C/D ERO ≥0.40 cm², RVol ≥60 mL, RF ≥50%. Also see esc-vhd-2025.t08 differentiating Atrial SMR (LVEF ≥50%, AP annulus >35 mm, LAVI >34 mL/m², normal leaflet motion) vs Ventricular SMR (LVEF <50%, restrictive tethering).",
+      "notesRu": "Проверено по таблице aha-vhd-2020.t18: в редакции 2020 г. тяжёлой ВМР вновь признана ERO ≥0,40 см², RVol ≥60 мл, RF ≥50% (вместо ≥0,20/≥30 мл редакции 2014 г.). Кроме того, ESC 2025 (t08) отдельно выделяет предсердную (ФВ ≥50%, ЛП LAVI >34 мл/м²) и желудочковую ВМР (ФВ <50%, тетеринг).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Stages of Secondary MR",
+          "labelRu": "📋 ACC/AHA 2020: Стадии вторичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.t18-stages-of-secondary-mr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Atrial vs Ventricular SMR",
+          "labelRu": "📋 ESC VHD 2025: Предсердная vs Желудочковая ВМР",
+          "href": "index.html#/tables/esc-vhd-2025.t08-atrial-vs-ventricular-smr"
+        }
+      ],
+      "index": 26,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "Echocardiographic Assessment of MR Severity: Overview",
+      "titleRu": "Эхокардиографическая оценка тяжести МР: система параметров",
+      "subtitle": "Doppler & Quantitative Methods · Slides 50–51",
+      "subtitleRu": "Допплеровские и количественные методы · слайды 50–51",
+      "bullets": [
+        "Doppler Qualitative / Semi-quantitative Parameters: (1) Color flow jet area, (2) CW Jet density, (3) CW Jet contour, (4) Pulmonary vein systolic flow.",
+        "Quantitative Methods: (1) Vena contracta width (VCW), (2) PISA Method (EROA & RVol).",
+        "Color Flow Doppler Assumption: jet spatial extent in LA scales with MR severity — BUT this has major hemodynamic variability.",
+        "Pitfall: High LA pressure, enlarged LA, or eccentric wall-hugging jets (Coanda effect) yield much smaller jet areas than central free jets of identical severity!"
+      ],
+      "bulletsRu": [
+        "Качественные и полуколичественные параметры: (1) площадь струи при ЦДК, (2) плотность сигнала CW-допплера, (3) форма огибающей CW, (4) спектр лёгочных вен.",
+        "Количественные методы: (1) ширина перешейка струи (Vena Contracta), (2) метод PISA (расчёт EROA и объёма регургитации RVol).",
+        "Допущение ЦДК: размер цветовой струи в ЛП пропорционален тяжести МР, однако разброс очень велик.",
+        "Ошибка: при высоком давлении в ЛП, большой полости ЛП или пристенной эксцентричной струе (эффект Коанда) её площадь кажется ложно малой!"
+      ],
+      "notes": "Never grade MR solely by color jet area — integrate VCW, PISA, pulmonary veins, and chamber size.",
+      "notesRu": "Никогда не оценивайте тяжесть МР только по площади цветовой струи — необходима интеграция VCW, PISA, лёгочных вен и размеров камер.",
+      "index": 27,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "Color Flow Doppler: Jet Area Ratios & Eccentric Coanda Pitfall",
+      "titleRu": "Цветовое допплеровское картирование: доля площади ЛП и эксцентричные струи",
+      "subtitle": "Zoghbi et al. ASE Valve Regurgitation (JASE 2003) · Slide 52 Schematic",
+      "subtitleRu": "Zoghbi et al. ASE (JASE 2003) · схема распределения струи",
+      "bullets": [
+        "Mild MR: Jet area < 20% of LA area (and < 4 cm²).",
+        "Moderate MR: Jet area 20% – 40% of LA area (typically 4 – 8 cm²).",
+        "Severe MR: Jet area > 40% of LA area (> 10 cm² in ASE Zoghbi 2003; > 8 cm² in lecture severe criteria slide 59), OR any wall-impinging eccentric jet swirling around LA.",
+        "Diagram illustrates classic LA depth/area zones (Grades I–IV) used qualitatively alongside quantitative ratios."
+      ],
+      "bulletsRu": [
+        "Лёгкая МР: площадь струи < 20% от площади ЛП (< 4 см²).",
+        "Умеренная МР: 20% – 40% от площади ЛП (ориентировочно 4 – 8 см²).",
+        "Тяжёлая МР: > 40% от площади ЛП (> 10 см² по Zoghbi ASE 2003; > 8 см² на слайде 59), либо любая эксцентричная пристенная струя, охватывающая ЛП.",
+        "Схема демонстрирует классическое зональное распространение струи в ЛП (степени I–IV)."
+      ],
+      "src": "slides/images/fig-mr-jet-la-schematic.webp",
+      "caption": "Schematic showing progressive LA depth/area penetration (Zones I–IV) across LV/MV/LA.",
+      "captionRu": "Схема глубины и площади распространения струи регургитации в полости левого предсердия (зоны I–IV).",
+      "notes": "Lecture slide 52 cites >10 cm² (Zoghbi et al. JASE 2003), while slide 59 lists >8 cm² — always verify with VCW ≥0.7 cm and EROA ≥0.40 cm².",
+      "notesRu": "Примечание к расхождению в лекции: на слайде 52 указано >10 см² (по Zoghbi 2003), а на слайде 59 — >8 см²; всегда верифицируйте по VCW и PISA.",
+      "index": 28,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "Color Flow Doppler Example: Jet-to-LA Area Ratio (Feigenbaum)",
+      "titleRu": "Пример измерения площади струи МР в А4С (Feigenbaum)",
+      "subtitle": "Apical Four-Chamber View Quantification · Slide 52 Example",
+      "subtitleRu": "Апикальная четырёхкамерная позиция · клинический пример",
+      "bullets": [
+        "Left Atrial (LA) planimetered area = 31 cm².",
+        "Mitral Regurgitation (MR) color jet area = 10 cm².",
+        "MR / LA ratio = 10 / 31 = 33% → Moderate MR by color jet area ratio (20–40% bracket).",
+        "Remember: always verify Nyquist limit (here 69 cm/s) and color gain settings before tracing jet area."
+      ],
+      "bulletsRu": [
+        "Измеренная площадь левого предсердия (LA) = 31 см².",
+        "Площадь цветовой струи митральной регургитации (MR) = 10 см².",
+        "Отношение MR / LA = 10 / 31 = 33% → умеренная МР по критерию относительной площади (20–40%).",
+        "Важно: перед трассировкой контролируйте предел Найквиста (здесь 69 см/с) и уровень усиления цвета."
+      ],
+      "src": "slides/images/fig-mr-color-apical-4c.webp",
+      "caption": "Feigenbaum Fig. 11.60 (cropped): Apical 4-chamber view with LA = 31 cm², MR jet = 10 cm², MR% = 33%.",
+      "captionRu": "Feigenbaum рис. 11.60: апикальная 4-камерная позиция — площадь ЛП = 31 см², струя МР = 10 см², соотношение 33%.",
+      "notes": "Cleaned crop of Feigenbaum Echocardiography 6th ed. Fig. 11.60 with CHM browser frame removed.",
+      "index": 29,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "Continuous Wave (CW) Doppler: Jet Density & Envelope Shape",
+      "titleRu": "Непрерывно-волновой (CW) допплер при МР: плотность и форма спектра",
+      "subtitle": "Semi-Quantitative Doppler Clues · Slide 53",
+      "subtitleRu": "Полуколичественные признаки тяжести МР · слайд 53",
+      "table": {
+        "headers": [
+          "CW Doppler Feature",
+          "Mild MR (Left)",
+          "Severe MR (Right)"
+        ],
+        "rows": [
+          [
+            "Signal Density (relative to antegrade E/A inflow)",
+            "Faint / incomplete envelope",
+            "Dense / equal to or darker than antegrade inflow"
+          ],
+          [
+            "Envelope Shape / Contour",
+            "Symmetrical, rounded (parabolic)",
+            "Asymmetrical, truncated triangular (\"V-wave cutoff sign\")"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Параметр CW-допплера",
+          "Лёгкая МР (слева)",
+          "Тяжёлая МР (справа)"
+        ],
+        "rows": [
+          [
+            "Плотность сигнала (относительно антеградного потока)",
+            "Бледная / неполный контур",
+            "Плотная (интенсивная, сопоставима с антеградным потоком)"
+          ],
+          [
+            "Форма огибающей (контур)",
+            "Симметричная, параболическая",
+            "Асимметричная, треугольная (раннее снижение в конце систолы — «срез V-волны»)"
+          ]
+        ]
+      },
+      "src": "slides/images/fig-mr-cw-density-shape.webp",
+      "caption": "Left: Faint symmetrical parabolic jet (Mild MR). Right: Dense asymmetrical triangular contour (Severe MR, arrow).",
+      "captionRu": "Слева: бледная параболическая кривая (лёгкая МР). Справа: плотный треугольный спектр (тяжёлая МР, стрелка).",
+      "notes": "Early peaking / triangular CW contour reflects rapid equalization of LV and LA pressures in acute or severe MR due to a prominent LA v-wave.",
+      "index": 30,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "Pulmonary Vein Flow Patterns in Mitral Regurgitation",
+      "titleRu": "Спектр кровотока в лёгочных венах при митральной регургитации",
+      "subtitle": "Pulsed-Wave Doppler of Pulmonary Veins · Slide 54",
+      "subtitleRu": "Импульсно-волновой допплер лёгочных вен · слайд 54",
+      "bullets": [
+        "1. Normal (Top-Left): Systolic (S) wave dominant over Diastolic (D) wave (S > D).",
+        "2. Systolic Blunting (Top-Right): Decreased systolic antegrade velocity (S < D) — supportive of moderate MR (or elevated LA pressure).",
+        "3. Diastolic Dominant (Bottom-Left): Further loss of forward S-wave with prominent D-wave.",
+        "4. Systolic Flow Reversal (Bottom-Right): Late/holosystolic retrograde flow below baseline — highly SPECIFIC sign of severe MR!"
+      ],
+      "bulletsRu": [
+        "1. Норма (вверху слева): систолическая волна S преобладает над диастолической D (S > D).",
+        "2. Систолическое притупление (вверху справа): снижение амплитуды S (S < D) — признак умеренной МР или высокого давления в ЛП.",
+        "3. Диастолическое преобладание (внизу слева): резкое ослабление антеградной S-волны.",
+        "4. Систолическая реверсия кровотока (внизу справа): ретроградный поток в систолу — высокоСПЕЦИФИЧНЫЙ признак тяжёлой МР!"
+      ],
+      "src": "slides/images/fig-mr-pv-flow.webp",
+      "caption": "Pulmonary vein PW Doppler progression: 1) Normal, 2) Systolic blunting, 3) Diastolic dominant, 4) Systolic flow reversal.",
+      "captionRu": "Эволюция спектра в лёгочных венах: 1) норма, 2) притупление S, 3) преобладание D, 4) систолическая реверсия.",
+      "notes": "Remember: Afib and elevated LA pressure can blunt the S-wave without severe MR, whereas systolic flow reversal in ≥2 pulmonary veins is strongly specific for severe MR.",
+      "index": 31,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "Vena Contracta Width (VCW)",
+      "titleRu": "Ширина перешейка струи (Vena Contracta)",
+      "subtitle": "Quantitative Narrowest Jet Neck · Slide 55",
+      "subtitleRu": "Количественная оценка перешейка струи · слайд 55",
+      "formula": "VCW < 3 mm (Mild)   |   3.0 – 6.9 mm (Moderate)   |   ≥ 7 mm (Severe MR)",
+      "formulaRu": "VCW < 3 мм (лёгкая)   |   3,0 – 6,9 мм (умеренная)   |   ≥ 7 мм (тяжёлая МР)",
+      "bullets": [
+        "Definition: narrowest cross-sectional diameter of the regurgitant jet occurring at or immediately downstream from the regurgitant orifice.",
+        "Acquisition: MUST be measured in a zoomed view perpendicular to the commissural line — i.e., Parasternal Long-Axis (PLAX) view.",
+        "Advantage: size of the vena contracta is relatively independent of flow rate and driving pressure for a fixed orifice.",
+        "Works equally well for BOTH central AND eccentric MR jets (major advantage over color jet area).",
+        "Caveat: may vary with loading hemodynamics or dynamically during systole; not validated for multiple separate jets."
+      ],
+      "bulletsRu": [
+        "Определение: самое узкое сечение струи регургитации на уровне или сразу дистальнее отверстия клапана.",
+        "Позиция: измеряется строго в увеличенном режиме в плоскости, перпендикулярной линии смыкания комиссур — в парастернальной по длинной оси (PLAX).",
+        "Преимущество: практически не зависит от скорости потока и градиента давления при фиксированном отверстии.",
+        "Одинаково надёжен как для центральных, так и для эксцентричных струй.",
+        "Ограничение: зависит от гемодинамики/фазы систолы; при нескольких струях простая суммация не валидирована."
+      ],
+      "notes": "Look at slide 59–61 for exact cutoffs: <3 mm Mild, 3.0–6.9 mm Moderate, ≥7 mm (>7 mm in slide text) Severe.",
+      "index": 32,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "PISA Method in Mitral Regurgitation: Principle & Equation",
+      "titleRu": "Метод PISA при митральной регургитации: принцип и расчёт EROA",
+      "subtitle": "Proximal Isovelocity Surface Area · Slide 56",
+      "subtitleRu": "Площадь поверхности проксимальной равноскоростной зоны · слайд 56",
+      "formula": "EROA (cm²) = (2πr² × V_alias) / V_MR = (6.28 · r² × V_alias) / V_MR     |     RVol = EROA × TVI_MR",
+      "formulaRu": "EROA (см²) = (2πr² × V_alias) / V_MR = (6,28 · r² × V_alias) / V_MR     |     RVol = EROA × TVI_MR",
+      "bullets": [
+        "Conservation of mass: blood accelerating into the regurgitant orifice on the LV side forms hemispherical isovelocity shells.",
+        "PISA Flow = 2πr² × V_alias equals MR Flow = EROA × Peak MR Velocity (V_MR).",
+        "Dividing EROA by nothing else gives effective orifice area; multiplying EROA by CW Doppler MR Velocity-Time Integral (TVI_MR) yields Regurgitant Volume (RVol)."
+      ],
+      "bulletsRu": [
+        "Закон сохранения массы: ускорение крови со стороны ЛЖ к дефекту коаптации формирует полусферические изоскоростные зоны.",
+        "Поток на границе полусферы (2πr² × V_alias) равен потоку через эффективное отверстие регургитации (EROA × пиковая скорость V_MR).",
+        "Умножение EROA на интеграл линейной скорости струи (TVI_MR по CW-допплеру) даёт объём регургитации (RVol, мл/удар)."
+      ],
+      "src": "slides/images/fig-mr-pisa-formula.webp",
+      "caption": "Left: Hemispherical PISA convergence zone on LV side of MV. Right: Conservation-of-mass derivation of ERO.",
+      "captionRu": "Слева: полусфера схождения PISA со стороны ЛЖ перед митральным отверстием. Справа: вывод формулы EROA.",
+      "notes": "Core formula directly preserved from slide 56.",
+      "index": 33,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "PISA Acquisition Protocol (Step-by-Step)",
+      "titleRu": "Протокол измерения PISA: пошаговая техника",
+      "subtitle": "Baseline Shift & Radius r Measurement · Slide 56 Schematic",
+      "subtitleRu": "Сдвиг базовой линии и измерение радиуса r · слайд 56",
+      "bullets": [
+        "Step 1 (Panel A): Optimize 2D color flow from the apical view; apply Zoom / RES over the mitral valve.",
+        "Step 2: Freeze cine loop and select a mid-systolic frame.",
+        "Step 3 (Panel B): Shift the color Doppler baseline DOWNWARD (toward jet direction) to an aliasing velocity (V_alias) of 20–40 cm/s until a crisp hemispherical shell forms.",
+        "Step 4: Measure PISA radius r from the first blue-to-red/yellow aliasing interface to the valve orifice."
+      ],
+      "bulletsRu": [
+        "Шаг 1 (A): Оптимизируйте ЦДК из апикальной позиции и включите Zoom области митрального клапана.",
+        "Шаг 2: Остановите кинопетлю и выберите среднесистолический кадр.",
+        "Шаг 3 (B): Сдвиньте базовую линию цветовой шкалы вниз (в сторону направления струи) до скорости алиасинга V_alias = 20–40 см/с для формирования чёткой полусферы.",
+        "Шаг 4: Измерьте радиус r от границы первого перескока цвета до уровня отверстия."
+      ],
+      "src": "slides/images/fig-mr-pisa-anatomy.webp",
+      "caption": "Cropped Fig. 12-38 (A–B): Apical zoom, cine-loop mid-systole, downward baseline shift to 20–40 cm/s, and radius r measurement.",
+      "captionRu": "Очищенная схема 12-38: апикальный Zoom, середина систолы, сдвиг базовой линии до 20–40 см/с и измерение радиуса r.",
+      "notes": "Cleaned crop of Fig. 12-38 removing original Internet Explorer / Google Books / Windows 7 taskbar UI chrome.",
+      "index": 34,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "PISA Worked Calculation Example (Feigenbaum Fig. 8.42)",
+      "titleRu": "Клинический пример расчёта PISA (Feigenbaum рис. 8.42)",
+      "subtitle": "Stepwise Quantification of Flow Rate, EROA & RVol · Slide 57",
+      "subtitleRu": "Пошаговый расчёт потока, ERO и объёма регургитации · слайд 57",
+      "formula": "Flow = 6.28 × 0.68² × 30 = 87 mL/s   →   ERO = 87 / 523 = 0.17 cm²   →   RVol = 0.17 × 187 = 31 mL",
+      "formulaRu": "Поток = 6,28 × 0,68² × 30 = 87 мл/с   →   ERO = 87 / 523 = 0,17 см²   →   RVol = 0,17 × 187 = 31 мл",
+      "bullets": [
+        "Measured Color PISA Inputs: radius r = 0.68 cm; baseline-shifted aliasing velocity Va = 30 cm/s → Regurgitant Flow Rate = 87 cc/s.",
+        "Measured CW Doppler Inputs: peak MR velocity V_MR = 523 cm/s → Effective Regurgitant Orifice Area (ERO) = 87 / 523 = 0.17 cm².",
+        "With MR Velocity-Time Integral TVI_MR = 187 cm → Regurgitant Volume (RVol) = 0.17 × 187 = 31 mL/beat (Grade 2 Moderate MR)."
+      ],
+      "bulletsRu": [
+        "Данные ЦДК: радиус r = 0,68 см; скорость алиасинга Va = 30 см/с → объёмная скорость потока = 87 мл/с.",
+        "Данные CW-допплера: пиковая скорость V_MR = 523 см/с → эффективная площадь отверстия (ERO) = 87 / 523 = 0,17 см².",
+        "При интеграле скорости TVI_MR = 187 см → объём регургитации (RVol) = 0,17 × 187 = 31 мл/удар (умеренная МР, Grade 2)."
+      ],
+      "src": "slides/images/fig-mr-pisa-example.webp",
+      "caption": "Feigenbaum Fig. 8.42 (cropped): PISA radius/Va panel (left) paired with CW Doppler V_MR & TVI_MR trace (right).",
+      "captionRu": "Feigenbaum рис. 8.42 (очищенная иллюстрация): измерение r и Va (слева) и трассировка CW-допплера (справа).",
+      "notes": "Cleaned crop of Feigenbaum Fig. 8.42 removing CHM help viewer UI chrome.",
+      "index": 35,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-echo",
+      "title": "Integrated Grading of Mitral Regurgitation Severity",
+      "titleRu": "Сводная таблица градации тяжести митральной регургитации",
+      "subtitle": "Specific, Supportive & Quantitative Parameters (Mild vs Moderate vs Severe) · Slides 58–61",
+      "subtitleRu": "Специфические, вспомогательные и количественные критерии · слайды 58–61",
+      "table": {
+        "headers": [
+          "Parameter",
+          "Mild (Grade 1)",
+          "Moderate (Grade 2 / 3)",
+          "Severe (Grade 4)"
+        ],
+        "rows": [
+          [
+            "Color Jet Area / LA Area",
+            "Small central <4 cm² (<20% LA)",
+            "4–8 cm² (20–40% LA)",
+            "Large central >8–10 cm² (>40% LA) or wall-impinging eccentric jet"
+          ],
+          [
+            "Vena Contracta Width (mm)",
+            "< 3 mm",
+            "3.0 – 6.9 mm",
+            "≥ 7 mm"
+          ],
+          [
+            "Flow Convergence (PISA)",
+            "None or minimal",
+            "Intermediate",
+            "Large"
+          ],
+          [
+            "CW Doppler Jet",
+            "Soft/faint, parabolic",
+            "Intermediate",
+            "Dense, triangular (asymmetrical)"
+          ],
+          [
+            "Pulmonary Vein Flow",
+            "Systolic dominant (S > D)",
+            "Systolic blunting (no reversal)",
+            "Systolic flow reversal"
+          ],
+          [
+            "Mitral Inflow",
+            "A-wave dominant",
+            "Variable",
+            "E-wave dominant (>1.2 m/s)"
+          ],
+          [
+            "LV / LA Size",
+            "Normal",
+            "Normal / mild dilation",
+            "Enlarged LV & LA (esp. if normal LVEF)"
+          ],
+          [
+            "Regurgitant Volume (mL/beat)",
+            "< 30",
+            "30–44 (Gr 2)  |  45–59 (Gr 3)",
+            "≥ 60 (>60)"
+          ],
+          [
+            "Regurgitant Fraction (%)",
+            "< 30",
+            "30–39 (Gr 2)  |  40–49 (Gr 3)",
+            "≥ 50 (>50)"
+          ],
+          [
+            "EROA (cm²)",
+            "< 0.20",
+            "0.20–0.29 (Gr 2)  |  0.30–0.39 (Gr 3)",
+            "≥ 0.40 (>0.40)"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Параметр",
+          "Лёгкая (Grade 1)",
+          "Умеренная (Grade 2 / 3)",
+          "Тяжёлая (Grade 4)"
+        ],
+        "rows": [
+          [
+            "Площадь струи / площадь ЛП",
+            "Малая <4 см² (<20% ЛП)",
+            "4–8 см² (20–40% ЛП)",
+            "Крупная >8–10 см² (>40% ЛП) или эксцентричная пристенная"
+          ],
+          [
+            "Vena Contracta (мм)",
+            "< 3 мм",
+            "3,0 – 6,9 мм",
+            "≥ 7 мм"
+          ],
+          [
+            "Зона схождения (PISA)",
+            "Нет или минимальная",
+            "Умеренная",
+            "Крупная"
+          ],
+          [
+            "CW-допплер струи",
+            "Бледный, параболический",
+            "Промежуточный",
+            "Плотный, треугольный"
+          ],
+          [
+            "Кровоток в лёгочных венах",
+            "Преобладает систола (S > D)",
+            "Притупление S (без реверсии)",
+            "Систолическая реверсия потока"
+          ],
+          [
+            "Трансмитральный поток",
+            "Преобладание пика A",
+            "Вариабельный",
+            "Преобладание пика E (>1,2 м/с)"
+          ],
+          [
+            "Размеры ЛЖ и ЛП",
+            "Норма",
+            "Норма / умеренная дилатация",
+            "Дилатация ЛЖ и ЛП (особенно при норм. ФВ)"
+          ],
+          [
+            "Объём регургитации RVol (мл)",
+            "< 30",
+            "30–44 (ст. 2)  |  45–59 (ст. 3)",
+            "≥ 60 (>60)"
+          ],
+          [
+            "Фракция регургитации RF (%)",
+            "< 30",
+            "30–39 (ст. 2)  |  40–49 (ст. 3)",
+            "≥ 50 (>50)"
+          ],
+          [
+            "EROA (см²)",
+            "< 0,20",
+            "0,20–0,29 (ст. 2)  |  0,30–0,39 (ст. 3)",
+            "≥ 0,40 (>0,40)"
+          ]
+        ]
+      },
+      "callout": "Slide 58 note (2014 ischemic MR): EROA ≥20 mm² (0.20 cm²) or RVol ≥30 mL identified higher cardiovascular risk — remember ACC/AHA 2020 (t18) revised Stage C/D severe SMR criteria back to ≥0.40 cm² / ≥60 mL.",
+      "calloutRu": "Примечание со слайда 58 (ишемическая МР, 2014): EROA ≥0,20 см² и RVol ≥30 мл связаны с худшим прогнозом, однако в ACC/AHA 2020 (t18) порог тяжёлой ВМР вновь поднят до ≥0,40 см² / ≥60 мл.",
+      "notes": "All Grade 1–4 cutoffs faithfully preserve slides 58–61.",
+      "notesRu": "Все пороговые значения Grade 1–4 воспроизведены точно по слайдам 58–61 лекции.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Stages of Primary MR",
+          "labelRu": "📋 ACC/AHA 2020: Стадии первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.t17-stages-of-chronic-primary-mr"
+        },
+        {
+          "label": "📋 ACC/AHA 2020: Stages of Secondary MR",
+          "labelRu": "📋 ACC/AHA 2020: Стадии вторичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.t18-stages-of-secondary-mr"
+        }
+      ],
+      "index": 36,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-indications",
+      "title": "Chronic Primary MR: Diagnosis, Follow-Up & Medical Therapy",
+      "titleRu": "Хроническая первичная МР: диагностика и медикаментозная терапия",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 62–65",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 62–65",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "TTE indicated at baseline for LV/RV size & function, LA size, PAP, mechanism & severity (Stages A–D)",
+            "I",
+            "B"
+          ],
+          [
+            "CMR indicated to assess LV/RV volumes, function, or MR severity when TTE is unsatisfactory",
+            "I",
+            "B"
+          ],
+          [
+            "Intraoperative TEE indicated to establish anatomic basis (Stages C/D) and guide surgical repair",
+            "I",
+            "B"
+          ],
+          [
+            "Diagnostic TEE indicated (Stages B–D) when noninvasive imaging provides nondiagnostic severity/mechanism/LV data",
+            "I",
+            "C"
+          ],
+          [
+            "Exercise Doppler echo or cath reasonable when symptoms and resting MR severity conflict (Stages B–C)",
+            "IIa",
+            "B"
+          ],
+          [
+            "Exercise treadmill testing useful to establish symptom status and exercise tolerance (Stages B–C)",
+            "IIa",
+            "C"
+          ],
+          [
+            "GDMT for systolic dysfunction reasonable in Stage D primary MR with LVEF <60% when surgery is NOT contemplated",
+            "IIa",
+            "B"
+          ],
+          [
+            "Vasodilator therapy NOT indicated for normotensive asymptomatic primary MR (Stages B & C1) with normal LVEF",
+            "III: No Benefit",
+            "B"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "ТТЭ показана исходно для оценки размеров/функции ЛЖ и ПЖ, ЛП, ДЛА, механизма и тяжести МР (стадии A–D)",
+            "I",
+            "B"
+          ],
+          [
+            "МРТ сердца (CMR) показана для оценки объёмов/функции ЛЖ/ПЖ и тяжести МР при неинформативности ТТЭ",
+            "I",
+            "B"
+          ],
+          [
+            "Интраоперационная ЧПЭ показана при стадиях C/D для уточнения анатомии и контроля пластики МК",
+            "I",
+            "B"
+          ],
+          [
+            "Диагностическая ЧПЭ показана (стадии B–D) при недостаточных данных неинвазивной визуализации",
+            "I",
+            "C"
+          ],
+          [
+            "Стресс-ЭхоКГ (или катетеризация) целесообразна при расхождении симптомов и тяжести МР в покое",
+            "IIa",
+            "B"
+          ],
+          [
+            "Тредмил-тест полезен для объективизации симптомов и толерантности к нагрузке (стадии B–C)",
+            "IIa",
+            "C"
+          ],
+          [
+            "Терапия ХСН целесообразна при стадии D, ФВ <60%, если операция не планируется",
+            "IIa",
+            "B"
+          ],
+          [
+            "Вазодилататоры НЕ показаны нормотензивным бессимптомным пациентам (B, C1) с нормальной ФВ ЛЖ",
+            "III: No Benefit",
+            "B"
+          ]
+        ]
+      },
+      "notes": "Guideline check (ACC/AHA 2020 rt25–29): All Class I diagnostic TTE/CMR/TEE/intraop TEE recommendations and Class III No Benefit for vasodilators in normotensive Stages B/C1 remain unchanged.",
+      "notesRu": "Сверка с ACC/AHA 2020 (rt25–29): Показания к ТТЭ, МРТ, интраоперационной ЧПЭ (Класс I) и запрет вазодилататоров при нормотензивных B/C1 (III: No Benefit) сохранены без изменений.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Primary MR Follow-Up",
+          "labelRu": "📋 ACC/AHA 2020: Наблюдение при первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.rt27-diagnostic-testing-routine-follow-up-chronic-primary-mr"
+        }
+      ],
+      "index": 37,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-indications",
+      "title": "Chronic Primary MR: Surgical Intervention (Class I & IIa)",
+      "titleRu": "Хроническая первичная МР: показания к операции (Классы I и IIa)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 66–68",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 66–68",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "MV surgery recommended for symptomatic chronic severe primary MR (Stage D) and LVEF >30%",
+            "I",
+            "B"
+          ],
+          [
+            "MV surgery recommended for asymptomatic chronic severe primary MR with LV dysfunction (LVEF 30–60% and/or LVESD ≥40 mm, Stage C2)",
+            "I",
+            "B"
+          ],
+          [
+            "MV repair recommended in preference to MVR for severe primary MR limited to the posterior leaflet",
+            "I",
+            "B"
+          ],
+          [
+            "MV repair recommended over MVR for anterior or bileaflet involvement when a successful durable repair is achievable",
+            "I",
+            "B"
+          ],
+          [
+            "Concomitant MV repair or replacement indicated in chronic severe primary MR undergoing other cardiac surgery",
+            "I",
+            "B"
+          ],
+          [
+            "MV repair reasonable in asymptomatic Stage C1 (LVEF >60%, LVESD <40 mm) if likelihood of durable repair >95% & expected mortality <1% at Heart Valve Center of Excellence",
+            "IIa",
+            "B"
+          ],
+          [
+            "MV repair reasonable in asymptomatic nonrheumatic Stage C1 with preserved LVEF if durable repair likely AND (1) new-onset AF OR (2) resting PASP >50 mmHg",
+            "IIa",
+            "B"
+          ],
+          [
+            "Concomitant MV repair reasonable in moderate primary MR (Stage B) undergoing other cardiac surgery",
+            "IIa",
+            "C"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "Хирургия МК рекомендована при симптомной тяжёлой первичной МР (стадия D) и ФВ ЛЖ >30%",
+            "I",
+            "B"
+          ],
+          [
+            "Хирургия МК рекомендована при бессимптомной тяжёлой МР с дисфункцией ЛЖ (ФВ 30–60% и/или КСР ≥40 мм, стадия C2)",
+            "I",
+            "B"
+          ],
+          [
+            "Пластика МК предпочтительнее протезирования при поражении, ограниченном задней створкой",
+            "I",
+            "B"
+          ],
+          [
+            "Пластика МК предпочтительнее при поражении передней или обеих створок, если выполнима надёжная реконструкция",
+            "I",
+            "B"
+          ],
+          [
+            "Сопутствующая операция на МК показана при тяжёлой первичной МР во время другой кардиохирургии",
+            "I",
+            "B"
+          ],
+          [
+            "Пластика целесообразна при бессимптомной стадии C1 (ФВ >60%, КСР <40 мм), если шанс стойкой пластики >95% и летальность <1% в Центре передового опыта",
+            "IIa",
+            "B"
+          ],
+          [
+            "Пластика целесообразна при неревматической стадии C1 с сохранной ФВ при высокой вероятности пластики и: 1) новой ФП ИЛИ 2) СДЛА покоя >50 мм рт. ст.",
+            "IIa",
+            "B"
+          ],
+          [
+            "Сопутствующая пластика целесообразна при умеренной первичной МР (стадия B) во время другой операции",
+            "IIa",
+            "C"
+          ]
+        ]
+      },
+      "notes": "Guideline cross-check (ACC/AHA 2020 rt30 & ESC/EACTS 2025 rt06): (1) ACC/AHA 2020 removes the strict \"LVEF >30%\" lower limit for symptomatic Stage D (recommending intervention regardless of LVEF as I/B-NR if operable), and adds IIb/C-LD for progressive LV size increase / EF decrease on ≥3 serial imaging studies even when LVEF >60%/LVESD <40 mm! (2) ESC 2025 (rt06) adds LVESDi ≥20 mm/m² to Stage C2 I/B, and UPGRADES low-risk asymptomatic Stage C1 repair to Class I/B when ≥3 of: AF, SPAP >50 mmHg, LAVI ≥60 mL/m² or LA ≥55 mm, and concomitant TR ≥ moderate!",
+      "notesRu": "Сверка с ACC/AHA 2020 (rt30) и ESC 2025 (rt06): 1) ACC/AHA 2020 убрал жёсткий нижний порог ФВ >30% для симптомной стадии D (теперь вмешательство Класс I/B-NR при любой ФВ) и добавил IIb при отрицательной динамике ЛЖ на >=3 серийных ЭхоКГ. 2) ESC 2025 (rt06) добавил индекс КСР ≥20 мм/м² в I/B и ПОВЫСИЛ до Класса I/B операцию у бессимптомных пациентов низкого риска при наличии >=3 критериев (ФП, СДЛА >50, LAVI ≥60 мл/м² или ЛП ≥55 мм, ТР ≥ умеренной)!",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Primary MR Intervention",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.rt30-intervention-chronic-primary-mr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Primary MR",
+          "labelRu": "📋 ESC VHD 2025: Первичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt06-recommendations-severe-pmr"
+        }
+      ],
+      "index": 38,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-indications",
+      "title": "Chronic Primary MR: Intervention (Class IIb & Class III)",
+      "titleRu": "Хроническая первичная МР: вмешательство (Классы IIb и III)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 69–70",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 69–70",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "MV surgery may be considered in symptomatic chronic severe primary MR with LVEF ≤30% (Stage D)",
+            "IIb",
+            "C"
+          ],
+          [
+            "MV repair may be considered in rheumatic MV disease when surgery is indicated if durable repair likely or anticoagulation reliability questionable",
+            "IIb",
+            "B"
+          ],
+          [
+            "Percutaneous MV repair (TEER) may be considered for severely symptomatic (NYHA III–IV) severe primary MR (Stage D) with prohibitive surgical risk",
+            "IIb",
+            "B"
+          ],
+          [
+            "MVR should NOT be performed for isolated severe primary MR limited to <1/2 of the posterior leaflet unless repair was attempted and failed",
+            "III: Harm",
+            "B"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "Хирургия МК может рассматриваться у симптомных пациентов с тяжёлой первичной МР и ФВ ≤30% (стадия D)",
+            "IIb",
+            "C"
+          ],
+          [
+            "Пластика МК может рассматриваться при ревматическом поражении при высокой вероятности стойкого результата или ненадёжности антикоагуляции",
+            "IIb",
+            "B"
+          ],
+          [
+            "Транскатетерная пластика (TEER) может рассматриваться при NYHA III–IV (стадия D), достаточной ожидаемой продолжительности жизни и запретительном хирургическом риске",
+            "IIb",
+            "B"
+          ],
+          [
+            "Протезирование МК НЕ должно выполняться при изолированной МР <1/2 задней створки без предварительной попытки пластики",
+            "III: Harm",
+            "B"
+          ]
+        ]
+      },
+      "notes": "Guideline cross-check: Transcatheter edge-to-edge repair (TEER) in high/prohibitive-risk symptomatic severe primary MR was UPGRADED from Class IIb/B (2014) to Class IIa/B-NR in ACC/AHA 2020 (rt30) AND Class IIa/B in ESC/EACTS 2025 (rt06)! Also in ACC/AHA 2020 rt30, symptomatic Stage D surgery no longer restricts LVEF ≤30% to IIb (now I/B-NR).",
+      "notesRu": "Сверка: Транскатетерная пластика (TEER) при тяжёлой симптомной первичной МР и высоком/запретительном хирургическом риске ПОВЫШЕНА с Класса IIb/B (2014) до Класса IIa (IIa/B-NR в ACC/AHA 2020 rt30 и IIa/B в ESC 2025 rt06)!",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Primary MR Intervention",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.rt30-intervention-chronic-primary-mr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Primary MR",
+          "labelRu": "📋 ESC VHD 2025: Первичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt06-recommendations-severe-pmr"
+        }
+      ],
+      "index": 39,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-indications",
+      "title": "Chronic Secondary MR: Diagnosis & Intervention (2014 vs. 2020/2025)",
+      "titleRu": "Хроническая вторичная МР: диагностика и вмешательство (2014 vs 2020/2025)",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 71–72",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 71–72",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation (Secondary MR)",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "TTE useful to establish etiology (Stages B–D), RWMA extent/location, global LV function, MR severity, and PH magnitude",
+            "I",
+            "C"
+          ],
+          [
+            "Noninvasive ischemia/viability imaging (PET/CMR/stress echo), CCTA, or coronary angio useful to define etiology/viability",
+            "I",
+            "C"
+          ],
+          [
+            "MV surgery reasonable for chronic severe secondary MR (Stages C & D) undergoing CABG or AVR",
+            "IIa",
+            "C"
+          ],
+          [
+            "MV surgery may be considered for severely symptomatic (NYHA III–IV) chronic severe secondary MR (Stage D)",
+            "IIb",
+            "B"
+          ],
+          [
+            "MV repair may be considered for chronic moderate secondary MR (Stage B) undergoing other cardiac surgery",
+            "IIb",
+            "C"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC (Вторичная МР)",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "ТТЭ полезна для уточнения этиологии ВМР (B–D), локализации нарушений сократимости, ФВ ЛЖ, тяжести МР и ЛГ",
+            "I",
+            "C"
+          ],
+          [
+            "Оценка ишемии/жизнеспособности (ПЭТ, МРТ, стресс-ЭхоКГ), КТА или ИКАГ для определения тактики функциональной МР",
+            "I",
+            "C"
+          ],
+          [
+            "Хирургия МК целесообразна при тяжёлой ВМР (стадии C и D), если выполняется КШ или ПАК",
+            "IIa",
+            "C"
+          ],
+          [
+            "Хирургия МК может рассматриваться при тяжёлых симптомах (NYHA III–IV) и тяжёлой ВМР (стадия D)",
+            "IIb",
+            "B"
+          ],
+          [
+            "Пластика МК может рассматриваться при умеренной ВМР (стадия B) во время другой операции",
+            "IIb",
+            "C"
+          ]
+        ]
+      },
+      "notes": "MAJOR EVOLUTIONS (ACC/AHA 2020 rt33 & ESC/EACTS 2025 rt07): (1) TEER for persistent symptomatic severe ventricular SMR despite GDMT+CRT (LVEF <50%): newly added as Class IIa/B-R in AHA 2020 (LVEF 20–50%, LVESD ≤70 mm, PASP ≤70 mmHg) and UPGRADED to Class I/A in ESC 2025! (2) Severe ventricular SMR undergoing CABG: upgraded to Class I/B in ESC 2025 (remains IIa/B-NR in AHA 2020). (3) Atrial SMR: surgery + surgical AF ablation + LAAO is Class IIa/B in ESC 2025 (IIb/B-NR in AHA 2020). (4) In CAD + severe SMR undergoing surgery, chordal-sparing MVR over downsized annuloplasty is IIb/B-R in AHA 2020 (CTSN trial).",
+      "notesRu": "КРУПНЫЕ ИЗМЕНЕНИЯ (ACC/AHA 2020 rt33 и ESC 2025 rt07): 1) Появилась TEER (MitraClip/PASCAL) при персистирующей симптомной тяжёлой желудочковой ВМР на фоне ОМТ+СРТ (ФВ <50%): IIa/B-R в AHA 2020 (ФВ 20–50%, КСР ≤70 мм, СДЛА ≤70 мм рт. ст.) и Класс I/A в ESC 2025! 2) Операция на МК при тяжёлой ВМР + КШ повышена до Класса I/B в ESC 2025. 3) Для предсердной ВМР в ESC 2025 рекомендованы пластика МК + хирургическая аблация ФП + окклюзия ушка ЛП (IIa/B). 4) При ишемической тяжёлой ВМР хордосохраняющее протезирование может быть предпочтительнее гиперредукционной аннулопластики (IIb/B-R, AHA 2020).",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Secondary MR Intervention",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при вторичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.rt33-intervention-secondary-mr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Secondary MR",
+          "labelRu": "📋 ESC VHD 2025: Вторичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt07-recommendations-secondary-mr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Atrial vs Ventricular SMR",
+          "labelRu": "📋 ESC VHD 2025: Предсердная vs Желудочковая ВМР",
+          "href": "index.html#/tables/esc-vhd-2025.t08-atrial-vs-ventricular-smr"
+        }
+      ],
+      "index": 40,
+      "type": "html"
+    },
+    {
+      "sectionId": "mr-indications",
+      "title": "Algorithm: Indications for Surgery in Mitral Regurgitation",
+      "titleRu": "Алгоритм показаний к хирургии при митральной регургитации",
+      "subtitle": "2014 AHA/ACC Decision Flowchart · Slide 73",
+      "subtitleRu": "Схема принятия решений 2014 AHA/ACC · слайд 73",
+      "bullets": [
+        "Primary Severe MR (VC ≥0.7 cm, RVol ≥60 mL, RF ≥50%, ERO ≥0.4 cm², LV dilation): Symptomatic LVEF >30% -> MV Surgery (Class I); LVEF ≤30% -> MV Surgery (Class IIb).",
+        "Asymptomatic Primary Severe MR: Stage C2 (LVEF 30–60% or LVESD ≥40 mm) -> MV Surgery (Class I); Stage C1 -> MV Repair (Class IIa) if >95% repairability & <1% mortality or new AF / PASP >50 mmHg.",
+        "Secondary MR: Optimize CAD Rx, HF GDMT, & CRT first -> Persistent NYHA III–IV Stage D -> MV Surgery (Class IIb in 2014; now TEER Class I/A in ESC 2025)."
+      ],
+      "bulletsRu": [
+        "Первичная тяжёлая МР (VC ≥0,7 см, RVol ≥60 мл, RF ≥50%, ERO ≥0,4 см²): симптомная с ФВ >30% → операция (Класс I); ФВ ≤30% → Класс IIb (в 2020 убран порог 30%).",
+        "Бессимптомная первичная МР: стадия C2 (ФВ 30–60% или КСР ≥40 мм) → операция (Класс I); стадия C1 → пластика (Класс IIa) при шансе >95%/летальности <1% или ФП / СДЛА >50.",
+        "Вторичная МР: сначала ОМТ, реваскуляризация и СРТ → при стойком NYHA III–IV (стадия D) в 2014 г. хирургия (IIb), в ESC 2025 г. ведущая роль у TEER (I/A)."
+      ],
+      "src": "slides/images/fig-mr-algorithm-2014.webp",
+      "caption": "2014 AHA/ACC MR intervention flowchart (*repair preferred over MVR whenever achievable).",
+      "captionRu": "Алгоритм вмешательств при МР (2014 AHA/ACC; *пластика предпочтительнее протезирования, когда осуществима).",
+      "notes": "Keep flowchart faithful to 2014 lecture; refer to 2020/2025 linked guideline tables for TEER and Stage C1 upgrades.",
+      "notesRu": "Схема соответствует лекции 2014 г.; актуальные обновления по TEER и C1 доступны по ссылкам на таблицы 2020 и 2025 гг.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: Primary MR Intervention",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при первичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.rt30-intervention-chronic-primary-mr"
+        },
+        {
+          "label": "📋 ACC/AHA 2020: Secondary MR Intervention",
+          "labelRu": "📋 ACC/AHA 2020: Вмешательства при вторичной МР",
+          "href": "index.html#/tables/aha-vhd-2020.rt33-intervention-secondary-mr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Primary MR",
+          "labelRu": "📋 ESC VHD 2025: Первичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt06-recommendations-severe-pmr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Secondary MR",
+          "labelRu": "📋 ESC VHD 2025: Вторичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt07-recommendations-secondary-mr"
+        }
+      ],
+      "index": 41,
+      "type": "html"
+    },
+    {
+      "sectionId": "cad-eval",
+      "title": "Evaluation & Management of CAD Prior to Valve Surgery",
+      "titleRu": "Оценка и тактика при ИБС перед операцией на клапанах сердца",
+      "subtitle": "2014 AHA/ACC VHD Guidelines · Slides 74–76",
+      "subtitleRu": "2014 AHA/ACC VHD Guidelines · слайды 74–76",
+      "table": {
+        "headers": [
+          "2014 AHA/ACC Recommendation",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "Coronary angiography indicated before valve intervention with angina, objective ischemia, ↓ LV function, history of CAD, or risk factors (incl. men >40 y & postmenopausal women)",
+            "I",
+            "C"
+          ],
+          [
+            "Coronary angiography should be performed as part of evaluation of chronic severe secondary MR",
+            "I",
+            "C"
+          ],
+          [
+            "Surgery without coronary angiography reasonable for emergency valve surgery in acute valve regurgitation, aortic sinus/ascending aortic disease, or IE",
+            "IIa",
+            "C"
+          ],
+          [
+            "CT coronary angiography (CCTA) reasonable to exclude obstructive CAD in selected low/intermediate pretest probability patients (confirm positive CCTA with invasive angio)",
+            "IIa",
+            "B"
+          ],
+          [
+            "CABG or PCI reasonable in valve repair/replacement patients with significant CAD (≥70% major coronary artery or ≥50% left main stenosis)",
+            "IIa",
+            "C"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Рекомендация 2014 AHA/ACC",
+          "COR",
+          "LOE"
+        ],
+        "rows": [
+          [
+            "Коронарография показана до вмешательства при стенокардии, ишемии, снижении ФВ ЛЖ, ИБС в анамнезе или факторах риска (вкл. мужчин >40 лет и женщин в постменопаузе)",
+            "I",
+            "C"
+          ],
+          [
+            "Коронарография должна выполняться всем пациентам при обследовании хронической тяжёлой вторичной МР",
+            "I",
+            "C"
+          ],
+          [
+            "Операция без коронарографии целесообразна при экстренных вмешательствах (острая регургитация, патология корня/восходящей аорты, ИЭ)",
+            "IIa",
+            "C"
+          ],
+          [
+            "КТ-коронарография (КТА) целесообразна для исключения обструктивной ИБС при низкой/промежуточной предтестовой вероятности",
+            "IIa",
+            "B"
+          ],
+          [
+            "КШ или ЧКВ целесообразно при операции на клапане и значимом стенозе коронарных артерий (≥70% основных стволов или ≥50% ствола ЛКА)",
+            "IIa",
+            "C"
+          ]
+        ]
+      },
+      "notes": "Guideline cross-check (ACC/AHA 2020 rt62 & ESC/EACTS 2025 rt01): ESC 2025 (rt01) UPGRADED CCTA from IIa to Class I/B before valve intervention in patients with moderate or lower (≤50%) pre-test likelihood of obstructive CAD! Invasive angiography is Class I/C for high/very high (>50%) pre-test likelihood or severe SMR.",
+      "notesRu": "Сверка с ACC/AHA 2020 (rt62) и ESC 2025 (rt01): В ESC 2025 (rt01) КТ-ангиография коронарных артерий перед вмешательством на клапанах ПОВЫШЕНА с IIa до Класса I/B при умеренной и низкой (≤50%) предтестовой вероятности ИБС! Инвазивная ИКАГ — Класс I/C при вероятности >50%.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: CAD in Valve Surgery",
+          "labelRu": "📋 ACC/AHA 2020: ИБС при клапанной хирургии",
+          "href": "index.html#/tables/aha-vhd-2020.rt62-management-cad-patients-undergoing-valve-surgery"
+        },
+        {
+          "label": "📋 ESC VHD 2025: CCS / CAD in VHD",
+          "labelRu": "📋 ESC VHD 2025: ХКС / ИБС при пороках",
+          "href": "index.html#/tables/esc-vhd-2025.rt01-recommendations-ccs-in-vhd"
+        }
+      ],
+      "index": 42,
+      "type": "html"
+    },
+    {
+      "sectionId": "cad-eval",
+      "title": "Pre-Valve Coronary Evaluation Flowchart & Clinical Synthesis",
+      "titleRu": "Алгоритм коронарного обследования перед клапанной хирургией",
+      "subtitle": "2014 AHA/ACC Flowchart & Key Surgical Takeaways · Slides 77–79",
+      "subtitleRu": "Схема 2014 AHA/ACC и ключевые выводы · слайды 77–79",
+      "bullets": [
+        "High pretest CAD risk, symptoms/ischemia, ↓ LV function, or Functional MR → Invasive Coronary Angiography (Class I) → ≥70% major vessel / ≥50% LM → Concomitant CABG/PCI (Class IIa).",
+        "Low/intermediate pretest likelihood (men >40 y, postmenopausal women, risk factors) → CCTA alternative (Class IIa in 2014; Class I/B in ESC 2025 if ≤50%); abnormal CCTA → Invasive angio.",
+        "Emergency acute regurgitation / IE / aortic root emergency → Proceed directly to surgery without angiography (Class IIa).",
+        "Original lecture conclusion (Dr. Kailash Kr Goyal · Slide 79: Thank you) — integrated into Starley Medical Library with EN/RU bilingual parity."
+      ],
+      "bulletsRu": [
+        "Высокий риск ИБС, ишемия, ↓ ФВ ЛЖ или функциональная МР → инвазивная коронарография (Класс I) → при стенозе ≥70% или ствола ЛКА ≥50% → сопутствующее КШ/ЧКВ (Класс IIa).",
+        "Низкая/промежуточная вероятность → КТА (IIa в 2014 г., I/B в ESC 2025 при вероятности ≤50%); положительная КТА → инвазивная ИКАГ.",
+        "Экстренная операция (острая недостаточность, ИЭ, расслоение/корень аорты) → операция без коронарографии (Класс IIa).",
+        "Завершение лекции (Dr. Kailash Kr Goyal · слайд 79) — ремастеринг и двуязычная интеграция (EN/RU) в Starley Medical Library."
+      ],
+      "src": "slides/images/fig-cad-valve-algorithm-2014.webp",
+      "caption": "2014 AHA/ACC Coronary Evaluation & Management Algorithm prior to valve surgery.",
+      "captionRu": "Алгоритм оценки и лечения ИБС перед клапанной операцией (2014 AHA/ACC).",
+      "notes": "All 79 source slides accounted for cleanly.",
+      "notesRu": "Все 79 исходных слайдов полностью охвачены.",
+      "refs": [
+        {
+          "label": "📋 ACC/AHA 2020: CAD in Valve Surgery",
+          "labelRu": "📋 ACC/AHA 2020: ИБС при клапанной хирургии",
+          "href": "index.html#/tables/aha-vhd-2020.rt62-management-cad-patients-undergoing-valve-surgery"
+        },
+        {
+          "label": "📋 ESC VHD 2025: CCS / CAD in VHD",
+          "labelRu": "📋 ESC VHD 2025: ХКС / ИБС при пороках",
+          "href": "index.html#/tables/esc-vhd-2025.rt01-recommendations-ccs-in-vhd"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Mitral Stenosis",
+          "labelRu": "📋 ESC VHD 2025: Митральный стеноз",
+          "href": "index.html#/tables/esc-vhd-2025.rt08-recommendations-mitral-stenosis"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Primary MR",
+          "labelRu": "📋 ESC VHD 2025: Первичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt06-recommendations-severe-pmr"
+        },
+        {
+          "label": "📋 ESC VHD 2025: Secondary MR",
+          "labelRu": "📋 ESC VHD 2025: Вторичная МР",
+          "href": "index.html#/tables/esc-vhd-2025.rt07-recommendations-secondary-mr"
+        }
+      ],
+      "index": 43,
+      "type": "html"
+    }
+  ]
+}
