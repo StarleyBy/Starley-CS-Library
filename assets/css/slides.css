@@ -11,6 +11,7 @@
     --sl-bg: #0b0f17;
     --sl-surface: #111827;
     --sl-surface-2: #1e293b;
+    --sl-surface-alt: #182234;
     --sl-stage-bg: #05070b;
     --sl-border: rgba(255, 255, 255, 0.1);
     --sl-text: #f1f5f9;
@@ -18,20 +19,28 @@
     --sl-accent: #38bdf8;
     --sl-accent-soft: rgba(56, 189, 248, 0.16);
     --sl-card-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --sl-table-head-bg: #1b365d;
+    --sl-table-head-text: #f1f5f9;
+    --sl-table-head-border: #2f5283;
 }
 
 [data-theme="oled"] {
     --sl-bg: #000000;
     --sl-surface: #0a0a0c;
     --sl-surface-2: #16161a;
+    --sl-surface-alt: #12141a;
     --sl-stage-bg: #000000;
     --sl-border: rgba(255, 255, 255, 0.12);
+    --sl-table-head-bg: #142847;
+    --sl-table-head-text: #f8fafc;
+    --sl-table-head-border: #26436e;
 }
 
 [data-theme="light"] {
     --sl-bg: #f1f5f9;
     --sl-surface: #ffffff;
     --sl-surface-2: #e2e8f0;
+    --sl-surface-alt: #e9eef5;
     --sl-stage-bg: #e2e8f0;
     --sl-border: rgba(15, 23, 42, 0.12);
     --sl-text: #0f172a;
@@ -39,6 +48,9 @@
     --sl-accent: #0284c7;
     --sl-accent-soft: rgba(2, 132, 199, 0.12);
     --sl-card-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --sl-table-head-bg: #0f2942;
+    --sl-table-head-text: #ffffff;
+    --sl-table-head-border: #1e3f5e;
 }
 
 *,
@@ -607,8 +619,9 @@ body.slide-dimmed.slide-contrast .slide-img {
 }
 
 .slide-html-table thead th {
-    background: var(--sl-surface-alt);
-    color: var(--sl-accent);
+    background: var(--sl-table-head-bg);
+    color: var(--sl-table-head-text);
+    border-bottom: 1px solid var(--sl-table-head-border);
     font-weight: 700;
     white-space: nowrap;
 }

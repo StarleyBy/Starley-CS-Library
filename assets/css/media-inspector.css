@@ -5,6 +5,11 @@
   --inspector-border: #dddddd;
   --inspector-button-bg: #f8f9fa;
   --inspector-button-hover: #e9ecef;
+  --table-head-bg: #0f2942;
+  --table-head-text: #ffffff;
+  --table-head-border: #1e3f5e;
+  --table-row-zebra: rgba(15, 41, 66, 0.025);
+  --table-row-hover: rgba(15, 41, 66, 0.055);
 }
 
 body.night-mode {
@@ -13,6 +18,11 @@ body.night-mode {
   --inspector-border: #2d4060;
   --inspector-button-bg: #16213e;
   --inspector-button-hover: #2d4060;
+  --table-head-bg: #1b365d;
+  --table-head-text: #f1f5f9;
+  --table-head-border: #2f5283;
+  --table-row-zebra: rgba(255, 255, 255, 0.03);
+  --table-row-hover: rgba(92, 195, 220, 0.08);
 }
 
 body.sepia-mode {
@@ -21,6 +31,11 @@ body.sepia-mode {
   --inspector-border: #d3c7a8;
   --inspector-button-bg: #e4dcc4;
   --inspector-button-hover: #d5c8a9;
+  --table-head-bg: #4a3520;
+  --table-head-text: #faf3e6;
+  --table-head-border: #6b4e31;
+  --table-row-zebra: rgba(74, 53, 32, 0.04);
+  --table-row-hover: rgba(74, 53, 32, 0.08);
 }
 
 /* ==========================================================================
@@ -30,15 +45,33 @@ body.sepia-mode {
   position: relative;
   border-collapse: separate; /* needed for sticky border overlay to look clean */
   border-spacing: 0;
+  width: 100%;
 }
 
-.content table th {
+.content table thead th,
+.content table > tbody:first-child > tr:first-child th,
+.content table > tr:first-child th {
   position: sticky;
   top: calc(var(--header-height, 50px) - 1px);
-  background-color: var(--inspector-bg) !important;
-  color: var(--inspector-text);
+  background-color: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+  border-color: var(--table-head-border) !important;
+  font-weight: 600;
   z-index: 10;
-  box-shadow: 0 1px 0 var(--inspector-border), 0 -1px 0 var(--inspector-border);
+  box-shadow: 0 1px 0 var(--table-head-border), 0 -1px 0 var(--table-head-border);
+}
+
+.content table thead th a,
+.content table > tbody:first-child > tr:first-child th a,
+.content table > tr:first-child th a {
+  color: var(--table-head-text) !important;
+  text-decoration: underline;
+}
+
+.content table tbody th {
+  background-color: var(--inspector-button-bg);
+  color: var(--inspector-text);
+  font-weight: 600;
 }
 
 /* Make sure td boundaries are defined */
@@ -46,6 +79,14 @@ body.sepia-mode {
 .content table td {
   border: 1px solid var(--inspector-border);
   padding: 10px 12px;
+}
+
+.content table tbody tr:nth-child(even) td {
+  background-color: var(--table-row-zebra);
+}
+
+.content table tbody tr:hover td {
+  background-color: var(--table-row-hover);
 }
 
 /* ==========================================================================
@@ -197,12 +238,30 @@ body.sepia-mode {
   width: 100%;
 }
 
-.table-focus-modal th {
+.table-focus-modal th,
+.table-focus-modal td {
+  border: 1px solid var(--inspector-border);
+  padding: 10px 12px;
+}
+
+.table-focus-modal thead th,
+.table-focus-modal table > tbody:first-child > tr:first-child th,
+.table-focus-modal table > tr:first-child th {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--inspector-button-bg) !important;
-  box-shadow: 0 1px 0 var(--inspector-border);
+  background: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+  border-color: var(--table-head-border) !important;
+  font-weight: 600;
+  box-shadow: 0 1px 0 var(--table-head-border);
+}
+
+.table-focus-modal thead th a,
+.table-focus-modal table > tbody:first-child > tr:first-child th a,
+.table-focus-modal table > tr:first-child th a {
+  color: var(--table-head-text) !important;
+  text-decoration: underline;
 }
 
 /* Freeze First Column */
@@ -215,9 +274,18 @@ body.sepia-mode {
   box-shadow: 2px 0 0 var(--inspector-border);
 }
 
-.table-focus-modal th:first-child {
+.table-focus-modal thead th:first-child,
+.table-focus-modal table > tbody:first-child > tr:first-child th:first-child,
+.table-focus-modal table > tr:first-child th:first-child {
   z-index: 15;
-  background: var(--inspector-button-bg) !important;
+  background: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+  border-color: var(--table-head-border) !important;
+  box-shadow: 2px 0 0 var(--table-head-border), 0 1px 0 var(--table-head-border);
+}
+
+.table-focus-modal tbody tr:nth-child(even) td:not(:first-child) {
+  background-color: var(--table-row-zebra);
 }
 
 /* ==========================================================================

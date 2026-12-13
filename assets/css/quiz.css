@@ -12,6 +12,20 @@
     --header-h: 64px;
     --shadow-convex: inset 2px 2px 5px rgba(255, 255, 255, 0.1), inset -2px -2px 5px rgba(0, 0, 0, 0.3);
     --shadow-premium: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --quiz-table-head-bg: #1b365d;
+    --quiz-table-head-text: #f1f5f9;
+    --quiz-table-head-border: #2f5283;
+    --quiz-table-row-zebra: rgba(255, 255, 255, 0.03);
+    --quiz-table-row-hover: rgba(88, 166, 255, 0.08);
+}
+
+[data-theme="light"],
+body.light-mode {
+    --quiz-table-head-bg: #0f2942;
+    --quiz-table-head-text: #ffffff;
+    --quiz-table-head-border: #1e3f5e;
+    --quiz-table-row-zebra: rgba(15, 41, 66, 0.025);
+    --quiz-table-row-hover: rgba(15, 41, 66, 0.055);
 }
 
 * { box-sizing: border-box; }
@@ -852,6 +866,61 @@ input[type=range]::-webkit-slider-thumb {
 .exp-content [style*="color:#e74c3c" i],
 .quiz-screen [style*="color: #e74c3c" i] {
     color: #f87171 !important;
+}
+
+/* Tables inside quiz questions & explanations */
+.exp-content table,
+.question-text table,
+.quiz-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.exp-content table thead tr,
+.question-text table thead tr,
+.quiz-table thead tr {
+    background: var(--quiz-table-head-bg) !important;
+    background-color: var(--quiz-table-head-bg) !important;
+}
+
+.exp-content table thead th,
+.exp-content table > tbody:first-child > tr:first-child th,
+.exp-content table > tr:first-child th,
+.question-text table thead th,
+.question-text table > tbody:first-child > tr:first-child th,
+.question-text table > tr:first-child th,
+.quiz-table thead th,
+.quiz-table > tbody:first-child > tr:first-child th,
+.quiz-table > tr:first-child th {
+    background: var(--quiz-table-head-bg) !important;
+    background-color: var(--quiz-table-head-bg) !important;
+    color: var(--quiz-table-head-text) !important;
+    border: 1px solid var(--quiz-table-head-border) !important;
+    font-weight: 700;
+    padding: 8px 10px;
+}
+
+.exp-content table td,
+.question-text table td,
+.quiz-table td {
+    border: 1px solid var(--quiz-border) !important;
+    padding: 8px 10px;
+}
+
+.exp-content table tbody tr:nth-child(even),
+.question-text table tbody tr:nth-child(even),
+.quiz-table tbody tr:nth-child(even) {
+    background-color: var(--quiz-table-row-zebra);
+}
+
+.exp-content table tbody tr:hover,
+.question-text table tbody tr:hover,
+.quiz-table tbody tr:hover {
+    background-color: var(--quiz-table-row-hover);
 }
 
 .exp-actions {

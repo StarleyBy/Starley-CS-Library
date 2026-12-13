@@ -56,6 +56,34 @@
         "teer",
         "vhd_guidelines"
       ]
+    },
+    {
+      "id": "cardiopulmonary-bypass",
+      "title": "Basics of Cardiopulmonary Bypass (CPB)",
+      "titleRu": "Основы искусственного кровообращения (CPB)",
+      "category": "cardiac_surgery",
+      "keywords": [
+        "CPB",
+        "Cardiopulmonary Bypass"
+      ],
+      "sourceType": "pptx",
+      "bookPath": "books/presentations/cardiac-surgery/cardiopulmonary-bypass",
+      "deckPath": "books/presentations/cardiac-surgery/cardiopulmonary-bypass/slides/deck.json",
+      "slideCount": 36,
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "tags": [
+        "cpb",
+        "cardiopulmonary_bypass",
+        "perfusion",
+        "cannulation",
+        "cardioplegia",
+        "anticoagulation",
+        "protamine",
+        "ultrafiltration"
+      ]
     }
   ]
 }

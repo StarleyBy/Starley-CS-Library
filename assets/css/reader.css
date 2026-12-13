@@ -3969,8 +3969,8 @@ body.night-mode .content h4 {
 body.night-mode .content a { color: #64b5f6 !important; }
 
 body.night-mode .content table td,
-body.night-mode .content table th {
-  border-color: #333 !important;
+body.night-mode .content table tbody th {
+  border-color: #2d4060 !important;
 }
 
 body.night-mode .content details,
@@ -4074,6 +4074,15 @@ body.reading-mode-active::after {
 
   /* Tables */
   table { page-break-inside: avoid; }
+  table thead th,
+  table > tbody:first-child > tr:first-child th,
+  table > tr:first-child th {
+    background: #0f2942 !important;
+    color: #ffffff !important;
+    border-color: #1e3f5e !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
   /* Headings — keep with next paragraph */
   h1, h2, h3, h4 { page-break-after: avoid; }

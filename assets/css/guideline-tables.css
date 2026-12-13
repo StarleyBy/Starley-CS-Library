@@ -25,6 +25,8 @@
   /* Surfaces */
   --gt-surface: #ffffff;
   --gt-section-bg: #e6e9ec;  --gt-section-fg: #1b2530;
+  --gt-head-bg: #0f2942;     --gt-head-fg: #ffffff;
+  --gt-head-border: #1e3f5e;
   --gt-border: #c9d0d6;
   --gt-text: #1b2530;
   --gt-muted: #5b6773;
@@ -32,6 +34,18 @@
   --gt-row-active: rgba(23,122,147,.10);
   --gt-badge-w: 3.1rem;
   --gt-radius: 10px;
+}
+
+body.sepia-mode {
+  --gt-surface: #f4ecd8;
+  --gt-section-bg: #e6dcc4;  --gt-section-fg: #3b2f1e;
+  --gt-head-bg: #4a3520;     --gt-head-fg: #faf3e6;
+  --gt-head-border: #6b4e31;
+  --gt-border: #d3c7a8;
+  --gt-text: #3b2f1e;
+  --gt-muted: #6e5a44;
+  --gt-accent: #7a4f2d;
+  --gt-row-active: rgba(122,79,45,.12);
 }
 
 :root[data-theme="dark"], body.night-mode, .night-mode, [data-theme="dark"] { /* support app dark/night themes */
@@ -49,6 +63,8 @@
   --gt-tone-blue-bg:   #1f4452; --gt-tone-blue-fg:   #dff1f7;
   --gt-surface: #16202a;
   --gt-section-bg: #243241;  --gt-section-fg: #e3eaf0;
+  --gt-head-bg: #1b365d;     --gt-head-fg: #f1f5f9;
+  --gt-head-border: #2f5283;
   --gt-border: #2f3e4d;
   --gt-text: #e3eaf0;
   --gt-muted: #93a2b0;
@@ -71,6 +87,8 @@
     --gt-tone-blue-bg:   #1f4452; --gt-tone-blue-fg:   #dff1f7;
     --gt-surface: #16202a;
     --gt-section-bg: #243241;  --gt-section-fg: #e3eaf0;
+    --gt-head-bg: #1b365d;     --gt-head-fg: #f1f5f9;
+    --gt-head-border: #2f5283;
     --gt-border: #2f3e4d;
     --gt-text: #e3eaf0;
     --gt-muted: #93a2b0;
@@ -87,8 +105,11 @@
                 text-transform: uppercase; color: var(--gt-accent); }
 .gt-title { margin: .15rem 0 0; font-size: 1.02rem; font-weight: 700; }
 .gt-cols, .gt-row { display: grid; grid-template-columns: minmax(0,1fr) var(--gt-badge-w) var(--gt-badge-w); }
-.gt-cols { font-size: .72rem; font-weight: 700; color: var(--gt-muted); text-align: center;
-           border-bottom: 1px solid var(--gt-border); }
+.gt-cols { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+           background: var(--gt-head-bg); color: var(--gt-head-fg); text-align: center;
+           align-items: center; border-bottom: 1px solid var(--gt-head-border); }
+.gt table thead th { background: var(--gt-head-bg) !important; color: var(--gt-head-fg) !important;
+                     border-color: var(--gt-head-border) !important; font-weight: 700; }
 .gt-section { padding: .5rem .9rem; background: var(--gt-section-bg); color: var(--gt-section-fg);
               font-weight: 700; }
 .gt-row { border-top: 1px solid var(--gt-border); cursor: pointer; }

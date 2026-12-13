@@ -1,0 +1,1492 @@
+{
+  "id": "cardiopulmonary-bypass",
+  "title": "Basics of Cardiopulmonary Bypass (CPB)",
+  "titleRu": "Основы искусственного кровообращения (CPB)",
+  "subtitle": "Dr. David Idowu · Bilingual Remaster & Library Protocol Cross-Check",
+  "subtitleRu": "По лекции Dr. David Idowu · Двуязычный ремастеринг и сверка с базой библиотеки",
+  "authors": [
+    "Dr. David Idowu",
+    "Starley Medical Library (Bilingual Remaster)"
+  ],
+  "category": "cardiac_surgery",
+  "keywords": [
+    "CPB",
+    "Cardiopulmonary Bypass"
+  ],
+  "sourceType": "pptx",
+  "aspectRatio": "16:9",
+  "sources": [
+    "Dr. David Idowu. Basics of Cardiopulmonary Bypass (59 slides)",
+    "Key Questions in Cardiac Surgery, Ch. 8–10 (CPB, Scenarios, Adjuncts)",
+    "Sellke F. Sabiston & Spencer Surgery of the Chest, Ch. 2 (Cannulation for CPB)",
+    "Cohn LH. Cardiac Surgery in the Adult, Ch. 13 & 16; Kirklin/Barratt-Boyes 5th ed., Ch. 2–3",
+    "2024 EACTS Perioperative Medication Guidelines & 2021 ACC/AHA Revascularization Guideline"
+  ],
+  "sections": [
+    {
+      "id": "intro-indications",
+      "title": "History & Indications",
+      "titleRu": "История и показания",
+      "startSlide": 1
+    },
+    {
+      "id": "circuit-pumps",
+      "title": "Circuit & Pumps",
+      "titleRu": "Контур и насосы",
+      "startSlide": 6
+    },
+    {
+      "id": "cannulation",
+      "title": "Venous & Arterial Cannulae",
+      "titleRu": "Канюляция",
+      "startSlide": 13
+    },
+    {
+      "id": "oxygenator-circuit",
+      "title": "Oxygenator, Filters & CP",
+      "titleRu": "Оксигенатор, фильтры, КП",
+      "startSlide": 19
+    },
+    {
+      "id": "conduct-cpb",
+      "title": "Conduct of CPB",
+      "titleRu": "Проведение CPB",
+      "startSlide": 26
+    },
+    {
+      "id": "complications",
+      "title": "Complications",
+      "titleRu": "Осложнения CPB",
+      "startSlide": 33
+    }
+  ],
+  "slides": [
+    {
+      "sectionId": "intro-indications",
+      "title": "Basics of Cardiopulmonary Bypass (CPB)",
+      "titleRu": "Основы искусственного кровообращения (CPB)",
+      "subtitle": "Dr. David Idowu (59-Slide Lecture Remastered EN / RU · Library & Guideline Cross-Check)",
+      "subtitleRu": "По лекции Dr. David Idowu (ремастеринг EN / RU · сверка с главами и гайдлайнами библиотеки)",
+      "bullets": [
+        "1. Introduction & Historical Milestones of Extracorporeal Circulation",
+        "2. Cardiac & Noncardiac Indications for CPB",
+        "3. CPB Circuit Hardware: Pumps, Cannulae, Oxygenators, Reservoirs, Filters, Heat Exchanger & Cardioplegia",
+        "4. Conduct of CPB: Team, Priming, Anticoagulation, Monitoring, Temperature, Acid-Base, Ultrafiltration & Weaning",
+        "5. Mechanical & Systemic Complications of CPB"
+      ],
+      "bulletsRu": [
+        "1. Введение и история развития искусственного кровообращения (ИК)",
+        "2. Кардиохирургические и некардиальные показания к ИК",
+        "3. Устройство контура CPB: насосы, канюли, оксигенаторы, резервуары, фильтры, теплообменник и кардиоплегия",
+        "4. Проведение ИК: команда, прайминг, антикоагуляция, мониторинг, терморегуляция, КЩС, ультрафильтрация и отлучение",
+        "5. Механические и системные осложнения CPB"
+      ],
+      "callout": "Open Speaker Notes (N) throughout the deck for verified protocol comparisons from Key Questions, Sellke, Cohn, Kirklin, and EACTS 2024 / ACC-AHA 2021.",
+      "calloutRu": "В заметках докладчика (N) приведена сверка порогов и тактики с главами библиотеки и актуальными таблицами EACTS 2024 / ACC-AHA 2021.",
+      "notes": "Source: SlideShare-Presentation.pptx (\"BASICS OF CARDIOPULMONARY BYPASS — Dr David Idowu\", 59 slides). Cross-checked with Key Questions in Cardiac Surgery Ch. 8–10, Cohn Ch. 13 & 16, Sellke Ch. 2, Kirklin Ch. 2–3, EACTS Periop 2024, and ACC/AHA Revasc 2021.",
+      "notesRu": "Источник: SlideShare-Presentation.pptx (Dr David Idowu, 59 слайдов). Сверка выполнена по книгам Key Questions (гл. 8–10), Cohn (гл. 13, 16), Sellke (гл. 2), Kirklin (гл. 2–3) и гайдлайнам EACTS 2024 / ACC-AHA 2021.",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "Cohn Ch. 13: Extracorporeal Circulation",
+          "labelRu": "Cohn, гл. 13: Экстракорпоральное кровообращение",
+          "href": "reader.html?book=books/cardiac-surgery/cohn&chapter=chapter-13"
+        },
+        {
+          "label": "Sellke Ch. 2: Cannulation for CPB",
+          "labelRu": "Sellke, гл. 2: Канюляция для ИК",
+          "href": "reader.html?book=books/cardiac-surgery/sellke&chapter=chapter-02"
+        }
+      ],
+      "index": 1,
+      "type": "html"
+    },
+    {
+      "sectionId": "intro-indications",
+      "title": "Introduction: Definition & Physiological Purpose of CPB",
+      "titleRu": "Введение: определение и физиологическая роль CPB",
+      "subtitle": "Extracorporeal Circulation · Slide 3",
+      "subtitleRu": "Экстракорпоральное кровообращение · слайд 3",
+      "bullets": [
+        "Cardiopulmonary Bypass (CPB) and Extracorporeal Circulation are synonymous terms (\"CPB\" coined by Denton Cooley).",
+        "Breakthroughs in open-heart cardiac surgery became possible through the development of CPB.",
+        "Core function: temporary circulatory and respiratory support plus temperature management to permit surgery on the heart and great vessels.",
+        "Pathway: venous blood drains via cannula(e) into a venous reservoir → propelled by a pump through an oxygenator/heat exchanger → returned into systemic arterial circulation."
+      ],
+      "bulletsRu": [
+        "Cardiopulmonary Bypass (CPB) и экстракорпоральное кровообращение — синонимы (термин «CPB» ввёл Дентон Кули).",
+        "Прорыв в открытой кардиохирургии стал возможен благодаря созданию аппарата искусственного кровообращения.",
+        "Основная задача: временное обеспечение кровообращения, газообмена и терморегуляции во время операций на сердце и магистральных сосудах.",
+        "Базовый путь крови: венозный дренаж → резервуар → насос → оксигенатор/теплообменник → возврат в артериальное русло."
+      ],
+      "notes": "Key Questions Ch. 8 adds blood salvage (cardiotomy suction) and cardiac decompression/venting as core functional aims alongside circulation, gas exchange, and temperature control.",
+      "notesRu": "В Key Questions (гл. 8) к базовым задачам ИК дополнительно подчёркнуты возврат раневой крови (кардиотомный отсос) и декомпрессия/дренирование полостей сердца.",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "Kirklin Ch. 2: Hypothermia & CPB",
+          "labelRu": "Kirklin, гл. 2: Гипотермия, АИК и ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Kirklin5&chapter=chapter-02"
+        }
+      ],
+      "index": 2,
+      "type": "html"
+    },
+    {
+      "sectionId": "intro-indications",
+      "title": "Historical Evolution of Cardiopulmonary Bypass",
+      "titleRu": "Исторические вехи развития искусственного кровообращения",
+      "subtitle": "From Gibbon (1953) to Lillehei & Kirklin (1965) · Slide 4",
+      "subtitleRu": "От Гиббона (1953) к Лиллехаю и Кирклину (1965) · слайд 4",
+      "bullets": [
+        "1930s: John H. Gibbon Jr. initiated experimental development of CPB in animal models.",
+        "May 6, 1953: First successful human open-heart surgery using CPB — ASD repair in 18-year-old Cecilia Bavolek.",
+        "Initial high mortality caused temporary abandonment of early heart-lung machines.",
+        "C. Walton Lillehei introduced controlled human cross-circulation as an interim bridge.",
+        "1965 milestone (lecture note): John Kirklin modified and refined the Gibbon heart-lung machine (note: Mayo-Gibbon program began clinically in March 1955)."
+      ],
+      "bulletsRu": [
+        "1930-е гг.: Джон Гиббон-мл. начал разработку АИК и эксперименты на животных.",
+        "6 мая 1953 г.: первая успешная операция на открытом сердце с АИК у человека — ушивание ДМПП у 18-летней Сесилии Баволек.",
+        "Высокая ранняя летальность привела к временному отказу от первых моделей АИК.",
+        "Уолтон Лиллехай внедрил метод контролируемой перекрёстной циркуляции.",
+        "Модификация аппарата Гиббона Джоном Кирклином (в лекции указан 1965 г.; исторически клинические серии Mayo–Gibbon начаты в марте 1955 г.)."
+      ],
+      "src": "slides/images/fig-cpb-gibbon.webp",
+      "caption": "Dr. John H. Gibbon, Jr. (1903–1973), pioneer of the heart-lung machine.",
+      "captionRu": "Д-р Джон Х. Гиббон-мл. (1903–1973) — создатель первого аппарата искусственного кровообращения.",
+      "notes": "Note discrepancy preserved from slide 4: the slide states \"1965 - John Kirklin modified Gibbon CPB\", whereas historically Kirklin began successful clinical series with the Mayo-Gibbon machine in March 1955.",
+      "notesRu": "Уточнение к слайду 4: в исходной презентации указан 1965 г., однако исторически Джон Кирклин начал успешную клиническую серию на модифицированном аппарате Mayo–Gibbon в марте 1955 г.",
+      "index": 3,
+      "type": "html"
+    },
+    {
+      "sectionId": "intro-indications",
+      "title": "Controlled Cross-Circulation (Sigmamotor Pump)",
+      "titleRu": "Контролируемая перекрёстная циркуляция (насос Sigmamotor)",
+      "subtitle": "Historical Oxygenation Via Living Donor · Slide 5",
+      "subtitleRu": "Историческая оксигенация за счёт организма донора · слайд 5",
+      "bullets": [
+        "Used a Sigmamotor pump to exchange venous and arterial blood between the pediatric patient and an adult donor (usually a parent).",
+        "Donor’s lungs and kidneys served temporarily as the physiological oxygenator and homeostatic regulator.",
+        "Enabled landmark intracardiac congenital defect repairs prior to reliable membrane/bubble oxygenators."
+      ],
+      "bulletsRu": [
+        "Для обмена кровью между ребёнком-пациентом и взрослым донором (обычно родителем) использовался роликово-пальцевый насос Sigmamotor.",
+        "Лёгкие и почки донора временно выполняли функцию физиологического оксигенатора и буфера гомеостаза.",
+        "Метод позволил впервые корректировать сложные ВПС до появления надёжных промышленных оксигенаторов."
+      ],
+      "src": "slides/images/fig-cpb-cross-circulation.webp",
+      "caption": "Diagram of controlled cross-circulation between patient and donor via Sigmamotor pump.",
+      "captionRu": "Схема контролируемой перекрёстной циркуляции между пациентом и донором через насос Sigmamotor.",
+      "notes": "Historical milestone by C. Walton Lillehei (1954) prior to widespread adoption of mechanical oxygenators.",
+      "index": 4,
+      "type": "html"
+    },
+    {
+      "sectionId": "intro-indications",
+      "title": "Indications for Cardiopulmonary Bypass (Cardiac & Noncardiac)",
+      "titleRu": "Показания к применению CPB (кардиальные и некардиальные)",
+      "subtitle": "Clinical Scope · Slide 6",
+      "subtitleRu": "Клинический спектр применения · слайд 6",
+      "table": {
+        "headers": [
+          "Cardiac Surgery Indications",
+          "Noncardiac Indications"
+        ],
+        "rows": [
+          [
+            "Open-heart surgery requiring bloodless, motionless field",
+            "Resection of intracranial masses (with profound hypothermia / low flow / DHCA)"
+          ],
+          [
+            "Empty the heart & drain venous blood continuously",
+            "Thoracic tumor or major airway/carinal resection"
+          ],
+          [
+            "Oxygenate, adjust electrolytes/chemistry & temperature",
+            "Massive pulmonary embolectomy"
+          ],
+          [
+            "Salvage lost surgical-field blood",
+            "Lung transplantation"
+          ],
+          [
+            "Prevent ventricular distension via cardiac venting",
+            "Venovenous bypass for complex liver resection"
+          ],
+          [
+            "Deliver cardioplegia for myocardial protection",
+            "IVC reconstruction for renal tumor thrombus; rewarming severe accidental hypothermia"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Кардиохирургические показания",
+          "Некардиальные показания"
+        ],
+        "rows": [
+          [
+            "Открытые операции на сердце, требующие «сухого» неподвижного поля",
+            "Удаление внутричерепных образований (с глубокой гипотермией / циркуляторным арестом)"
+          ],
+          [
+            "Опорожнение камер сердца и венозный возврат",
+            "Резекция опухолей средостения / магистральных дыхательных путей"
+          ],
+          [
+            "Оксигенация, коррекция электролитов и терморегуляция",
+            "Массивная лёгочная эмболэктомия"
+          ],
+          [
+            "Возврат и реинфузия крови из операционного поля",
+            "Трансплантация лёгких"
+          ],
+          [
+            "Профилактика перерастяжения ЛЖ через дренаж (вент)",
+            "Вено-венозный обход при сложных резекциях печени"
+          ],
+          [
+            "Доставка кардиоплегии для защиты миокарда",
+            "Реконструкция НПВ при опухолевом тромбе почки; согревание при тяжёлой случайной гипотермии"
+          ]
+        ]
+      },
+      "notes": "Cross-check (aha-revasc-2021.rt42): In patients with severe ascending aortic calcification undergoing CABG, off-pump/beating-heart techniques avoiding aortic manipulation are reasonable (IIa/B-R) to reduce perioperative stroke.",
+      "notesRu": "Сверка с ACC/AHA 2021 (rt42): При выраженном кальцинозе восходящей аорты у пациентов на КШ целесообразны методики без ИК / без манипуляций на аорте (Класс IIa/B-R) для снижения риска инсульта.",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "📋 ACC/AHA 2021: CPB & Calcified Aorta",
+          "labelRu": "📋 ACC/AHA 2021: ИК и кальциноз аорты",
+          "href": "index.html#/tables/aha-revasc-2021.rt42-cardiopulmonary-bypass-cabg"
+        }
+      ],
+      "index": 5,
+      "type": "html"
+    },
+    {
+      "sectionId": "circuit-pumps",
+      "title": "Basic CPB Circuit Architecture",
+      "titleRu": "Принципиальная схема контура CPB",
+      "subtitle": "Core Flow Path · Slide 7",
+      "subtitleRu": "Базовый контур кровотока · слайд 7",
+      "bullets": [
+        "Venous cannula(e) drain deoxygenated blood from RA / SVC–IVC by gravity siphonage (or VAVD) into the venous reservoir.",
+        "Blood moves from the reservoir into the main systemic arterial pump (roller or centrifugal).",
+        "Pump drives blood through the heat exchanger & membrane oxygenator (heat control + O2/CO2 gas exchange).",
+        "Oxygenated blood passes through the arterial line filter/bubble trap and returns to the patient via the arterial cannula."
+      ],
+      "bulletsRu": [
+        "Венозная канюля отводит венозную кровь из ПП / полых вен самотёком (или через VAVD) в венозный резервуар.",
+        "Из резервуара кровь поступает в основной артериальный насос (роликовый или центрифужный).",
+        "Насос нагнетает кровь через теплообменник и мембранный оксигенатор (регуляция температуры + газообмен O2/CO2).",
+        "Артериализованная кровь проходит артериальный микрофильтр/ловушку пузырьков и возвращается в аорту."
+      ],
+      "src": "slides/images/fig-cpb-circuit-basic.webp",
+      "caption": "Basic CPB flow schematic: venous return → reservoir → pump → oxygenator/heat exchanger → filter → arterial cannula.",
+      "captionRu": "Базовая схема контура ИК: венозный возврат → резервуар → насос → теплообменник/оксигенатор → фильтр → артериальная канюля.",
+      "notes": "Notice heat exchanger sits upstream of/integrated before oxygenator membrane so warming does not precipitate dissolved gas microbubbles downstream.",
+      "index": 6,
+      "type": "html"
+    },
+    {
+      "sectionId": "circuit-pumps",
+      "title": "Complete Modern CPB Circuit & Ancillary Subsystems",
+      "titleRu": "Полная архитектура современного контура CPB",
+      "subtitle": "Full Surgical, Venting, Suction & Cardioplegia Layout · Slide 8",
+      "subtitleRu": "Полная схема с отсосами, дренажом ЛЖ, газовым блоком и кардиоплегией · слайд 8",
+      "bullets": [
+        "Primary loop: venous clamp → level sensor & venous reservoir → systemic blood pump → flowmeter → oxygenator → arterial filter/bubble trap → systemic flow line.",
+        "Field salvage & venting: cardiotomy suction + aortic root suction + LV vent (one-way valve!) → cardiotomy reservoir with filter → venous reservoir.",
+        "Cardioplegia circuit: oxygenated blood shunted + crystalloid cardioplegic solution → dedicated blood cardioplegia pump → P/T monitor → delivery line.",
+        "Gas & thermal support: Air/O2 blender → gas flowmeter → anesthetic vaporizer → gas filter; cooler-heater water source connected to heat exchanger."
+      ],
+      "bulletsRu": [
+        "Основной контур: венозный зажим → резервуар с датчиком уровня → системный насос → флоуметр → оксигенатор → артериальный фильтр → аортальная магистраль.",
+        "Спасение крови и декомпрессия: кардиотомные отсосы + дренаж корня аорты + дренаж ЛЖ (с однонаправленным клапаном!) → кардиотомный резервуар с фильтром.",
+        "Линия кардиоплегии: кровь + кристаллоидный раствор → отдельный насос кардиоплегии → теплообменник, датчики давления (P) и температуры (T) → доставка.",
+        "Газ и термоконтроль: смеситель воздух/O2 → ротаметр → испаритель анестетика; водный терморегулятор теплообменника."
+      ],
+      "src": "slides/images/fig-cpb-circuit-full.webp",
+      "caption": "Comprehensive CPB circuit showing systemic perfusion, LV vent with one-way valve, cardiotomy suction, and blood cardioplegia.",
+      "captionRu": "Развёрнутая схема АИК: системная магистраль, дренаж ЛЖ с обратным клапаном, кардиотомные отсосы и блок кровяной кардиоплегии.",
+      "notes": "Pay special attention to the one-way valve on the LV vent line to prevent retrograde air aspiration into the left ventricle.",
+      "notesRu": "Обратите внимание на однонаправленный клапан на линии дренажа ЛЖ — он предотвращает ретроградный занос воздуха в полость левого желудочка.",
+      "index": 7,
+      "type": "html"
+    },
+    {
+      "sectionId": "circuit-pumps",
+      "title": "CPB Components, Monitoring & Safety Alarms",
+      "titleRu": "Компоненты контура, мониторинг и системы безопасности CPB",
+      "subtitle": "Standard Circuit Audit · Slide 9",
+      "subtitleRu": "Аудит оборудования, параметров и защиты · слайд 9",
+      "table": {
+        "headers": [
+          "Core Hardware Components",
+          "Modern CPB Monitoring",
+          "Mandatory Safety Devices"
+        ],
+        "rows": [
+          [
+            "• Arterial & vent/suction pumps\n• Venous & arterial cannulae\n• PVC tubing & connectors\n• Venous/cardiotomy reservoir",
+            "• Line & arterial pressures\n• Core & perfusate temperatures\n• Continuous venous/arterial O2 saturation",
+            "• Ultrasonic bubble detector\n• Oxygen analyzer / sensor\n• Reservoir low-level detector alarm"
+          ],
+          [
+            "• Membrane oxygenator\n• Heat exchanger\n• Arterial line microfilter\n• Cardioplegia delivery system",
+            "• Hemoglobin / Hematocrit\n• Arterial blood gases (ABG)\n• Electrolytes (K+, Ca2+, lactate)",
+            "• Library addition (Key Questions Ch. 8): high arterial line pressure alarm, backup battery/hand crank & backup O2 supply"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Основные узлы контура",
+          "Мониторинг во время CPB",
+          "Системы безопасности"
+        ],
+        "rows": [
+          [
+            "• Насосы (системный, дренаж, отсосы)\n• Венозные и артериальные канюли\n• ПВХ-магистрали и коннекторы\n• Венозный/кардиотомный резервуар",
+            "• Давление в магистрали и системное АД\n• Температура тела и перфузата\n• Непрерывная сатурация (SvO2/SaO2)",
+            "• Ультразвуковой датчик пузырьков воздуха\n• Кислородный датчик газовой смеси\n• Датчик критически низкого уровня в резервуаре"
+          ],
+          [
+            "• Мембранный оксигенатор\n• Теплообменник\n• Артериальный микрофильтр\n• Система кардиоплегии",
+            "• Гемоглобин / Гематокрит\n• Газы артериальной крови (КЩС)\n• Электролиты (K+, Ca2+, лактат)",
+            "• Дополнение (Key Questions гл. 8): датчик высокого давления в артериальной линии, ручной привод (crank) и резервный баллон O2"
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        }
+      ],
+      "index": 8,
+      "type": "html"
+    },
+    {
+      "sectionId": "circuit-pumps",
+      "title": "CPB Pumps: Roller vs. Centrifugal Mechanisms",
+      "titleRu": "Насосы CPB: роликовый и центрифужный механизмы",
+      "subtitle": "Sigmamotor, Positive Displacement & Kinetic Cones · Slides 10–11",
+      "subtitleRu": "Принципы работы и гемодинамические эффекты · слайды 10–11",
+      "bullets": [
+        "Sigmamotor pump: purely of historical interest (cross-circulation era).",
+        "Roller pump (Panel A): 2 rollers positioned 180° apart on a rotating arm compress silicone/PVC tubing to propel blood forward; generates hemolysis & tubing spallation debris over prolonged runs.",
+        "Centrifugal pump (Panel B): impellers or stacked smooth cones spin rapidly inside a housing, creating negative pressure at the central inlet and positive pressure at the peripheral outlet.",
+        "Centrifugal hemodynamics: afterload-dependent (flow drops if SVR rises); preserves platelets, renal function, and neurological outcomes better on prolonged bypass."
+      ],
+      "bulletsRu": [
+        "Насос Sigmamotor: представляет исключительно исторический интерес.",
+        "Роликовый насос (A): два ролика на вращающемся коромысле сжимают эластичную трубку; при длительной работе вызывает гемолиз и отрыв частиц трубки (spallation).",
+        "Центрифужный насос (B): вращающиеся лопасти/конусы создают отрицательное давление на входе и положительное на выходе за счёт центробежной силы.",
+        "Особенности центрифуги: зависит от постнагрузки (при росте ОПСС поток снижается); лучше сохраняет тромбоциты, функцию почек и ЦНС."
+      ],
+      "src": "slides/images/fig-cpb-pump-mechanisms.webp",
+      "caption": "Pump schematics: A. Dual-roller positive-displacement pump; B. Conical kinetic centrifugal pump.",
+      "captionRu": "Схемы насосов: A — роликовый насос вытеснения; B — конусный центрифужный насос.",
+      "notes": "Roller pump occlusion must be carefully set before CPB (nearly occlusive) to balance backflow vs RBC trauma and tubing wear.",
+      "index": 9,
+      "type": "html"
+    },
+    {
+      "sectionId": "circuit-pumps",
+      "title": "Typical Roller Pump Console Setup",
+      "titleRu": "Компоновка консоли роликовых насосов",
+      "subtitle": "Modular Multi-Head Perfusion Console · Slide 12",
+      "subtitleRu": "Модульная консоль АИК с роликовыми головками · слайд 12",
+      "bullets": [
+        "Modern CPB consoles house 4–5 modular roller heads: 1 systemic arterial pump (or centrifugal slot) plus dedicated heads for LV vent, 2 cardiotomy suckers, and cardioplegia delivery.",
+        "Roller heads deliver fixed stroke volume per revolution (afterload-independent up to critical resistance), requiring inline pressure monitoring to guard against over-pressurization."
+      ],
+      "bulletsRu": [
+        "Стандартная консоль АИК объединяет 4–5 роликовых головок: основной артериальный насос, линию дренажа ЛЖ, 2 кардиотомных отсоса и насос кардиоплегии.",
+        "Производительность роликового насоса определяется скоростью вращения и диаметром трубки (не зависит от постнагрузки, поэтому требует жёсткого контроля линейного давления)."
+      ],
+      "src": "slides/images/fig-cpb-roller-console.webp",
+      "caption": "Multi-head roller pump console used for arterial flow, venting, suction, and cardioplegia.",
+      "captionRu": "Многомодульная роликовая консоль АИК для перфузии, дренажа, отсосов и кардиоплегии.",
+      "index": 10,
+      "type": "html"
+    },
+    {
+      "sectionId": "circuit-pumps",
+      "title": "Centrifugal Pump Console & Flowmeter Setup",
+      "titleRu": "Консоль центрифужного насоса с ультразвуковым флоуметром",
+      "subtitle": "Kinetic Flow Monitoring & Non-Occlusive Safety · Slide 13",
+      "subtitleRu": "Обязательный флоуметр и контроль постнагрузки · слайд 13",
+      "bullets": [
+        "Because a centrifugal pump is non-occlusive and afterload-sensitive, RPM alone does NOT equal flow rate.",
+        "An external ultrasonic flowmeter on the arterial outflow line is MANDATORY to measure true L/min delivered to the patient.",
+        "Clamping the outflow tubing when pump speed is low prevents catastrophic passive backward flow (retrograde exsanguination from aorta into reservoir)."
+      ],
+      "bulletsRu": [
+        "Так как центрифужный насос не является окклюзивным и зависит от постнагрузки, частота оборотов (RPM) сама по себе не отражает объёмный поток.",
+        "Наличие ультразвукового флоуметра на выходящей артериальной магистрали ОБЯЗАТЕЛЬНО для точного измерения л/мин.",
+        "При остановке или малых оборотах артериальную линию необходимо пережимать во избежание пассивного ретроградного сброса крови из аорты в резервуар."
+      ],
+      "src": "slides/images/fig-cpb-centrifugal-console.webp",
+      "caption": "Centrifugal pump driver integrated beside roller heads and venous reservoir.",
+      "captionRu": "Блок управления центрифужным насосом с внешним флоуметром и венозным резервуаром.",
+      "index": 11,
+      "type": "html"
+    },
+    {
+      "sectionId": "circuit-pumps",
+      "title": "Comparison Table: Roller Pump vs. Centrifugal Pump",
+      "titleRu": "Сравнительная таблица: роликовый насос vs центрифужный насос",
+      "subtitle": "Verbatim Feature Comparison · Slide 14",
+      "subtitleRu": "Сравнение характеристик, преимуществ и ограничений · слайд 14",
+      "table": {
+        "headers": [
+          "Category",
+          "Roller Pump",
+          "Centrifugal Pump"
+        ],
+        "rows": [
+          [
+            "Description",
+            "• Nearly occlusive\n• Afterload independent",
+            "• Nonocclusive\n• Afterload sensitive"
+          ],
+          [
+            "Advantages",
+            "• Low prime volume & low cost\n• No potential for passive backflow\n• Shallow sine-wave pulse",
+            "• Portable, position insensitive; adapts to venous return\n• Safe positive/negative pressure\n• Superior for R/L heart & long-term bypass\n• Protects against massive air embolism"
+          ],
+          [
+            "Disadvantages",
+            "• Excessive (+) and (-) pressure generation\n• Spallation & tubing rupture\n• Potential for massive air embolism\n• Needs occlusion adjustments & close supervision",
+            "• Larger priming volume\n• Requires external flowmeter\n• Potential passive backward flow\n• Higher cost"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Критерий",
+          "Роликовый насос",
+          "Центрифужный насос"
+        ],
+        "rows": [
+          [
+            "Характеристика",
+            "• Почти окклюзивный\n• Не зависит от постнагрузки",
+            "• Неокклюзивный\n• Чувствителен к постнагрузке"
+          ],
+          [
+            "Преимущества",
+            "• Малый объём заполнения и низкая цена\n• Нет риска пассивного обратного сброса\n• Слабо выраженная синусоидальная пульсация",
+            "• Портативный; адаптируется к венозному возврату\n• Безопасное (+) и (-) давление; защита от массивной воздушной эмболии\n• Лучше для длительной перфузии и обхода ПЖ/ЛЖ"
+          ],
+          [
+            "Недостатки",
+            "• Генерация экстремальных давлений\n• Спалляция (крошение) и разрыв трубки\n• Риск массивной воздушной эмболии\n• Требует калибровки окклюзии и постоянного контроля",
+            "• Больший объём прайминга\n• Требует флоуметр\n• Риск пассивного обратного тока при остановке\n• Высокая стоимость"
+          ]
+        ]
+      },
+      "notes": "Matches Key Questions Ch. 8 Table 1 cleanly.",
+      "notesRu": "Полностью согласуется с таблицей 1 главы 8 учебника Key Questions in Cardiac Surgery.",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "Cohn Ch. 13: Extracorporeal Circulation",
+          "labelRu": "Cohn, гл. 13: Экстракорпоральное кровообращение",
+          "href": "reader.html?book=books/cardiac-surgery/cohn&chapter=chapter-13"
+        }
+      ],
+      "index": 12,
+      "type": "html"
+    },
+    {
+      "sectionId": "cannulation",
+      "title": "CPB Cannulae: Engineering & Venous Flow Split",
+      "titleRu": "Канюли CPB: конструкция и распределение венозного потока",
+      "subtitle": "Materials, ID/OD Optimization & Caval Proportions · Slide 15",
+      "subtitleRu": "Материалы, внутренний диаметр и соотношение НПВ/ВПВ · слайд 15",
+      "bullets": [
+        "Cannulae connect the patient’s vascular system to the CPB circuit.",
+        "Made of flexible polyvinylchloride (PVC) and wire-reinforced to prevent kinking/obstruction.",
+        "Thin plastic or metal tips maximize inner-to-outer diameter (ID/OD) ratio for minimal resistance.",
+        "Physiological caval return split: 1/3 of total venous flow drains via SVC, 2/3 via IVC.",
+        "Access classification: venous vs arterial; central vs peripheral; open surgical vs percutaneous."
+      ],
+      "bulletsRu": [
+        "Канюли соединяют сосудистое русло пациента с контуром аппарата ИК.",
+        "Изготавливаются из гибкого ПВХ и армируются металлической спиралью для защиты от перегибов.",
+        "Тонкостенные пластиковые или металлические наконечники обеспечивают оптимальное отношение внутреннего/наружного диаметра (ID/OD).",
+        "Физиологическое распределение венозного возврата: ~1/3 через ВПВ (SVC), ~2/3 через НПВ (IVC).",
+        "Классификация доступа: венозные и артериальные; центральные и периферические; открытые и чрескожные."
+      ],
+      "refs": [
+        {
+          "label": "Sellke Ch. 2: Cannulation for CPB",
+          "labelRu": "Sellke, гл. 2: Канюляция для ИК",
+          "href": "reader.html?book=books/cardiac-surgery/sellke&chapter=chapter-02"
+        }
+      ],
+      "index": 13,
+      "type": "html"
+    },
+    {
+      "sectionId": "cannulation",
+      "title": "Venous Cannulation & Drainage Physics",
+      "titleRu": "Венозная канюляция и механизмы венозного оттока",
+      "subtitle": "Gravity Siphonage vs. VAVD & Chattering · Slides 16–17",
+      "subtitleRu": "Гравитационный сифон, VAVD и феномен «дребезжания» · слайды 16–17",
+      "bullets": [
+        "Types: (1) Single-stage (2 separate cannulae in IVC & SVC joined via Y-piece for open right-heart surgery), (2) Dual-stage / Two-stage (single RA cannula: tip drains IVC, side-basket drains SVC/RA), (3) Cavo-atrial.",
+        "Gravity siphonage: venous reservoir placed 40–70 cm below the patient; lines must be completely primed (fluid-filled).",
+        "Vacuum-Assisted Venous Drainage (VAVD): controlled vacuum on hard-shell reservoir permits smaller-caliber cannulae and tubing (MICS/robotic).",
+        "Flow determinants: CVP (volume, venous compliance, sympathetic tone), height differential, and system resistance (cannulae/tubing/connectors).",
+        "Chattering / fluttering: hypovolemia or excessive siphon suction collapses compliant caval/atrial walls against cannula intake holes."
+      ],
+      "bulletsRu": [
+        "Типы: 1) раздельные одноступенчатые канюли в НПВ и ВПВ через Y-коннектор (для вскрытия правых камер); 2) двухступенчатая канюля через ушко ПП (конец в НПВ, боковая корзинка в ПП/ВПВ); 3) каво-атриальная.",
+        "Гравитационный сифон: венозный резервуар располагают на 40–70 см ниже уровня пациента; магистрали должны быть заполнены жидкостью без воздуха.",
+        "Вакуум-ассистированный дренаж (VAVD): разрежение в жёстком резервуаре позволяет применять более тонкие канюли (мини-инвазивная хирургия).",
+        "Детерминанты дренажа: ЦВД, перепад высот и сопротивление системы (канюли/коннекторы).",
+        "«Дребезжание» магистрали (chattering): при гиповолемии или чрезмерном разрежении податливые стенки ПП/НПВ присасываются к отверстиям канюли."
+      ],
+      "notes": "VAVD requires a rigid hard-shell reservoir and dedicated pressure-relief valve (typically vacuum kept safer at -20 to -40 mmHg to limit hemolysis and air entrainment).",
+      "index": 14,
+      "type": "html"
+    },
+    {
+      "sectionId": "cannulation",
+      "title": "Peripheral & Specialized Venous Cannulae",
+      "titleRu": "Периферические и специализированные венозные канюли",
+      "subtitle": "Femoral / Iliac Venous Access · Slide 18",
+      "subtitleRu": "Бедренный / подвздошный венозный доступ · слайд 18",
+      "bullets": [
+        "Femoral or iliac vein cannulation is indicated in minimally invasive cardiac surgery (MICS), robotic cases, and high-risk redo sternotomies (before chest re-entry).",
+        "Inserted either via open surgical cutdown or percutaneous Seldinger wire-guided technique (under TEE guidance into SVC/RA junction).",
+        "Requires specialized long, ultrathin-walled, wire-reinforced multistage cannulae to preserve adequate lumen and flow despite long distance."
+      ],
+      "bulletsRu": [
+        "Канюляция бедренной или подвздошной вены применяется при мини-инвазивных (MICS), робот-ассистированных операциях и повторных стернотомиях (до вскрытия грудины).",
+        "Выполняется открыто или чрескожно по Сельдингеру (под обязательным контролем ЧПЭ до устья ВПВ/ПП).",
+        "Используются специальные длинные ультратонкостенные армированные многоступенчатые канюли, предотвращающие перегиб и потерю просвета."
+      ],
+      "src": "slides/images/fig-cpb-venous-cannulae.webp",
+      "caption": "Assortment of straight, angled metal-tipped, dual-stage, and long wire-reinforced venous cannulae.",
+      "captionRu": "Разновидности венозных канюль: прямые, изогнутые с металлическим наконечником, двухступенчатые и длинные армированные.",
+      "index": 15,
+      "type": "html"
+    },
+    {
+      "sectionId": "cannulation",
+      "title": "Two-Stage vs. Bicaval Venous Cannulation",
+      "titleRu": "Двухступенчатая vs бикавальная венозная канюляция",
+      "subtitle": "Anatomical Placement & Caval Snaring · Slide 19",
+      "subtitleRu": "Анатомическое позиционирование и обхождение полых вен · слайд 19",
+      "bullets": [
+        "Panel A (Two-Stage Cavo-Atrial): Inserted via right atrial appendage; distal lumen sits in IVC while proximal fenestrated basket drains RA/SVC. Ideal for CABG & AVR (right atrium remains closed).",
+        "Panel B (Bicaval): Separate angled/straight cannulae placed directly into SVC and IVC joined via Y-connector, with umbilical caval tapes/snares tightened around each cava.",
+        "Bicaval cannulation is mandatory when opening the right atrium (TV repair, ASD, VSD) or during many mitral valve surgeries where atrial retraction can distort a single two-stage cannula."
+      ],
+      "bulletsRu": [
+        "А (Двухступенчатая): вводится через ушко ПП — дистальный конец в НПВ, проксимальная корзинка дренирует ПП и ВПВ. Оптимальна для КШ и ПАК.",
+        "Б (Бикавальная): раздельные канюли в ВПВ и НПВ, соединённые Y-коннектором, с турникетами вокруг полых вен для тотального отведения крови.",
+        "Бикавальный доступ обязателен при вскрытии правых отделов (пластика ТК, ДМПП, ДМЖП) и нередко при хирургии митрального клапана (чтобы ретракция не пережала дренаж)."
+      ],
+      "src": "slides/images/fig-cpb-two-stage-vs-bicaval.webp",
+      "caption": "A: Single two-stage cavo-atrial cannula. B: Bicaval cannulation with SVC/IVC snares and Y-piece.",
+      "captionRu": "A — двухступенчатая каво-атриальная канюля; B — бикавальная канюляция с турникетами на ВПВ/НПВ.",
+      "notes": "Library note (Key Questions Ch. 8): Screen for Persistent Left Superior Vena Cava (PLSVC, 0.3–0.5% prevalence; drains to coronary sinus 90% or LA 10%) — requires bicaval + coronary sinus venting/cannulation.",
+      "notesRu": "Дополнение (Key Questions гл. 8): При наличии персистирующей левой ВПВ (0,3–0,5% случаев; в 90% впадает в коронарный синус) требуется его отдельная канюляция или пережатие.",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "Sellke Ch. 2: Cannulation for CPB",
+          "labelRu": "Sellke, гл. 2: Канюляция для ИК",
+          "href": "reader.html?book=books/cardiac-surgery/sellke&chapter=chapter-02"
+        }
+      ],
+      "index": 16,
+      "type": "html"
+    },
+    {
+      "sectionId": "cannulation",
+      "title": "Venous Cannulation Complications & Causes of Low Venous Return",
+      "titleRu": "Осложнения венозной канюляции и причины снижения венозного возврата",
+      "subtitle": "Troubleshooting Venous Drainage on CPB · Slides 20–21",
+      "subtitleRu": "Устранение нарушений венозного оттока на ИК · слайды 20–21",
+      "table": {
+        "headers": [
+          "Venous Cannula Complications",
+          "Causes of Low Venous Return"
+        ],
+        "rows": [
+          [
+            "• Atrial dysrhythmias during insertion\n• Bleeding from RA purse-string / tear\n• Venous air embolism / air-lock\n• Tip malposition (azygos, innominate, hepatic vein, or across ASD into LA/LV)\n• Caval tape/snare tightening occluding cannula lumen",
+            "• Inadequate reservoir height differential (<40 cm)\n• Venous cannula malposition or small cannula caliber\n• Mechanical obstruction / kink / tubing softening on rewarming\n• Air-lock or PA Swan-Ganz catheter entering cannula\n• Inadequate venous pressure (hypovolemia or drug-induced venodilation)\n• Surgical retraction/manipulation lifting heart"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Осложнения венозной канюляции",
+          "Причины низкого венозного возврата"
+        ],
+        "rows": [
+          [
+            "• Предсердные аритмии при введении\n• Кровотечение из стенки ПП\n• Воздушная эмболия / «воздушный замок»\n• Мальпозиция (в непарную, безымянную, печёночную вены или через ДМПП в ЛП)\n• Пережатие канюли слишком тугим турникетом на полой вене",
+            "• Недостаточный перепад высоты (<40 см)\n• Смещение или малый диаметр канюли\n• Перегиб, в т.ч. при размягчении трубок на согревании\n• Воздушная пробка или попадание катетера Свана–Ганца в канюлю\n• Гиповолемия или вазодилатация (низкое ЦВД)\n• Смещение сердца хирургической тракцией"
+          ]
+        ]
+      },
+      "notes": "Sudden drop in venous return is an emergency check: verify line patency/air-lock, surgical cardiac displacement, reservoir height, and rule out aortic dissection if accompanied by falling arterial pressure!",
+      "index": 17,
+      "type": "html"
+    },
+    {
+      "sectionId": "cannulation",
+      "title": "Arterial Cannulation: Sites, Selection & Complications",
+      "titleRu": "Артериальная канюляция: доступы, выбор позиции и осложнения",
+      "subtitle": "Systemic Oxygenated Return · Slides 22–24",
+      "subtitleRu": "Системный артериальный возврат · слайды 22–24",
+      "table": {
+        "headers": [
+          "Cannulation Sites & Selection Factors",
+          "Potential Arterial Cannula Complications"
+        ],
+        "rows": [
+          [
+            "• Sites: Distal Ascending Aorta (standard), Brachiocephalic/LCCA, LV Apex, Distal Arch, Femoral, External Iliac, Subclavian/Axillary\n• Selection criteria: Fresh vs redo surgery, emergency, minimally invasive/robotic, anatomic anomaly, anterograde vs retrograde flow, body habitus, degree of aortic atherosclerosis",
+            "• Bleeding at cannulation site\n• Difficult insertion / tear / injury to aortic back wall\n• Tip malposition → inadequate or selective cerebral hyperperfusion\n• Atheromatous plaque emboli\n• Failure to de-air arterial line\n• Inadvertent decannulation & Aortic Dissection"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Точки канюляции и критерии выбора",
+          "Осложнения артериальной канюляции"
+        ],
+        "rows": [
+          [
+            "• Доступы: дистальная восходящая аорта (стандарт), брахиоцефальный ствол/ОСА, верхушка ЛЖ, дистальная дуга, бедренная, наружная подвздошная, подключичная/подмышечная артерии\n• Факторы выбора: первичная/повторная операция, экстренность, MICS/робот, анте- vs ретроградный поток, атеросклероз аорты",
+            "• Кровотечение из места канюляции\n• Травма или разрыв задней стенки аорты\n• Мальпозиция кончика (избирательная гиперперфузия/ишемия мозга)\n• Атероэмболия бляшками\n• Воздушная эмболия из артериальной линии\n• Случайная деканюляция и Диссекция аорты"
+          ]
+        ]
+      },
+      "src": "slides/images/fig-cpb-arterial-cannulae.webp",
+      "caption": "Arterial cannulae designs: tapered straight, wire-reinforced angled tips, and flanged ascending-aortic tips.",
+      "captionRu": "Типы артериальных канюль: прямые конические, угловые армированные и с ограничительным фланцем для восходящей аорты.",
+      "notes": "Cross-check (Sellke Ch. 2 & ACC/AHA 2021 rt42): Always check epiaortic ultrasound / TEE for ascending aortic atheroma; keep SBP 90–100 mmHg during insertion; immediately test arterial line pressure vs radial pressure before going on bypass.",
+      "notesRu": "Сверка (Sellke гл. 2 и ACC/AHA 2021 rt42): Используйте эпиаортальное УЗИ/ЧПЭ для поиска атером восходящей аорты; в момент введения удерживайте АД 90–100 мм рт. ст. и проверяйте пульсовую волну в артериальной магистрали перед пуском ИК.",
+      "refs": [
+        {
+          "label": "Sellke Ch. 2: Cannulation for CPB",
+          "labelRu": "Sellke, гл. 2: Канюляция для ИК",
+          "href": "reader.html?book=books/cardiac-surgery/sellke&chapter=chapter-02"
+        },
+        {
+          "label": "📋 ACC/AHA 2021: CPB & Calcified Aorta",
+          "labelRu": "📋 ACC/AHA 2021: ИК и кальциноз аорты",
+          "href": "index.html#/tables/aha-revasc-2021.rt42-cardiopulmonary-bypass-cabg"
+        }
+      ],
+      "index": 18,
+      "type": "html"
+    },
+    {
+      "sectionId": "oxygenator-circuit",
+      "title": "CPB Oxygenators: Silicone vs. Microporous Hollow-Fiber",
+      "titleRu": "Оксигенаторы CPB: силиконовые и микропористые половолоконные",
+      "subtitle": "Gas Exchange Physics · Slide 25",
+      "subtitleRu": "Механизмы газообмена в контуре ИК · слайд 25",
+      "bullets": [
+        "Historical types: Gibbon screen/film oxygenators; bubble & rotating disk oxygenators (high direct blood-gas trauma & microembolism).",
+        "True membrane oxygenator: solid silicone elastomer membrane (no direct blood-gas interface).",
+        "Microporous membrane oxygenator (modern standard): polypropylene hollow fibers (100–200 µm internal diameter); blood flows OUTSIDE the fibers while sweep gas passes INSIDE the fibers.",
+        "Key benefits: dramatically lower gaseous air embolism risk and independent fine control of PaO2 (FiO2) and PaCO2 (sweep flow).",
+        "Newer integrated designs embed the arterial line microfilter directly inside the oxygenator housing."
+      ],
+      "bulletsRu": [
+        "Исторические модели: плёночные (Гиббон), пузырьковые и дисковые оксигенаторы (прямой контакт кровь–газ, выраженная травма крови и микроэмболия).",
+        "Истинно мембранный оксигенатор: сплошная силиконовая мембрана без прямого контакта газа и крови.",
+        "Микропористый мембранный оксигенатор (современный стандарт): полые полипропиленовые волокна (внутренний диаметр 100–200 мкм); кровь омывает волокна СНАРУЖИ, газ течёт ВНУТРИ.",
+        "Преимущества: минимальный риск газовой эмболии и точное раздельное управление PaO2 и PaCO2.",
+        "Современные модели оснащаются встроенным артериальным фильтром прямо в корпусе оксигенатора."
+      ],
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        }
+      ],
+      "index": 19,
+      "type": "html"
+    },
+    {
+      "sectionId": "oxygenator-circuit",
+      "title": "Integrated Oxygenator–Heat Exchanger & Circuit Tubing",
+      "titleRu": "Интегрированный оксигенатор-теплообменник и магистрали CPB",
+      "subtitle": "Thermal Positioning & PVC Tubing Specs · Slides 26–27",
+      "subtitleRu": "Расположение теплообменника и требования к трубкам · слайды 26–27",
+      "bullets": [
+        "Heat exchanger is integrated directly PROXIMAL to the oxygenator membrane bundle so any microbubbles liberated by warming saturated blood are trapped before leaving the oxygenator.",
+        "Medical-grade PVC tubing & fluted polycarbonate connectors join all circuit components.",
+        "Tubing qualities: flexible, inert, smooth, nontoxic, nonwettable, transparent, kink/collapse-resistant, blood-compatible; typical adult venous line ID is 1/2 to 5/8 inch.",
+        "Safety check: loose tubing-to-connector junctions cause blood leaks under positive pressure or air entrainment on negative-pressure suction/venous lines; prepacked sterile kits reduce errors."
+      ],
+      "bulletsRu": [
+        "Теплообменник интегрирован ПРОКСИМАЛЬНЕЕ половолоконного блока оксигенатора: пузырьки газа, выделяющиеся при нагревании, улавливаются до выхода в артериальную линию.",
+        "Магистрали выполнены из медицинского ПВХ с ребристыми поликарбонатными коннекторами.",
+        "Требования к трубкам: гладкость, инертность, прозрачность, устойчивость к перегибу и спадению; взрослый венозный диаметр обычно 1/2–5/8 дюйма.",
+        "Безопасность: негерметичные соединения ведут к потере крови в линиях высокого давления и подсосу воздуха в венозных/отсосных линиях."
+      ],
+      "src": "slides/images/fig-cpb-oxygenator-diagram.webp",
+      "caption": "Cross-section of modern hollow-fiber membrane oxygenator with upstream integrated heat exchanger.",
+      "captionRu": "Устройство современного половолоконного оксигенатора со встроенным проксимальным теплообменником.",
+      "index": 20,
+      "type": "html"
+    },
+    {
+      "sectionId": "oxygenator-circuit",
+      "title": "Venous Reservoir: Rigid Hard-Shell vs. Soft Collapsible Bag",
+      "titleRu": "Венозный резервуар: жёсткий открытый vs мягкий закрытый",
+      "subtitle": "Capacitance Chamber Design Trade-Offs · Slides 28–29",
+      "subtitleRu": "Конструкция и сравнение типов резервуаров · слайды 28–29",
+      "table": {
+        "headers": [
+          "Rigid Plastic Canister (Open)",
+          "Soft Collapsible Plastic Bag (Closed)"
+        ],
+        "rows": [
+          [
+            "• Placed immediately before arterial pump to receive venous return\n• Facilitates volume measurement, air handling, large storage capacity & drug/fluid access",
+            "• Eliminates continuous blood–gas interface inside reservoir (reduces SIRS activation)"
+          ],
+          [
+            "• Permits Vacuum-Assisted Venous Drainage (VAVD) & easier priming; lower cost",
+            "• Collapses immediately if venous return abruptly drops, preventing pumping massive air emboli"
+          ],
+          [
+            "• Disadvantage: relies on silicone antifoam defoaming sponges, increasing microemboli & blood element activation",
+            "• More difficult exact volume tracking & debubbling compared to open canisters; incompatible with VAVD"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Жёсткий пластиковый корпус (открытый)",
+          "Мягкий спадающийся мешок (закрытый)"
+        ],
+        "rows": [
+          [
+            "• Расположен непосредственно перед системным насосом\n• Удобный контроль объёма, удаление воздуха, высокая ёмкость и доступ для введения препаратов",
+            "• Исключает границу раздела кровь–газ в резервуаре (меньше активация комплемента/ССВО)"
+          ],
+          [
+            "• Позволяет использовать вакуум-ассистированный дренаж (VAVD); проще в заполнении; дешевле",
+            "• При внезапном прекращении венозного возврата мешок спадается, резко снижая риск массивной воздушной эмболии"
+          ],
+          [
+            "• Минус: контакт с силиконовыми пеногасителями (потенциальный источник микроэмболов и активации тромбоцитов)",
+            "• Сложнее точный учёт объёма и дегазация; несовместим с отрицательным давлением VAVD"
+          ]
+        ]
+      },
+      "notes": "Closed/MECC circuits remove the open reservoir entirely to minimize hemodilution and blood-air inflammatory response (Key Questions Ch. 8).",
+      "index": 21,
+      "type": "html"
+    },
+    {
+      "sectionId": "oxygenator-circuit",
+      "title": "Cardioplegia System & Myocardial Protection",
+      "titleRu": "Система кардиоплегии и защита миокарда",
+      "subtitle": "Electromechanical Diastolic Arrest During Cross-Clamp · Slide 30",
+      "subtitleRu": "Электромеханическая остановка сердца в диастолу · слайд 30",
+      "bullets": [
+        "Intracardiac repair requires Aortic Cross-Clamping (AXC), inducing global myocardial ischemia; cardioplegia provides myocardial protection.",
+        "Composition: high-potassium (K+-rich) solution causing rapid electromechanical diastolic arrest, often supplemented with HCO3, mannitol, Mg2+, Ca2+, procaine, glucose, adenosine, or glutamate.",
+        "Formulations: Crystalloid (cold) vs Blood cardioplegia (warm induction/reperfusion or cold maintenance; superior O2 delivery & buffering).",
+        "Delivery routes via dedicated CPB pump: Antegrade (aortic root proximal to AXC or direct coronary ostial) vs Retrograde (coronary sinus cannula); continuous or intermittent."
+      ],
+      "bulletsRu": [
+        "Внутрисердечные вмешательства требуют поперечного пережатия аорты (AXC) с неизбежной ишемией — для защиты миокарда применяется кардиоплегия.",
+        "Состав: гиперкалиевый раствор, вызывающий быструю диастолическую остановку (добавки: гидрокарбонат, маннитол, Mg2+, Ca2+, прокаин, глюкоза, аденозин, глутамат).",
+        "Типы: кристаллоидная (холодовая) и кровяная кардиоплегия (тёплая или холодовая — лучше переносит O2 и буферирует ацидоз).",
+        "Способы доставки отдельным насосом: антеградно (в корень аорты проксимальнее зажима или селективно в устья КА) и ретроградно (в коронарный синус), непрерывно или дробно."
+      ],
+      "notes": "Monitor coronary sinus pressure during retrograde delivery (typically keep <30–40 mmHg) to avoid myocardial edema/venous rupture. See Cohn Ch. 16 and Kirklin Ch. 3 for del Nido / Custodiol / Buckberg protocols.",
+      "notesRu": "При ретроградной кардиоплегии контролируйте давление в коронарном синусе (обычно <30–40 мм рт. ст.). Подробные прописи (Buckberg, del Nido, Custodiol) — в Cohn гл. 16 и Kirklin гл. 3.",
+      "refs": [
+        {
+          "label": "Cohn Ch. 16: Myocardial Protection",
+          "labelRu": "Cohn, гл. 16: Защита миокарда",
+          "href": "reader.html?book=books/cardiac-surgery/cohn&chapter=chapter-16"
+        },
+        {
+          "label": "Kirklin Ch. 3: Myocardial Management",
+          "labelRu": "Kirklin, гл. 3: Защита миокарда при ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Kirklin5&chapter=chapter-03"
+        }
+      ],
+      "index": 22,
+      "type": "html"
+    },
+    {
+      "sectionId": "oxygenator-circuit",
+      "title": "Microemboli (<500 µm) & Major Embolic Sources on CPB",
+      "titleRu": "Микроэмболия (<500 мкм) и классификация источников эмболов",
+      "subtitle": "Gas vs. Foreign Material vs. Biological Blood Aggregates · Slides 31–32",
+      "subtitleRu": "Газовые, инородные и биологические микроэмболы · слайды 31–32",
+      "table": {
+        "headers": [
+          "Gaseous Emboli (O2 & N2)",
+          "Foreign / Surgical Debris",
+          "Blood-Derived Emboli"
+        ],
+        "rows": [
+          [
+            "• Bubble oxygenators\n• Air entry via stopcocks/sampling ports/priming\n• Residual intracardiac air\n• Loose venous purse-string sutures",
+            "• Atherosclerotic aortic debris\n• Fat droplets / muscle fragments\n• Cholesterol crystals & Ca2+ particles dislodged by cannulation/clamping",
+            "• Fibrin & free fat\n• Aggregated chylomicrons\n• Denatured plasma proteins"
+          ],
+          [
+            "• Cardiotomy reservoir vortexing\n• Rapid blood rewarming (↓ gas solubility)\n• Cavitation across pumps/stenoses",
+            "• Tubing spallation debris & dust\n• Bone wax, glove talc, silicone antifoam\n• Surgical glue, Surgicel, cotton sponge fibers",
+            "• Platelet aggregates & platelet-leukocyte clumps\n• Hemolyzed RBCs & banked blood microaggregates"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Газовые эмболы (O2 и N2)",
+          "Инородные и тканевые частицы",
+          "Тромбо-клеточные агрегаты крови"
+        ],
+        "rows": [
+          [
+            "• Пузырьковые оксигенаторы\n• Подсос воздуха через краны, порты и прайминг\n• Остаточный воздух в камерах сердца\n• Негерметичные кисетные швы",
+            "• Атеросклеротический детрит аорты\n• Капли жира и фрагменты миокарда\n• Кристаллы холестерина и частицы кальция при канюляции/пережатии",
+            "• Нити фибрина и свободный жир\n• Агрегированные хиломикроны\n• Денатурированные белки плазмы"
+          ],
+          [
+            "• Вспенивание в кардиотомном резервуаре\n• Быстрое согревание (падение растворимости газов)\n• Кавитация в магистралях",
+            "• Крошение трубок (spallation) и пыль\n• Костный воск, тальк, силиконовый пеногаситель\n• Хирургический клей, Surgicel, волокна салфеток",
+            "• Агрегаты тромбоцитов и лейкоцитов\n• Гемолизированные эритроциты и сгустки донорской крови"
+          ]
+        ]
+      },
+      "notes": "Microemboli (<500 µm) account for a large proportion of neurocognitive & multi-organ morbidity after CPB.",
+      "index": 23,
+      "type": "html"
+    },
+    {
+      "sectionId": "oxygenator-circuit",
+      "title": "CPB Filters & Strategies to Limit Cerebral Microemboli",
+      "titleRu": "Фильтры CPB и меры профилактики церебральной микроэмболии",
+      "subtitle": "Depth vs. Screen Filtration & Embolic Detection · Slides 33–34",
+      "subtitleRu": "Глубинные и экранные фильтры · детекция эмболов · слайды 33–34",
+      "table": {
+        "headers": [
+          "Filter Architecture",
+          "Mechanism & Properties",
+          "Clinical Sites & Trade-Offs"
+        ],
+        "rows": [
+          [
+            "Depth Filter",
+            "Packed fibers or porous foam (Dacron wool most effective); no fixed pore size; traps emboli by impaction & adsorption",
+            "Primarily cardiotomy reservoir; causes mild hemolysis, platelet trapping & complement activation"
+          ],
+          [
+            "Screen Filter",
+            "Woven polyester or nylon mesh; defined pore diameter (e.g. 20–40 µm); filters by direct physical interception",
+            "Arterial line microfilter; pressure drop 24–36 mmHg @ 5 L/min flow"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Тип фильтра",
+          "Механизм и материал",
+          "Применение и эффекты"
+        ],
+        "rows": [
+          [
+            "Глубинный (Depth)",
+            "Спрессованные волокна или пористая пена (наиболее эффективна дакроновая вата); без фиксированного размера пор; захват и адсорбция",
+            "Кардиотомный резервуар; может вызывать лёгкий гемолиз, адгезию тромбоцитов и активацию комплемента"
+          ],
+          [
+            "Экранный (Screen)",
+            "Плетёная сетка из полиэстера или нейлона с чётким размером пор; механическое задержание частиц",
+            "Артериальный микрофильтр; перепад давления ~24–36 мм рт. ст. при потоке 5 л/мин"
+          ]
+        ]
+      },
+      "bullets": [
+        "Detection (>100 µm): TEE, retinal inspection/fluorescein angiography, arterial-line ultrasound, screen filtration pressure.",
+        "Brain receives ~14% of CO: limit cerebral emboli via membrane oxygenator, cardiotomy filtration, washing aspirated field blood (cell saver), LV venting, preventing circuit air, hypothermia, cannula tip beyond arch branches, and alpha-stat PaCO2 control."
+      ],
+      "bulletsRu": [
+        "Детекция (>100 мкм): ЧПЭ, осмотр сетчатки/флюоресцентная ангиография, УЗ-датчик на линии, давление фильтрации.",
+        "Защита мозга (~14% сердечного выброса): мембранный оксигенатор, отмывка раневой крови (cell saver), дренаж ЛЖ, профилактика подсоса воздуха, гипотермия и поддержание PaCO2 (alpha-stat)."
+      ],
+      "notes": "Note EACTS / Key Questions recommend cell-saver washing of cardiotomy blood when feasible rather than direct unwashed suction in high-debris fields.",
+      "index": 24,
+      "type": "html"
+    },
+    {
+      "sectionId": "oxygenator-circuit",
+      "title": "Heat Exchanger Physics & Gas Blender Control",
+      "titleRu": "Теплообменник и управление газовым смесителем (Blender)",
+      "subtitle": "Thermal Gradients & Separate PaO2 / PaCO2 Control · Slides 35–36",
+      "subtitleRu": "Температурные ограничения и регуляция газов крови · слайды 35–36",
+      "formula": "Max Blood Temp ≤ 40°C   |   ΔT (Water–Blood / Patient) ≤ 10°C   |   FiO2 → PaO2  ·  Sweep Flow → PaCO2",
+      "formulaRu": "Т крови ≤ 40°C   |   Градиент ΔT ≤ 10°C   |   FiO2 → PaO2  ·  Поток газа (Sweep) → PaCO2",
+      "bullets": [
+        "Hypothermia decreases systemic O2 consumption and enables safe low-flow or Deep Hypothermic Circulatory Arrest (DHCA) exposure.",
+        "Gas solubility increases in cold blood: rapid rewarming drives dissolved gas out of solution as dangerous bubble emboli.",
+        "Absolute thermal limits: never heat blood >40°C (plasma protein denaturation); maintain ≤10°C gradient between patient and perfusate.",
+        "Gas line & Blender: Oxygenator FiO2 dictates arterial PaO2, whereas total fresh sweep gas flow dictates CO2 clearance (PaCO2)."
+      ],
+      "bulletsRu": [
+        "Гипотермия снижает потребность тканей в кислороде и обеспечивает безопасный низкопоточный режим или циркуляторный арест (DHCA).",
+        "Растворимость газов в холодной крови выше — слишком быстрое согревание высвобождает микропузырьки.",
+        "Жёсткие лимиты: не нагревать кровь >40°C (денатурация белков плазмы); разница температур вода/кровь и тело/перфузат ≤10°C (в современных протоколах часто 4–10°C).",
+        "Газовый смеситель: заданная FiO2 определяет PaO2, а суммарная скорость потока свежего газа (sweep flow) — выведение CO2 (PaCO2)."
+      ],
+      "notes": "Rapid rewarming >37°C is also avoided in modern cardiac surgery as cerebral hyperthermia exacerbates ischemic/embolic brain injury.",
+      "index": 25,
+      "type": "html"
+    },
+    {
+      "sectionId": "conduct-cpb",
+      "title": "Conduct of CPB & Perfusion Team Responsibilities",
+      "titleRu": "Проведение ИК и распределение ролей в перфузионной команде",
+      "subtitle": "Structured Team Communication & Written Protocols · Slides 37–38",
+      "subtitleRu": "Командное взаимодействие и протоколы безопасности · слайды 37–38",
+      "bullets": [
+        "Cardiac Surgeon: sets surgical plan, target perfusion temperature, cardioplegia strategy, and cannulation sites; announces critical transitions (connecting/disconnecting CPB).",
+        "Anesthesiologist: manages vascular access, TEE, hemodynamics, ventilation hold/restart, anticoagulation verification, and pharmacological support.",
+        "Perfusionist: sets up and primes CPB, runs safety checklists, operates pumps/gas/temperature, monitors ACT & labs, administers ordered circuit drugs, and maintains the perfusion record.",
+        "Written protocols & multidisciplinary conferences ensure rapid execution during crisis emergencies."
+      ],
+      "bulletsRu": [
+        "Кардиохирург: определяет план операции, целевую температуру, метод кардиоплегии, места канюляции; чётко командует этапами подключения и отлучения.",
+        "Анестезиолог: обеспечивает мониторинг, ЧПЭ, контроль гемостаза/АСТ, остановку и возобновление ИВЛ, инотропную и инфузионную поддержку.",
+        "Перфузиолог: собирает и заполняет контур, проверяет чек-листы безопасности, управляет потоком, газами и температурой, ведёт перфузионную карту.",
+        "Письменные стандартные и экстренные протоколы ускоряют реакцию команды при нештатных ситуациях."
+      ],
+      "notes": "Closed-loop verbal readback between surgeon, anesthesiologist, and perfusionist (\"Heparin given\", \"ACT >480\", \"On bypass\", \"Ventilation off\") is standard safety culture.",
+      "index": 26,
+      "type": "html"
+    },
+    {
+      "sectionId": "conduct-cpb",
+      "title": "Circuit Priming & Essential Perfusion Equations",
+      "titleRu": "Заполнение контура (прайминг) и расчётные формулы перфузии",
+      "subtitle": "Hemodilution, Target Hematocrit & Pump Flow · Slides 39–40",
+      "subtitleRu": "Гемодилюция, целевой гематокрит и объёмная скорость перфузии · слайды 39–40",
+      "formula": "TCV = PBV + Prime   |   CPB Hct = (PBV × Pre-Hct) / TCV   |   Flow = BSA × CI (2.2–2.4 L/min/m² @ 37°C; -7% / °C)",
+      "formulaRu": "ОЦО = ОЦК + Прайм   |   Hct на ИК = (ОЦК × Hct_исх) / ОЦО   |   Поток = ППТ × СИ (2,2–2,4 л/мин/м² при 37°C; -7% на 1°C)",
+      "bullets": [
+        "Traditional adult prime: 1.5–2.0 L balanced crystalloids (Ringer’s / Plasma-Lyte ≈ 30–35% blood volume) → reduces Hct by ~1/3.",
+        "Optimal Hct on moderate hypothermia (25–32°C): 21–25% in adults (28–30% in children); balances lower viscosity against O2-carrying capacity.",
+        "Blood prime formula: Donor Blood Needed = [(Target Hct × TCV) − (Pt Hct × PBV)] / Donor Blood Hct.",
+        "Adjuncts: Autologous blood priming (RAP — reduces prime volume but may need vasopressors), mannitol (osmotic diuresis), and colloids (albumin, gelatins) to preserve oncotic pressure."
+      ],
+      "bulletsRu": [
+        "Стандартный прайминг у взрослых: 1,5–2,0 л сбалансированных кристаллоидов (Рингер / Плазмалит — ~30–35% ОЦК), что снижает Hct на ~1/3.",
+        "Оптимальный Hct при умеренной гипотермии (25–32°C): 21–25% у взрослых (28–30% у детей) — баланс вязкости и кислородной ёмкости.",
+        "Расчёт донорских эритроцитов: [(Целевой Hct × ОЦО) − (Исх. Hct × ОЦК)] / Hct донорской крови.",
+        "Аутологичное вытеснение (RAP/AAP) снижает гемодилюцию (может потребовать вазопрессоров); маннитол — для осмотического диуреза; альбумин/желатин — для онкотического давления."
+      ],
+      "notes": "Library note: Modern guidelines generally avoid hydroxyethyl starches (HES/heterostarch cited on slide 39) during cardiac surgery due to AKI/bleeding risk; monitor DO2 (>270–280 mL/min/m²) via Key Questions Ch. 8 DO2 = 10 × Flow × [1.34×Hb×SaO2 + 0.003×PaO2].",
+      "notesRu": "Важное уточнение: в современных протоколах ГЭК (heterostarch со слайда 39) избегают из-за риска ОПП и коагулопатии. Контролируйте доставку кислорода DO2 (Key Questions гл. 8).",
+      "index": 27,
+      "type": "html"
+    },
+    {
+      "sectionId": "conduct-cpb",
+      "title": "Initiation of Cardiopulmonary Bypass (Step-by-Step)",
+      "titleRu": "Подключение и начало искусственного кровообращения",
+      "subtitle": "Anticoagulation Check, Cannulation Sequence & Ventilation Off · Slide 41",
+      "subtitleRu": "Гепаринизация, порядок канюляции и переход на полный поток · слайд 41",
+      "bullets": [
+        "1. Administer IV Heparin 300 U/kg prior to aortic cannulation; confirm Target ACT ≥480 s (measured 3 minutes after dosing).",
+        "2. Maintain arterial SBP at 90–100 mmHg during aortic cannulation to minimize risk of iatrogenic aortic tear/dissection.",
+        "3. Place AORTIC cannula FIRST — provides immediate route for rapid volume resuscitation if hypotension occurs during venous cannulation.",
+        "4. Connect aortic cannula cleanly (zero air!) and test arterial line pressure/pulsatility to rule out dissection or malposition.",
+        "5. Cannulate venous atrium/cavae, gradually release venous clamp while ramping arterial pump flow to calculated full flow, then discontinue mechanical ventilation."
+      ],
+      "bulletsRu": [
+        "1. Ввести гепарин 300 ЕД/кг в/в до канюляции аорты; через 3 мин подтвердить целевое АСТ ≥480 с.",
+        "2. В момент канюляции аорты снизить систолическое АД до 90–100 мм рт. ст. для профилактики расслоения стенки аорты.",
+        "3. Сначала выполняется АОРТАЛЬНАЯ канюляция — это позволяет мгновенно восполнять ОЦК при гипотензии на этапе венозной канюляции.",
+        "4. После подключения магистрали (строго без воздуха!) проверить давление в артериальной линии для исключения диссекции.",
+        "5. После венозной канюляции постепенно снять венозный зажим, вывести насос на расчётный поток и остановить ИВЛ."
+      ],
+      "notes": "Key Questions Ch. 8 similarly mandates ACT >480 s before CPB initiation (and >400 s before activating pump cardiotomy suckers).",
+      "index": 28,
+      "type": "html"
+    },
+    {
+      "sectionId": "conduct-cpb",
+      "title": "Anticoagulation, Heparin Resistance & Protamine Reversal",
+      "titleRu": "Антикоагуляция, гепаринорезистентность и нейтрализация протамином",
+      "subtitle": "ACT Monitoring, HIT Alternatives & Protamine Pitfalls · Slides 42–44",
+      "subtitleRu": "Мониторинг АСТ, альтернативы при ГИТ и протамин · слайды 42–44",
+      "bullets": [
+        "Unfractionated Heparin (UFH): slide notes bovine lung vs porcine mucosal sources; normal baseline ACT 80–120 s (prolonged by hemodilution/hypothermia); monitor q30–40 min (`Hemochron` / `HemoTec`, or `Hepcon` concentration).",
+        "Heparin Resistance (failure to reach target ACT even at 800–1000 U/kg): caused by elderly age, recent heparin exposure, NTG infusion, thrombocytosis, or AT-III deficiency → treat with Antithrombin III concentrate (1000 U) or FFP (2–4 units).",
+        "HIT / Heparin alternatives (direct thrombin inhibitors): Bivalirudin (t1/2 ~24 min), Argatroban, Lepirudin, Danaparoid — none have a specific pharmacological reversal agent!",
+        "Protamine reversal (salmon sperm peptide): lecture cites 1.0 : 1.3 (heparin : protamine); administer test dose first and watch for bronchoconstriction & hypotension (higher sensitivity in diabetics previously exposed to NPH insulin)."
+      ],
+      "bulletsRu": [
+        "НФГ (гепарин): нормальное АСТ 80–120 с (удлиняется при гемодилюции и гипотермии); контроль каждые 30–40 мин (Hemochron / HemoTec / Hepcon).",
+        "Гепаринорезистентность (нет целевого АСТ при 800–1000 ЕД/кг): пожилой возраст, предшествующий гепарин, инфузия нитроглицерина, тромбоцитоз, дефицит АТ-III → концентрат АТ-III (1000 МЕ) или СЗП (2–4 дозы).",
+        "Альтернативы при ГИТ: бивалирудин (t1/2 ~24 мин), аргатробан, лепирудин, данапароид — специфического антидота нет!",
+        "Нейтрализация протамина сульфатом: в лекции соотношение 1,0 : 1,3 (гепарин : протамин); вводить медленно после тест-дозы (риск бронхоспазма, гипотензии; повышенный риск у диабетиков на НПХ-инсулине)."
+      ],
+      "notes": "Library cross-checks (Key Questions Ch. 8): (1) Modern clinical practice uses porcine intestinal mucosal UFH almost exclusively rather than bovine lung. (2) Standard protamine ratio in Key Questions Ch. 8 is 1 mg per 100 U heparin (max 3 mg/kg, slow 15-min infusion); know Horrow Class I (rate-related hypotension), Class II (IgE/anaphylactoid), and Class III (catastrophic thromboxane pulmonary vasoconstriction → adrenaline + milrinone + re-CPB).",
+      "notesRu": "Сверка с Key Questions (гл. 8): 1) В современной практике используют свиной мукозный гепарин (porcine mucosal), а не бычий лёгочный. 2) Стандартная доза протамина в гл. 8 — 1 мг на 100 ЕД гепарина (макс. 3 мг/кг, медленно за 15 мин). Помните классификацию реакций по Horrow (I — скорость-зависимая гипотензия, II — анафилаксия, III — катастрофический спазм ЛА → адреналин + милринон + возврат на ИК).",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "Cohn Ch. 13: Extracorporeal Circulation",
+          "labelRu": "Cohn, гл. 13: Экстракорпоральное кровообращение",
+          "href": "reader.html?book=books/cardiac-surgery/cohn&chapter=chapter-13"
+        }
+      ],
+      "index": 29,
+      "type": "html"
+    },
+    {
+      "sectionId": "conduct-cpb",
+      "title": "Anesthesia, Hemodynamics & Metabolic Targets on CPB",
+      "titleRu": "Анестезия, гемодинамические и метаболические цели на CPB",
+      "subtitle": "Organ Perfusion Pressure, SvO2, Glucose & PK · Slides 45–46",
+      "subtitleRu": "Перфузионное давление, SvO2, гликемия и фармакокинетика · слайды 45–46",
+      "table": {
+        "headers": [
+          "Monitoring Target / Parameter",
+          "Lecture Target (Slides 45–46)",
+          "Modern Guideline / Book Cross-Check"
+        ],
+        "rows": [
+          [
+            "Mean Arterial Pressure (MAP)",
+            "50–70 mmHg (higher in HTN, carotid stenosis/stroke risk, CKD)",
+            "Key Questions Ch. 8: 55–65 mmHg (65–75 mmHg in high-risk patients)"
+          ],
+          [
+            "Mixed Venous Saturation (SvO2)",
+            "Maintain ≥ 70% (global O2 delivery vs consumption balance)",
+            "Supported by cerebral oximetry (NIRS) & TCD where indicated"
+          ],
+          [
+            "Blood Glucose",
+            "120–180 mg/dL during CPB",
+            "EACTS 2024 (rt15): Class I/B continuous IV insulin to keep <180 mg/dL (<10 mmol/L); stop SGLT2i ≥72h pre-op (IIa/B)"
+          ],
+          [
+            "Anesthesia & Antibiotics",
+            "Inhalational or TIVA; hypothermia lowers requirement, hemodilution alters PK",
+            "EACTS 2024 (rt14): Class IIa/B intraoperative antibiotic redosing for hemodilution / blood loss / >2 half-lives"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Целевой параметр на ИК",
+          "Цели в лекции (слайды 45–46)",
+          "Сверка с базой библиотеки и EACTS 2024"
+        ],
+        "rows": [
+          [
+            "Перфузионное давление (СрАД)",
+            "50–70 мм рт. ст. (выше при АГ, стенозе сонных артерий, ХБП)",
+            "Key Questions гл. 8: 55–65 мм рт. ст. (65–75 у пациентов высокого риска)"
+          ],
+          [
+            "Венозная сатурация (SvO2)",
+            "Поддерживать ≥ 70% (баланс доставки и потребления O2)",
+            "Дополняется церебральной оксиметрией (NIRS) и ТКД"
+          ],
+          [
+            "Гликемия (глюкоза крови)",
+            "120–180 мг/дл (6,7–10 ммоль/л)",
+            "EACTS 2024 (rt15): Класс I/B — в/в инфузия инсулина для удержания <180 мг/дл (<10 ммоль/л); отмена иНГЛТ-2 за 72 ч (IIa/B)"
+          ],
+          [
+            "Анестезия и антибиотики",
+            "Ингаляционная или TIVA; гипотермия снижает потребность, гемодилюция меняет ФК",
+            "EACTS 2024 (rt14): Класс IIa/B — интраоперационное повторное введение антибиотика при гемодилюции / кровопотере"
+          ]
+        ]
+      },
+      "notes": "Always watch reservoir blood level continuously (bubble prevention) and rising CVP (warning of obstructed venous return!).",
+      "notesRu": "Непрерывно контролируйте уровень крови в резервуаре (профилактика воздушной эмболии) и рост ЦВД (сигнал нарушения венозного дренажа!).",
+      "refs": [
+        {
+          "label": "📋 EACTS 2024: Blood Glucose Targets",
+          "labelRu": "📋 EACTS 2024: Контроль гликемии",
+          "href": "index.html#/tables/eacts-periop-2024.rt15-blood-glucose-management"
+        },
+        {
+          "label": "📋 EACTS 2024: Antibiotic Prophylaxis",
+          "labelRu": "📋 EACTS 2024: Антибиотикопрофилактика",
+          "href": "index.html#/tables/eacts-periop-2024.rt14-antibiotics"
+        },
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        }
+      ],
+      "index": 30,
+      "type": "html"
+    },
+    {
+      "sectionId": "conduct-cpb",
+      "title": "Temperature, Acid-Base (Alpha- vs. pH-Stat) & Ultrafiltration",
+      "titleRu": "Терморегуляция, КЩС (Alpha-stat vs pH-stat) и ультрафильтрация",
+      "subtitle": "Hypothermia Grades, CO2 Solubility & MUF · Slides 47–49",
+      "subtitleRu": "Степени гипотермии, буферные стратегии и MUF · слайды 47–49",
+      "table": {
+        "headers": [
+          "Domain",
+          "Strategy / Grades",
+          "Clinical Significance"
+        ],
+        "rows": [
+          [
+            "Temperature Grades & Sites",
+            "• Normal: 35.5–37°C · Mild: 32–35°C · Moderate: 28–32°C · Deep/Profound: <20°C\n• Core sites: nasopharyngeal (brain proxy), esophagus, bladder, rectum, PA",
+            "Hypothermia ↓ O2 demand & reversibly inhibits platelets & clotting factors"
+          ],
+          [
+            "Alpha-Stat (Adults)",
+            "pH uncorrected for temperature; PaCO2 falls naturally as CO2 solubility rises in cold blood",
+            "Preserves cerebral autoregulation & limits microembolism (preferred in adults); disadvantage: inhomogeneous brain cooling"
+          ],
+          [
+            "pH-Stat (Infants)",
+            "CO2 added to oxygenator sweep gas to hold temperature-corrected pH ≈7.40 & PaCO2 ≈40 mmHg",
+            "Increases cerebral vasodilation/flow & uniform cooling (beneficial in pediatric DHCA); prolonged use risks acidosis"
+          ],
+          [
+            "Ultrafiltration (CUF & MUF)",
+            "CUF (hemofilter in circuit during CPB) & MUF (Naik et al. 1991: post-repair pre-protamine arterial→venous hemofiltration)",
+            "Removes excess fluid & inflammatory mediators → hemoconcentration, ↓ blood loss & ↓ transfusion"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Раздел",
+          "Градации / Стратегии",
+          "Клиническое значение"
+        ],
+        "rows": [
+          [
+            "Градации и точки замера T°",
+            "• Норма: 35,5–37°C · Лёгкая: 32–35°C · Умеренная: 28–32°C · Глубокая: <20°C\n• Датчики: носоглотка (отражает Т мозга), пищевод, мочевой пузырь, прямая кишка, ЛА",
+            "Гипотермия снижает потребность в O2, но обратимо угнетает тромбоциты и факторы свёртывания"
+          ],
+          [
+            "Alpha-Stat (взрослые)",
+            "Анализ без температурной коррекции; PaCO2 естественно снижается при охлаждении",
+            "Сохраняет ауторегуляцию мозгового кровотока и снижает микроэмболию (выбор у взрослых); минус — менее равномерное охлаждение"
+          ],
+          [
+            "pH-Stat (дети/младенцы)",
+            "В оксигенатор добавляют CO2 для удержания истинных pH 7,40 и PaCO2 40 на холоде",
+            "Вызывает вазодилатацию сосудов мозга и равномерное охлаждение (преимущество у детей при DHCA)"
+          ],
+          [
+            "Ультрафильтрация (CUF/MUF)",
+            "CUF — на ИК; MUF (Naik 1991) — после коррекции до введения протамина (кровь из аорты через фильтр в вену)",
+            "Удаляет лишнюю жидкость и медиаторы воспаления, повышает гематокрит и снижает потребность в трансфузии"
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "label": "Kirklin Ch. 2: Hypothermia & CPB",
+          "labelRu": "Kirklin, гл. 2: Гипотермия, АИК и ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Kirklin5&chapter=chapter-02"
+        },
+        {
+          "label": "Key Questions Ch. 10: CPB Adjuncts",
+          "labelRu": "Key Questions, гл. 10: Дополнения к ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-10"
+        }
+      ],
+      "index": 31,
+      "type": "html"
+    },
+    {
+      "sectionId": "conduct-cpb",
+      "title": "Weaning from CPB & Troubleshooting Low Cardiac Output",
+      "titleRu": "Отлучение от CPB и коррекция постперфузионной гипотензии",
+      "subtitle": "Rewarming, De-airing, Defibrillation & Vasoactive Support · Slides 50–52",
+      "subtitleRu": "Согревание, деаэрация, восстановление ритма и гемодинамики · слайды 50–52",
+      "bullets": [
+        "Pre-weaning checklist: gradual rewarming (ΔT ≤10°C), supplemental anesthesia, normalize ABG/Hct/glucose & K+ (4.5–5.0 mmol/L to prevent arrhythmias).",
+        "De-airing + TEE check: residual air most commonly enters the Right Coronary Artery (anterior ostium) → acute inferior ST elevation, arrhythmia & RV failure (treat by raising perfusion pressure + partial venous clamp).",
+        "Rhythm & ventilation: atropine / β-agonist / epicardial pacing for bradycardia or AV block; internal biphasic defibrillation 5–20 J (+ amiodarone/lidocaine/Mg) for post-AXC VF; restart mechanical ventilation.",
+        "Termination: perfusionist gradually occludes venous return while reducing arterial flow → Protamine reversal → Aortic decannulation.",
+        "Weaning hypotension differential: (1) Hypovolemia → circuit blood boluses; (2) Low SVR → phenylephrine, norepinephrine, vasopressin; (3) Ventricular dysfunction → dobutamine, milrinone, levosimendan, or IABP/LVAD."
+      ],
+      "bulletsRu": [
+        "Подготовка: плавное согревание (ΔT ≤10°C), доп. анестезия, коррекция КЩС, Hct, глюкозы и K+ (цель 4,5–5,0 ммоль/л).",
+        "Деаэрация и ЧПЭ-контроль: воздух чаще всего попадает в ПКА (переднее устье) → подъём ST, аритмии, дисфункция ПЖ (поднять перфузионное давление, частично пережать венозную линию).",
+        "Ритм и ИВЛ: атропин/эпикардиальная ЭКС при брадикардии/АВ-блокаде; внутренняя бифазная дефибрилляция 5–20 Дж (+ амиодарон/лидокаин/Mg) при ФЖ после снятия AXC; возобновить ИВЛ.",
+        "Отключение: постепенное пережатие венозной линии и снижение потока → протамин → деканюляция аорты.",
+        "Причины гипотензии при сходе с ИК: гиповолемия (болюсы из контура); низкое ОПСС (фенилэфрин, норадреналин, вазопрессин); слабость миокарда (добутамин, милринон, левосимендан, ВАБК/LVAD)."
+      ],
+      "notes": "Library links: See Key Questions Ch. 9–10 & interactive IABP Timing Atlas (assets/interactive/iabp-atlas.html) if mechanical counterpulsation is required.",
+      "notesRu": "Дополнительные материалы: Key Questions гл. 9–10; при необходимости ВАБК доступен интерактивный симулятор тайминга ВАБК.",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 9: CPB Scenarios",
+          "labelRu": "Key Questions, гл. 9: Сценарии ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-09"
+        },
+        {
+          "label": "Key Questions Ch. 10: CPB Adjuncts",
+          "labelRu": "Key Questions, гл. 10: Дополнения к ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-10"
+        }
+      ],
+      "index": 32,
+      "type": "html"
+    },
+    {
+      "sectionId": "complications",
+      "title": "Mechanical Complications During Cardiopulmonary Bypass",
+      "titleRu": "Механические и технические осложнения CPB",
+      "subtitle": "Aortic Dissection, Massive Air Embolism & Circuit Failure · Slides 53–54",
+      "subtitleRu": "Расслоение аорты, массивная воздушная эмболия и отказ узлов · слайды 53–54",
+      "table": {
+        "headers": [
+          "Emergency / Mechanical Event",
+          "Classic Clinical Recognition",
+          "Immediate Management"
+        ],
+        "rows": [
+          [
+            "Iatrogenic Aortic Dissection",
+            "• Low systemic arterial BP\n• Very high arterial line pressure (>300 mmHg)\n• Sudden loss of venous return & bluish vessel discoloration",
+            "Immediate cessation of CPB, re-cannulate true lumen (e.g. femoral/axillary), repair dissection under Deep Hypothermic Circulatory Arrest (DHCA)"
+          ],
+          [
+            "Massive Air Embolism",
+            "Air pumped from empty venous reservoir or loose tubing into arterial line",
+            "IMMEDIATE pump stop, clamp lines, Trendelenburg + urgent Retrograde Cerebral Perfusion (RCP) via SVC + hypothermia/hyperbaric O2"
+          ],
+          [
+            "Venous Malposition / Air-Lock",
+            "Poor venous return, rising CVP, cerebral & splanchnic congestion",
+            "Inspect tubing for air-lock/kinks, adjust cannula tip position"
+          ],
+          [
+            "Hardware / Utility Failures",
+            "Oxygenator failure, pump malfunction, circuit clotting, tubing rupture/disconnection, gas or electrical failure",
+            "Manual hand-crank (electrical loss), backup O2 tank/blender, clamp & swap circuit/oxygenator rapidly per emergency protocol"
+          ]
+        ]
+      },
+      "tableRu": {
+        "headers": [
+          "Неотложное осложнение",
+          "Классические признаки распознавания",
+          "Экстренная тактика"
+        ],
+        "rows": [
+          [
+            "Ятрогенная диссекция аорты",
+            "• Падение системного АД\n• Запредельное давление в артериальной магистрали (>300 мм рт. ст.)\n• Потеря венозного возврата, синюшность стенки аорты",
+            "Мгновенная остановка ИК, реканюляция истинного просвета (бедренная/подмышечная артерия) и пластика под DHCA"
+          ],
+          [
+            "Массивная воздушная эмболия",
+            "Опорожнение венозного резервуара / попадание воздуха в артериальную линию",
+            "НЕМЕДЛЕННАЯ остановка насоса, пережатие линий, позиция Тренделенбурга, ретроградная перфузия мозга (RCP) через ВПВ"
+          ],
+          [
+            "Мальпозиция канюль / воздушная пробка",
+            "Падение венозного оттока, рост ЦВД, отёк головы и спланхнический застой",
+            "Дегазация магистрали (устранение air-lock), коррекция положения канюли"
+          ],
+          [
+            "Отказ оборудования и коммуникаций",
+            "Отказ оксигенатора, насоса, тромбоз контура, разрыв трубки, сбой газа или питания",
+            "Переход на ручной привод (crank), резервный баллон O2, экстренная замена оксигенатора/сегмента контура"
+          ]
+        ]
+      },
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "Key Questions Ch. 9: CPB Scenarios",
+          "labelRu": "Key Questions, гл. 9: Сценарии ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-09"
+        }
+      ],
+      "index": 33,
+      "type": "html"
+    },
+    {
+      "sectionId": "complications",
+      "title": "Systemic Complications I: Coagulopathy & Acute Kidney Injury",
+      "titleRu": "Системные осложнения I: коагулопатия и острое повреждение почек (ОПП)",
+      "subtitle": "Platelet Dysfunction, Hemodilution & Renal Protection · Slide 55",
+      "subtitleRu": "Дисфункция тромбоцитов, транексамовая кислота и почки · слайд 55",
+      "bullets": [
+        "Platelet dysfunction (both qualitative and quantitative) plus dilution of coagulation factors from non-blood prime.",
+        "Blood contact triggers inflammatory, coagulation, complement, and fibrinolytic cascades.",
+        "Risk amplified by prolonged CPB duration, redo surgery, and preoperative anticoagulants/antiplatelets.",
+        "Management: Thromboelastography (TEG/ROTEM) guides targeted component therapy; antifibrinolytic prophylaxis with IV Tranexamic Acid 10 mg/kg (per lecture).",
+        "Acute Kidney Injury (AKI): driven by systemic inflammation and renal hypoperfusion/hypotension (risk: prolonged CPB, sepsis, DM) → maintain adequate perfusion pressure and O2 delivery."
+      ],
+      "bulletsRu": [
+        "Дисфункция тромбоцитов (количественная и качественная) в сочетании с разведением факторов свёртывания при гемодилюции.",
+        "Контакт с чужеродной поверхностью активирует каскады коагуляции, комплемента, воспаления и фибринолиза.",
+        "Риск кровотечения выше при длительном ИК, повторных операциях и приёме антикоагулянтов/дезагрегантов до операции.",
+        "Тактика: тромбоэластография (TEG/ROTEM) для прицельной гемостатической терапии; в лекции приведена доза в/в транексамовой кислоты 10 мг/кг.",
+        "ОПП: следствие ССВО и гипоперфузии почек (факторы риска: длительный CPB, сепсис, СД) → поддержание адекватного перфузионного давления."
+      ],
+      "notes": "Note EACTS / ATACAS dosing nuances: Tranexamic acid regimens vary (often 10–30 mg/kg bolus + infusion, capped carefully to avoid postoperative seizures). Monitor DO2 on CPB to protect renal medulla.",
+      "notesRu": "Примечание: схемы дозирования транексамовой кислоты различаются в центрах (часто болюс 10–30 мг/кг ± инфузия, избегая сверхвысоких доз из-за риска судорог).",
+      "index": 34,
+      "type": "html"
+    },
+    {
+      "sectionId": "complications",
+      "title": "Systemic Complications II: Neurologic, SIRS, ARDS & Vasoplegia",
+      "titleRu": "Системные осложнения II: ЦНС, ССВО (SIRS), ОРДС и вазоплегия",
+      "subtitle": "Multi-Organ Effects & EACTS 2024 Evidence Check · Slides 56–57",
+      "subtitleRu": "Органная защита и сверка с EACTS 2024 · слайды 56–57",
+      "bullets": [
+        "Cerebral injury (neurocognitive decline → stroke): mitigate with adequate MAP/Hct, alpha-stat pH control, and Epiaortic Ultrasound of ascending aorta for plaque/calcium.",
+        "SIRS & myocardial stunning/hibernation: triggered by artificial-surface contact, ischemia-reperfusion & endotoxemia (cytokines, complement, NO → capillary leak).",
+        "ARDS / Acute lung injury: worsened by anesthesia atelectasis & ↓ mucociliary clearance → lung-protective ventilation strategies.",
+        "Vasoplegic syndrome: vasopressor-resistant vasodilation via iNOS/NO, vascular ATP-sensitive K+ channels & relative vasopressin deficiency → treat with fluids + phenylephrine / norepinephrine / vasopressin."
+      ],
+      "bulletsRu": [
+        "Церебральное повреждение (от когнитивного дефицита до инсульта): профилактика — адекватное СрАД и Hct, режим alpha-stat и эпиаортальное УЗИ восходящей аорты.",
+        "ССВО (SIRS) и «оглушение» миокарда: вызваны контактом крови с контуром, ишемией-реперфузией и эндотоксемией (цитокины, комплемент, NO → проницаемость капилляров).",
+        "ОРДС: усугубляется ателектазами во время остановки ИВЛ и нарушением мукоцилиарного клиренса → протективная ИВЛ.",
+        "Вазоплегический синдром: резистентная вазодилатация (активация iNOS/NO, K_ATP-каналов и дефицит вазопрессина) → инфузия + норадреналин / вазопрессин / фенилэфрин."
+      ],
+      "callout": "EACTS 2024 (rt13 · Class III / A): Routine use of prophylactic steroids for patients undergoing open-heart surgery is NOT recommended!",
+      "calloutRu": "EACTS 2024 (rt13 · Класс III / A): Рутинное профилактическое применение стероидов при открытых операциях на сердце НЕ рекомендовано!",
+      "notes": "Verified in data/guidelines/eacts-periop-2024/rt13-prophylactic-use-steroids.json: routine prophylactic steroids for open-heart surgery are Class III / Level A. Also check aha-revasc-2021.rt42 (IIa/B-R avoiding aortic manipulation in calcified aorta) and esc-revasc-2018.rt16 (carotid DUS).",
+      "notesRu": "Проверено по таблице eacts-periop-2024.rt13: рутинные стероиды для подавления SIRS при операциях с ИК не рекомендованы (Класс III, Уровень A). Для профилактики инсульта также см. aha-revasc-2021.rt42 и esc-revasc-2018.rt16.",
+      "refs": [
+        {
+          "label": "📋 EACTS 2024: Prophylactic Steroids",
+          "labelRu": "📋 EACTS 2024: Профилактические стероиды",
+          "href": "index.html#/tables/eacts-periop-2024.rt13-prophylactic-use-steroids"
+        },
+        {
+          "label": "📋 ACC/AHA 2021: CPB & Calcified Aorta",
+          "labelRu": "📋 ACC/AHA 2021: ИК и кальциноз аорты",
+          "href": "index.html#/tables/aha-revasc-2021.rt42-cardiopulmonary-bypass-cabg"
+        },
+        {
+          "label": "📋 ESC: Pre-CABG Stroke Prevention",
+          "labelRu": "📋 ESC: Профилактика инсульта при КШ",
+          "href": "index.html#/tables/esc-revasc-2018.rt16-stroke-prevention-cabg"
+        }
+      ],
+      "index": 35,
+      "type": "html"
+    },
+    {
+      "sectionId": "complications",
+      "title": "Conclusion: Modern CPB Refinements & Clinical Balance",
+      "titleRu": "Заключение: эволюция современных технологий CPB",
+      "subtitle": "Lecture Summary (Dr. David Idowu · Slides 58–59)",
+      "subtitleRu": "Итоги лекции (Dr. David Idowu · слайды 58–59)",
+      "bullets": [
+        "CPB has made increasingly complex congenital, valvular, aortic, and coronary procedures routine.",
+        "Key technological refinements: improved defoaming agents, heparin-coated (biocompatible) circuits, CUF/MUF ultrafiltration, miniaturized circuits (MECC), and oxygenators with integrated arterial filters.",
+        "Despite modern biocompatibility, CPB still carries meaningful systemic inflammatory, hematologic, renal, and neurologic risks requiring meticulous perfusion conduct.",
+        "Original lecture conclusion (Dr. David Idowu · Slide 59: Thank you) — remastered in Starley Medical Library with full EN/RU textbook & guideline links."
+      ],
+      "bulletsRu": [
+        "Искусственное кровообращение сделало рутинными сложнейшие операции на сердце, клапанах и грудной аорте.",
+        "Ключевые технологические улучшения: усовершенствованные пеногасители, биосовместимые контуры с гепариновым покрытием, ультрафильтрация (CUF/MUF), минимизированные контуры (MECC) и оксигенаторы со встроенным фильтром.",
+        "Несмотря на прогресс, CPB сохраняет риски ССВО, коагулопатии, ОПП и неврологических осложнений — успех зависит от строгой перфузионной дисциплины.",
+        "Завершение лекции (Dr. David Idowu · слайд 59) — пересобрано для Starley Medical Library с перекрёстными ссылками на учебники и гайдлайны."
+      ],
+      "notes": "All 59 source slides completely covered and cross-checked with library sources.",
+      "notesRu": "Все 59 исходных слайдов полностью перенесены и сопоставлены с материалами библиотеки.",
+      "refs": [
+        {
+          "label": "Key Questions Ch. 8: CPB",
+          "labelRu": "Key Questions, гл. 8: ИК (CPB)",
+          "href": "reader.html?book=books/cardiac-surgery/Key-questions-in-cardiac-surgery&chapter=chapter-08"
+        },
+        {
+          "label": "Cohn Ch. 13: Extracorporeal Circulation",
+          "labelRu": "Cohn, гл. 13: Экстракорпоральное кровообращение",
+          "href": "reader.html?book=books/cardiac-surgery/cohn&chapter=chapter-13"
+        },
+        {
+          "label": "Sellke Ch. 2: Cannulation for CPB",
+          "labelRu": "Sellke, гл. 2: Канюляция для ИК",
+          "href": "reader.html?book=books/cardiac-surgery/sellke&chapter=chapter-02"
+        },
+        {
+          "label": "Kirklin Ch. 2: Hypothermia & CPB",
+          "labelRu": "Kirklin, гл. 2: Гипотермия, АИК и ИК",
+          "href": "reader.html?book=books/cardiac-surgery/Kirklin5&chapter=chapter-02"
+        },
+        {
+          "label": "📋 EACTS 2024: Prophylactic Steroids",
+          "labelRu": "📋 EACTS 2024: Профилактические стероиды",
+          "href": "index.html#/tables/eacts-periop-2024.rt13-prophylactic-use-steroids"
+        }
+      ],
+      "index": 36,
+      "type": "html"
+    }
+  ]
+}

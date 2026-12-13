@@ -964,7 +964,7 @@
         // Grid type table rendering (e.g. Table 5 Revised recommendations)
         const colCount = table.columns.length;
         bodyHtml += `<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse; font-size:0.9rem;">`;
-        bodyHtml += `<thead style="background:var(--gt-section-bg); border-bottom:2px solid var(--gt-border);"><tr>`;
+        bodyHtml += `<thead style="background:var(--gt-head-bg); color:var(--gt-head-fg); border-bottom:2px solid var(--gt-head-border);"><tr>`;
         table.columns.forEach(col => {
           const cTitle = col.title ? (col.title[this.currentLang] || col.title.en) : '';
           bodyHtml += `<th style="padding:8px 10px; text-align:center; border:1px solid var(--gt-border); font-size:0.8rem;">${cTitle}</th>`;

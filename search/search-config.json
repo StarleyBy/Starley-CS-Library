@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03T18:39:40.380Z",
+  "generated": "2026-12-11T21:00:29.723Z",
   "categories": {
     "quiz": {
       "title": "Quiz Questions",
@@ -223,6 +223,11 @@
     "books/cardiac-echo/Echo6": {
       "title": "Feigenbaum's Echocardiography (6th ed)",
       "category": "cardiac_echo",
+      "author": ""
+    },
+    "books/presentations/cardiac-surgery": {
+      "title": "cardiac-surgery",
+      "category": "presentations",
       "author": ""
     }
   }
