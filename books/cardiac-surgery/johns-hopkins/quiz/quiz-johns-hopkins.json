@@ -29,9 +29,16 @@
       "chapter-24",
       "chapter-25",
       "chapter-26",
-      "chapter-27"
+      "chapter-27",
+      "chapter-60",
+      "chapter-62",
+      "chapter-63",
+      "chapter-64",
+      "chapter-65",
+      "chapter-66",
+      "chapter-67"
     ],
-    "totalQuestions": 135
+    "totalQuestions": 170
   },
   "questions": [
     {
@@ -4420,6 +4427,1180 @@
       "tags": [
         "stroke_risk_in_cabg",
         "postoperative_complications"
+      ]
+    },
+    {
+      "id": 136,
+      "questionEn": "Which is correct regarding postoperative arrhythmias?",
+      "questionRu": "Какое утверждение верно в отношении послеоперационных аритмий?",
+      "optionsEn": {
+        "A": "The incidence is 5 to 10 percent",
+        "B": "JET typically occurs after the first 24 h",
+        "C": "Most cases of postoperative complete AV block are temporary",
+        "D": "VT is a narrow complex tachycardia",
+        "E": "Prolonged AO cross-clamp time is not a risk factor"
+      },
+      "optionsRu": {
+        "A": "Частота составляет от 5 до 10%",
+        "B": "Узловая эктопическая тахикардия (JET) обычно возникает после первых 24 ч",
+        "C": "Большинство случаев послеоперационной полной АВ-блокады носят преходящий характер",
+        "D": "Желудочковая тахикардия (ЖТ) является узкокомплексной тахикардией",
+        "E": "Длительное время пережатия аорты не является фактором риска"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Most cases of postoperative complete AV block are temporary</b>.</p><h3>🔬 Why It Is Correct</h3><p>Most cases of postoperative <span style=\"color:#3498db\"><b>complete atrioventricular (AV) block</b></span> after congenital heart surgery are temporary and resolve within the first <span style=\"color:#3498db\"><b>1 to 2 postoperative weeks</b></span>; permanent pacemaker placement is reserved for persistent block beyond this window.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The overall reported incidence of postoperative arrhythmias after CHD repair is <b>15 to 30 percent</b>, not 5 to 10 percent.</li><li><b>B:</b> <b>JET</b> typically occurs during the <b>first 24 h</b> after surgery (although later onset can occur).</li><li><b>D:</b> <b>VT</b> is a <b>wide-complex</b> tachycardia; narrow-complex postoperative arrhythmias include JET, sinus tachycardia, and SVT.</li><li><b>E:</b> Prolonged aortic cross-clamp time and CPB duration (along with patient age and underlying anatomy/repair type) are recognized risk factors for postoperative arrhythmias.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pediatric CHD arrhythmias: 15–30% overall incidence; JET peaks in first 24 h; postoperative complete AV block is usually temporary (resolves in 1–2 wk).</span></p><h3>✅ Take-home Message</h3><p>Most postoperative complete AV block after pediatric cardiac surgery is transient, resolving within 1–2 weeks.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Большинство случаев послеоперационной полной АВ-блокады носят преходящий характер</b>.</p><h3>🔬 Почему это верно</h3><p>Большинство случаев послеоперационной <span style=\"color:#3498db\"><b>полной атриовентрикулярной (АВ) блокады</b></span> после коррекции ВПС у детей носит временный характер и разрешается в первые <span style=\"color:#3498db\"><b>1–2 недели</b></span> после операции; постоянный ЭКС требуется лишь при сохранении блокады дольше этого срока.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Общая частота послеоперационных аритмий после операций по поводу ВПС составляет <b>15–30%</b>, а не 5–10%.</li><li><b>B:</b> <b>JET</b> обычно развивается в <b>первые 24 ч</b> после вмешательства (хотя возможен и более поздний дебют).</li><li><b>D:</b> <b>Желудочковая тахикардия (ЖТ)</b> — это <b>ширококомплексная</b> тахикардия (узкокомплексной является, например, JET или СВТ).</li><li><b>E:</b> Длительное пережатие аорты и продолжительность ИК (наряду с возрастом, анатомией и типом коррекции) относятся к факторам риска послеоперационных аритмий.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Аритмии после коррекции ВПС: частота 15–30%; JET дебютирует в первые 24 ч; послеоперационная полная АВ-блокада обычно преходящая (1–2 нед).</span></p><h3>✅ Итог</h3><p>В большинстве случаев послеоперационная полная АВ-блокада после хирургии ВПС разрешается самостоятельно в течение 1–2 недель.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical",
+        "arrhythmology"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "postop_arrhythmias_pacing"
+      ],
+      "tags": [
+        "junctional_ectopic_tachycardia",
+        "postoperative_av_block",
+        "postoperative_ventricular_arrhythmias"
+      ]
+    },
+    {
+      "id": 137,
+      "questionEn": "Which of the following decreases PVR?",
+      "questionRu": "Что из перечисленного снижает лёгочное сосудистое сопротивление (ЛСС/PVR)?",
+      "optionsEn": {
+        "A": "Hypoxia",
+        "B": "Acidosis",
+        "C": "Polycythemia",
+        "D": "Agitation",
+        "E": "Sildenafil"
+      },
+      "optionsRu": {
+        "A": "Гипоксия",
+        "B": "Ацидоз",
+        "C": "Полицитемия",
+        "D": "Возбуждение (ажитация)",
+        "E": "Силденафил"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Sildenafil</b>.</p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#3498db\"><b>Sildenafil</b></span> is a selective phosphodiesterase-5 (PDE-5) inhibitor acting as a <span style=\"color:#3498db\"><b>pulmonary vasodilator</b></span>, thereby reducing pulmonary vascular resistance (PVR) along with oxygen, alkalosis, normal FRC, and low hematocrit.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> <span style=\"color:#e74c3c\"><b>Hypoxia</b></span> triggers hypoxic pulmonary vasoconstriction and <b>increases PVR</b>.</li><li><b>B:</b> <span style=\"color:#e74c3c\"><b>Acidosis</b></span> (respiratory/hypercarbia or metabolic) <b>increases PVR</b>.</li><li><b>C:</b> <b>Polycythemia</b> increases blood viscosity and <b>increases PVR</b>.</li><li><b>D:</b> <b>Agitation</b> increases catecholamine tone/sympathetic vasoconstriction and <b>increases PVR</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">PVR lowers with oxygen, alkalosis, normal FRC, and vasodilators (iNO, sildenafil); PVR rises with hypoxia, hypercarbia/acidosis, polycythemia, atelectasis/hyperinflation, CPB, and agitation.</span></p><h3>✅ Take-home Message</h3><p>Sildenafil decreases PVR via pulmonary vasodilation, whereas hypoxia, acidosis, polycythemia, and agitation all raise PVR.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Силденафил</b>.</p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Силденафил</b></span> — селективный ингибитор фосфодиэстеразы-5 (ФДЭ-5), действующий как <span style=\"color:#3498db\"><b>лёгочный вазодилататор</b></span> и снижающий лёгочное сосудистое сопротивление (ЛСС/PVR) наряду с кислородом, алкалозом, нормальной ФОЕ и низким гематокритом.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> <span style=\"color:#e74c3c\"><b>Гипоксия</b></span> запускает гипоксическую лёгочную вазоконстрикцию и <b>повышает ЛСС</b>.</li><li><b>B:</b> <span style=\"color:#e74c3c\"><b>Ацидоз</b></span> (гиперкапния/метаболический ацидоз) <b>повышает ЛСС</b>.</li><li><b>C:</b> <b>Полицитемия</b> увеличивает вязкость крови и <b>повышает ЛСС</b>.</li><li><b>D:</b> <b>Возбуждение (ажитация)</b> усиливает симпатический тонус и <b>повышает ЛСС</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Снижают ЛСС: O2, алкалоз, нормальная ФОЕ, iNO, силденафил; повышают ЛСС: гипоксия, гиперкапния/ацидоз, полицитемия, ателектаз/перераздутие, ИК, возбуждение.</span></p><h3>✅ Итог</h3><p>Силденафил снижает ЛСС за счёт лёгочной вазодилатации, тогда как гипоксия, ацидоз, полицитемия и ажитация повышают его.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical",
+        "pulmonology_ph",
+        "pharmacology"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "pulmonary_hypertension"
+      ],
+      "tags": [
+        "pvr",
+        "sildenafil_in_pulmonary_hypertension",
+        "inhaled_pulmonary_vasodilators"
+      ]
+    },
+    {
+      "id": 138,
+      "questionEn": "Which is not a risk factor for postoperative pulmonary hypertension?",
+      "questionRu": "Что из перечисленного НЕ является фактором риска послеоперационной лёгочной гипертензии?",
+      "optionsEn": {
+        "A": "Neonatal repair",
+        "B": "Total anomalous pulmonary venous return",
+        "C": "Older child with uncorrected congenital defect",
+        "D": "Patients with normal preoperative PA pressures",
+        "E": "Down syndrome"
+      },
+      "optionsRu": {
+        "A": "Операция в периоде новорождённости (в первые дни жизни)",
+        "B": "Тотальный аномальный дренаж лёгочных вен (ТАДЛВ)",
+        "C": "Ребёнок старшего возраста с некорригированным врождённым пороком сердца",
+        "D": "Пациенты с нормальным дооперационным давлением в лёгочной артерии",
+        "E": "Синдром Дауна"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Patients with normal preoperative PA pressures</b>.</p><h3>🔬 Why It Is Correct</h3><p>Patients with <span style=\"color:#3498db\"><b>normal preoperative pulmonary artery (PA) pressures</b></span> (absent preoperative pulmonary hypertension or pulmonary venous obstruction) are not at baseline increased risk for postoperative pulmonary hypertensive crises compared with patients who enter surgery with elevated PVR or reactive pulmonary vasculature.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> <b>Neonatal repair</b> (especially in the first several days of life) carries increased risk due to transitional labile PVR.</li><li><b>B:</b> <b>Total anomalous pulmonary venous return (TAPVR)</b> causes pulmonary venous hypertension and strongly predisposes to postoperative pulmonary hypertension.</li><li><b>C:</b> <b>Older children with uncorrected CHD</b> leading to chronic pulmonary overcirculation/elevated PVR have increased vascular reactivity and PVR.</li><li><b>E:</b> Infants with <b>Down syndrome</b> are classically at higher risk for postoperative pulmonary hypertension.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Post-op PH risk factors: elevated preop PVR / systemic PA pressure, first days of life, TAPVR (pulmonary venous HTN), older uncorrected CHD, Down syndrome.</span></p><h3>✅ Take-home Message</h3><p>Normal preoperative PA pressure is not a risk factor for postoperative pulmonary hypertension, whereas neonatal repair, TAPVR, older uncorrected CHD, and Down syndrome are.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Пациенты с нормальным дооперационным давлением в лёгочной артерии</b>.</p><h3>🔬 Почему это верно</h3><p>Пациенты с <span style=\"color:#3498db\"><b>нормальным дооперационным давлением в лёгочной артерии (ЛА)</b></span> не имеют исходно повышенного риска послеоперационной лёгочной гипертензии, в отличие от групп с уже повышенным ЛСС, венозной гипертензией или лабильным сосудистым руслом.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> <b>Неонатальный возраст</b> (первые дни жизни) сопровождается повышенной реактивностью и лабильностью ЛСС.</li><li><b>B:</b> <b>ТАДЛВ</b> сопровождается лёгочной венозной гипертензией и является классическим фактором риска послеоперационной ЛГ.</li><li><b>C:</b> <b>Дети старшего возраста с некорригированным ВПС</b> склонны к стойкому повышению ЛСС вследствие длительной гиперволемии малого круга.</li><li><b>E:</b> Младенцы с <b>синдромом Дауна</b> имеют повышенный риск развития послеоперационной лёгочной гипертензии.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Риск послеоперационной ЛГ: исходно высокое ЛСС / системное давление в ЛА, первые дни жизни, ТАДЛВ, старший возраст с некорригированным ВПС, синдром Дауна.</span></p><h3>✅ Итог</h3><p>Нормальное дооперационное давление в ЛА не повышает риск послеоперационной лёгочной гипертензии.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical",
+        "pulmonology_ph"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "pulmonary_hypertension"
+      ],
+      "tags": [
+        "pvr",
+        "obstructed_tapvr",
+        "down_syndrome"
+      ]
+    },
+    {
+      "id": 139,
+      "questionEn": "Which of the following is not a risk factor for neurologic injury?",
+      "questionRu": "Что из перечисленного НЕ является фактором риска неврологического повреждения?",
+      "optionsEn": {
+        "A": "Anesthesia",
+        "B": "Hypothermic circulatory arrest",
+        "C": "Blood transfusion",
+        "D": "Hemoconcentration",
+        "E": "Reperfusion"
+      },
+      "optionsRu": {
+        "A": "Анестезия",
+        "B": "Гипотермический циркуляторный арест",
+        "C": "Трансфузия препаратов крови",
+        "D": "Гемоконцентрация",
+        "E": "Реперфузия"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Hemoconcentration</b>.</p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#3498db\"><b>Hemodilution</b></span> during cardiopulmonary bypass—not <span style=\"color:#3498db\"><b>hemoconcentration</b></span>—is a recognized contributor to intraoperative brain injury during repair of CHD (as summarized in Chapter 60).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Exposure to <b>anesthesia</b> is listed among intraoperative factors associated with perioperative neurologic injury.</li><li><b>B:</b> Deep <b>hypothermic circulatory arrest (DHCA)</b> carries ischemic risk and is an established intraoperative risk factor.</li><li><b>C:</b> <b>Transfusion of blood products</b> on CPB is an intraoperative bypass condition associated with brain injury.</li><li><b>E:</b> <b>Reperfusion injury</b> on CPB contributes to cellular and neurologic damage following hypoxia-ischemia.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Intraoperative CPB brain injury factors: anesthesia, DHCA, blood product transfusion, hemodilution (not hemoconcentration), altered flow, hypoxia-ischemia, inflammation, reperfusion.</span></p><h3>✅ Take-home Message</h3><p>Hemodilution—not hemoconcentration—is associated with perioperative neurologic injury during congenital heart surgery.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Гемоконцентрация</b>.</p><h3>🔬 Почему это верно</h3><p>Фактором риска интраоперационного повреждения головного мозга при ИК у детей является <span style=\"color:#3498db\"><b>гемодилюция</b></span> на искусственном кровообращении, а не <span style=\"color:#3498db\"><b>гемоконцентрация</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Воздействие <b>анестезии</b> отнесено к интраоперационным факторам неврологического повреждения.</li><li><b>B:</b> <b>Гипотермический циркуляторный арест (ГГЦА)</b> сопряжён с риском ишемического повреждения ЦНС.</li><li><b>C:</b> <b>Трансфузия препаратов крови</b> во время ИК относится к факторам риска повреждения мозга на перфузии.</li><li><b>E:</b> <b>Реперфузионное повреждение</b> усиливает церебральное поражение после эпизодов гипоксии-ишемии.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Факторы повреждения мозга на ИК: анестезия, ГГЦА, трансфузия крови, гемодилюция (не гемоконцентрация!), гипотермия, гипоксия-ишемия, воспаление, реперфузия.</span></p><h3>✅ Итог</h3><p>С неврологическим повреждением при коррекции ВПС ассоциирована гемодилюция на ИК, а не гемоконцентрация.</p>",
+      "disciplines": [
+        "congenital",
+        "neurology",
+        "perfusion_cpb"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "perioperative_neuro"
+      ],
+      "tags": [
+        "deep_hypothermic_circulatory_arrest",
+        "hemodilution_and_hematocrit_on_cpb",
+        "cpb_inflammatory_response"
+      ]
+    },
+    {
+      "id": 140,
+      "questionEn": "Which is not a risk factor for bloodstream infection in the pediatric ICU?",
+      "questionRu": "Что из перечисленного НЕ является фактором риска инфекции кровотока в детском ОРИТ?",
+      "optionsEn": {
+        "A": "Lower admission weight",
+        "B": "Lower PRISM score",
+        "C": "Blood product exposure",
+        "D": "Prolonged mechanical ventilation",
+        "E": "Renal dysfunction"
+      },
+      "optionsRu": {
+        "A": "Низкая масса тела при поступлении",
+        "B": "Более низкий балл по шкале PRISM",
+        "C": "Высокая нагрузка препаратами крови",
+        "D": "Длительная искусственная вентиляция лёгких",
+        "E": "Почечная дисфункция"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Lower PRISM score</b>.</p><h3>🔬 Why It Is Correct</h3><p>A <span style=\"color:#e74c3c\"><b>higher</b></span>—not lower—Pediatric Risk of Mortality (<span style=\"color:#3498db\"><b>PRISM</b></span>) or RACHS score reflects greater severity of illness and is associated with increased risk of catheter-related bloodstream infection in the pediatric cardiac ICU.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> <b>Lower admission weight</b> is an established risk factor for bloodstream infection in surgical pediatric ICU patients.</li><li><b>C:</b> <b>Greater blood product exposure</b> increases nosocomial bloodstream infection risk.</li><li><b>D:</b> <b>Prolonged mechanical ventilation</b> is independently associated with catheter-related bloodstream infection.</li><li><b>E:</b> Other <b>comorbidities</b> such as renal dysfunction also elevate bloodstream infection risk.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pediatric cardiac ICU bloodstream infection risk factors: lower admission weight, HIGHER PRISM/RACHS scores, greater blood product exposure, prolonged ventilation, noncardiac comorbidities.</span></p><h3>✅ Take-home Message</h3><p>Higher (not lower) PRISM and RACHS severity scores predict increased bloodstream infection risk in the pediatric cardiac ICU.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Более низкий балл по шкале PRISM</b>.</p><h3>🔬 Почему это верно</h3><p>С повышенным риском катетер-ассоциированной инфекции кровотока в детском кардиоОРИТ связан <span style=\"color:#e74c3c\"><b>более высокий</b></span> (а не низкий) балл тяжести состояния по шкале <span style=\"color:#3498db\"><b>PRISM</b></span> или RACHS.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> <b>Низкая масса тела при поступлении</b> — доказанный фактор риска инфекций кровотока.</li><li><b>C:</b> <b>Больший объём трансфузий препаратов крови</b> повышает риск внутрибольничной инфекции кровотока.</li><li><b>D:</b> <b>Длительная ИВЛ</b> ассоциирована с высокой частотой катетер-ассоциированных инфекций.</li><li><b>E:</b> <b>Сопутствующие заболевания</b> (включая почечную дисфункцию) также повышают риск инфекции кровотока.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Факторы риска инфекций кровотока в детском кардиоОРИТ: малая масса при поступлении, ВЫСОКИЕ баллы PRISM/RACHS, массивные гемотрансфузии, длительная ИВЛ, некардиальная коморбидность.</span></p><h3>✅ Итог</h3><p>Риск инфекций кровотока в детском кардиоОРИТ повышается при высоких, а не низких баллах PRISM и RACHS.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical",
+        "infectious_disease"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "icu_infections_sepsis"
+      ],
+      "tags": [
+        "central_line_associated_bloodstream_infection",
+        "nosocomial_infection",
+        "prolonged_ventilation",
+        "rachs_1_score"
+      ]
+    },
+    {
+      "id": 141,
+      "questionEn": "Palliative options for a 5-day-old neonate who weighs 3.5 kg with ductal-dependent pulmonary blood flow include all of the following EXCEPT:",
+      "questionRu": "Паллиативные варианты лечения 5-дневного новорождённого массой 3,5 кг с дуктус-зависимым лёгочным кровотоком включают всё перечисленное, КРОМЕ:",
+      "optionsEn": {
+        "A": "Modified 3.5-mm Blalock-Taussig shunt",
+        "B": "5-mm RV-PA shunt",
+        "C": "Superior cavopulmonary shunt",
+        "D": "Modified 4.0-mm Blalock-Taussig shunt",
+        "E": "Ductal stent"
+      },
+      "optionsRu": {
+        "A": "Модифицированный шунт Блэлока–Тауссиг 3,5 мм",
+        "B": "Шунт ПЖ–ЛА 5 мм",
+        "C": "Верхний кавопульмональный шунт",
+        "D": "Модифицированный шунт Блэлока–Тауссиг 4,0 мм",
+        "E": "Стентирование артериального протока"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Superior cavopulmonary shunt</b>.</p><h3>🔬 Why It Is Correct</h3><p>Neonates are not candidates for a <span style=\"color:#3498db\"><b>superior cavopulmonary anastomosis</b></span> (Glenn shunt) because of their elevated <span style=\"color:#e74c3c\"><b>pulmonary vascular resistance (PVR)</b></span>, which severely impedes passive systemic venous drainage to the pulmonary vascular bed. Adequate PVR drop typically requires 3 to 4 months of age.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, D:</b> A <b>modified Blalock-Taussig shunt</b> (typically 3.5–4.0 mm for a 3.5-kg neonate) establishes controlled systemic-to-PA flow before ductal closure.</li><li><b>B:</b> A <b>5-mm RV-PA conduit</b> (Sano shunt) provides systolic pulmonary blood flow in selected neonatal palliation.</li><li><b>E:</b> Transcatheter <b>ductal stenting</b> maintains ductal patency as an alternative initial source of pulmonary blood flow.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Neonatal PVR is too high for passive venous drainage: Glenn/cavopulmonary shunts are contraindicated in neonates and deferred until ~ 3–6 months of age.</span></p><h3>✅ Take-home Message</h3><p>Systemic-to-PA shunts, RV-PA conduits, or ductal stents are suitable neonatal palliation options; a superior cavopulmonary shunt requires low PVR.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Верхний кавопульмональный шунт</b>.</p><h3>🔬 Почему это верно</h3><p>Новорождённые не являются кандидатами для <span style=\"color:#3498db\"><b>верхнего кавопульмонального анастомоза</b></span> (шунта Гленна) из-за высокого <span style=\"color:#e74c3c\"><b>лёгочного сосудистого сопротивления (ЛСС)</b></span>, которое критически препятствует пассивному венозному оттоку в малый круг кровообращения до возраста 3–4 месяцев.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, D:</b> <b>Модифицированный шунт Блэлока–Тауссиг</b> (3,5–4,0 мм для ребёнка 3,5 кг) создаёт контролируемый источник лёгочного кровотока.</li><li><b>B:</b> <b>Кондуит ПЖ–ЛА (5 мм)</b> обеспечивает систолический лёгочный кровоток при первичной паллиации.</li><li><b>E:</b> <b>Стентирование артериального протока</b> служит эндоваскулярной альтернативой поддержания лёгочного кровотока.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Высокое ЛСС у новорождённых исключает пассивный кавопульмональный шунт: операцию Гленна откладывают до ~ 3–6 месяцев.</span></p><h3>✅ Итог</h3><p>У новорождённого с дуктус-зависимым лёгочным кровотоком применимы артериальные шунты, кондуит ПЖ–ЛА или стент протока, но не шунт Гленна.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "single_ventricle"
+      ],
+      "tags": [
+        "modified_blalock_taussig_shunt",
+        "sano_shunt_rv_to_pa_conduit",
+        "bidirectional_glenn"
+      ]
+    },
+    {
+      "id": 142,
+      "questionEn": "For a 2.8-kg infant with multiple Swiss-cheese VSDs, the optimum circumference of a main PAB would be:",
+      "questionRu": "Для младенца массой 2,8 кг с множественными ДМЖП по типу «швейцарского сыра» оптимальная окружность манжеты при суживании ствола ЛА (PAB) составляет:",
+      "optionsEn": {
+        "A": "5 mm",
+        "B": "12 mm",
+        "C": "15 mm",
+        "D": "20 mm",
+        "E": "23 mm"
+      },
+      "optionsRu": {
+        "A": "5 мм",
+        "B": "12 мм",
+        "C": "15 мм",
+        "D": "20 мм",
+        "E": "23 мм"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: 23 mm</b>.</p><h3>🔬 Why It Is Correct</h3><p>By <span style=\"color:#3498db\"><b>Trusler's rule</b></span> for VSDs, the estimated pulmonary artery band circumference in millimeters equals <span style=\"color:#e74c3c\"><b>weight (kg) + 20</b></span> (`2.8 + 20 ≈ 23 mm`), which is then refined using intraoperative distal PA pressure (`1/3–1/2` systemic) and `SaO₂` (`75–85%` on `FiO₂ 0.50`).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A–D:</b> Circumferences of `5–20 mm` are below Trusler's baseline (`20 + 2.8 = 22.8 mm`) and would excessively constrict the main PA.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Trusler's formula for VSD PAB: circumference (mm) = weight (kg) + 20; target distal PA pressure 1/3–1/2 systemic and SaO₂ 75–85% on 50% O₂.</span></p><h3>✅ Take-home Message</h3><p>Use Trusler's formula (`weight in kg + 20`) as the starting guideline for PAB circumference, individualized by intraoperative hemodynamics.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: 23 мм</b>.</p><h3>🔬 Почему это верно</h3><p>По <span style=\"color:#3498db\"><b>правилу Труслера</b></span> при ДМЖП расчётная окружность манжеты для суживания ЛА в миллиметрах равна <span style=\"color:#e74c3c\"><b>масса тела (кг) + 20</b></span> (`2,8 + 20 ≈ 23 мм`) с последующей коррекцией по интраоперационному дистальному давлению в ЛА (`1/3–1/2` системного) и `SaO₂` (`75–85%` при `FiO₂ 0,50`).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A–D:</b> Окружность `5–20 мм` меньше расчётного значения по Труслеру (`22,8 мм`) и приведёт к чрезмерному стенозированию ствола ЛА.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Формула Труслера при ДМЖП: окружность (мм) = масса (кг) + 20; цель — дистальное давление ЛА 1/3–1/2 системного, SaO₂ 75–85% на 50% O₂.</span></p><h3>✅ Итог</h3><p>Для ребёнка массой 2,8 кг ориентир окружности манжеты по правилу Труслера составляет 23 мм.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "chd_physiology"
+      ],
+      "tags": [
+        "pulmonary_artery_banding"
+      ]
+    },
+    {
+      "id": 143,
+      "questionEn": "The Waterston shunt involves an anastomosis between the:",
+      "questionRu": "Шунт Уотерстона представляет собой анастомоз между:",
+      "optionsEn": {
+        "A": "Right PA and the SVC",
+        "B": "Right PA and the innominate artery",
+        "C": "Left PA and the descending aorta",
+        "D": "Right PA and the ascending aorta",
+        "E": "Left PA and the left subclavian artery"
+      },
+      "optionsRu": {
+        "A": "Правой ЛА и ВПВ",
+        "B": "Правой ЛА и плечеголовным стволом",
+        "C": "Левой ЛА и нисходящей аортой",
+        "D": "Правой ЛА и восходящей аортой",
+        "E": "Левой ЛА и левой подключичной артерией"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Right PA and the ascending aorta</b>.</p><h3>🔬 Why It Is Correct</h3><p>The <span style=\"color:#3498db\"><b>Waterston shunt</b></span> is an intrapericardial side-to-side anastomosis created via right thoracotomy between the <span style=\"color:#3498db\"><b>posterior ascending aorta</b></span> and the <span style=\"color:#3498db\"><b>right pulmonary artery</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Right PA to SVC describes the <b>Glenn</b> cavopulmonary anastomosis.</li><li><b>B, E:</b> Subclavian/innominate artery to PA describes the classic/modified <b>Blalock-Taussig</b> shunt.</li><li><b>C:</b> Left PA to descending aorta describes the historical <b>Potts</b> shunt.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Waterston = Ascending aorta to RPA (right thoracotomy); Potts = Descending aorta to LPA (left thoracotomy). Both largely replaced by ePTFE central shunts.</span></p><h3>✅ Take-home Message</h3><p>A Waterston shunt directly connects the posterior ascending aorta to the right pulmonary artery.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Правой ЛА и восходящей аортой</b>.</p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Шунт Уотерстона</b></span> — это интраперикардиальный анастомоз «бок в бок» между <span style=\"color:#3498db\"><b>задней стенкой восходящей аорты</b></span> и <span style=\"color:#3498db\"><b>правой лёгочной артерией</b></span>, выполняемый через правую торакотомию.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Анастомоз правой ЛА и ВПВ — кавопульмональный шунт <b>Гленна</b>.</li><li><b>B, E:</b> Подключичная или плечеголовная артерия с ЛА — шунт <b>Блэлока–Тауссиг</b>.</li><li><b>C:</b> Левая ЛА и нисходящая аорта — исторический шунт <b>Поттса</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Шунт Уотерстона = восходящая аорта ↔ ПВА; шунт Поттса = нисходящая аорта ↔ ЛВА. Оба вытеснены центральным шунтом из ePTFE.</span></p><h3>✅ Итог</h3><p>Шунт Уотерстона соединяет правую лёгочную артерию с восходящей аортой.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "systemic_to_pulmonary_shunt"
+      ]
+    },
+    {
+      "id": 144,
+      "questionEn": "A 4.0-kg neonate with tricuspid atresia, Type Ia is undergoing a modified Blalock-Taussig shunt using a 4.0-mm conduit and concomitant ligation of the ductus arteriosus through a sternotomy. Which of the following is the LEAST likely complication?",
+      "questionRu": "Новорождённому массой 4,0 кг с атрезией трикуспидального клапана типа Ia выполняется модифицированный шунт Блэлока–Тауссиг с использованием протеза 4,0 мм и одномоментной перевязкой артериального протока через стернотомию. Какое из следующих осложнений НАИМЕНЕЕ вероятно?",
+      "optionsEn": {
+        "A": "Right recurrent laryngeal nerve injury",
+        "B": "Subsequent right PA stenosis",
+        "C": "Shunt thrombosis",
+        "D": "Pulmonary overcirculation",
+        "E": "Seroma formation"
+      },
+      "optionsRu": {
+        "A": "Повреждение правого возвратного гортанного нерва",
+        "B": "Последующий стеноз правой ЛА",
+        "C": "Тромбоз шунта",
+        "D": "Гиперволемия малого круга кровообращения",
+        "E": "Образование серомы"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Pulmonary overcirculation</b>.</p><h3>🔬 Why It Is Correct</h3><p>A 4.0-kg neonate with Type Ia tricuspid atresia (concomitant pulmonary atresia) has ductal-dependent pulmonary blood flow and requires at least a <span style=\"color:#3498db\"><b>4.0-mm shunt</b></span> to avoid early cyanosis. Because the ductus is <span style=\"color:#e74c3c\"><b>concomitantly ligated</b></span>, the 4.0-mm mBT shunt is the sole source of pulmonary blood flow, making pulmonary overcirculation unlikely.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The <b>right recurrent laryngeal nerve</b> courses around the distal innominate bifurcation and is at risk during dissection.</li><li><b>B:</b> Anastomotic distortion or tension can cause <b>right PA stenosis</b>.</li><li><b>C, E:</b> Prosthetic ePTFE shunts carry recognized risks of <b>thrombosis</b> (`3–5%`) and <b>seroma formation</b> (`10–15%`).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">In a 4.0-kg neonate with pulmonary atresia and ductal ligation, a 4.0-mm mBT shunt appropriately matches flow without overcirculation; RLN injury, PA stenosis, thrombosis, and seroma remain risks.</span></p><h3>✅ Take-home Message</h3><p>A properly sized `4.0-mm` mBT shunt in a `4.0-kg` neonate after ductal ligation is least likely to cause pulmonary overcirculation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Гиперволемия малого круга кровообращения</b>.</p><h3>🔬 Почему это верно</h3><p>У новорождённого массой 4,0 кг с атрезией трикуспидального клапана типа Ia (с сопутствующей атрезией ЛА) лёгочный кровоток зависит от протока, и для предотвращения раннего цианоза требуется протез не менее <span style=\"color:#3498db\"><b>4,0 мм</b></span>. При одномоментной перевязке артериального протока шунт остаётся единственным источником перфузии лёгких, поэтому гиперволемия малого круга маловероятна.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> <b>Правый возвратный гортанный нерв</b> огибает бифуркацию плечеголовного ствола и уязвим при мобилизации.</li><li><b>B:</b> Возможен <b>стеноз правой ЛА</b> в зоне анастомоза.</li><li><b>C, E:</b> Протез ePTFE несет риски <b>тромбоза</b> (`3–5%`) и <b>образования сером</b> (`10–15%`).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Шунт 4,0 мм у ребёнка 4,0 кг после перевязки протока обеспечивает адекватный, а не избыточный лёгочный кровоток.</span></p><h3>✅ Итог</h3><p>Наименее вероятным осложнением при адекватном размере протеза 4,0 мм и перевязанном протоке является гиперволемия малого круга.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "chd_physiology"
+      ],
+      "tags": [
+        "modified_blalock_taussig_shunt",
+        "bt_shunt_sizing",
+        "shunt_thrombosis"
+      ]
+    },
+    {
+      "id": 145,
+      "questionEn": "A 5.7-kg infant who is status post a right modified Blalock-Taussig shunt for pulmonary atresia with intact ventricular septum without right ventricular-dependent coronary circulation is undergoing conversion to a bidirectional Glenn shunt. The patient is cannulated for cardiopulmonary bypass, yet upon commencement of bypass, the perfusion pressure is persistently low and there is tremendous left heart return. The best next course of action to correct the situation would be:",
+      "questionRu": "Младенцу массой 5,7 кг после правостороннего модифицированного шунта Блэлока–Тауссиг по поводу атрезии лёгочной артерии с интактной межжелудочковой перегородкой (без ПЖ-зависимого коронарного кровотока) выполняется конверсия в двунаправленный шунт Гленна. Пациент канюлирован для ИК, однако при начале перфузии перфузионное давление стойко низкое и отмечается массивный возврат крови в левые отделы сердца. Наилучшим следующим шагом для исправления ситуации является:",
+      "optionsEn": {
+        "A": "Do the repair off bypass to avoid further myocardial injury from ventricular unloading.",
+        "B": "Ligate the existing Blalock-Taussig shunt.",
+        "C": "Place a common atrial vent to avoid distension and augment drainage.",
+        "D": "Give additional phenylephrine in the circuit to augment systemic perfusion pressure.",
+        "E": "Perform the repair under deep hypothermic circulatory arrest."
+      },
+      "optionsRu": {
+        "A": "Выполнить коррекцию без ИК во избежание дальнейшего повреждения миокарда от разгрузки желудочка.",
+        "B": "Перевязать существующий шунт Блэлока–Тауссиг.",
+        "C": "Установить дренаж общего предсердия для предотвращения перерастяжения и усиления венозного оттока.",
+        "D": "Ввести дополнительно фенилэфрин в контур ИК для повышения системного перфузионного давления.",
+        "E": "Выполнить коррекцию в условиях глубокого гипотермического циркуляторного ареста."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Ligate the existing Blalock-Taussig shunt</b>.</p><h3>🔬 Why It Is Correct</h3><p>Upon initiating <span style=\"color:#3498db\"><b>cardiopulmonary bypass (CPB)</b></span>, a patent <span style=\"color:#e74c3c\"><b>systemic-to-PA shunt</b></span> creates massive pulmonary runoff (steal) and copious pulmonary venous return into the left heart, dropping systemic perfusion pressure. Immediate <span style=\"color:#3498db\"><b>ligation/control of the BT shunt</b></span> restores systemic perfusion pressure and eliminates excessive left heart return.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, E:</b> Off-pump repair or DHCA fails to address the patent shunt physiology on CPB.</li><li><b>C:</b> Venting only decompresses the left heart without stopping systemic arterial steal into the pulmonary bed.</li><li><b>D:</b> Vasoconstrictors raise SVR and worsen left-to-right steal through the open shunt.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Persistent hypotension + flooding of the left heart at CPB onset in a shunted patient = uncontrolled systemic-to-PA shunt; clamp/ligate the shunt immediately upon going on bypass.</span></p><h3>✅ Take-home Message</h3><p>Always control and ligate an existing Blalock-Taussig shunt immediately upon institution of cardiopulmonary bypass.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Перевязать существующий шунт Блэлока–Тауссиг</b>.</p><h3>🔬 Почему это верно</h3><p>При начале <span style=\"color:#3498db\"><b>искусственного кровообращения (ИК)</b></span> функционирующий <span style=\"color:#e74c3c\"><b>системно-лёгочный шунт</b></span> вызывает массивный сброс («обкрадывание») в лёгочное русло и обильный венозный возврат в левые отделы сердца, снижая системное перфузионное давление. Немедленная перевязка/пережатие шунта восстанавливает перфузионное давление.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, E:</b> Отказ от ИК или переход на циркуляторный арест не устраняют причину сброса.</li><li><b>C:</b> Дренаж предсердия лишь разгружает сердце, не останавливая системное обкрадывание.</li><li><b>D:</b> Вазопрессоры повышают ОПСС и лишь усиливают сброс через открытый шунт.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Низкое давление перфузии + массивный возврат в левые отделы при старте ИК = открытый шунт: немедленно пережать/перевязать шунт!</span></p><h3>✅ Итог</h3><p>Системно-лёгочный шунт должен быть контролируемо перевязан сразу при запуске ИК.</p>",
+      "disciplines": [
+        "congenital",
+        "perfusion_cpb"
+      ],
+      "topics": [
+        "chd_shunts",
+        "chd_perioperative_icu"
+      ],
+      "tags": [
+        "modified_blalock_taussig_shunt",
+        "bidirectional_glenn",
+        "cpb"
+      ]
+    },
+    {
+      "id": 146,
+      "questionEn": "Which is true regarding embryology of the ductus arteriosus?",
+      "questionRu": "Что из перечисленного верно в отношении эмбриологии артериального протока?",
+      "optionsEn": {
+        "A": "The normal ductus arises from the right sixth arch.",
+        "B": "The arches remain connected to the pulmonary trunk when the aorta and pulmonary artery divide.",
+        "C": "The ventral portion of the right arch becomes the distal right pulmonary artery.",
+        "D": "The dorsal portion of the left arch is incorporated into the main pulmonary trunk.",
+        "E": "The ventral portion of the left arch becomes the distal left pulmonary artery."
+      },
+      "optionsRu": {
+        "A": "Нормальный проток развивается из правой шестой дуги.",
+        "B": "При разделении аорты и лёгочной артерии шестые дуги остаются связанными с лёгочным стволом.",
+        "C": "Вентральная часть правой дуги становится дистальной правой лёгочной артерией.",
+        "D": "Дорсальная часть левой дуги включается в главный лёгочный ствол.",
+        "E": "Вентральная часть левой дуги становится дистальной левой лёгочной артерией."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: The arches remain connected to the pulmonary trunk when the aorta and pulmonary artery divide</b>.</p><h3>🔬 Why It Is Correct</h3><p>When the aortic and pulmonary trunks separate, the <span style=\"color:#3498db\"><b>sixth arterial arches</b></span> remain connected to the <span style=\"color:#3498db\"><b>pulmonary trunk</b></span>. On the left, the dorsal portion persists as the ductus arteriosus while the ventral portion joins the main pulmonary trunk.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The normal ductus arises from the <b>left</b> sixth aortic arch.</li><li><b>C:</b> The <b>ventral</b> portion of the right sixth arch forms the <b>proximal</b> (not distal) right PA.</li><li><b>D, E:</b> On the left, the <b>ventral</b> portion joins the main pulmonary trunk while the <b>dorsal</b> portion becomes the ductus arteriosus.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Left 6th arch: ventral = main PA trunk, dorsal = ductus arteriosus. Right 6th arch: ventral = proximal RPA, dorsal regresses.</span></p><h3>✅ Take-home Message</h3><p>The sixth aortic arches remain connected to the pulmonary trunk, with the left dorsal sixth arch forming the ductus arteriosus.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: При разделении аорты и лёгочной артерии шестые дуги остаются связанными с лёгочным стволом</b>.</p><h3>🔬 Почему это верно</h3><p>При разделении аорты и лёгочного ствола <span style=\"color:#3498db\"><b>шестые артериальные дуги</b></span> сохраняют связь с <span style=\"color:#3498db\"><b>лёгочным стволом</b></span>; дорсальная часть левой шестой дуги формирует артериальный проток.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Нормальный проток происходит из <b>левой</b> шестой дуги.</li><li><b>C:</b> Вентральная часть правой дуги образует <b>проксимальную</b> правую ЛА.</li><li><b>D, E:</b> Вентральная часть левой дуги включается в главный ствол ЛА, а дорсальная становится протоком.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Левая 6-я дуга: дорсальная часть = артериальный проток, вентральная = ствол ЛА.</span></p><h3>✅ Итог</h3><p>Шестые дуги после разделения магистральных сосудов остаются связанными с лёгочным стволом.</p>",
+      "disciplines": [
+        "congenital",
+        "anatomy"
+      ],
+      "topics": [
+        "chd_shunts",
+        "embryology"
+      ],
+      "tags": [
+        "patent_ductus_arteriosus"
+      ]
+    },
+    {
+      "id": 147,
+      "questionEn": "Which is correct regarding closure of the ductus arteriosus?",
+      "questionRu": "Что из перечисленного верно в отношении закрытия артериального протока?",
+      "optionsEn": {
+        "A": "The first stage is complete within 4 to 6 h of birth.",
+        "B": "The first stage is triggered by an increase in plasma prostaglandins.",
+        "C": "Increased PaO2 increases prostaglandin synthetase.",
+        "D": "Second-stage closure is complete by 2 to 3 weeks after birth.",
+        "E": "The ductus is closed by 4 weeks in 90 percent of infants."
+      },
+      "optionsRu": {
+        "A": "Первая стадия завершается в течение 4–6 ч после рождения.",
+        "B": "Первая стадия запускается повышением уровня простагландинов в плазме.",
+        "C": "Повышение PaO₂ стимулирует простагландинсинтетазу.",
+        "D": "Вторая стадия закрытия завершается через 2–3 недели после рождения.",
+        "E": "Проток закрыт к 4 неделям у 90% младенцев."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Second-stage closure is complete by 2 to 3 weeks after birth</b>.</p><h3>🔬 Why It Is Correct</h3><p>Second-stage anatomic closure (fibrous intimal proliferation, inner medial necrosis, neointimal mounds forming the <span style=\"color:#3498db\"><b>ligamentum arteriosum</b></span>) is completed within <span style=\"color:#3498db\"><b>2 to 3 weeks</b></span> after birth.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> First-stage functional closure occurs within <b>15 to 20 h</b> (not 4–6 h).</li><li><b>B:</b> First-stage closure is triggered by a rapid <b>decrease</b> (not increase) in plasma prostaglandins.</li><li><b>C:</b> Increased PaO₂ <b>inhibits</b> prostaglandin synthetase.</li><li><b>E:</b> The ductus is closed in ~ 88–90% of normal infants by <b>8 weeks</b> (not 4 weeks).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Stage 1 (functional constriction): 15–20 h (↓ prostaglandins + ↑ PaO₂). Stage 2 (anatomic fibrosis): 2–3 weeks. Closed by 8 weeks in ~ 88–90%.</span></p><h3>✅ Take-home Message</h3><p>Anatomic second-stage closure of the ductus arteriosus is complete by 2 to 3 weeks after birth.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Вторая стадия закрытия завершается через 2–3 недели после рождения</b>.</p><h3>🔬 Почему это верно</h3><p>Вторая стадия анатомической облитерации (фиброзная пролиферация интимы, некроз внутреннего слоя медии и формирование <span style=\"color:#3498db\"><b>артериальной связки</b></span>) завершается к <span style=\"color:#3498db\"><b>2–3 неделям</b></span> жизни.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Первая стадия происходит через <b>15–20 ч</b> после рождения.</li><li><b>B:</b> Она запускается быстрым <b>снижением</b> уровня простагландинов.</li><li><b>C:</b> Повышение PaO₂ <b>ингибирует</b> простагландинсинтетазу.</li><li><b>E:</b> Полное закрытие у ~ 88–90% младенцев наступает к <b>8 неделям</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">1-я стадия (констрикция): 15–20 ч; 2-я стадия (фиброз в связку): 2–3 недели; закрыт к 8 неделям у ~ 88–90%.</span></p><h3>✅ Итог</h3><p>Вторая стадия закрытия артериального протока завершается через 2–3 недели после рождения.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "chd_physiology"
+      ],
+      "tags": [
+        "patent_ductus_arteriosus"
+      ]
+    },
+    {
+      "id": 148,
+      "questionEn": "Which is true regarding treatment of a PDA?",
+      "questionRu": "Что из перечисленного верно в отношении лечения ОАП?",
+      "optionsEn": {
+        "A": "Forty percent of patients will die by age 45.",
+        "B": "The PDA should be approached through a left thoracotomy in an adult.",
+        "C": "Control of the PDA is not required prior to cardiopulmonary bypass.",
+        "D": "Neonatal ductal aneurysms require urgent surgical repair.",
+        "E": "VATS closure is not applicable to neonates."
+      },
+      "optionsRu": {
+        "A": "Сорок процентов нелеченых пациентов умирают к 45 годам.",
+        "B": "У взрослых доступ к ОАП должен выполняться через левую торакотомию.",
+        "C": "Контроль ОАП не требуется до начала искусственного кровообращения.",
+        "D": "Неонатальные аневризмы протока требуют экстренного хирургического лечения.",
+        "E": "Торакоскопическое (VATS) закрытие неприменимо у новорождённых."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Forty percent of patients will die by age 45</b>.</p><h3>🔬 Why It Is Correct</h3><p>Historical series from the 1960s demonstrate that <span style=\"color:#e74c3c\"><b>40% of patients</b></span> with an untreated PDA die by <span style=\"color:#e74c3c\"><b>age 45</b></span> from chronic pulmonary vascular disease or Eisenmenger syndrome.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Adult PDAs are frequently calcified and should be approached via <b>median sternotomy</b> on CPB rather than left thoracotomy.</li><li><b>C:</b> The PDA must be <b>controlled</b> prior to/at CPB onset to prevent excessive pulmonary runoff.</li><li><b>D:</b> Neonatal ductal aneurysms usually resolve <b>spontaneously</b> by thrombosis; repair is indicated if persistent &gt; 2 months.</li><li><b>E:</b> <b>VATS closure</b> has been safely used in neonates, children, and adults.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Untreated PDA: 40% mortality by age 45. Calcified adult PDA = median sternotomy + CPB + transpulmonary patch closure.</span></p><h3>✅ Take-home Message</h3><p>Forty percent of untreated PDA patients die by age 45 from pulmonary vascular disease/Eisenmenger syndrome.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Сорок процентов нелеченых пациентов умирают к 45 годам</b>.</p><h3>🔬 Почему это верно</h3><p>Исторические серии показывают, что без лечения <span style=\"color:#e74c3c\"><b>40% пациентов</b></span> с ОАП погибают к <span style=\"color:#e74c3c\"><b>45 годам</b></span> от хронической лёгочной сосудистой болезни или синдрома Эйзенменгера.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> У взрослых из-за кальциноза предпочтительна <b>срединная стернотомия</b> с ИК.</li><li><b>C:</b> Контроль ОАП перед началом ИК обязателен во избежание сброса в малый круг.</li><li><b>D:</b> Неонатальные аневризмы протока обычно тромбируются спонтанно; операция показана старше 2 месяцев.</li><li><b>E:</b> VATS-закрытие применяется в том числе у новорождённых.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Нелеченый ОАП: 40% летальности к 45 годам; кальцинированный ОАП у взрослых = стернотомия с ИК.</span></p><h3>✅ Итог</h3><p>Нелеченый ОАП сопровождается 40%-ной летальностью к 45 годам вследствие лёгочной гипертензии.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "achd"
+      ],
+      "tags": [
+        "patent_ductus_arteriosus",
+        "patent_ductus_arteriosus_ligation"
+      ]
+    },
+    {
+      "id": 149,
+      "questionEn": "Which of the following is incorrect regarding early surgical ligation of PDA?",
+      "questionRu": "Что из перечисленного НЕВЕРНО в отношении ранней хирургической перевязки ОАП?",
+      "optionsEn": {
+        "A": "Reduced need for mechanical ventilation",
+        "B": "Reduced requirement for oxygen supplementation",
+        "C": "Extended hospital stay due to surgical recovery",
+        "D": "Decreased incidence of retrolental fibroplasia",
+        "E": "Reduced incidence of necrotizing enterocolitis"
+      },
+      "optionsRu": {
+        "A": "Снижение потребности в искусственной вентиляции лёгких",
+        "B": "Снижение потребности в кислородотерапии",
+        "C": "Увеличение длительности госпитализации из-за восстановления после операции",
+        "D": "Снижение частоты ретролентальной фиброплазии",
+        "E": "Снижение частоты некротизирующего энтероколита"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Extended hospital stay due to surgical recovery</b>.</p><h3>🔬 Why It Is Correct</h3><p>A randomized trial showed that early surgical PDA ligation in neonates <span style=\"color:#3498db\"><b>shortens</b></span>—rather than extends—overall <span style=\"color:#3498db\"><b>hospital stay</b></span> compared with pharmacologic closure.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, D, E:</b> Early ligation was shown to <b>reduce</b> mechanical ventilation needs, oxygen supplementation, retrolental fibroplasia, and necrotizing enterocolitis.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Early neonatal PDA ligation reduces ventilation, O₂ need, hospital stay, retrolental fibroplasia, and necrotizing enterocolitis.</span></p><h3>✅ Take-home Message</h3><p>Early surgical PDA ligation decreases—not extends—overall neonatal hospital stay.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Увеличение длительности госпитализации из-за восстановления после операции</b>.</p><h3>🔬 Почему это верно</h3><p>Рандомизированное исследование продемонстрировало, что ранняя хирургическая перевязка ОАП у новорождённых <span style=\"color:#3498db\"><b>сокращает</b></span>, а не удлиняет срок пребывания в стационаре по сравнению с медикаментозной терапией.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, D, E:</b> Все эти эффекты (снижение потребности в ИВЛ и O₂, ретролентальной фиброплазии и НЭК) достоверно подтверждены.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ранняя перевязка ОАП уменьшает длительность ИВЛ, кислородотерапии, госпитализации, риск ретролентальной фиброплазии и НЭК.</span></p><h3>✅ Итог</h3><p>Утверждение об удлинении госпитализации неверно — ранняя перевязка ОАП сокращает пребывание в стационаре.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "chd_perioperative_icu"
+      ],
+      "tags": [
+        "patent_ductus_arteriosus",
+        "patent_ductus_arteriosus_ligation"
+      ]
+    },
+    {
+      "id": 150,
+      "questionEn": "Which is true regarding non-surgical approaches for a PDA?",
+      "questionRu": "Что из перечисленного верно в отношении нехирургических методов закрытия ОАП?",
+      "optionsEn": {
+        "A": "Residual leak rate is higher in large PDAs treated with coil embolization.",
+        "B": "The Amplatzer device is useful only in small PDAs for children older than 6 months of age.",
+        "C": "A PDA less than 8 mm in diameter in an infant weighing less than 6 kg can be safely closed percutaneously.",
+        "D": "Pulmonary hypertension with a left-to-right shunt is a contraindication to nonsurgical closure.",
+        "E": "Embolization into the pulmonary arteries occurs in less than 5 percent."
+      },
+      "optionsRu": {
+        "A": "Частота остаточного сброса выше при крупных ОАП, леченных эмболизацией спиралями.",
+        "B": "Устройство Amplatzer эффективно только при малых ОАП у детей старше 6 месяцев.",
+        "C": "ОАП диаметром менее 8 мм у младенца массой менее 6 кг может быть безопасно закрыт чрескожно.",
+        "D": "Лёгочная гипертензия со сбросом слева направо является противопоказанием к нехирургическому закрытию.",
+        "E": "Эмболизация в лёгочные артерии встречается менее чем в 5% случаев."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Residual leak rate is higher in large PDAs treated with coil embolization</b>.</p><h3>🔬 Why It Is Correct</h3><p>Coil embolization is best reserved for small PDAs (`≤ 2.5 mm`), as <span style=\"color:#e74c3c\"><b>residual leak rates are higher</b></span> when larger PDAs are treated with coils, particularly in small infants.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> The Amplatzer ductal occluder (ADO) is used for <b>moderate-to-large</b> PDAs (&gt; 6 months), not small PDAs.</li><li><b>C:</b> Large PDA (`≥ 4 mm`) in infants `≤ 6 kg` is a <b>contraindication</b> to device closure.</li><li><b>D:</b> Pulmonary hypertension with a <b>right-to-left</b> (not left-to-right) shunt is a contraindication.</li><li><b>E:</b> Coil embolization into the pulmonary arteries occurs in up to <b>15–16%</b> of procedures (though usually retrievable immediately).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Small PDA (≤ 2.5 mm) = coils; Moderate-to-large PDA (&gt; 6 mo) = Amplatzer ADO; Infant ≤ 6 kg with ≥ 4 mm PDA = surgical ligation.</span></p><h3>✅ Take-home Message</h3><p>Coil embolization of large PDAs carries a high residual leak rate; ADO devices are preferred for moderate-to-large defects above 6 months of age.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Частота остаточного сброса выше при крупных ОАП, леченных эмболизацией спиралями</b>.</p><h3>🔬 Почему это верно</h3><p>Эмболизация спиралями оптимальна при малых ОАП (`≤ 2,5 мм`), тогда как при крупных протоках применение спиралей сопровождается <span style=\"color:#e74c3c\"><b>повышенной частотой остаточного сброса</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Окклюдер Amplatzer (ADO) применяется при <b>умеренных и крупных</b> ОАП у детей старше 6 месяцев.</li><li><b>C:</b> Крупный ОАП (`≥ 4 мм`) у ребёнка `≤ 6 кг` является <b>противопоказанием</b> к транскатетерному закрытию.</li><li><b>D:</b> Противопоказанием служит ЛГ со сбросом <b>справа налево</b>.</li><li><b>E:</b> Миграция спиралей в лёгочные артерии достигает <b>15–16%</b> процедур.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Малый ОАП (≤ 2,5 мм) = спирали; средний/крупный (&gt; 6 мес) = окклюдер ADO; ≤ 6 кг при ≥ 4 мм = хирургия.</span></p><h3>✅ Итог</h3><p>Эмболизация спиралями при крупных ОАП даёт высокую частоту резидуального шунта.</p>",
+      "disciplines": [
+        "congenital",
+        "interventional"
+      ],
+      "topics": [
+        "chd_shunts",
+        "structural_transcatheter"
+      ],
+      "tags": [
+        "patent_ductus_arteriosus",
+        "transcatheter_pda_closure"
+      ]
+    },
+    {
+      "id": 151,
+      "questionEn": "Which is correct regarding anatomy of ASD and PAPVC?",
+      "questionRu": "Что из перечисленного верно в отношении анатомии ДМПП и ЧАДЛВ?",
+      "optionsEn": {
+        "A": "An OS defect occurs because of inadequate reabsorption of the septum primum.",
+        "B": "An inferior SVD may promote left-to-right shunting without cyanosis.",
+        "C": "The ostium of a CoS defect is invariably present along the posteroinferior margin of the triangle of Koch.",
+        "D": "A superior caval ASD is located in the anterosuperior atrial septum, caudal to the superior limbic band.",
+        "E": "In SS, the anomalous drainage passes vertically behind the hilum of the right lung."
+      },
+      "optionsRu": {
+        "A": "Вторичный дефект (OS) возникает вследствие недостаточной резорбции первичной перегородки.",
+        "B": "Нижний дефект венозного синуса вызывает сброс слева направо без цианоза.",
+        "C": "Устье дефекта венечного синуса (CoS) неизменно располагается вдоль задненижнего края треугольника Коха.",
+        "D": "Верхний кавальный ДМПП расположен в передневерхней части межпредсердной перегородки каудальнее верхнего лимбического тяжа.",
+        "E": "При синдроме ятагана аномальный дренаж проходит вертикально кзади от корня правого лёгкого."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: The ostium of a CoS defect is invariably present along the posteroinferior margin of the triangle of Koch</b>.</p><h3>🔬 Why It Is Correct</h3><p>In a <span style=\"color:#3498db\"><b>coronary sinus (CoS) defect</b></span>, the ostium of the coronary sinus remains invariably located in its expected anatomical site along the <span style=\"color:#3498db\"><b>posteroinferior margin of the triangle of Koch</b></span>, while the unroofing lies along the common wall with the posterior LA.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> An <b>ostium secundum (OS)</b> defect results from <i>excessive</i> reabsorption or deficient development of the septum primum.</li><li><b>B:</b> An <b>inferior SVD</b> frequently lets IVC blood override into the LA, promoting right-to-left shunting with <b>cyanosis</b>.</li><li><b>D:</b> A <b>superior caval ASD</b> is located in the <b>posterosuperior</b> atrial septum, <b>cranial</b> to the superior limbic band.</li><li><b>E:</b> In <b>scimitar syndrome (SS)</b>, the anomalous trunk passes <b>transversely and anterior</b> to the right pulmonary hilum.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CoS ostium sits at the posteroinferior margin of Koch's triangle; superior SV ASD sits posterosuperior/cranial to the limbus; scimitar vein runs anterior to the hilum.</span></p><h3>✅ Take-home Message</h3><p>The coronary sinus ostium invariably lies at the posteroinferior margin of the triangle of Koch even in unroofed CoS defects.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Устье дефекта венечного синуса (CoS) неизменно располагается вдоль задненижнего края треугольника Коха</b>.</p><h3>🔬 Почему это верно</h3><p>При <span style=\"color:#3498db\"><b>дефекте венечного синуса (CoS)</b></span> его устье всегда находится на своём типичном анатомическом месте по <span style=\"color:#3498db\"><b>задненижнему краю треугольника Коха</b></span>, а сообщение с ЛП обусловлено фенестрацией или отсутствием общей стенки (крыши CoS).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Вторичный ДМПП обусловлен избыточной резорбцией или недоразвитием <b>первичной перегородки</b>.</li><li><b>B:</b> При <b>нижнем ДВС</b> поток НПВ нередко сбрасывается справа налево в ЛП с цианозом.</li><li><b>D:</b> Верхний кавальный ДМПП расположен в <b>задневерхней</b> части перегородки <b>краниальнее</b> верхнего лимба.</li><li><b>E:</b> При синдроме ятагана вена проходит <b>поперечно и кпереди</b> от корня правого лёгкого.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Устье венечного синуса — задненижний край треугольника Коха; верхний SV ДМПП — задневерхне и краниальнее лимба; вена ятагана — кпереди от корня лёгкого.</span></p><h3>✅ Итог</h3><p>Устье венечного синуса при CoS-дефектах всегда расположено вдоль задненижнего края треугольника Коха.</p>",
+      "disciplines": [
+        "congenital",
+        "anatomy"
+      ],
+      "topics": [
+        "chd_shunts",
+        "congenital_veins",
+        "cardiac_anatomy"
+      ],
+      "tags": [
+        "atrial_septal_defect",
+        "sinus_venosus_atrial_septal_defect",
+        "partial_anomalous_pulmonary_venous_connection_papvc"
+      ]
+    },
+    {
+      "id": 152,
+      "questionEn": "Which is true regarding pathophysiology of ASD and PAPVC?",
+      "questionRu": "Что из перечисленного верно в отношении патофизиологии ДМПП и ЧАДЛВ?",
+      "optionsEn": {
+        "A": "The location of the ASD has significant influence on the magnitude of the shunt.",
+        "B": "If the ASD is restrictive, the Qp:Qs will rarely exceed 2:1.",
+        "C": "Mitral stenosis has no effect on flow across an associated ASD.",
+        "D": "Heart failure in an infant is usually due to a large ASD.",
+        "E": "The onset of pulmonary hypertension is predictable."
+      },
+      "optionsRu": {
+        "A": "Локализация ДМПП оказывает существенное влияние на величину шунта.",
+        "B": "Если ДМПП рестриктивный, отношение Qp:Qs редко превышает 2:1.",
+        "C": "Митральный стеноз не влияет на кровоток через сопутствующий ДМПП.",
+        "D": "Сердечная недостаточность у младенца обычно обусловлена крупным ДМПП.",
+        "E": "Сроки развития лёгочной гипертензии предсказуемы."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: If the ASD is restrictive, the Qp:Qs will rarely exceed 2:1</b>.</p><h3>🔬 Why It Is Correct</h3><p>In a <span style=\"color:#3498db\"><b>restrictive ASD</b></span> (defect area smaller than the mitral valve orifice), pulmonary venous return preferentially enters the mitral valve, so <span style=\"color:#3498db\"><b>Qp:Qs rarely exceeds 2:1</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> ASD <b>location</b> has very limited influence on shunt magnitude (which depends on size and ventricular compliance).</li><li><b>C:</b> Lesions that raise LA pressure—such as <b>mitral stenosis</b>, hypertension, coarctation, PDA, or VSD—independently increase flow across the ASD.</li><li><b>D:</b> Heart failure in infancy from an isolated ASD is very rare and usually points to associated <b>extracardiac or other major conditions</b>.</li><li><b>E:</b> The onset and age of <b>pulmonary hypertension</b> development are variable and unpredictable.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ASD shunt depends on defect size and relative RV/LV compliance; restrictive ASD keeps Qp:Qs ≤ 2:1 unless LA pressure is elevated (e.g., MS).</span></p><h3>✅ Take-home Message</h3><p>A restrictive ASD limits left-to-right shunting so that `Qp:Qs` rarely exceeds `2:1`.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Если ДМПП рестриктивный, отношение Qp:Qs редко превышает 2:1</b>.</p><h3>🔬 Почему это верно</h3><p>При <span style=\"color:#3498db\"><b>рестриктивном ДМПП</b></span> (площадь дефекта меньше площади митрального клапана) лёгочный венозный возврат преимущественно направляется через митральный клапан, и отношение <span style=\"color:#3498db\"><b>Qp:Qs редко превышает 2:1</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Локализация ДМПП практически не влияет на величину шунта.</li><li><b>C:</b> Митральный стеноз (и любые состояния, повышающие давление в ЛП) независимо усиливает сброс через ДМПП.</li><li><b>D:</b> Сердечная недостаточность у младенцев при изолированном ДМПП редка и обычно связана с другими состояниями.</li><li><b>E:</b> Сроки развития ЛГ при ДМПП вариабельны и непредсказуемы.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">При рестриктивном ДМПП Qp:Qs редко &gt; 2:1, если только нет обструкции притока ЛЖ (например, митрального стеноза).</span></p><h3>✅ Итог</h3><p>Рестриктивный ДМПП ограничивает шунт так, что `Qp:Qs` редко превышает `2:1`.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "chd_physiology"
+      ],
+      "tags": [
+        "atrial_septal_defect",
+        "shunt_fraction",
+        "left_to_right_shunt"
+      ]
+    },
+    {
+      "id": 153,
+      "questionEn": "Which of the following is incorrect?",
+      "questionRu": "Какое из следующих утверждений НЕВЕРНО?",
+      "optionsEn": {
+        "A": "An ASD less than 6 mm will almost always restrict spontaneously.",
+        "B": "An ASD between 6 and 8 mm may restrict even after age 5.",
+        "C": "An ASD over 8 mm may increase in size during childhood.",
+        "D": "The signs and symptoms of an ASD are not related to direction or magnitude of the shunt.",
+        "E": "An episode of paroxysmal atrial fibrillation may be the first presentation of an ASD in an adult."
+      },
+      "optionsRu": {
+        "A": "ДМПП диаметром менее 6 мм почти всегда спонтанно ограничивается.",
+        "B": "ДМПП диаметром 6–8 мм может уменьшаться даже после 5 лет.",
+        "C": "ДМПП диаметром более 8 мм может увеличиваться в детском возрасте.",
+        "D": "Клинические симптомы ДМПП не связаны с направлением или величиной шунта.",
+        "E": "Пароксизм фибрилляции предсердий может быть первым проявлением ДМПП у взрослого."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: The signs and symptoms of an ASD are not related to direction or magnitude of the shunt</b>.</p><h3>🔬 Why It Is Correct</h3><p>Clinical manifestations of ASD and PAPVC are <span style=\"color:#3498db\"><b>strictly related</b></span> to shunt <span style=\"color:#3498db\"><b>direction, magnitude (`Qp:Qs`), and age</b></span> at detection (generally silent if `Qp:Qs < 1.8:1`, evident if `Qp:Qs > 2:1`).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A–C:</b> Natural history follows size thresholds: `&lt; 6 mm` almost always restricts spontaneously, `6–8 mm` can restrict even after age 5, and `&gt; 8 mm` may enlarge during childhood.</li><li><b>E:</b> Paroxysmal atrial fibrillation is a well-recognized initial presentation of an ASD in adulthood.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ASD size &amp; natural history: &lt; 6 mm = restricts; 6–8 mm = may restrict &gt; 5 yr; &gt; 8 mm = may enlarge. Symptoms directly track Qp:Qs (&gt; 2:1).</span></p><h3>✅ Take-home Message</h3><p>Signs and symptoms of an ASD correlate directly with the direction and magnitude of the atrial shunt.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Клинические симптомы ДМПП не связаны с направлением или величиной шунта</b>.</p><h3>🔬 Почему это верно</h3><p>Клинические проявления ДМПП и ЧАДЛВ <span style=\"color:#3498db\"><b>напрямую зависят</b></span> от <span style=\"color:#3498db\"><b>направления и величины сброса (`Qp:Qs`)</b></span>, а также возраста пациента (обычно бессимптомны при `Qp:Qs < 1,8:1` и отчётливы при `> 2:1`).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A–C:</b> Все три закономерности естественного течения (`< 6 мм`, `6–8 мм`, `> 8 мм`) достоверны.</li><li><b>E:</b> Пароксизм фибрилляции предсердий нередко является дебютом ДМПП у взрослых.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ДМПП &lt; 6 мм почти всегда закрывается; 6–8 мм может уменьшиться после 5 лет; &gt; 8 мм может расти. Клиника зависит от Qp:Qs.</span></p><h3>✅ Итог</h3><p>Неверно утверждение о независимости симптомов от величины и направления шунта.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts",
+        "achd"
+      ],
+      "tags": [
+        "atrial_septal_defect",
+        "atrial_arrhythmias_after_asd_closure"
+      ]
+    },
+    {
+      "id": 154,
+      "questionEn": "Which is the most appropriate test prior to percutaneous closure of an ASD?",
+      "questionRu": "Какое исследование является наиболее информативным перед чрескожным закрытием ДМПП?",
+      "optionsEn": {
+        "A": "TTE",
+        "B": "Three-dimensional TEE",
+        "C": "MRI",
+        "D": "Contrast CT scan",
+        "E": "Cardiac catheterization"
+      },
+      "optionsRu": {
+        "A": "Трансторакальная ЭхоКГ (ТТЭ)",
+        "B": "Трёхмерная чреспищеводная ЭхоКГ (3D ЧПЭхоКГ)",
+        "C": "МРТ",
+        "D": "КТ с контрастированием",
+        "E": "Катетеризация сердца"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Three-dimensional TEE</b>.</p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#3498db\"><b>Three-dimensional transesophageal echocardiography (3D TEE)</b></span> is the most sophisticated tool for morphologic evaluation prior to percutaneous ASD closure—delineating defect localization, proximity to valves/venous ostia, and adequacy of <span style=\"color:#3498db\"><b>rims (`≥ 5 mm`)</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> TTE confirms diagnosis of OS ASD but lacks 3D rim resolution in older children/adults.</li><li><b>C, D:</b> MRI and CT are primarily used to define anomalous pulmonary venous connections in complex ASDs/PAPVC.</li><li><b>E:</b> Catheterization is reserved for PHT hemodynamic evaluation or the closure procedure itself.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pre-device ASD assessment: 3D TEE defines exact defect geometry, valve proximity, and septal rim adequacy (&lt; 5 mm retro-aortic rim risks erosion).</span></p><h3>✅ Take-home Message</h3><p>Three-dimensional TEE is the premier imaging modality for evaluating ASD rims and anatomy prior to percutaneous device closure.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Трёхмерная чреспищеводная ЭхоКГ (3D ЧПЭхоКГ)</b>.</p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Трёхмерная ЧПЭхоКГ</b></span> является наиболее точным методом оценки морфологии ДМПП перед эндоваскулярным закрытием, позволяя оценить локализацию, близость к клапанам и устьям вен, а также достаточность <span style=\"color:#3498db\"><b>краёв (`≥ 5 мм`)</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> ТТЭ — скрининговый и базовый метод, но уступает 3D ЧПЭхоКГ в оценке краёв.</li><li><b>C, D:</b> МРТ и КТ применяются преимущественно для уточнения аномального дренажа лёгочных вен.</li><li><b>E:</b> Катетеризация не показана для рутинной предоперационной визуализации при неосложнённом ДМПП.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">3D ЧПЭхоКГ — золотой стандарт предоперационной оценки краёв ДМПП (&lt; 5 мм = противопоказание / риск эрозии).</span></p><h3>✅ Итог</h3><p>Перед чрескожным закрытием ДМПП наиболее информативна трёхмерная ЧПЭхоКГ.</p>",
+      "disciplines": [
+        "congenital",
+        "interventional"
+      ],
+      "topics": [
+        "chd_shunts",
+        "structural_transcatheter"
+      ],
+      "tags": [
+        "3d_echocardiography",
+        "asd_rims_assessment",
+        "percutaneous_asd_device_closure"
+      ]
+    },
+    {
+      "id": 155,
+      "questionEn": "Which is true regarding percutaneous closure of ASD?",
+      "questionRu": "Что из перечисленного верно в отношении чрескожного закрытия ДМПП?",
+      "optionsEn": {
+        "A": "The Amplatzer device is the only FDA approved device.",
+        "B": "Successful closure was achieved in 95 percent of patients with the Amplatzer device.",
+        "C": "Eligibility rates for device closure are much higher in younger children.",
+        "D": "Success is defined as a residual shunt less than 4 mm.",
+        "E": "A deficient retro-aortic rim is a significant risk factor for device erosion."
+      },
+      "optionsRu": {
+        "A": "Устройство Amplatzer является единственным одобренным FDA окклюдером.",
+        "B": "Успешное закрытие с устройством Amplatzer было достигнуто у 95% пациентов.",
+        "C": "Доля пациентов, подходящих для закрытия окклюдером, значительно выше среди детей младшего возраста.",
+        "D": "Успехом считается остаточный шунт менее 4 мм.",
+        "E": "Дефицит ретроаортального края является значимым фактором риска эрозии стенки устройством."
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: A deficient retro-aortic rim is a significant risk factor for device erosion</b>.</p><h3>🔬 Why It Is Correct</h3><p>Postmarketing surveillance (`37` erosions, `3` deaths) identified <span style=\"color:#e74c3c\"><b>device oversizing</b></span> and a <span style=\"color:#e74c3c\"><b>deficient retro-aortic rim (`< 5 mm`)</b></span> as the greatest risk factors for atrial/aortic wall erosion leading to hemopericardium and tamponade.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Both the <b>Amplatzer Septal Occluder (ASO)</b> and the <b>Gore Helix</b> device are FDA approved.</li><li><b>B, D:</b> The FDA pivotal study reported a <b>99%</b> 12-month closure rate defined as residual shunt <b>&lt; 2 mm</b> (96% implantation rate).</li><li><b>C:</b> Eligibility rates are much higher in <b>older children and adults</b>, not younger children.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ASO erosion risk factors: deficient retro-aortic rim (&lt; 5 mm) + device oversizing. Both ASO and Gore Helix are FDA approved; success = &lt; 2 mm residual shunt (99%).</span></p><h3>✅ Take-home Message</h3><p>Device oversizing and a deficient retro-aortic rim (`< 5 mm`) are the major risk factors for Amplatzer device erosion.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Дефицит ретроаортального края является значимым фактором риска эрозии стенки устройством</b>.</p><h3>🔬 Почему это верно</h3><p>Постмаркетинговый анализ (`37` случаев эрозии, `3` летальных исхода) выявил <span style=\"color:#e74c3c\"><b>завышение размера окклюдера</b></span> и <span style=\"color:#e74c3c\"><b>дефицит ретроаортального края (`< 5 мм`)</b></span> в качестве главных факторов риска эрозии стенки предсердия или аорты с гемоперикардом и тампонадой.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> В США одобрены FDA два устройства — <b>ASO</b> и <b>Gore Helix®</b>.</li><li><b>B, D:</b> В исследовании FDA успешное закрытие через 12 мес составило <b>99%</b> при определении успеха как остаточный шунт <b>&lt; 2 мм</b>.</li><li><b>C:</b> Доля подходящих кандидатов значительно выше среди <b>детей старшего возраста и взрослых</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Риск эрозии ASO = дефицит ретроаортального края (&lt; 5 мм) + выбор завышенного диаметра окклюдера.</span></p><h3>✅ Итог</h3><p>Дефицит ретроаортального края (`< 5 мм`) и завышение размера устройства — ключевые факторы риска эрозии ASO.</p>",
+      "disciplines": [
+        "congenital",
+        "interventional"
+      ],
+      "topics": [
+        "chd_shunts",
+        "structural_transcatheter"
+      ],
+      "tags": [
+        "percutaneous_asd_device_closure",
+        "device_erosion_after_asd_closure",
+        "asd_rims_assessment"
+      ]
+    },
+    {
+      "id": 156,
+      "questionEn": "In which of the following patients could a diagnostic cardiac catheterization be an appropriate next step in management?",
+      "questionRu": "У какого из следующих пациентов диагностическая катетеризация сердца является обоснованным следующим шагом ведения?",
+      "optionsEn": {
+        "A": "A patient with clinical features and echocardiography compatible with advanced pulmonary hypertension",
+        "B": "A term infant with low birth weight and isolated VSD demonstrated on echocardiography",
+        "C": "A patient presenting in clinic with a holosystolic murmur",
+        "D": "Patient 3 days post repair of isolated VSD with RBBB",
+        "E": "Healthy child with echocardiographic, clinical, and radiographic evidence of VSD."
+      },
+      "optionsRu": {
+        "A": "Пациент с клинической картиной и данными ЭхоКГ, указывающими на далеко зашедшую лёгочную гипертензию",
+        "B": "Доношенный новорождённый с низкой массой тела при рождении и изолированным ДМЖП по данным ЭхоКГ",
+        "C": "Пациент на амбулаторном приёме с голосистолическим шумом",
+        "D": "Пациент на 3-и сутки после коррекции изолированного ДМЖП с блокадой правой ножки пучка Гиса (БПНПГ)",
+        "E": "Здоровый на вид ребёнок с эхокардиографическими, клиническими и рентгенологическими признаками ДМЖП"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: A patient with clinical features and echocardiography compatible with advanced pulmonary hypertension</b>.</p><h3>🔬 Why It Is Correct</h3><p>Two-dimensional echocardiography with color Doppler suffices for diagnosing and characterizing most VSDs. The <span style=\"color:#3498db\"><b>principal indication for diagnostic cardiac catheterization</b></span> is clinical and echocardiographic concern for <span style=\"color:#3498db\"><b>advanced pulmonary vascular disease / pulmonary hypertension</b></span>—to quantify Qp:Qs, PVR, and reactivity to vasodilators (100% FiO2 and iNO)—or to delineate multiple apical muscular VSDs unclear on Echo/MRI.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B, C, E:</b> Standard uncomplicated or low-birth-weight VSDs are evaluated noninvasively by echocardiography without exposing the child to catheterization risks.</li><li><b>D:</b> Postoperative RBBB is very common (~ 35% of VSD repairs) and benign; it is not an indication for cardiac catheterization.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Diagnostic cath in isolated VSD is reserved for suspected advanced pulmonary vascular disease (PVR &amp; FiO2/iNO reactivity) or unclear multiple apical VSDs.</span></p><h3>✅ Take-home Message</h3><p>Reserve diagnostic cardiac catheterization in isolated VSD for patients with suspected advanced pulmonary hypertension/vascular disease.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Пациент с клинической картиной и данными ЭхоКГ, указывающими на далеко зашедшую лёгочную гипертензию</b>.</p><h3>🔬 Почему это верно</h3><p>Двухмерная ЭхоКГ с цветным допплером достаточна в большинстве случаев ДМЖП. <span style=\"color:#3498db\"><b>Главным показанием к диагностической катетеризации</b></span> является подозрение по клинике и ЭхоКГ на <span style=\"color:#3498db\"><b>далеко зашедшую лёгочную сосудистую болезнь / ЛГ</b></span> (расчёт Qp:Qs, ЛСС и проба с 100% FiO2 и iNO) либо уточнение множественных верхушечных ДМЖП.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B, C, E:</b> Неосложнённый ДМЖП (включая маловесных доношенных новорождённых) достоверно оценивается неинвазивной ЭхоКГ.</li><li><b>D:</b> Послеоперационная БПНПГ встречается примерно у 35% пациентов и не требует катетеризации.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Катетеризация при изолированном ДМЖП показана при подозрении на тяжёлую ЛГ (оценка ЛСС и пробы с FiO2/iNO) или множественных апикальных ДМЖП.</span></p><h3>✅ Итог</h3><p>Диагностическую катетеризацию при ДМЖП выполняют при признаках далеко зашедшей лёгочной гипертензии.</p>",
+      "disciplines": [
+        "congenital",
+        "pulmonology_ph"
+      ],
+      "topics": [
+        "chd_shunts",
+        "pulmonary_hypertension"
+      ],
+      "tags": [
+        "ventricular_septal_defect",
+        "cardiac_catheterization",
+        "pulmonary_hypertension"
+      ]
+    },
+    {
+      "id": 157,
+      "questionEn": "Which statement regarding surgical repair of isolated VSD is true?",
+      "questionRu": "Какое утверждение относительно хирургической коррекции изолированного ДМЖП является верным?",
+      "optionsEn": {
+        "A": "If complete heart block is present after repair, it is always permanent and placement of a pacemaker is indicated.",
+        "B": "Operative mortality for repair of isolated VSD remains at 3 percent in recent studies.",
+        "C": "There is no currently available transcatheter device closure of PM VSDs.",
+        "D": "RBBB is a relatively common result of VSD closure, occurring in approximately 35 percent of patients.",
+        "E": "Young age, multiple VSDs, and aortic insufficiency are all risk factors for death."
+      },
+      "optionsRu": {
+        "A": "При развитии полной АВ-блокады после операции она всегда необратима, что требует имплантации ЭКС.",
+        "B": "Операционная летальность при коррекции изолированного ДМЖП в современных исследованиях остаётся на уровне 3%.",
+        "C": "В настоящее время не существует устройств для транскатетерного закрытия перимембранозных ДМЖП.",
+        "D": "БПНПГ является относительно частым следствием пластики ДМЖП, встречаясь примерно у 35% пациентов.",
+        "E": "Ранний возраст, множественные ДМЖП и аортальная недостаточность являются факторами риска летального исхода."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: RBBB is a relatively common result of VSD closure, occurring in approximately 35 percent of patients</b>.</p><h3>🔬 Why It Is Correct</h3><p>Because the right bundle branch courses superficially along the inferior rim of a perimembranous VSD beneath the muscle of Lancisi and along the septal band, <span style=\"color:#3498db\"><b>right bundle branch block (RBBB)</b></span> occurs frequently after VSD closure—in approximately <span style=\"color:#3498db\"><b>35%</b></span> of patients.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Postoperative complete heart block may be <b>temporary</b> (edema or instrument manipulation near the AVN); overall CHB rate is ~ 1% (0% in several series).</li><li><b>B:</b> Operative mortality ranges from 0–3% historically and <b>approaches 0%</b> in contemporary practice.</li><li><b>C:</b> The <b>Amplatzer Membranous VSD occluder</b> is currently available (experimental/under study for &gt; 8 kg; 29% overall complications, 58% if &lt; 10 kg).</li><li><b>E:</b> Young age, multiple VSDs, location, AI, PAB, and small patient size are <b>no longer risk factors</b> for hospital death; only major associated anomalies (especially with multiple VSDs) remain predictors.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Post-VSD repair rhythm changes: RBBB ~ 35% (common), permanent complete heart block ~ 1% or 0% in modern series.</span></p><h3>✅ Take-home Message</h3><p>RBBB occurs in approximately 35% of patients after VSD repair, whereas contemporary operative mortality and permanent CHB approach zero.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: БПНПГ является относительно частым следствием пластики ДМЖП, встречаясь примерно у 35% пациентов</b>.</p><h3>🔬 Почему это верно</h3><p>Правая ножка пучка Гиса проходит вдоль нижнего края перимембранозного ДМЖП под мышцей Ланчизи и далее по перегородочной трабекуле, поэтому <span style=\"color:#3498db\"><b>БПНПГ</b></span> наблюдается примерно у <span style=\"color:#3498db\"><b>35%</b></span> оперированных пациентов.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Послеоперационная полная АВ-блокада часто бывает <b>транзиторной</b> (отёк/травма области АВУ), а постоянная встречается ~ в 1% (в ряде центров — 0%).</li><li><b>B:</b> Операционная летальность составляет 0–3% и в современных сериях <b>стремится к 0%</b>.</li><li><b>C:</b> Существует <b>Amplatzer Membranous VSD occluder</b> (изучается при массе &gt; 8 кг; 29% осложнений, у детей &lt; 10 кг — 58%).</li><li><b>E:</b> Ранний возраст, множественные ДМЖП и АН <b>более не являются факторами риска</b> госпитальной летальности в современную эпоху.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Нарушения проводимости после пластики ДМЖП: БПНПГ ~ 35%, полная АВ-блокада ~ 1% (до 0%).</span></p><h3>✅ Итог</h3><p>БПНПГ выявляется примерно у 35% больных после хирургического закрытия ДМЖП.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "ventricular_septal_defect",
+        "surgical_vsd_closure",
+        "right_bundle_branch_block"
+      ]
+    },
+    {
+      "id": 158,
+      "questionEn": "Which of the following is a possible consequence associated with waiting for spontaneous closure of an isolated PM VSD?",
+      "questionRu": "Что из перечисленного является возможным осложнением при выжидании спонтанного закрытия изолированного перимембранозного ДМЖП?",
+      "optionsEn": {
+        "A": "Endocarditis",
+        "B": "Aortic insufficiency",
+        "C": "Pulmonary hypertension",
+        "D": "Failure to thrive",
+        "E": "All of the above"
+      },
+      "optionsRu": {
+        "A": "Инфекционный эндокардит",
+        "B": "Аортальная недостаточность",
+        "C": "Лёгочная гипертензия",
+        "D": "Задержка физического развития (failure to thrive)",
+        "E": "Всё перечисленное"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: All of the above</b>.</p><h3>🔬 Why It Is Correct</h3><p>Although 29% of perimembranous VSDs closed spontaneously in Turner et al. (vs 68% of muscular VSDs), expectant observation carries risks of <span style=\"color:#e74c3c\"><b>endocarditis</b></span>, <span style=\"color:#e74c3c\"><b>aortic insufficiency</b></span> (noncoronary cusp prolapse causing permanent leaflet damage even after later repair), <span style=\"color:#e74c3c\"><b>pulmonary hypertension</b></span> (progressing to Eisenmenger syndrome), and <span style=\"color:#e74c3c\"><b>failure to thrive</b></span> from pulmonary overcirculation.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A–D individually:</b> Each represents a documented complication of unclosed isolated perimembranous VSDs.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Spontaneous closure rates: 68% muscular vs 29% PM VSD. Once aortic cusp prolapse/AI occurs, the valve may never return to normal—prompt surgery is mandatory.</span></p><h3>✅ Take-home Message</h3><p>Waiting for spontaneous closure of a PM VSD risks endocarditis, aortic insufficiency, pulmonary hypertension, and failure to thrive.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Всё перечисленное</b>.</p><h3>🔬 Почему это верно</h3><p>Хотя в исследовании Turner et al. 29% ПМ ДМЖП закрылись спонтанно (против 68% мышечных), выжидательная тактика несёт риск <span style=\"color:#e74c3c\"><b>эндокардита</b></span>, <span style=\"color:#e74c3c\"><b>аортальной недостаточности</b></span> (пролапс некоронарной створки АК с необратимым повреждением клапана), <span style=\"color:#e74c3c\"><b>лёгочной гипертензии</b></span> (вплоть до синдрома Эйзенменгера) и <span style=\"color:#e74c3c\"><b>задержки физического развития</b></span> на фоне гиперволемии.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A–D по отдельности:</b> Каждый из этих пунктов является признанным риском при длительном наблюдении ПМ ДМЖП.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Спонтанное закрытие: 68% мышечных против 29% ПМ ДМЖП; развитие пролапса створки АК требует немедленной операции.</span></p><h3>✅ Итог</h3><p>Наблюдение ПМ ДМЖП в ожидании спонтанного закрытия сопряжено с риском эндокардита, АН, ЛГ и задержки физического развития.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "perimembranous_vsd",
+        "aortic_regurgitation_in_vsd",
+        "eisenmenger_syndrome"
+      ]
+    },
+    {
+      "id": 159,
+      "questionEn": "Which of the following is incorrect regarding outcomes after surgical repair of VSD?",
+      "questionRu": "Какое из следующих утверждений об исходах хирургической коррекции ДМЖП является НЕВЕРНЫМ?",
+      "optionsEn": {
+        "A": "Operative mortality approaches zero.",
+        "B": "Risk of complete [sic: congenital] heart block is less than 1 percent.",
+        "C": "Risk of valvular injury is less than 1 percent.",
+        "D": "Length of stay averages 3 days.",
+        "E": "The risk of reoperation for a residual VSD is less than 1 percent."
+      },
+      "optionsRu": {
+        "A": "Операционная летальность стремится к нулю.",
+        "B": "Риск полной (в оригинале опечатка: «врождённой») АВ-блокады составляет менее 1 процента.",
+        "C": "Риск повреждения клапанов составляет менее 1 процента.",
+        "D": "Средняя длительность госпитализации составляет 3 дня.",
+        "E": "Риск повторной операции по поводу резидуального ДМЖП составляет менее 1 процента."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Length of stay averages 3 days</b> (this statement is <i>incorrect</i>).</p><h3>🔬 Why It Is Correct</h3><p>Scully et al. analyzed a 5-year cohort of isolated VSD repairs and established five modern patient expectations: (1) the patient will survive (<span style=\"color:#3498db\"><b>mortality approaches 0%</b></span>), (2) operation takes an average of <span style=\"color:#3498db\"><b>4 hours</b></span>, (3) hospital length of stay averages <span style=\"color:#e74c3c\"><b>5 days</b></span> (not 3 days), (4) major adverse events (complete heart block, arrhythmias, valve injury, ventricular dysfunction) are <span style=\"color:#3498db\"><b>&lt; 1%</b></span>, and (5) reoperation for residual VSD is <span style=\"color:#3498db\"><b>&lt; 1%</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, C, E:</b> All reflect the contemporary Scully et al. outcomes benchmarks.</li><li><b>B:</b> True regarding postoperative <b>complete heart block</b> (&lt; 1%); note that the printed exam stem inadvertently writes \"congenital heart block\" in place of \"complete heart block\" from the chapter text.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Scully et al. isolated VSD repair expectations: 4-hour surgery, 5-day hospital stay, &lt; 1% CHB / valve injury / residual VSD reoperation.</span></p><h3>✅ Take-home Message</h3><p>Average hospital length of stay after surgical VSD repair is 5 days, making \"3 days\" the incorrect statement.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Средняя длительность госпитализации составляет 3 дня</b> (это утверждение <i>неверно</i>).</p><h3>🔬 Почему это верно</h3><p>Согласно когортному исследованию Scully et al. за 5-летний период, современные ориентиры при пластике изолированного ДМЖП таковы: (1) пациент выживет (<span style=\"color:#3498db\"><b>летальность стремится к 0%</b></span>), (2) средняя длительность операции — <span style=\"color:#3498db\"><b>4 часа</b></span>, (3) средняя госпитализация — <span style=\"color:#e74c3c\"><b>5 дней</b></span> (а не 3 дня), (4) риск серьёзных осложнений (полная АВ-блокада, аритмии, травма клапанов) <span style=\"color:#3498db\"><b>&lt; 1%</b></span>, (5) реоперация из-за остаточного ДМЖП — <span style=\"color:#3498db\"><b>&lt; 1%</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, C, E:</b> Полностью соответствуют показателям Scully et al.</li><li><b>B:</b> Риск послеоперационной <b>полной АВ-блокады</b> действительно составляет &lt; 1% (в печатной формулировке вопроса оригинала опечатка «congenital» вместо «complete»).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ориентиры Scully et al.: операция 4 ч, стационар 5 дней, риск АВ-блокады / травмы клапана / реоперации &lt; 1%.</span></p><h3>✅ Итог</h3><p>Средняя длительность стационарного лечения после хирургического закрытия ДМЖП составляет 5 дней (не 3).</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "surgical_vsd_closure",
+        "complete_heart_block",
+        "ventricular_septal_defect"
+      ]
+    },
+    {
+      "id": 160,
+      "questionEn": "An infant with a loud, high-frequency holosystolic murmur heard best over the left lower sternal border presents with difficulty feeding. The patient is tachypneic and diaphoretic, and CXR reveals an enlarged heart. Which of the following would be an expected finding on echocardiography?",
+      "questionRu": "Младенец с громким высокочастотным голосистолическим шумом у нижнего левого края грудины поступает с затруднением при кормлении, тахипноэ и потливостью; на рентгенограмме ОГК — кардиомегалия. Какая находка ожидается при эхокардиографии?",
+      "optionsEn": {
+        "A": "LA dilation",
+        "B": "LV dilation",
+        "C": "An L–R shunt",
+        "D": "RV hypertrophy",
+        "E": "All of the above"
+      },
+      "optionsRu": {
+        "A": "Дилатация левого предсердия (ЛП)",
+        "B": "Дилатация левого желудочка (ЛЖ)",
+        "C": "Сброс крови слева направо (Л→П)",
+        "D": "Гипертрофия правого желудочка (ПЖ)",
+        "E": "Всё перечисленное"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: All of the above</b>.</p><h3>🔬 Why It Is Correct</h3><p>Tachypnea, poor feeding, diaphoresis, and cardiomegaly signify pulmonary overcirculation from a large/nonrestrictive VSD after neonatal PVR falls. On echocardiography, the large <span style=\"color:#3498db\"><b>left-to-right (L–R) shunt</b></span> causes left-sided volume overload (<span style=\"color:#3498db\"><b>LA and LV dilation</b></span>) and secondary pulmonary hypertension resulting in <span style=\"color:#3498db\"><b>RV hypertrophy</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A–D individually:</b> All four findings coexist in a symptomatic infant with a large L–R VSD shunt before fixed Eisenmenger reversal occurs.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Large VSD with overcirculation on Echo = L–R shunt + LA/LV volume overload (dilation) + secondary RV hypertrophy.</span></p><h3>✅ Take-home Message</h3><p>Symptomatic pulmonary overcirculation from a large VSD produces an L–R shunt, LA/LV dilation, and RV hypertrophy on echocardiography.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Всё перечисленное</b>.</p><h3>🔬 Почему это верно</h3><p>Тахипноэ, трудности при кормлении, потливость и кардиомегалия отражают гиперволемию малого круга при крупном/нерестриктивном ДМЖП после снижения неонатального ЛСС. На ЭхоКГ крупный <span style=\"color:#3498db\"><b>сброс слева направо</b></span> вызывает объёмную перегрузку левых камер (<span style=\"color:#3498db\"><b>дилатацию ЛП и ЛЖ</b></span>) и вторичную ЛГ с <span style=\"color:#3498db\"><b>гипертрофией ПЖ</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A–D по отдельности:</b> Все четыре признака закономерно присутствуют на ЭхоКГ при клинически манифестном крупном ДМЖП с гиперволемией.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Крупный ДМЖП с гиперволемией на ЭхоКГ = Л→П сброс + дилатация ЛП/ЛЖ + гипертрофия ПЖ.</span></p><h3>✅ Итог</h3><p>При симптоматическом крупном ДМЖП у младенца ЭхоКГ выявляет Л→П шунт, дилатацию ЛП и ЛЖ и гипертрофию ПЖ.</p>",
+      "disciplines": [
+        "congenital",
+        "echocardiography"
+      ],
+      "topics": [
+        "chd_shunts",
+        "echo_congenital_myocardial"
+      ],
+      "tags": [
+        "ventricular_septal_defect",
+        "echocardiography"
+      ]
+    },
+    {
+      "id": 161,
+      "questionEn": "Which is correct regarding anatomy and morphology of AVSD?",
+      "questionRu": "Какое из следующих утверждений верно в отношении анатомии и морфологии АВСД?",
+      "optionsEn": {
+        "A": "The hinges of the mitral valve are anchored by muscle throughout the right AV junction.",
+        "B": "The disparity between the muscular AV junction and the valvar annulus is most clearly seen at the tricuspid valve.",
+        "C": "The mitral annulus lies at a more apical position than the tricuspid annulus.",
+        "D": "The AV septum refers to the AV component of the fibrous membranous septum.",
+        "E": "The common AV junction is not seen in the absence of septal deficiency."
+      },
+      "optionsRu": {
+        "A": "Створки митрального клапана фиксированы мышцей по всему правому АВ-соединению.",
+        "B": "Несоответствие между мышечным АВ-соединением и клапанным кольцом наиболее отчётливо выражено у трикуспидального клапана.",
+        "C": "Митральное кольцо расположено более апикально, чем трикуспидальное кольцо.",
+        "D": "АВ-перегородкой называется атриовентрикулярный компонент фиброзной мембранозной перегородки.",
+        "E": "Единое АВ-соединение не встречается при отсутствии дефекта перегородки."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: The AV septum refers to the AV component of the fibrous membranous septum.</b></p><h3>🔬 Why It Is Correct</h3><p>In the normal heart, the true anatomical <span style=\"color:#3498db\"><b>atrioventricular septum</b></span> is the small AV component of the <span style=\"color:#3498db\"><b>fibrous membranous septum</b></span>, complemented posteroinferiorly by the fibro-adipose muscular \"sandwich\" between the atrial wall and ventricular crest.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The hinges of the <i>tricuspid</i> valve (not mitral) are anchored by muscle throughout the right AV junction.</li><li><b>B:</b> The disparity between the muscular AV junction and the valvar hinge/annulus is most clearly seen at the <i>mitral</i> valve.</li><li><b>C:</b> In the normal heart, the <i>tricuspid</i> annulus/hinge lies in a more apical position than the mitral hinge; this normal offsetting is lost in AVSD. <i>(Note: the printed textbook answer key contains the typographical error \"more apical position than the tricuspid annulus.\")</i></li><li><b>E:</b> A common AV junction is the fundamental morphologic hallmark of all AVSDs and can exist even without septal deficiency.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Common AV junction (loss of mitral–tricuspid apical offsetting + absent membranous AV septum &amp; muscular sandwich) defines AVSD even with intact septa.</span></p><h3>✅ Take-home Message</h3><p>The anatomic AV septum is the AV portion of the fibrous membranous septum, which—together with valve hinge offsetting—is absent in hearts sharing a common AV junction.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: АВ-перегородкой называется атриовентрикулярный компонент фиброзной мембранозной перегородки.</b></p><h3>🔬 Почему это верно</h3><p>В нормальном сердце истинная <span style=\"color:#3498db\"><b>атриовентрикулярная перегородка</b></span> представлена АВ-компонентом <span style=\"color:#3498db\"><b>фиброзной мембранозной перегородки</b></span> (вместе с задненижним фиброзно-жировым «сэндвичем» между стенкой правого предсердия и гребнем желудочков).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> По всему правому АВ-соединению к миокарду крепятся створки <i>трикуспидального</i>, а не митрального клапана.</li><li><b>B:</b> Разрыв между мышечным АВ-соединением и линией крепления створок наиболее заметен именно у <i>митрального</i> клапана.</li><li><b>C:</b> В норме более апикально расположено <i>трикуспидальное</i> кольцо (при АВСД это смещение исчезает). <i>(Примечание: в печатном ключе учебника допущена опечатка «more apical position than the tricuspid annulus».)</i></li><li><b>E:</b> Единое АВ-соединение является фундаментальным признаком АВСД и может наблюдаться даже при сохранной перегородке.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Единое АВ-соединение + утрата апикального смещения створок + отсутствие мембранозной АВ-перегородки — универсальные маркеры АВСД.</span></p><h3>✅ Итог</h3><p>Истинная АВ-перегородка образована атриовентрикулярной частью фиброзной мембранозной перегородки и отсутствует при АВСД.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "complete_atrioventricular_septal_defect",
+        "partial_atrioventricular_septal_defect"
+      ]
+    },
+    {
+      "id": 162,
+      "questionEn": "Which is true regarding leaflet arrangement and subvalvar apparatus in AVSD?",
+      "questionRu": "Какое из следующих утверждений верно в отношении организации створок и подклапанного аппарата при АВСД?",
+      "optionsEn": {
+        "A": "The SBL is analogous to the tricuspid anterior leaflet.",
+        "B": "The IBL is analogous to the mitral anterior leaflet.",
+        "C": "The left-sided papillary muscles are located in the same vertical plane.",
+        "D": "The degree of bridging of the IBL across the VSD is the basis of the Rastelli classification.",
+        "E": "The Rastelli type C defect has the greatest prevalence."
+      },
+      "optionsRu": {
+        "A": "Верхняя мостовидная створка (SBL) аналогична передней створке трикуспидального клапана.",
+        "B": "Нижняя мостовидная створка (IBL) аналогична передней створке митрального клапана.",
+        "C": "Левожелудочковые сосочковые мышцы расположены в одной вертикальной плоскости.",
+        "D": "Степень перехода IBL через ДМЖП лежит в основе классификации Растелли.",
+        "E": "Тип C по Растелли встречается наиболее часто."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: The left-sided papillary muscles are located in the same vertical plane.</b></p><h3>🔬 Why It Is Correct</h3><p>Unlike the normal heart—where the LV papillary muscles sit obliquely anterolateral and posteromedial—in AVSD both left-sided papillary muscles align in the <span style=\"color:#3498db\"><b>same vertical plane (superior and inferior)</b></span>, anchoring the <span style=\"color:#3498db\"><b>trifoliate</b></span> left AV valve.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; B:</b> Neither the superior bridging leaflet (SBL) nor the inferior bridging leaflet (IBL) has a counterpart in the normally septated heart.</li><li><b>D:</b> The Rastelli classification is based on the degree of bridging of the <i>superior</i> bridging leaflet (SBL), not the IBL.</li><li><b>E:</b> Rastelli <i>type A</i> is the most common (50–75% of complete AVSDs); type C is classically associated with Tetralogy of Fallot.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">AVSD LV papillary muscles = superior/inferior vertical plane; Rastelli = SBL bridging (Type A most common: 50–75%).</span></p><h3>✅ Take-home Message</h3><p>In AVSD, the left ventricular papillary muscles lie superiorly and inferiorly in the same vertical plane, supporting a trifoliate left AV valve.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Левожелудочковые сосочковые мышцы расположены в одной вертикальной плоскости.</b></p><h3>🔬 Почему это верно</h3><p>В отличие от нормального сердца (переднелатеральная и заднемедиальная сосочковые мышцы), при АВСД обе папиллярные мышцы левого желудочка ориентированы <span style=\"color:#3498db\"><b>в одной вертикальной плоскости (верхняя и нижняя)</b></span>, поддерживая <span style=\"color:#3498db\"><b>трёхстворчатый</b></span> левый АВ-клапан.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и B:</b> Ни SBL, ни IBL не имеют прямых аналогов в нормально септированном сердце.</li><li><b>D:</b> Классификация Растелли основана на степени перехода <i>верхней</i> мостовидной створки (SBL), а не IBL.</li><li><b>E:</b> Наиболее частым вариантом является тип <i>A</i> по Растелли (50–75%); тип C характерен для сочетания с тетрадой Фалло.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Сосочковые мышцы ЛЖ при АВСД = верхняя/нижняя в вертикальной плоскости; Растелли оценивает SBL (тип A — 50–75%).</span></p><h3>✅ Итог</h3><p>При АВСД левые сосочковые мышцы лежат в одной вертикальной плоскости (верхняя и нижняя), а не косо, как при нормальном митральном клапане.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "complete_atrioventricular_septal_defect",
+        "avsd_repair"
+      ]
+    },
+    {
+      "id": 163,
+      "questionEn": "Which is correct regarding morphology of AVSD?",
+      "questionRu": "Какое из следующих утверждений верно в отношении морфологии АВСД?",
+      "optionsEn": {
+        "A": "The pattern of blood flow between the chambers is largely determined by chordal and leaflet anatomy.",
+        "B": "The degree of ventricular septal \"scooping\" is less extensive in hearts with a common orifice.",
+        "C": "The connecting leaflet \"tongue\" over the ventricular septal crest is a continuation of the common annulus.",
+        "D": "Obstruction of the subaortic outflow tract is common.",
+        "E": "The nodal triangle is displaced anteriorly and superiorly."
+      },
+      "optionsRu": {
+        "A": "Характер кровотока между камерами в значительной степени определяется анатомией хорд и створок.",
+        "B": "Выраженность «подрытости» (scooping) межжелудочковой перегородки меньше в сердцах с общим отверстием.",
+        "C": "Соединяющая тканевая «перемычка» створок над гребнем МЖП является продолжением общего фиброзного кольца.",
+        "D": "Обструкция подаортального выносящего тракта встречается часто.",
+        "E": "Узловой треугольник смещён кпереди и кверху."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: The pattern of blood flow between the chambers is largely determined by chordal and leaflet anatomy.</b></p><h3>🔬 Why It Is Correct</h3><p>Although all AVSD hearts share the defect of the muscular/membranous AV septum and common AV junction, the actual <span style=\"color:#3498db\"><b>shunting pathway</b></span> (atrial-only, ventricular-only, or combined) depends on the <span style=\"color:#3498db\"><b>relationship and attachments of the bridging leaflets and chordae</b></span> to the septal crest and atrial septum.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Ventricular septal \"scooping\" is <i>more</i> extensive in hearts with a common AV orifice than in separate-orifice (partial) AVSD.</li><li><b>C:</b> The connecting leaflet \"tongue\" between SBL and IBL is <i>not</i> a continuation of the common annulus and varies in extent.</li><li><b>D:</b> Despite the \"gooseneck\" LVOT elongation, true subaortic outflow tract obstruction is relatively <i>uncommon</i> (more frequent with separate orifices and Rastelli type A).</li><li><b>E:</b> The AV nodal triangle is displaced <i>posteriorly and inferiorly</i> in the posterior RA wall between the coronary sinus ostium and the crux of the heart.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Leaflet &amp; chordal attachments dictate shunt level; AV node sits posteriorly/inferiorly between CS ostium and crux.</span></p><h3>✅ Take-home Message</h3><p>Interchamber shunting in AVSD is governed by leaflet/chordal attachments, while the displaced AV node lies posteriorly and inferiorly near the crux.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Характер кровотока между камерами в значительной степени определяется анатомией хорд и створок.</b></p><h3>🔬 Почему это верно</h3><p>При едином структурном дефекте АВ-соединения фактический <span style=\"color:#3498db\"><b>уровень и характер сброса</b></span> (предсердный, желудочковый или сочетанный) определяются именно <span style=\"color:#3498db\"><b>анатомией мостовидных створок, соединительной перемычки и их хорд</b></span> относительно перегородки.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> «Подрытость» МЖП <i>более</i> выражена при общем АВ-отверстии, а не при раздельных отверстиях.</li><li><b>C:</b> Соединяющая перемычка над гребнем МЖП <i>не является</i> продолжением фиброзного кольца и имеет вариабельную протяжённость.</li><li><b>D:</b> Несмотря на деформацию по типу «лебединой шеи», истинная обструкция подаортального тракта встречается <i>нечасто</i>.</li><li><b>E:</b> АВ-узел и узловой треугольник смещены <i>кзади и книзу</i> в заднюю стенку ПП между устьем венечного синуса и крестом сердца.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Уровень шунта при АВСД задаётся прикреплением створок/хорд; АВ-узел смещён кзади и книзу к crux cordis.</span></p><h3>✅ Итог</h3><p>Направление и уровень шунта зависят от архитектуры створок и хорд, а АВ-узел при АВСД всегда смещён кзади и книзу.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "complete_atrioventricular_septal_defect",
+        "partial_atrioventricular_septal_defect"
+      ]
+    },
+    {
+      "id": 164,
+      "questionEn": "Which is correct regarding surgical technique for repair of AVSD?",
+      "questionRu": "Какое из следующих утверждений верно в отношении хирургической техники коррекции АВСД?",
+      "optionsEn": {
+        "A": "The VSD patch is sutured to the left side of the ventricular septum.",
+        "B": "Secondary chordae may need to be sacrificed during VSD closure.",
+        "C": "The atria are septated before separating the common valve orifice.",
+        "D": "Annuloplasty is not useful if there is persisting central regurgitation.",
+        "E": "The coronary sinus should be placed on the left side in the setting of a left superior caval vein."
+      },
+      "optionsRu": {
+        "A": "Заплата ДМЖП подшивается к левой стороне межжелудочковой перегородки.",
+        "B": "При закрытии ДМЖП может потребоваться пересечение вторичных хорд.",
+        "C": "Септация предсердий выполняется до разделения общего АВ-отверстия.",
+        "D": "Аннулопластика неэффективна при сохраняющейся центральной регургитации.",
+        "E": "При наличии левой верхней полой вены венечный синус следует отвести в левое предсердие."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Secondary chordae may need to be sacrificed during VSD closure.</b></p><h3>🔬 Why It Is Correct</h3><p>When securing the crescentic 0.4-mm Gore-Tex VSD patch to the right ventricular crest, <span style=\"color:#3498db\"><b>small secondary chordae</b></span> obstructing patch seating may be carefully <span style=\"color:#3498db\"><b>divided/sacrificed</b></span>, provided primary leaflet-margin chordae are preserved.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The VSD patch is sutured strictly to the <i>right</i> side of the ventricular septal crest to avoid injuring the His bundle running along the crest.</li><li><b>C:</b> In double-patch repair, the atria are septated <i>at the same time</i> that the common valve is divided into right and left components (sandwiching the bridging leaflets between ASD and VSD patches).</li><li><b>D:</b> Annuloplasty or commissuroplasty is useful to augment leaflet coaptation when central or commissural regurgitation persists.</li><li><b>E:</b> With a left superior vena cava (LSVC), the coronary sinus should be committed to the <i>right</i> side (RA) to prevent systemic desaturation.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Double-patch repair: VSD patch on RV crest (protect His), divide minor secondary chordae if needed, keep CS in RA with LSVC.</span></p><h3>✅ Take-home Message</h3><p>Small secondary chordae may be divided to seat the RV-sided VSD patch safely while sparing primary chordae and the conduction axis.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: При закрытии ДМЖП может потребоваться пересечение вторичных хорд.</b></p><h3>🔬 Почему это верно</h3><p>При фиксации серповидной заплаты из 0,4 мм Gore-Tex к правожелудочковому краю МЖП <span style=\"color:#3498db\"><b>мелкие вторичные хорды</b></span>, мешающие точному прилеганию заплаты, можно пересечь при условии обязательного сохранения первичных краевых хорд.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> ДМЖП-заплату подшивают к <i>правой</i> стороне МЖП для защиты пучка Гиса, идущего по гребню.</li><li><b>C:</b> Предсердия септируются <i>одновременно</i> с разделением общего АВ-отверстия на правый и левый компоненты (фиксация створок между двумя заплатами).</li><li><b>D:</b> Аннуло- или комиссуропластика эффективна при остаточной центральной или комиссуральной регургитации.</li><li><b>E:</b> При наличии левой ВПВ венечный синус обязательно оставляют в <i>правом</i> предсердии (иначе возникнет веноартериальный сброс).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Двухзаплатная методика: заплата по ПЖ-краю МЖП (защита Гиса), допустимо отсечение вторичных хорд, ВС в ПП при левой ВПВ.</span></p><h3>✅ Итог</h3><p>Для точной посадки правосторонней VSD-заплаты допустимо рассечь мелкие вторичные хорды, но не первичные хорды створок.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "avsd_repair",
+        "complete_atrioventricular_septal_defect"
+      ]
+    },
+    {
+      "id": 165,
+      "questionEn": "Which of the following is true for results of surgical repair of AVSD?",
+      "questionRu": "Какое из следующих утверждений верно в отношении результатов хирургической коррекции АВСД?",
+      "optionsEn": {
+        "A": "Operative mortality is 5 to 10 percent.",
+        "B": "Pulmonary hypertensive crisis is more common in younger patients.",
+        "C": "Heart block occurs in 3 to 5 percent.",
+        "D": "Closing the zone of apposition is associated with early reoperation for insufficiency.",
+        "E": "Late regurgitation is more common in patients with Down syndrome."
+      },
+      "optionsRu": {
+        "A": "Госпитальная летальность составляет 5–10%.",
+        "B": "Лёгочно-гипертензионные кризы чаще возникают у более молодых пациентов.",
+        "C": "Полная АВ-блокада возникает в 3–5% случаев.",
+        "D": "Ушивание зоны сопоставления связано с ранними реоперациями по поводу недостаточности клапана.",
+        "E": "Поздняя регургитация чаще развивается у пациентов с синдромом Дауна."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Closing the zone of apposition is associated with early reoperation for insufficiency.</b></p><h3>🔬 Why It Is Correct</h3><p>Closing the zone of apposition in very young/small infants (&lt; 5 kg) or tense leaflet edges increases suture tension and the risk of <span style=\"color:#3498db\"><b>suture tear-out</b></span>, which is associated with <span style=\"color:#3498db\"><b>early reoperation for left AV valve insufficiency</b></span> (early reoperation rate 5–7%; 10-year freedom 80–90%).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Contemporary operative mortality for balanced complete AVSD is <i>less than 5%</i> (typically 1.5–3%).</li><li><b>B:</b> Postoperative pulmonary hypertensive crises are more common in <i>older</i> patients, pre-existing PHT, and moderate/severe preoperative LAVVR.</li><li><b>C:</b> Complete heart block requiring a pacemaker occurs in <i>1–2%</i> of repairs.</li><li><b>E:</b> Late left AV valve regurgitation is more common in patients <i>without</i> Down syndrome, as well as those with a double-orifice valve, nonclosure of the zone of apposition, or dysplastic left AV valve.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Operative mortality &lt; 5%; CHB 1–2%; Early LAVVR reop (5–7%) links to suture tear when closing zone of apposition; Late LAVVR links to nonclosure &amp; non-Down syndrome.</span></p><h3>✅ Take-home Message</h3><p>Modern AVSD repair carries &lt; 5% mortality and 1–2% CHB; suture dehiscence after closing the zone of apposition drives early reoperation, whereas nonclosure, dysplasia, double orifice, and non-Down anatomy drive late regurgitation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Ушивание зоны сопоставления связано с ранними реоперациями по поводу недостаточности клапана.</b></p><h3>🔬 Почему это верно</h3><p>Ушивание зоны сопоставления (особенно у мелких младенцев &lt; 5 кг и при избыточном натяжении) повышает риск <span style=\"color:#3498db\"><b>прорезывания швов</b></span>, что ассоциировано с <span style=\"color:#3498db\"><b>ранней реоперацией по поводу недостаточности левого АВ-клапана</b></span> (частота ранних реопераций 5–7%; 10-летняя свобода от реопераций 80–90%).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Современная госпитальная летальность при сбалансированном полном АВСД составляет <i>менее 5%</i> (обычно 1,5–3%).</li><li><b>B:</b> ЛГ-кризы чаще возникают у <i>более старших</i> пациентов, при исходной ЛГ и умеренной/тяжёлой дооперационной LAVVR.</li><li><b>C:</b> Постперационная АВ-блокада возникает в <i>1–2%</i> случаев.</li><li><b>E:</b> Поздняя регургитация чаще встречается у пациентов <i>без</i> синдрома Дауна, а также при двойном отверстии клапана, неушитой зоне сопоставления и дисплазии створок.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Летальность &lt; 5%; АВ-блокада 1–2%; ранняя реоперация — прорезывание швов зоны сопоставления; поздняя — неушитая зона, двойное отверстие и отсутствие синдрома Дауна.</span></p><h3>✅ Итог</h3><p>Прорезывание швов после ушивания зоны сопоставления ассоциировано с ранней несостоятельностью клапана, тогда как её оставление открытой, дисплазия и отсутствие синдрома Дауна — с поздней регургитацией.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "avsd_repair",
+        "left_av_valve_regurgitation_after_avsd_repair"
+      ]
+    },
+    {
+      "id": 166,
+      "questionEn": "Which is true regarding pathophysiology of AP window?",
+      "questionRu": "Какое из следующих утверждений верно в отношении патофизиологии аортолёгочного окна (АЛО)?",
+      "optionsEn": {
+        "A": "It is similar to truncus arteriosus with a right-to-left shunt.",
+        "B": "Small defects may be asymptomatic.",
+        "C": "Large defects become symptomatic as pulmonary vascular resistance increases.",
+        "D": "Irreversible pulmonary vascular disease can occur as early as 3 months of life.",
+        "E": "Untreated, 80 percent of patients will die within the first year."
+      },
+      "optionsRu": {
+        "A": "Порок сходен с общим артериальным стволом со сбросом крови справа налево.",
+        "B": "Малые дефекты могут протекать бессимптомно.",
+        "C": "Крупные дефекты становятся симптомными по мере роста лёгочного сосудистого сопротивления.",
+        "D": "Необратимая сосудистая болезнь лёгких может развиться уже к 3 месяцам жизни.",
+        "E": "Без лечения 80% пациентов погибают на первом году жизни."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Small defects may be asymptomatic.</b></p><h3>🔬 Why It Is Correct</h3><p>Shunt volume in AP window depends on defect size and pulmonary vascular resistance (PVR); patients with <span style=\"color:#3498db\"><b>small defects</b></span> have minimal left-to-right shunting and may remain completely <span style=\"color:#3498db\"><b>asymptomatic</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> AP window produces a <i>left-to-right</i> shunt (similar to VSD, PDA, or truncus arteriosus), not an initial right-to-left shunt.</li><li><b>C:</b> Large defects become symptomatic as neonatal PVR <i>falls</i> in the first weeks of life, increasing pulmonary overcirculation.</li><li><b>D:</b> Irreversible pulmonary vascular disease can develop as early as <i>12 months (1 year)</i> of life, not 3 months.</li><li><b>E:</b> Without treatment, <i>40 percent</i> (not 80%) of patients die of intractable heart failure within the first year of life.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">AP window = L→R shunt worsening as PVR falls; untreated 1-yr mortality 40%; irreversible PVD by 12 months.</span></p><h3>✅ Take-home Message</h3><p>Small AP windows may be asymptomatic, whereas large defects cause early CHF as PVR declines, with 40% untreated 1-year mortality and irreversible PVD by 1 year.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Малые дефекты могут протекать бессимптомно.</b></p><h3>🔬 Почему это верно</h3><p>Величина сброса при АЛО определяется калибром окна и лёгочным сосудистым сопротивлением (ЛСС): при <span style=\"color:#3498db\"><b>малых дефектах</b></span> лево-правый шунт минимален, и заболевание может протекать полностью <span style=\"color:#3498db\"><b>бессимптомно</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> При АЛО возникает <i>лево-правый</i> сброс (как при ДМЖП, ОАП или общем артериальном стволе), а не исходный право-левый.</li><li><b>C:</b> Крупные дефекты манифестируют СН по мере <i>снижения</i> неонатального ЛСС в первые недели жизни.</li><li><b>D:</b> Необратимая лёгочная сосудистая болезнь может сформироваться уже в первые <i>12 месяцев (1 год)</i> жизни, а не к 3 месяцам.</li><li><b>E:</b> Без лечения на первом году жизни от рефрактерной СН погибают <i>40%</i> больных (а не 80%).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">АЛО = Л→П сброс по мере падения ЛСС; без операции летальность на 1-м году 40%; необратимая ЛГ к 12 мес.</span></p><h3>✅ Итог</h3><p>Малые АЛО могут не вызывать жалоб, а крупные быстро вызывают СН после снижения ЛСС с риском 40% летальности в 1-й год и необратимой ЛГ к 1 году.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "aortopulmonary_window",
+        "pulmonary_hypertension"
+      ]
+    },
+    {
+      "id": 167,
+      "questionEn": "Which is correct regarding classification of AP window according to the Congenital Heart Surgery Nomenclature and Database project?",
+      "questionRu": "Какое из следующих утверждений верно в отношении классификации аортолёгочного окна по системе Congenital Heart Surgery Nomenclature and Database Project?",
+      "optionsEn": {
+        "A": "Type 3 defect = located just above the sinus rim",
+        "B": "Type 1 defect = located at uppermost portion of ascending aorta",
+        "C": "Type 2 defect = majority of ascending aorta",
+        "D": "Intermediate defect = similar to type 1 defect with well-defined rims",
+        "E": "Type A IAA is a common association."
+      },
+      "optionsRu": {
+        "A": "Дефект типа 3 = расположен непосредственно над краем синуса.",
+        "B": "Дефект типа 1 = расположен в самом верхнем отделе восходящей аорты.",
+        "C": "Дефект типа 2 = занимает большую часть восходящей аорты.",
+        "D": "Промежуточный дефект = сходен с типом 1 и имеет чётко выраженные края.",
+        "E": "Перерыв дуги аорты (ПДА) типа A является частым сопутствующим пороком."
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Type A IAA is a common association.</b></p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#3498db\"><b>Interrupted aortic arch (IAA)</b></span> is one of the most common associated cardiovascular lesions in AP window; the ventricular septum is usually intact and <span style=\"color:#3498db\"><b>Type A interruption</b></span> is encountered most frequently.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A–C:</b> In the CHSS nomenclature, <i>Type 1 (proximal)</i> sits just above the sinus of Valsalva (superior rim present, little inferior rim); <i>Type 2 (distal)</i> sits at the uppermost ascending aorta (well-formed inferior rim, little superior rim); and <i>Type 3 (total)</i> spans the majority of the ascending aorta with minimal rims.</li><li><b>D:</b> The <i>intermediate</i> defect is similar in extent to <i>Type 3</i> (not Type 1) but possesses well-defined superior and inferior rims.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CHSS Types: 1 = proximal, 2 = distal, 3 = total, Intermediate = like Type 3 with clear rims; APW + IAA is classically Type A (intact VS).</span></p><h3>✅ Take-home Message</h3><p>Type A IAA with an intact ventricular septum commonly accompanies AP window; CHSS Types 1, 2, and 3 represent proximal, distal, and total defects respectively.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Перерыв дуги аорты (ПДА) типа A является частым сопутствующим пороком.</b></p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Перерыв дуги аорты (ПДА)</b></span> — одна из наиболее частых сочетанных аномалий при АЛО; межжелудочковая перегородка обычно интактна, и наиболее часто встречается <span style=\"color:#3498db\"><b>перерыв типа A</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A–C:</b> В системе CHSS <i>тип 1</i> — проксимальный (над синусом Вальсальвы); <i>тип 2</i> — дистальный (верхний отдел восходящей аорты); <i>тип 3</i> — тотальный (большая часть восходящей аорты с минимальными краями).</li><li><b>D:</b> <i>Промежуточный</i> дефект по протяжённости сходен с <i>типом 3</i> (а не 1), но имеет выраженные верхний и нижний края.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CHSS: Тип 1 = проксимальный, Тип 2 = дистальный, Тип 3 = тотальный, Промежуточный = как Тип 3 с краями; АЛО + ПДА обычно Тип A.</span></p><h3>✅ Итог</h3><p>ПДА типа A (при интактной МЖП) часто сочетается с АЛО; в номенклатуре CHSS типы 1–3 соответствуют проксимальному, дистальному и тотальному дефектам.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "aortopulmonary_window",
+        "interrupted_aortic_arch"
+      ]
+    },
+    {
+      "id": 168,
+      "questionEn": "Which is not associated with AP window?",
+      "questionRu": "Какой из перечисленных пороков или синдромов НЕ ассоциирован с аортолёгочным окном?",
+      "optionsEn": {
+        "A": "VACTERL syndrome",
+        "B": "Tetralogy of Fallot",
+        "C": "Atrioventricular septal defect",
+        "D": "Hypoplastic left heart syndrome",
+        "E": "Double aortic arch"
+      },
+      "optionsRu": {
+        "A": "Синдром VACTERL",
+        "B": "Тетрада Фалло",
+        "C": "Атриовентрикулярный септальный дефект (АВСД)",
+        "D": "Синдром гипоплазии левых отделов сердца (СГЛОС)",
+        "E": "Двойная дуга аорты"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Hypoplastic left heart syndrome.</b></p><h3>🔬 Why It Is Correct</h3><p>Associated malformations occur in 50–60% of AP window cases, but <span style=\"color:#3498db\"><b>hypoplastic left heart syndrome (HLHS)</b></span> is <span style=\"color:#3498db\"><b>not</b></span> a recognized typical association.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, C, E:</b> AP window is classically associated with VACTERL syndrome, tetralogy of Fallot (ToF), atrioventricular septal defect (AVSD), VSD, double aortic arch, interrupted aortic arch (most commonly Type A), anomalous coronary artery origin from the PA, and TGA.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">50–60% APW have associated defects (IAA Type A, VACTERL, ToF, VSD, AVSD, ALCAPA/ARCAPA, TGA, double arch) — NOT HLHS.</span></p><h3>✅ Take-home Message</h3><p>Unlike IAA, ToF, AVSD, VACTERL, and double aortic arch, HLHS is not characteristically associated with AP window.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Синдром гипоплазии левых отделов сердца (СГЛОС).</b></p><h3>🔬 Почему это верно</h3><p>Сопутствующие аномалии наблюдаются у 50–60% пациентов с АЛО, однако <span style=\"color:#3498db\"><b>синдром гипоплазии левых отделов сердца (СГЛОС)</b></span> к характерным ассоциациям этого порока <span style=\"color:#3498db\"><b>не относится</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, C, E:</b> С АЛО ассоциированы синдром VACTERL, тетрада Фалло, АВСД, ДМЖП, двойная дуга аорты, ПДА (чаще тип A), аномальное отхождение коронарных артерий от ЛА и ТМА.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">В 50–60% АЛО сочетается с ПДА (тип A), VACTERL, ТФ, АВСД, ДМЖП, отхождением КА от ЛА, ТМА и двойной дугой — но НЕ с СГЛОС.</span></p><h3>✅ Итог</h3><p>Синдром VACTERL, ТФ, АВСД и двойная дуга аорты описаны среди ассоциаций АЛО, тогда как СГЛОС к ним не относится.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "aortopulmonary_window",
+        "vacterl_association"
+      ]
+    },
+    {
+      "id": 169,
+      "questionEn": "Which of the following is correct regarding surgical repair of AP window?",
+      "questionRu": "Какое из следующих утверждений верно в отношении хирургической коррекции аортолёгочного окна?",
+      "optionsEn": {
+        "A": "Deep hypothermic circulatory arrest is the preferred approach.",
+        "B": "Branch pulmonary arteries are not mobilized to prevent distortion.",
+        "C": "The window is repaired through the pulmonary artery.",
+        "D": "Percutaneous closure can be performed for small defects.",
+        "E": "Postoperative pulmonary hypertensive crisis is unusual."
+      },
+      "optionsRu": {
+        "A": "Глубокая гипотермическая остановка кровообращения (ГГОК) является методом выбора.",
+        "B": "Ветви лёгочной артерии не мобилизуются во избежание их деформации.",
+        "C": "Дефект закрывается через лёгочную артерию.",
+        "D": "При малых дефектах возможно чрескожное эндоваскулярное закрытие.",
+        "E": "Послеоперационные лёгочно-гипертензионные кризы встречаются редко."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Percutaneous closure can be performed for small defects.</b></p><h3>🔬 Why It Is Correct</h3><p>Carefully selected <span style=\"color:#3498db\"><b>small isolated AP windows (3–4 mm)</b></span> without associated anomalies can be closed successfully using a <span style=\"color:#3498db\"><b>percutaneous transcatheter approach</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Median sternotomy with CPB under <i>mild or moderate hypothermia</i> is standard; DHCA is not routinely required.</li><li><b>B:</b> Both branch pulmonary arteries <i>must be controlled with tourniquets</i> immediately upon starting CPB to prevent pulmonary runoff.</li><li><b>C:</b> Per the textbook answer key, the window is closed <i>through the aorta</i> (or via vertical anterior incision into the AP window with patch septation/division; note Key Concepts also mentions transpulmonary/sandwich options, making transcatheter closure of small defects the unequivocally intended answer).</li><li><b>E:</b> Early postoperative prevention of <i>pulmonary hypertensive crisis</i> is crucial, particularly in patients diagnosed late.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">APW CPB essentials: mild/moderate hypothermia + snare both branch PAs immediately; small (3–4 mm) isolated APW can undergo device closure.</span></p><h3>✅ Take-home Message</h3><p>Small isolated AP windows (3–4 mm) are amenable to percutaneous closure, whereas open surgery uses CPB (mild/moderate hypothermia) with immediate branch PA tourniquets.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: При малых дефектах возможно чрескожное эндоваскулярное закрытие.</b></p><h3>🔬 Почему это верно</h3><p>При отборе пациентов с <span style=\"color:#3498db\"><b>малыми изолированными дефектами (3–4 мм)</b></span> без сопутствующих пороков описаны успешные результаты <span style=\"color:#3498db\"><b>рентгеноэндоваскулярного закрытия</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Стандарт — срединная стернотомия и ИК с <i>мягкой или умеренной гипотермией</i> (ГГОК не требуется).</li><li><b>B:</b> Сразу после начала ИК ветви ЛА <i>обязательно пережимают турникетами</i> для предупреждения избыточного сброса в малый круг.</li><li><b>C:</b> По ключу экзаменационного раздела окно корригируют <i>через аорту</i> (аортотомия — особенно при сообщении с ПрЛА, либо рассечением передней стенки «окна»; хотя в Ключевых положениях упоминается и транспульмональный доступ, бесспорным ответом здесь является вариант D).</li><li><b>E:</b> Профилактика <i>лёгочно-гипертензионного криза</i> в раннем ОРИТ критически важна, особенно при поздней диагностике.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ИК при АЛО: мягкая/умеренная гипотермия + немедленные турникеты на ветви ЛА; при малом окне (3–4 мм) возможен окклюдер.</span></p><h3>✅ Итог</h3><p>Малые изолированные дефекты (3–4 мм) можно закрыть чрескожно; открытая пластика проводится на ИК с пережатием обеих ветвей ЛА.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "aortopulmonary_window",
+        "pulmonary_hypertension"
+      ]
+    },
+    {
+      "id": 170,
+      "questionEn": "Which is true regarding outcomes after repair of AP window?",
+      "questionRu": "Какое из следующих утверждений верно в отношении исходов после коррекции аортолёгочного окна?",
+      "optionsEn": {
+        "A": "Operative mortality rates are 10 to 15 percent.",
+        "B": "Late survival is 50 percent at 10 years.",
+        "C": "Outcome is primarily determined by the severity of the defect.",
+        "D": "Presence of concomitant interrupted arch is an independent risk factor for mortality.",
+        "E": "Adverse outcomes are not related to concomitant repair of an interrupted arch."
+      },
+      "optionsRu": {
+        "A": "Госпитальная летальность составляет 10–15%.",
+        "B": "Отдалённая 10-летняя выживаемость составляет 50%.",
+        "C": "Исход определяется в первую очередь тяжестью самого дефекта (АЛО).",
+        "D": "Наличие сопутствующего перерыва дуги аорты является независимым фактором риска летальности.",
+        "E": "Неблагоприятные исходы не связаны с одномоментной пластикой перерыва дуги аорты."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Presence of concomitant interrupted arch is an independent risk factor for mortality.</b></p><h3>🔬 Why It Is Correct</h3><p>When AP window coexists with major associated anomalies, survival is governed by those concomitant defects; specifically, concomitant <span style=\"color:#3498db\"><b>interrupted aortic arch (IAA)</b></span> is an <span style=\"color:#3498db\"><b>independent risk factor for mortality</b></span>, with both death and reintervention directly tied to the aortic arch repair.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Operative mortality for isolated AP window repair is very low (reported at <i>&lt; 10%</i> in Key Concepts), not 10–15%.</li><li><b>B:</b> Long-term actuarial survival is excellent, reported at <i>70 to 90 percent</i> at 10 years.</li><li><b>C &amp; E:</b> Outcomes with associated malformations depend primarily on the severity of the <i>associated anomalies</i> rather than the AP window alone, and adverse events correlate directly with concomitant arch repair.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Isolated APW: very low mortality (&lt; 10%) &amp; 70–90% 10-yr survival; concomitant IAA is an independent risk factor driven by arch repair.</span></p><h3>✅ Take-home Message</h3><p>Concomitant interrupted aortic arch independently increases mortality in AP window, directly driven by complications of aortic arch reconstruction.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Наличие сопутствующего перерыва дуги аорты является независимым фактором риска летальности.</b></p><h3>🔬 Почему это верно</h3><p>При сочетанных аномалиях прогноз определяется тяжестью сопутствующей патологии: <span style=\"color:#3498db\"><b>перерыв дуги аорты (ПДА)</b></span> служит <span style=\"color:#3498db\"><b>независимым фактором риска летальности</b></span>, а неблагоприятные исходы и повторные вмешательства напрямую связаны с реконструкцией дуги аорты.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Операционная летальность при изолированном АЛО очень низкая (в ключевых положениях указана <i>менее 10%</i>), а не 10–15%.</li><li><b>B:</b> Отдалённая актуарная выживаемость к 10 годам составляет <i>70–90%</i>, а не 50%.</li><li><b>C и E:</b> Прогноз у больных с сопутствующими пороками зависит прежде всего от тяжести <i>сопутствующих аномалий</i> и напрямую связан с реконструкцией дуги аорты.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Изолированное АЛО: летальность &lt; 10%, 10-лет. выживаемость 70–90%; ПДА — независимый предиктор смертности (реконструкция дуги).</span></p><h3>✅ Итог</h3><p>Сопутствующий ПДА выступает независимым фактором риска смерти при АЛО, а неблагоприятные исходы обусловлены пластикой дуги.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "aortopulmonary_window",
+        "interrupted_aortic_arch"
       ]
     }
   ]

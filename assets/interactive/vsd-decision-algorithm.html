@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VSD Decision Algorithm, Hemodynamics &amp; Surgical Atlas (Ch. 65)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.bt.on{background:var(--ac);color:#0f172a;border-color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:86px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:620px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.42}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.dash{stroke-dasharray:4 3}
+.elbl{font-family:var(--sans);font-size:10.5px;font-weight:700;fill:var(--tx2)}
+.elbl.on{fill:var(--ac)}
+.elbl.on-ok{fill:var(--grn)}
+.elbl.on-warn{fill:var(--amb)}
+.elbl.on-bad{fill:var(--red)}
+.ntxt{font-family:var(--sans);font-size:10.8px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.3px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.kpi .k-lbl{font-size:10.5px;color:var(--tx2);font-weight:600}
+.kpi .k-val{font-size:14px;font-weight:700;font-family:var(--mono);color:var(--tx)}
+.kpi .k-sub{font-size:10.5px;color:var(--tx3)}
+.kpi.ok{border-color:rgba(74,222,128,.45)}.kpi.ok .k-val{color:var(--grn)}
+.kpi.warn{border-color:rgba(251,191,36,.45)}.kpi.warn .k-val{color:var(--amb)}
+.kpi.bad{border-color:rgba(248,113,113,.5)}.kpi.bad .k-val{color:var(--red)}
+
+.alert{border-radius:9px;padding:10px 12px;font-size:12.5px;border:1px solid var(--bd);background:var(--bg2);line-height:1.55}
+.alert.ok{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.07)}
+.alert.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.alert.bad{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.09)}
+
+.matrix-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:860px){.matrix-grid{grid-template-columns:1fr}}
+.card-box{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55}
+.card-box h3{font-size:13px;font-weight:700;color:var(--ac);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--ac);border:1px solid rgba(56,189,248,.3)}
+.tag.warn{background:rgba(251,191,36,.14);color:var(--amb);border-color:rgba(251,191,36,.35)}
+.tag.ok{background:rgba(74,222,128,.14);color:var(--grn);border-color:rgba(74,222,128,.35)}
+.tag.bad{background:rgba(248,113,113,.14);color:var(--red);border-color:rgba(248,113,113,.35)}
+ul.clean{padding-left:18px;margin-top:4px;display:flex;flex-direction:column;gap:4px}
+
+.calc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
+.f-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;font-size:12px}
+.f-row label{color:var(--tx2);font-weight:600}
+.f-row input{width:92px;background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:4px 8px;border-radius:6px;font-family:var(--mono);font-size:12px;text-align:right}
+.f-row input:focus{outline:none;border-color:var(--ac)}
+.formula-res{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:9px 11px;font-family:var(--mono);font-size:12px;margin-top:6px;line-height:1.6}
+.ft{text-align:center;font-size:11px;color:var(--tx3);margin-top:12px}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html#/book/cardiac-surgery/johns-hopkins/chapter-65">← Ch. 65</a>
+    <span class="nm-t" id="nav-t">VSD Algorithm &amp; Atlas (Ch. 65)</span>
+  </div>
+  <div class="ctls">
+    <button type="button" class="bt" id="btn-lang">RU</button>
+    <button type="button" class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title"></h1>
+      <p id="hdr-sub"></p>
+    </div>
+    <div class="embed-ctls">
+      <button type="button" class="bt" id="btn-lang-hdr">RU</button>
+      <button type="button" class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn on" id="tab-alg-btn"></button>
+    <button type="button" class="tab-btn" id="tab-tech-btn"></button>
+    <button type="button" class="tab-btn" id="tab-calc-btn"></button>
+  </div>
+
+  <!-- TAB 1: FIG 65-6 FLOWCHART -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets-bar"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-inputs"></h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-cyan"></div>
+          <div class="seg" id="seg-cyan"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-morph"></div>
+          <div class="seg" id="seg-morph"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-status"></div>
+          <div class="seg" id="seg-status"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-pvr"></div>
+          <div class="seg" id="seg-pvr"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-ar"></div>
+          <div class="seg" id="seg-ar"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-tree"></h2>
+        <div class="svg-wrap" id="svg-host"></div>
+        <div class="insp" id="node-insp"></div>
+        <div class="kpis" id="kpi-row"></div>
+        <div class="alert" id="clin-alert"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CONDUCTION, SURGICAL APPROACHES & DEVICES -->
+  <div class="tab-pane" id="pane-tech">
+    <div class="pnl" style="margin-bottom:12px">
+      <h2 id="h-tech-ctl"></h2>
+      <div class="ctl-grp">
+        <div class="ctl-lbl" id="l-tech-type"></div>
+        <div class="seg" id="seg-tech-type"></div>
+      </div>
+    </div>
+    <div class="matrix-grid" id="tech-cards"></div>
+  </div>
+
+  <!-- TAB 3: ECHO DOPPLER & CATHETERIZATION CALCULATOR -->
+  <div class="tab-pane" id="pane-calc">
+    <div class="calc-grid">
+      <div class="pnl">
+        <h2 id="h-echo-calc"></h2>
+        <div class="f-row"><label id="l-vvsd"></label><input type="number" step="0.1" min="0.5" max="7.0" id="in-vvsd" value="4.2"></div>
+        <div class="f-row"><label id="l-vtr"></label><input type="number" step="0.1" min="1.0" max="6.0" id="in-vtr" value="2.5"></div>
+        <div class="f-row"><label id="l-cvp"></label><input type="number" step="1" min="0" max="25" id="in-cvp" value="6"></div>
+        <div class="f-row"><label id="l-vpi"></label><input type="number" step="0.1" min="0.5" max="5.0" id="in-vpi" value="1.5"></div>
+        <div class="f-row"><label id="l-rvedp"></label><input type="number" step="1" min="0" max="25" id="in-rvedp" value="6"></div>
+        <div class="formula-res" id="echo-res"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-cath-calc"></h2>
+        <div class="f-row"><label id="l-sao"></label><input type="number" step="1" min="60" max="100" id="in-sao" value="98"></div>
+        <div class="f-row"><label id="l-ssvc"></label><input type="number" step="1" min="40" max="90" id="in-ssvc" value="70"></div>
+        <div class="f-row"><label id="l-spv"></label><input type="number" step="1" min="80" max="100" id="in-spv" value="99"></div>
+        <div class="f-row"><label id="l-spa"></label><input type="number" step="1" min="45" max="95" id="in-spa" value="86"></div>
+        <div class="f-row"><label id="l-mpap"></label><input type="number" step="1" min="10" max="90" id="in-mpap" value="24"></div>
+        <div class="f-row"><label id="l-lap"></label><input type="number" step="1" min="2" max="30" id="in-lap" value="10"></div>
+        <div class="f-row"><label id="l-qp"></label><input type="number" step="0.2" min="1" max="15" id="in-qp" value="5.2"></div>
+        <div class="formula-res" id="cath-res"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft" id="ft-text"></div>
+</div>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const Q = new URLSearchParams(location.search);
+  let lang = (Q.get('lang') || 'en').toLowerCase() === 'ru' ? 'ru' : 'en';
+  let activePreset = 'nonrest_symp';
+  let selectedNode = 'n_init';
+
+  const st = {
+    cyan: 'no',          // no | yes
+    morph: 'pm',         // pm | outlet | inlet | musc | swiss
+    status: 'symp',      // rest_noar | symp
+    pvr: 'resp',         // resp | fixed
+    ar: 'no'             // no | mild | mod
+  };
+
+  const t = o => (o && (o[lang] || o.en)) || '';
+
+  const D = {
+    title: {
+      en: 'Decision-Making Algorithm for Isolated VSD & Surgical Atlas (Fig. 65-6)',
+      ru: 'Алгоритм ведения изолированного ДМЖП и хирургический атлас (Рис. 65-6)'
+    },
+    sub: {
+      en: 'Johns Hopkins Ch. 65 · Fig. 65-6 Pathway, Conduction System Landmarks, Echo Bernoulli & Catheterization Calculators',
+      ru: 'Учебник Джонса Хопкинса, гл. 65 · Маршрут Рис. 65-6, топография пучка Гиса, Эхо-уравнение Бернулли и расчёт катетеризации'
+    },
+    tabAlg: { en: '1. Clinical Algorithm (Fig. 65-6)', ru: '1. Клинический алгоритм (Рис. 65-6)' },
+    tabTech: { en: '2. Conduction Hazards, Repair & Devices', ru: '2. Проводящая система, доступы и окклюдеры' },
+    tabCalc: { en: '3. Echo & Catheterization Formulas (Ch. 65)', ru: '3. Калькулятор ЭхоКГ и катетеризации' },
+    hInputs: { en: 'Clinical & Anatomical Parameters', ru: 'Клинические и анатомические параметры' },
+    hTree: { en: 'Interactive Fig. 65-6 Flowchart (Click any node)', ru: 'Интерактивная схема Рис. 65-6 (нажмите на узел)' },
+    hTechCtl: { en: 'Select VSD Morphology (Anderson Classification)', ru: 'Выберите морфологию ДМЖП (по Андерсону)' },
+    lCyan: { en: 'Cyanosis (Right-to-Left Shunt)', ru: 'Цианоз (сброс справа налево)' },
+    lMorph: { en: 'VSD Morphology', ru: 'Тип ДМЖП' },
+    lStatus: { en: 'Hemodynamics & Clinical Presentation', ru: 'Гемодинамика и симптомы' },
+    lPvr: { en: 'Catheterization: PVR Response (FiO₂ / iNO)', ru: 'Катетеризация: тест ЛСС (100% FiO₂ / iNO)' },
+    lAr: { en: 'Aortic Regurgitation (Prolapse)', ru: 'Аортальная недостаточность (пролапс)' },
+    lTechType: { en: 'Select Defect Variant to Inspect Conduction & Surgical Strategy', ru: 'Выберите вариант дефекта для оценки проводящих путей и тактики' },
+    hEchoCalc: { en: 'Echo Bernoulli Gradients & Pressures', ru: 'Допплер-ЭхоКГ (формулы гл. 65)' },
+    hCathCalc: { en: 'Catheterization Qp:Qs & PVR Calculator', ru: 'Катетеризация: Qp:Qs и ЛСС (Wood U)' },
+    lVvsd: { en: 'VSD Peak Velocity (m/s)', ru: 'Пик. скорость на ДМЖП (м/с)' },
+    lVtr: { en: 'TR Jet Velocity (m/s)', ru: 'Скорость струи ТР (м/с)' },
+    lCvp: { en: 'Central Venous Pressure (mm Hg)', ru: 'ЦВД (мм рт. ст.)' },
+    lVpi: { en: 'PI Jet Velocity (m/s)', ru: 'Скорость струи ЛР (м/с)' },
+    lRvedp: { en: 'RV Diastolic Pressure (mm Hg)', ru: 'ДД ПЖ (мм рт. ст.)' },
+    lSao: { en: 'Aortic O₂ Sat (%)', ru: 'SatO₂ аорта (%)' },
+    lSsvc: { en: 'SVC O₂ Sat (%)', ru: 'SatO₂ ВПВ (%)' },
+    lSpv: { en: 'Pulm. Venous O₂ Sat (%)', ru: 'SatO₂ лёг. вены (%)' },
+    lSpa: { en: 'Pulm. Artery O₂ Sat (%)', ru: 'SatO₂ ЛА (%)' },
+    lMpap: { en: 'Mean PA Pressure (mm Hg)', ru: 'срДЛА (мм рт. ст.)' },
+    lLap: { en: 'Mean LA Pressure (mm Hg)', ru: 'срДЛП (мм рт. ст.)' },
+    lQp: { en: 'Pulmonary Blood Flow Qp (L/min)', ru: 'Лёгочный кровоток Qp (л/мин)' },
+    ft: {
+      en: 'Strictly based on Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Chapter 65 (Ventricular Septal Defects, Fig. 65-6).',
+      ru: 'Строго по Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., глава 65 (ДМЖП, Рис. 65-6).'
+    }
+  };
+
+  const PRESETS = {
+    small_musc: {
+      l:{ en:'Small Restrictive (No AR)', ru:'Малый рестриктивный (без АН)' },
+      v:{ cyan:'no', morph:'musc', status:'rest_noar', pvr:'resp', ar:'no' }
+    },
+    nonrest_symp: {
+      l:{ en:'Unrestrictive + ↑ Symptoms / LV↑', ru:'Нерестрикт. + симптомы / ЛЖ↑' },
+      v:{ cyan:'no', morph:'pm', status:'symp', pvr:'resp', ar:'no' }
+    },
+    outlet_ar: {
+      l:{ en:'Outlet VSD + Aortic Regurg.', ru:'Отточный ДМЖП + АН' },
+      v:{ cyan:'no', morph:'outlet', status:'symp', pvr:'resp', ar:'mod' }
+    },
+    swiss_pab: {
+      l:{ en:'Swiss Cheese (Rare PAB / Hybrid)', ru:'«Швейцарский сыр» (ПА-бэндинг)' },
+      v:{ cyan:'no', morph:'swiss', status:'symp', pvr:'resp', ar:'no' }
+    },
+    cyan_resp: {
+      l:{ en:'Cyanosis + Responsive PVR', ru:'Цианоз + обратимое ЛСС' },
+      v:{ cyan:'yes', morph:'pm', status:'symp', pvr:'resp', ar:'no' }
+    },
+    cyan_fixed: {
+      l:{ en:'Eisenmenger (Fixed High PVR)', ru:'Эйзенменгер (фикс. ЛСС)' },
+      v:{ cyan:'yes', morph:'pm', status:'symp', pvr:'fixed', ar:'no' }
+    }
+  };
+
+  const OPTS = {
+    cyan: [
+      { k:'no', l:{ en:'No Cyanosis', ru:'Цианоза нет' }, cls:'ok' },
+      { k:'yes', l:{ en:'Cyanosis (End-stage PVD)', ru:'Цианоз (тяжёлая ЛСБ)' }, cls:'bad' }
+    ],
+    morph: [
+      { k:'pm', l:{ en:'Perimembranous (~80%)', ru:'Перимембранозный (~80%)' } },
+      { k:'outlet', l:{ en:'Nonmuscular Outlet', ru:'Немускул. отточный' } },
+      { k:'inlet', l:{ en:'Inlet', ru:'Приточный' } },
+      { k:'musc', l:{ en:'Muscular (Single)', ru:'Мышечный (одиночный)' } },
+      { k:'swiss', l:{ en:'Swiss Cheese / Multiple', ru:'«Швейцарский сыр» / множ.' } }
+    ],
+    status: [
+      { k:'rest_noar', l:{ en:'Restrictive, No AR / Minimal Symp.', ru:'Рестрикт., без АН / мин. симптомы' }, cls:'ok' },
+      { k:'symp', l:{ en:'Nonrestrictive / ↑ Symptoms / LV Enlargement', ru:'Нерестрикт. / симптомы↑ / дилат. ЛЖ' }, cls:'warn' }
+    ],
+    pvr: [
+      { k:'resp', l:{ en:'Responsive to O₂ / iNO / Prostacyclin', ru:'Ответ на O₂ / iNO / простациклин' }, cls:'warn' },
+      { k:'fixed', l:{ en:'No Response (Fixed High PVR)', ru:'Нет ответа (фиксиров. ЛСС)' }, cls:'bad' }
+    ],
+    ar: [
+      { k:'no', l:{ en:'No AR', ru:'АН нет' }, cls:'ok' },
+      { k:'mild', l:{ en:'Mild AR', ru:'Лёгкая АН' }, cls:'warn' },
+      { k:'mod', l:{ en:'≥ Moderate AR', ru:'≥ Умеренная АН' }, cls:'bad' }
+    ]
+  };
+
+  const NODES = {
+    n_init: {
+      t:{ en:'Diagnosis of Isolated VSD (Murmur, Echo, CXR, ECG)', ru:'Диагностика изолированного ДМЖП (шум, ЭхоКГ, ОГК, ЭКГ)' },
+      d:{ en:'2D TTE with color Doppler detects VSDs < 2 mm and quantifies velocity (4v²). Holosystolic murmur best at LLSB (small muscular defects may cut off midsystole). Mid-diastolic rumble indicates Qp:Qs ≥ 2:1. CXR: downward/leftward LV elongation, LA enlargement, plethoric lungs.',
+          ru:'Двухмерная ЭхоКГ с цветным допплером выявляет дефекты < 2 мм и оценивает градиент (4v²). Голосистолический шум у нижнего левого края грудины; мезодиастолический рокот при Qp:Qs ≥ 2:1. На РГ: удлинение ЛЖ влево-вниз и полнокровие лёгких.' }
+    },
+    n_cyan: {
+      t:{ en:'Cyanosis → Cardiac Catheterization', ru:'Цианоз → Катетеризация сердца' },
+      d:{ en:'Reversal to R→L shunt (PVR > SVR) rarely presents < 5 yr in isolated VSDs (earlier in trisomy 21). Principal cath indication: suspected advanced pulmonary vascular disease or unclear multiple apical VSDs. Measure Qp:Qs, PVR = (mPAP − LA mean)/Qp, and vasodilator response (100% FiO₂, iNO, prostacyclin, sildenafil, milrinone).',
+          ru:'Инверсия шунта (ЛСС > ОПСС) редко возникает до 5 лет при изолированном ДМЖП (раньше при трисомии 21). Главные показания к катетеризации: подозрение на далеко зашедшую лёгочную сосудистую болезнь или множественные верхушечные ДМЖП; оценка Qp:Qs, ЛСС и проба с 100% FiO₂ / iNO.' }
+    },
+    n_nocyan: {
+      t:{ en:'No Cyanosis → Medical Therapy', ru:'Без цианоза → Медикаментозная терапия' },
+      d:{ en:'Target L→R shunt & overcirculation with diuretics (furosemide), afterload reducers (ACE inhibitors), digoxin, NG nutritional support, and aggressive URI care. If a supposedly isolated VSD requires intubation or inotropes, exclude left-sided obstruction or extra shunts.',
+          ru:'Для уменьшения гиперволемии применяют фуросемид, иАПФ и дигоксин, нутритивную поддержку и профилактику ОРИ. При потребности в ИВЛ или инотропах исключить левостороннюю обструкцию или дополнительный шунт.' }
+    },
+    n_pvr_no: {
+      t:{ en:'High PVR — No Response to Vasodilators', ru:'Высокое ЛСС — нет ответа на вазодилататоры' },
+      d:{ en:'Irreversible pulmonary vascular disease (Eisenmenger syndrome): medial hypertrophy, persistent muscularization, reduced peripheral PAs. Isolated VSD closure is contraindicated (acute RV failure). Options: Heart Transplant, Heart-Lung Transplant, or Lung Transplant with VSD closure.',
+          ru:'Необратимая лёгочная сосудистая болезнь (синдром Эйзенменгера). Изолированное закрытие ДМЖП противопоказано. Варианты: трансплантация сердца, комплекса сердце–лёгкие или трансплантация лёгких с закрытием ДМЖП.' }
+    },
+    n_pvr_yes: {
+      t:{ en:'High PVR — Responsive to Pulmonary Vasodilators', ru:'Высокое ЛСС — ответ на вазодилататоры есть' },
+      d:{ en:'Vasoreactivity to 100% FiO₂ / iNO confirms operable pulmonary bed. Proceed with Complete Repair ± VSD patch or atrial fenestration (safety decompression against postoperative pulmonary hypertensive crisis).',
+          ru:'Подтверждённая реактивность на 100% FiO₂ / iNO допускает радикальную коррекцию ± фенестрацию заплаты ДМЖП или МПП для профилактики криза ЛГ.' }
+    },
+    n_nonrest: {
+      t:{ en:'Nonrestrictive / ↑ Symptoms / LV Enlargement / Aortic Regurgitation', ru:'Нерестриктивный / симптомы↑ / дилатация ЛЖ / аортальная регургитация' },
+      d:{ en:'Any of these prompts surgical closure (usually < 2 yr for normal life expectancy). In particular, aortic cusp prolapse (RCC in outlet, NCC in PM VSD) demands prompt repair because waiting risks irreversible valve damage.',
+          ru:'Любой из этих факторов требует хирургической коррекции (обычно до 2 лет). Пролапс створки АК (ПКС при отточном, НКС при ПМ ДМЖП) требует неотложной операции во избежание необратимого поражения клапана.' }
+    },
+    n_spont: {
+      t:{ en:'Spontaneous Closure or Restrictive with No AR', ru:'Спонтанное закрытие или рестриктивный ДМЖП без АН' },
+      d:{ en:'Turner et al. (290 children, mean 65 mo): 68% of complete muscular VSDs closed spontaneously vs 29% of PM VSDs; 0 endocarditis cases. Observe clinically/echo; note that Swiss cheese defects (septal noncompaction) cannot close spontaneously.',
+          ru:'Turner et al. (290 детей, ср. 65 мес): спонтанно закрылись 68% чисто мышечных ДМЖП против 29% ПМ ДМЖП; 0 случаев эндокардита. Наблюдение; однако перегородка «швейцарского сыра» спонтанно не закрывается.' }
+    },
+    n_tx: {
+      t:{ en:'Heart / Heart-Lung / Lung Transplant + VSD Closure', ru:'Трансплантация сердца / сердце–лёгкие / лёгких + закрытие ДМЖП' },
+      d:{ en:'End-stage fixed pulmonary vascular disease (Eisenmenger physiology). Detailed transplant workup and selection are managed at specialized cardiopulmonary transplant centers.',
+          ru:'Терминальная фиксированная лёгочная сосудистая болезнь (синдром Эйзенменгера).' }
+    },
+    n_fen: {
+      t:{ en:'Complete Repair ± VSD Patch or Atrial Fenestration', ru:'Радикальная коррекция ± фенестрация заплаты ДМЖП или МПП' },
+      d:{ en:'Balances post-bypass pulmonary hypertensive crisis risk using calibrated decompression shunt while preserving biventricular repair.',
+          ru:'Позволяет выполнить радикальную коррекцию со страхующей декомпрессией ПЖ при кризе ЛГ.' }
+    },
+    n_rep: {
+      t:{ en:'Complete Repair (Single-Stage)', ru:'Радикальная одноэтапная коррекция' },
+      d:{ en:'Aortic + bicaval CPB, cold cardioplegia, LA vent via atrial septum. Majority closed transatrially with glutaraldehyde pericardium, Dacron, or Gore-Tex. Mortality 0–3% (approaching 0%); Scully et al.: 4h OR, 5d stay, < 1% CHB/reop, ~ 35% RBBB.',
+          ru:'ИК (аорта + бикавально), холодовая кардиоплегия, дренаж ЛП через МПП. Трансатриальная пластика (аутоперикард, дакрон, Gore-Tex). Летальность 0–3% (~ 0%); Scully et al.: 4 ч операция, 5 сут стационар, < 1% АВ-блокада/реоперация, ~ 35% БПНПГ.' }
+    },
+    n_pab: {
+      t:{ en:'Pulmonary Artery Band (Rare Cases) → Staged Repair', ru:'Суживание ЛА / ПА-бэндинг (редко) → этапная коррекция' },
+      d:{ en:'Patient size is no longer a contraindication (successful primary repair in 700-g neonate reported). PAB is largely restricted to Swiss cheese / multiple VSDs. Carries up to 8% hospital mortality (higher in neonates), 29% inadequate band tightness, and PA reconstruction at takedown.',
+          ru:'Малая масса более не противопоказание (успешная пластика у недоношенного 700 г). ПА-бэндинг оставлен в основном для «швейцарского сыра» и множественных ДМЖП: летальность до 8%, 29% неадекватных манжет, часто требуется пластика ЛА при снятии.' }
+    }
+  };
+
+  function computePath(){
+    const actN = new Set(['n_init']);
+    const actE = new Set();
+    let finalNode = 'n_spont';
+    let tone = 'ok';
+
+    if (st.cyan === 'yes') {
+      actN.add('n_cyan');
+      actE.add('e_init_cyan');
+      if (st.pvr === 'fixed') {
+        actN.add('n_pvr_no'); actN.add('n_tx');
+        actE.add('e_cyan_pvrno'); actE.add('e_pvrno_tx');
+        finalNode = 'n_tx';
+        tone = 'bad';
+      } else {
+        actN.add('n_pvr_yes'); actN.add('n_fen'); actN.add('n_rep');
+        actE.add('e_cyan_pvryes'); actE.add('e_pvryes_fen'); actE.add('e_pvryes_rep');
+        finalNode = 'n_fen';
+        tone = 'warn';
+      }
+    } else {
+      actN.add('n_nocyan');
+      actE.add('e_init_nocyan');
+      if (st.status === 'rest_noar' && st.ar === 'no' && st.morph !== 'swiss') {
+        actN.add('n_spont');
+        actE.add('e_med_spont');
+        finalNode = 'n_spont';
+        tone = 'ok';
+      } else {
+        actN.add('n_nonrest');
+        actE.add('e_med_nonrest');
+        if (st.morph === 'swiss') {
+          actN.add('n_pab'); actN.add('n_rep');
+          actE.add('e_nr_pab'); actE.add('e_pab_rep');
+          finalNode = 'n_pab';
+          tone = 'warn';
+        } else {
+          actN.add('n_rep');
+          actE.add('e_nr_rep');
+          finalNode = 'n_rep';
+          tone = st.ar === 'mod' ? 'warn' : 'ok';
+        }
+      }
+    }
+    return { actN, actE, finalNode, tone };
+  }
+
+  function renderSVG(p){
+    const toneCls = p.tone === 'bad' ? 'active-bad' : p.tone === 'warn' ? 'active-warn' : 'active-ok';
+    const eTone = p.tone === 'bad' ? 'on-bad' : p.tone === 'warn' ? 'on-warn' : 'on-ok';
+    const nCls = id => {
+      let c = 'node-g';
+      if (id === p.finalNode) c += ' ' + toneCls;
+      else if (p.actN.has(id)) c += ' active';
+      else c += ' dim';
+      if (selectedNode === id) c += ' sel';
+      return c;
+    };
+    const eCls = (id, isFin) => !p.actE.has(id) ? 'edge' : 'edge ' + (isFin ? eTone : 'on');
+
+    const L = lang === 'ru' ? {
+      i1:'Диагноз изолированного ДМЖП', i2:'шум · ЭхоКГ · Рентген ОГК · ЭКГ',
+      cy:'Цианоз', ncy:'Цианоза нет',
+      ca1:'Катетеризация', ca2:'сердца',
+      me1:'Медикаментозная', me2:'терапия',
+      pno1:'Высокое ЛСС', pno2:'Нет ответа на вазодилат.',
+      pyes1:'Высокое ЛСС', pyes2:'Есть ответ на вазодилат.',
+      nr1:'Нерестрикт. / Симптомы↑', nr2:'Дилатация ЛЖ / АН',
+      sp1:'Спонтанное закрытие или', sp2:'рестрикт. без АН',
+      tx1:'Tx сердца / сердце–лёгкие', tx2:'Tx лёгких + закрытие ДМЖП',
+      fn1:'Радикальная коррекция', fn2:'± фенестрация ДМЖП / МПП',
+      rp1:'Радикальная', rp2:'коррекция',
+      pb1:'Суживание ЛА', pb2:'(редкие случаи)'
+    } : {
+      i1:'Diagnosis of isolated VSD', i2:'murmur · Echo · CXR · ECG',
+      cy:'Cyanosis', ncy:'No cyanosis',
+      ca1:'Cardiac', ca2:'catheterization',
+      me1:'Medical', me2:'therapy',
+      pno1:'High PVR — No response', pno2:'to pulmonary vasodilators',
+      pyes1:'High PVR — Responsive', pyes2:'to pulmonary vasodilators',
+      nr1:'Nonrestrictive / ↑ Symptoms', nr2:'LV enlargement / AR',
+      sp1:'Spontaneous closure or', sp2:'restrictive with no AR',
+      tx1:'Heart / Heart-lung transplant', tx2:'Lung transplant + VSD closure',
+      fn1:'Complete repair ± VSD patch', fn2:'or atrial fenestration',
+      rp1:'Complete', rp2:'repair',
+      pb1:'Pulmonary artery band', pb2:'(rare cases)'
+    };
+
+    const box = (id, x, y, w, h, t1, t2) => `
+      <g class="${nCls(id)}" data-node="${id}">
+        <rect class="node-rect" x="${x}" y="${y}" width="${w}" height="${h}" rx="9"/>
+        <text class="ntxt" x="${x+w/2}" y="${y+(t2?21:h/2+4)}">${t1}</text>
+        ${t2 ? `<text class="nsub" x="${x+w/2}" y="${y+37}">${t2}</text>` : ''}
+      </g>`;
+
+    return `<svg viewBox="0 0 880 515" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+        </marker>
+      </defs>
+
+      <!-- Top split -->
+      <path class="${eCls('e_init_cyan')}" d="M 440 58 L 440 84 L 220 84 L 220 120" marker-end="url(#arr)"/>
+      <path class="${eCls('e_init_nocyan')}" d="M 440 58 L 440 84 L 660 84 L 660 120" marker-end="url(#arr)"/>
+
+      <rect x="278" y="72" width="110" height="22" rx="6" fill="var(--card)" stroke="var(--bd)"/>
+      <text class="elbl ${p.actE.has('e_init_cyan')?'on':''}" x="333" y="87" text-anchor="middle">${L.cy}</text>
+      <rect x="492" y="72" width="118" height="22" rx="6" fill="var(--card)" stroke="var(--bd)"/>
+      <text class="elbl ${p.actE.has('e_init_nocyan')?'on':''}" x="551" y="87" text-anchor="middle">${L.ncy}</text>
+
+      <!-- Left Cyanosis -> Cath -> 2 PVR outcomes -->
+      <path class="${eCls('e_cyan_pvrno')}" d="M 220 170 L 220 198 L 115 198 L 115 228" marker-end="url(#arr)"/>
+      <path class="${eCls('e_cyan_pvryes')}" d="M 220 170 L 220 198 L 325 198 L 325 228" marker-end="url(#arr)"/>
+
+      <!-- Right NoCyan -> Medical -> 2 outcomes -->
+      <path class="${eCls('e_med_nonrest')}" d="M 660 170 L 660 198 L 560 198 L 560 228" marker-end="url(#arr)"/>
+      <path class="${eCls('e_med_spont', p.finalNode==='n_spont')}" d="M 660 170 L 660 198 L 765 198 L 765 228" marker-end="url(#arr)"/>
+
+      <!-- Bottom outcomes -->
+      <path class="${eCls('e_pvrno_tx', p.finalNode==='n_tx')}" d="M 115 288 L 115 390" marker-end="url(#arr)"/>
+
+      <path class="${eCls('e_pvryes_fen', p.finalNode==='n_fen')}" d="M 325 288 L 325 340 L 285 340 L 285 390" marker-end="url(#arr)"/>
+      <path class="${eCls('e_pvryes_rep')}" d="M 325 288 L 325 340 L 460 340 L 460 390" marker-end="url(#arr)"/>
+
+      <path class="${eCls('e_nr_rep', p.finalNode==='n_rep')}" d="M 560 288 L 560 340 L 490 340 L 490 390" marker-end="url(#arr)"/>
+      <path class="${eCls('e_nr_pab')}" d="M 560 288 L 560 340 L 710 340 L 710 390" marker-end="url(#arr)"/>
+
+      <!-- PAB -> Complete repair -->
+      <path class="${eCls('e_pab_rep')} dash" d="M 620 422 L 542 422" marker-end="url(#arr)"/>
+
+      <!-- Boxes -->
+      ${box('n_init', 310, 8, 260, 50, L.i1, L.i2)}
+      ${box('n_cyan', 135, 120, 170, 50, L.ca1, L.ca2)}
+      ${box('n_nocyan', 575, 120, 170, 50, L.me1, L.me2)}
+
+      ${box('n_pvr_no', 20, 228, 190, 60, L.pno1, L.pno2)}
+      ${box('n_pvr_yes', 230, 228, 190, 60, L.pyes1, L.pyes2)}
+      ${box('n_nonrest', 455, 228, 210, 60, L.nr1, L.nr2)}
+      ${box('n_spont', 680, 228, 180, 60, L.sp1, L.sp2)}
+
+      ${box('n_tx', 15, 392, 185, 62, L.tx1, L.tx2)}
+      ${box('n_fen', 212, 392, 195, 62, L.fn1, L.fn2)}
+      ${box('n_rep', 420, 392, 122, 62, L.rp1, L.rp2)}
+      ${box('n_pab', 620, 392, 185, 62, L.pb1, L.pb2)}
+    </svg>`;
+  }
+
+  function renderAlg(){
+    const ru = lang === 'ru';
+    const path = computePath();
+    $('svg-host').innerHTML = renderSVG(path);
+    $('svg-host').querySelectorAll('.node-g').forEach(g => {
+      g.onclick = () => { selectedNode = g.dataset.node; renderAlg(); };
+    });
+
+    const info = NODES[selectedNode] || NODES.n_init;
+    $('node-insp').innerHTML = `<div class="insp-t">${t(info.t)}</div><div>${t(info.d)}</div>`;
+
+    let strat = '', stratSub = '', sCls = 'ok';
+    let cond = '', condSub = '', cCls = 'ok';
+    let spont = '', spontSub = '';
+    let outcome = '', outcomeSub = '';
+
+    if (st.cyan === 'yes') {
+      if (st.pvr === 'fixed') {
+        strat = ru ? 'Трансплантация + закр. ДМЖП' : 'Heart / HLTx / LTx + Close';
+        stratSub = ru ? 'Изол. пластика противопоказана' : 'Isolated VSD closure contraindicated';
+        sCls = 'bad';
+      } else {
+        strat = ru ? 'Радикальная ± фенестрация' : 'Repair ± Patch/Atrial Fen.';
+        stratSub = ru ? 'Оценка пробы FiO₂ / iNO' : 'Guided by FiO₂ / iNO test';
+        sCls = 'warn';
+      }
+    } else if (st.status === 'rest_noar' && st.ar === 'no' && st.morph !== 'swiss') {
+      strat = ru ? 'Наблюдение / мед. терапия' : 'Observe / Medical Therapy';
+      stratSub = ru ? 'Контроль роста и отсутствия АН' : 'Monitor growth & absence of AR';
+      sCls = 'ok';
+    } else if (st.morph === 'swiss') {
+      strat = ru ? 'Гибрид / ПП или ПА-бэндинг' : 'RA / Hybrid Device or PAB';
+      stratSub = ru ? 'ПА-бэндинг: летальность до 8%' : 'PAB up to 8% mort., 29% inadeq.';
+      sCls = 'warn';
+    } else {
+      strat = ru ? 'Радикальная одноэтапная' : 'Single-Stage Repair';
+      stratSub = st.morph === 'outlet'
+        ? (ru ? 'Доступ через ствол ЛА' : 'Pulmonary artery approach')
+        : (ru ? 'Трансатриальный доступ (ПП)' : 'Transatrial (RA) approach');
+      sCls = st.ar === 'mod' ? 'warn' : 'ok';
+    }
+
+    // Conduction hazard by morph
+    if (st.morph === 'pm') {
+      cond = ru ? 'Нижний край ПМ ДМЖП' : 'Inferior Rim (d-looped)';
+      condSub = ru ? 'Между м. Ланчизи и кольцом ТК' : 'Lancisi muscle to TV annulus';
+      cCls = 'bad';
+    } else if (st.morph === 'inlet') {
+      cond = ru ? 'Верхний или нижний край' : 'Superior (Musc.) / Inferior';
+      condSub = ru ? 'Зависит: АВСД vs мышечный' : 'AVSD (inf.) vs Musc. Inlet (sup.)';
+      cCls = 'warn';
+    } else if (st.morph === 'outlet') {
+      cond = ru ? 'Удалена (кроме ПМ-экст.)' : 'Remote (unless PM ext.)';
+      condSub = ru ? 'Исключить отсутствие задней ножки' : 'Check posterior limb of SB';
+      cCls = 'ok';
+    } else {
+      cond = ru ? 'Удалена от дефекта' : 'Remote from Conduction';
+      condSub = ru ? 'Главный риск — остаточн. шунт' : 'Main issue: trabecular exposure';
+      cCls = 'ok';
+    }
+
+    // Spontaneous probability
+    if (st.morph === 'musc') {
+      spont = '68%';
+      spontSub = ru ? 'Turner et al. (290 детей, 65 мес)' : 'Turner et al. (mean 65 mo)';
+    } else if (st.morph === 'pm') {
+      spont = '29%';
+      spontSub = ru ? 'Риск пролапса АК / аневризмы ТК' : 'Watch for AI / TV aneurysmal pouch';
+    } else if (st.morph === 'swiss') {
+      spont = '0%';
+      spontSub = ru ? 'Некомпактность МЖП не закрывается' : 'Septal noncompaction does not close';
+    } else {
+      spont = ru ? 'Крайне редко' : 'Rare';
+      spontSub = ru ? 'При отточном — риск АН (ПКС)' : 'Outlet risks RCC prolapse & AI';
+    }
+
+    outcome = ru ? '0–3% (~0%) · < 1%' : '0–3% (~0%) · < 1%';
+    outcomeSub = ru ? 'Срок 4 ч, 5 дн, БПНПГ ~ 35%' : '4h OR, 5d stay, ~ 35% RBBB (Scully)';
+
+    $('kpi-row').innerHTML = `
+      <div class="kpi ${sCls}">
+        <span class="k-lbl">${ru ? 'Тактика ведения' : 'Management Strategy'}</span>
+        <span class="k-val">${strat}</span>
+        <span class="k-sub">${stratSub}</span>
+      </div>
+      <div class="kpi ${cCls}">
+        <span class="k-lbl">${ru ? 'Зона риска пучка Гиса' : 'His Bundle Hazard Zone'}</span>
+        <span class="k-val">${cond}</span>
+        <span class="k-sub">${condSub}</span>
+      </div>
+      <div class="kpi">
+        <span class="k-lbl">${ru ? 'Спонтанное закрытие' : 'Spontaneous Closure'}</span>
+        <span class="k-val">${spont}</span>
+        <span class="k-sub">${spontSub}</span>
+      </div>
+      <div class="kpi ok">
+        <span class="k-lbl">${ru ? 'Летальность / Блокада' : 'Mortality / CHB'}</span>
+        <span class="k-val">${outcome}</span>
+        <span class="k-sub">${outcomeSub}</span>
+      </div>
+    `;
+
+    const msgs = [];
+    if (st.ar !== 'no') {
+      msgs.push(ru
+        ? `<b>⚠️ Вовлечение аортального клапана (${st.morph==='outlet'?'ПКС':'НКС'}):</b> Выжидание спонтанного закрытия при ПМ или отточном ДМЖП сопряжено с риском необратимого повреждения створки АК. При АН ≥ умеренной показана пластика АК (Траслера / Якуба / субкомиссуральная).`
+        : `<b>⚠️ Aortic Valve Prolapse (${st.morph==='outlet'?'RCC':'NCC'}):</b> Waiting for spontaneous closure in PM or outlet VSDs risks permanent aortic valve distortion. Repair closes the defect, supports the cusp, eliminates Venturi effect; ≥ moderate AI warrants AV repair.`);
+    }
+    if (st.cyan === 'yes' && st.pvr === 'fixed') {
+      msgs.push(ru
+        ? `<b>🛑 Синдром Эйзенменгера:</b> Нереактивное высокое ЛСС с инверсией сброса — прямое противопоказание к изолированному закрытию ДМЖП.`
+        : `<b>🛑 Fixed Eisenmenger Physiology:</b> Nonresponsive high PVR contraindicates isolated VSD closure; refer for Heart, Heart-Lung, or Lung Transplant + VSD closure.`);
+    } else if (st.cyan === 'yes') {
+      msgs.push(ru
+        ? `<b>⚠️ Реактивное высокое ЛСС:</b> При ответе на O₂/iNO/простациклин допустима радикальная пластика с фенестрацией заплаты ДМЖП или межпредсердной перегородки.`
+        : `<b>⚠️ Responsive High PVR:</b> Vasoreactivity supports complete surgical repair ± VSD patch or atrial fenestration.`);
+    } else if (st.morph === 'swiss') {
+      msgs.push(ru
+        ? `<b>ℹ️ «Швейцарский сыр» / множественные ДМЖП:</b> Возникает из-за некомпактности перегородки и не закрывается спонтанно. Предпочтителен гибридный перивентрикулярный доступ без ИК (Cardio-SEAL / Amplatzer Muscular) или редкий ПА-бэндинг; апикальная вентрикулотомия ЛЖ применяется лишь в крайнем случае.`
+        : `<b>ℹ️ Swiss Cheese / Multiple Apical VSDs:</b> Originates from septal noncompaction (does not close spontaneously). Options: RA approach, off-bypass perventricular hybrid devices (Cardio-SEAL / Amplatzer Muscular), or staged PA banding; avoid LV apical ventriculotomy whenever possible.`);
+    } else {
+      msgs.push(ru
+        ? `<b>✅ Ориентир безопасности швов:</b> АВУ и пучок Гиса залегают <b>исключительно в мышечной, но не в фиброзной ткани</b>. При закрытии ПМ ДМЖП швы между мышцей Ланчизи и кольцом ТК накладывайте далеко от края или максимально поверхностно. Остаточный сброс Qp:Qs &lt; 1,5:1 обычно подлежит наблюдению.`
+        : `<b>✅ Suture Safety Principle:</b> Conduction tissue exists <b>only in muscular tissue, never in fibrous tissue</b>. For PM VSDs, keep inferior rim sutures (between Lancisi muscle and TV annulus) remote or very superficial. Residual shunt Qp:Qs &lt; 1.5:1 is generally observed.`);
+    }
+
+    $('clin-alert').className = 'alert ' + sCls;
+    $('clin-alert').innerHTML = msgs.join('<br>');
+    postHeight();
+  }
+
+  function renderTech(){
+    const ru = lang === 'ru';
+    const m = st.morph;
+
+    const mapData = {
+      pm: {
+        title: ru ? 'Перимембранозный ДМЖП (~ 80% всех ДМЖП)' : 'Perimembranous VSD (~ 80% of all VSDs)',
+        tag: { l: ru?'Высокий риск АВ-блокады':'High Conduction Hazard', cls:'bad' },
+        items: ru ? [
+          '<b>Ход пучка Гиса:</b> от АВУ в треугольнике Коха через фиброзное тело к задненижнему краю дефекта (при d-петле — по <b>нижнему краю</b> между кольцом ТК и мышцей Ланчизи; при l-петле — по <b>верхнему краю</b>). У 75% идёт по ЛЖ-стороне.',
+          '<b>Доступ и фиксация заплаты:</b> трансатриально (ПП) с отведением или рассечением перегородочной/передней створки ТК (аутоперикард в глутаральдегиде, дакрон, Gore-Tex). Швы по нижнему краю — с отступом или очень поверхностно.',
+          '<b>Риск АК и феномен Гербоде:</b> верхнезадние швы у кольца ТК близки к створкам АК; пролапс некоронарной створки вызывает АН. Дефект Гербоде (ЛЖ→ПП) обычно обусловлен ПМ ДМЖП со струёй через расщепление ТК.'
+        ] : [
+          '<b>His Bundle Course:</b> exits Koch triangle through central fibrous body along the <b>inferior rim</b> (d-looped; <b>superior rim</b> if l-looped, Ch. 75) between Lancisi muscle and TV annulus. Continues on LV side in 75%.',
+          '<b>Approach & Patch:</b> transatrial (RA) with TV retraction or radial/parallel leaflet detachment (glutaraldehyde pericardium, Dacron, Gore-Tex). Inferior stitches placed remote from rim or very superficially; conduction tissue is only in muscle.',
+          '<b>Aortic & Gerbode Considerations:</b> superior sutures near TV annulus endanger aortic leaflets (NCC prolapse). Echo "Gerbode defect" (LV→RA) is nearly always a PM VSD with a jet through a TV cleft/commissure.'
+        ]
+      },
+      outlet: {
+        title: ru ? 'Отточный / надгребешковый ДМЖП (~ 30% в Азии)' : 'Nonmuscular Outlet VSD (~ 30% in Asian pop.)',
+        tag: { l: ru?'Риск пролапса ПКС АК':'RCC Prolapse Risk', cls:'warn' },
+        items: ru ? [
+          '<b>Проводящая система:</b> удалена от дефекта (НО если отсутствует задняя ножка перегородочной трабекулы — это ПМ ДМЖП с отточным распространением, и пучок Гиса лежит на нижнем краю!).',
+          '<b>Доступ через ЛА:</b> верхний мышечный край отсутствует → П-образные швы на прокладках проводят через <b>фиброзное основание створок КЛА</b> и далее через заплату.',
+          '<b>Защита аортального клапана:</b> высочайшая частота пролапса правой коронарной створки АК; заплата служит опорой и убирает эффект Вентури. При АН ≥ умеренной необходима пластика АК (Траслера / Якуба / треугольная резекция / субкомиссуральные швы).'
+        ] : [
+          '<b>Conduction System:</b> remote UNLESS posterior limb of septal band is absent (indicates PM VSD with outlet extension → His bundle is on inferior rim).',
+          '<b>Pulmonary Artery Approach:</b> no superior muscular rim → place interrupted pledgetted sutures through the <b>fibrous base of PV leaflets</b> into the patch.',
+          '<b>Aortic Valve Support:</b> highest rate of RCC lengthening/prolapse; patch supports cusp and abolishes Venturi effect. Moderate+ AI mandates direct AV repair (Trussler, Yacoub, triangular resection, subcommissural).'
+        ]
+      },
+      inlet: {
+        title: ru ? 'Приточный ДМЖП (АВСД vs Мышечный приточный)' : 'Inlet VSD (Endocardial Cushion vs Muscular)',
+        tag: { l: ru?'Осторожно с провод. путями':'Variable His Position', cls:'warn' },
+        items: ru ? [
+          '<b>Два подтипа:</b> (1) атриовентрикулярный септальный дефект (отсутствует ПМ перегородка, аномалии АВ-клапанов, пучок Гиса по <b>нижнему краю</b>); (2) мышечный приточный (проводящая система либо удалена, либо граничит по <b>верхнему краю</b> в мышечном мостике между ДМЖП и мембранозной перегородкой).',
+          '<b>Трансатриальная экспозиция:</b> радиальный разрез или рассечение перегородочной/передней створки ТК параллельно фиброзному кольцу с последующим подшиванием.',
+          '<b>Осложнения ТК:</b> беречь хорды, избегать укорочения и деформации перегородочной створки при фиксации заплаты.'
+        ] : [
+          '<b>Two Distinct Entities:</b> (1) AVSD/cushion type (absent PM septum, AV valve anomalies, His bundle along <b>inferior border</b>); (2) muscular inlet VSD (conduction remote OR borders <b>superior edge</b> between VSD and membranous septum).',
+          '<b>Transatrial Exposure:</b> radial incision or parallel detachment of septal/anterior TV leaflet provides optimal visualization; reattach leaflet cleanly.',
+          '<b>TV Integrity:</b> avoid chordal entrapment or leaflet distortion that produces postoperative TR.'
+        ]
+      },
+      musc: {
+        title: ru ? 'Одиночный мышечный ДМЖП (68% спонт. закр.)' : 'Muscular VSD (68% Spontaneous Closure)',
+        tag: { l: ru?'Проводящая система удалена':'Remote Conduction', cls:'ok' },
+        items: ru ? [
+          '<b>Анатомия:</b> полностью ограничен мышцей (передний, задний, верхушечный, среднемышечный); малые мышечные ДМЖП присутствуют у ~ 5% новорождённых и часто дают короткий шум с обрывом в середине систолы.',
+          '<b>Хирургия:</b> обычно трансатриальный доступ; малые дефекты допускают первичное ушивание, более крупные — пластику заплатой.',
+          '<b>Окклюдеры:</b> наибольший опыт эндоваскулярной и перивентрикулярной гибридной окклюзии без ИК (<b>Cardio-SEAL</b>, <b>Amplatzer Muscular VSD occluder</b>).'
+        ] : [
+          '<b>Anatomy:</b> completely muscular borders (anterior, posterior, apical, midmuscular); ~ 5% neonate prevalence, often midsystolic cutoff murmur.',
+          '<b>Surgery:</b> usually transatrial; small defects can be closed primarily, larger ones with patch.',
+          '<b>Device Option:</b> highest percutaneous & off-bypass TEE-guided perventricular device success (<b>Cardio-SEAL</b>, <b>Amplatzer Muscular VSD occluder</b>).'
+        ]
+      },
+      swiss: {
+        title: ru ? 'Множественные / Апикальные ДМЖП («Швейцарский сыр»)' : 'Swiss Cheese / Multiple Apical VSDs',
+        tag: { l: ru?'Спонт. не закрывается':'Never Closes Spontaneously', cls:'bad' },
+        items: ru ? [
+          '<b>Патогенез:</b> результат некомпактности перегородки в эмбриогенезе — в отличие от обычных мышечных дефектов не закрывается спонтанно.',
+          '<b>Проблема доступа:</b> грубая трабекулярность ПЖ скрывает истинные границы дефекта, тогда как на гладкой перегородке ЛЖ они видны чётко; однако вентрикулотомия ЛЖ (левее ПНА от верхушки) чревата псевдоаневризмами, дисфункцией ЛЖ и желудочковыми аритмиями.',
+          '<b>Современные альтернативы:</b> закрытие со стороны ПП, гибридные перивентрикулярные окклюдеры без ИК либо паллиативный ПА-бэндинг (летальность до 8%, 29% неадекватны).'
+        ] : [
+          '<b>Pathogenesis:</b> caused by embryonic septal noncompaction; unlike ordinary muscular VSDs, Swiss cheese defects cannot close spontaneously.',
+          '<b>Exposure Dilemma:</b> heavy RV trabeculations obscure borders whereas LV septum is smooth, yet LV apical ventriculotomy (parallel & left of LAD) risks pseudoaneurysm, LV dysfunction, and scar arrhythmias.',
+          '<b>Preferred Alternatives:</b> transatrial/right-sided repair, off-bypass perventricular hybrid device closure, or staged PA banding (up to 8% mortality, 29% inadequate bands).'
+        ]
+      }
+    };
+
+    const devCard = {
+      title: ru ? 'Окклюдеры и современные хирургические ориентиры (Scully et al.)' : 'Device Closure & Contemporary Surgical Benchmarks',
+      tag: { l: 'FDA / Registry Data', cls:'warn' },
+      items: ru ? [
+        '<b>Мышечные ДМЖП:</b> <b>Cardio-SEAL</b> и <b>Amplatzer Muscular VSD occluder</b> одобрены FDA; гибридный перивентрикулярный доступ без ИК под ЧПЭхоКГ.',
+        '<b>ПМ ДМЖП (Amplatzer Membranous, &gt; 8 кг):</b> остаётся экспериментальным! В регистре 100 пациентов (24 центра): <b>29%</b> осложнений (13 аритмий/нарушений проводимости), а у детей <b>&lt; 10 кг — 58%</b> осложнений (риск АВ-блокады, АН, эмболизации, гемолиза).',
+        '<b>Операция (Scully et al.):</b> длительность ~ 4 ч, стационар ~ 5 дн, выживаемость ~ 100%, полная АВ-блокада &lt; 1% (в сериях до 0%), БПНПГ ~ 35%, реоперация из-за резидуального ДМЖП &lt; 1%.'
+      ] : [
+        '<b>Muscular Devices:</b> FDA-approved <b>Cardio-SEAL</b> & <b>Amplatzer Muscular VSD occluder</b>; perventricular off-bypass TEE deployment can treat multiple muscular VSDs.',
+        '<b>PM VSD (Amplatzer Membranous, &gt; 8 kg):</b> remains experimental! International 100-pt registry reported <b>29%</b> complication rate (13 rhythm/conduction events) and <b>58%</b> complications if <b>&lt; 10 kg</b> (CHB, AI, embolization, perforation, hemolysis).',
+        '<b>Surgical Repair Expectations (Scully et al.):</b> 4-hr operation, 5-day hospital stay, survival expected, &lt; 1% CHB/valvular/reop risk, RBBB ~ 35%; primary repair feasible down to 700-g neonates.'
+      ]
+    };
+
+    const mk = c => `
+      <div class="card-box">
+        <h3><span>${c.title}</span><span class="tag ${c.tag.cls}">${c.tag.l}</span></h3>
+        <ul class="clean">${c.items.map(i => `<li>${i}</li>`).join('')}</ul>
+      </div>`;
+
+    $('tech-cards').innerHTML = [mapData[m], devCard].map(mk).join('');
+    postHeight();
+  }
+
+  function renderCalc(){
+    const ru = lang === 'ru';
+    const vvsd = parseFloat($('in-vvsd').value) || 0;
+    const vtr = parseFloat($('in-vtr').value) || 0;
+    const cvp = parseFloat($('in-cvp').value) || 0;
+    const vpi = parseFloat($('in-vpi').value) || 0;
+    const rvedp = parseFloat($('in-rvedp').value) || 0;
+
+    const gradVsd = 4 * vvsd * vvsd;
+    const rvsp = 4 * vtr * vtr + cvp;
+    const padp = 4 * vpi * vpi + rvedp;
+    const vsdClass = gradVsd >= 50 ? (ru?'Высокий градиент → рестриктивный ДМЖП':'High gradient → Restrictive VSD')
+                   : gradVsd >= 20 ? (ru?'Умеренный градиент → пограничный/высокое давл. ПЖ':'Moderate gradient → Borderline / ↑RV pressure')
+                   : (ru?'Низкий градиент → нерестриктивный ДМЖП (или ↑ЛСС / ОВПЖ)':'Low gradient → Nonrestrictive (or ↑PVR / RVOTO)');
+
+    $('echo-res').innerHTML =
+      `ΔP<sub>LV–RV</sub> = 4 × (${vvsd.toFixed(1)})² = <b>${gradVsd.toFixed(1)} mm Hg</b><br>` +
+      `<span style="color:var(--ac)">${vsdClass}</span><br>` +
+      `RVSP ≈ 4 × (${vtr.toFixed(1)})² + ${cvp.toFixed(0)} = <b>${rvsp.toFixed(1)} mm Hg</b><br>` +
+      `PA<sub>diast</sub> ≈ 4 × (${vpi.toFixed(1)})² + ${rvedp.toFixed(0)} = <b>${padp.toFixed(1)} mm Hg</b>`;
+
+    const sao = parseFloat($('in-sao').value) || 0;
+    const ssvc = parseFloat($('in-ssvc').value) || 0;
+    const spv = parseFloat($('in-spv').value) || 0;
+    const spa = parseFloat($('in-spa').value) || 0;
+    const mpap = parseFloat($('in-mpap').value) || 0;
+    const lap = parseFloat($('in-lap').value) || 0;
+    const qp = Math.max(0.2, parseFloat($('in-qp').value) || 1);
+
+    const num = sao - ssvc;
+    const den = spv - spa;
+    const qpqs = den > 0.5 ? num / den : 0;
+    const pvr = (mpap - lap) / qp;
+
+    let qTxt = '';
+    if (qpqs >= 2.0) qTxt = ru ? 'Значимый сброс ≥ 2:1 (ожидается мезодиастолический рокот)' : 'Large shunt ≥ 2:1 (mid-diastolic rumble expected)';
+    else if (qpqs >= 1.5) qTxt = ru ? 'Умеренный/значимый сброс ≥ 1,5:1' : 'Significant shunt ≥ 1.5:1';
+    else qTxt = ru ? 'Малый сброс < 1,5:1 (ориентир наблюдения для остаточного ДМЖП)' : 'Small shunt < 1.5:1 (residual VSD observation threshold)';
+
+    $('cath-res').innerHTML =
+      `Qp:Qs = (${sao} − ${ssvc}) / (${spv} − ${spa}) = <b>${qpqs > 0 ? qpqs.toFixed(2) + ':1' : '—'}</b><br>` +
+      `<span style="color:var(--ac)">${qTxt}</span><br>` +
+      `PVR = (${mpap} − ${lap}) / ${qp.toFixed(1)} = <b>${pvr.toFixed(2)} Wood U</b>`;
+    postHeight();
+  }
+
+  function renderSeg(containerId, items, stateKey, onChange){
+    const el = $(containerId);
+    el.innerHTML = items.map(it => {
+      const cls = [st[stateKey] === it.k ? 'on' : '', it.cls || ''].filter(Boolean).join(' ');
+      return `<button type="button" class="${cls}" data-k="${it.k}">${t(it.l)}</button>`;
+    }).join('');
+    el.querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        st[stateKey] = b.dataset.k;
+        activePreset = '';
+        renderControls();
+        onChange();
+      };
+    });
+  }
+
+  function renderControls(){
+    $('presets-bar').innerHTML = Object.keys(PRESETS).map(k =>
+      `<button type="button" class="${activePreset === k ? 'on' : ''}" data-k="${k}">${t(PRESETS[k].l)}</button>`
+    ).join('');
+    $('presets-bar').querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        activePreset = b.dataset.k;
+        Object.assign(st, PRESETS[activePreset].v);
+        renderControls();
+        renderAlg();
+        renderTech();
+      };
+    });
+
+    renderSeg('seg-cyan', OPTS.cyan, 'cyan', renderAlg);
+    renderSeg('seg-morph', OPTS.morph, 'morph', () => { renderAlg(); renderTech(); });
+    renderSeg('seg-status', OPTS.status, 'status', renderAlg);
+    renderSeg('seg-pvr', OPTS.pvr, 'pvr', renderAlg);
+    renderSeg('seg-ar', OPTS.ar, 'ar', renderAlg);
+    renderSeg('seg-tech-type', OPTS.morph, 'morph', () => { renderAlg(); renderTech(); });
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.title = t(D.title);
+    $('nav-t').textContent = t(D.title);
+    $('hdr-title').textContent = t(D.title);
+    $('hdr-sub').textContent = t(D.sub);
+    $('tab-alg-btn').textContent = t(D.tabAlg);
+    $('tab-tech-btn').textContent = t(D.tabTech);
+    $('tab-calc-btn').textContent = t(D.tabCalc);
+    $('h-inputs').textContent = t(D.hInputs);
+    $('h-tree').textContent = t(D.hTree);
+    $('h-tech-ctl').textContent = t(D.hTechCtl);
+    $('l-cyan').textContent = t(D.lCyan);
+    $('l-morph').textContent = t(D.lMorph);
+    $('l-status').textContent = t(D.lStatus);
+    $('l-pvr').textContent = t(D.lPvr);
+    $('l-ar').textContent = t(D.lAr);
+    $('l-tech-type').textContent = t(D.lTechType);
+    $('h-echo-calc').textContent = t(D.hEchoCalc);
+    $('h-cath-calc').textContent = t(D.hCathCalc);
+    $('l-vvsd').textContent = t(D.lVvsd);
+    $('l-vtr').textContent = t(D.lVtr);
+    $('l-cvp').textContent = t(D.lCvp);
+    $('l-vpi').textContent = t(D.lVpi);
+    $('l-rvedp').textContent = t(D.lRvedp);
+    $('l-sao').textContent = t(D.lSao);
+    $('l-ssvc').textContent = t(D.lSsvc);
+    $('l-spv').textContent = t(D.lSpv);
+    $('l-spa').textContent = t(D.lSpa);
+    $('l-mpap').textContent = t(D.lMpap);
+    $('l-lap').textContent = t(D.lLap);
+    $('l-qp').textContent = t(D.lQp);
+    $('ft-text').textContent = t(D.ft);
+
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    $('btn-lang').textContent = lt;
+    $('btn-lang-hdr').textContent = lt;
+    updateThemeBtn();
+    renderControls();
+    renderAlg();
+    renderTech();
+    renderCalc();
+  }
+
+  function setTheme(theme){
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    updateThemeBtn();
+  }
+  function currentTheme(){
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function updateThemeBtn(){
+    const c = currentTheme();
+    const label = c === 'light' ? '☀️ Light' : c === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    $('btn-theme').textContent = label;
+    $('btn-theme-hdr').textContent = label;
+  }
+  function cycleTheme(){
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent(){
+    try {
+      const pCls = window.parent?.document?.documentElement?.className || '';
+      if (pCls.includes('light')) setTheme('light');
+      else if (pCls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight(){
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'vsd-decision-algorithm' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab){
+    ['alg','tech','calc'].forEach(k => {
+      $('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      $('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  $('tab-alg-btn').onclick = () => activateTab('alg');
+  $('tab-tech-btn').onclick = () => activateTab('tech');
+  $('tab-calc-btn').onclick = () => activateTab('calc');
+
+  ['in-vvsd','in-vtr','in-cvp','in-vpi','in-rvedp','in-sao','in-ssvc','in-spv','in-spa','in-mpap','in-lap','in-qp'].forEach(id => {
+    $(id).addEventListener('input', renderCalc);
+  });
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  $('btn-lang').onclick = togLang;
+  $('btn-lang-hdr').onclick = togLang;
+  $('btn-theme').onclick = cycleTheme;
+  $('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','tech','calc'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

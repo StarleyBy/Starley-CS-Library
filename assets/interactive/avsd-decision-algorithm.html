@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AVSD Decision Algorithm, Rastelli Classification &amp; Repair Selector (Ch. 66)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:355px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:90px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:650px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.42}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.dash{stroke-dasharray:4 3}
+.elbl{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx2)}
+.elbl.on{fill:var(--ac)}
+.elbl.on-ok{fill:var(--grn)}
+.elbl.on-warn{fill:var(--amb)}
+.elbl.on-bad{fill:var(--red)}
+.ntxt{font-family:var(--sans);font-size:10.5px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.kpi .k-lbl{font-size:10.5px;color:var(--tx2);font-weight:600}
+.kpi .k-val{font-size:13.5px;font-weight:700;font-family:var(--mono);color:var(--tx)}
+.kpi .k-sub{font-size:10.5px;color:var(--tx3)}
+.kpi.ok{border-color:rgba(74,222,128,.45)}.kpi.ok .k-val{color:var(--grn)}
+.kpi.warn{border-color:rgba(251,191,36,.45)}.kpi.warn .k-val{color:var(--amb)}
+.kpi.bad{border-color:rgba(248,113,113,.5)}.kpi.bad .k-val{color:var(--red)}
+
+.alert{border-radius:9px;padding:10px 12px;font-size:12.5px;border:1px solid var(--bd);background:var(--bg2);line-height:1.55}
+.alert.ok{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.07)}
+.alert.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.alert.bad{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.09)}
+
+.matrix-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:860px){.matrix-grid{grid-template-columns:1fr}}
+.card-box{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55}
+.card-box h3{font-size:13px;font-weight:700;color:var(--ac);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--ac);border:1px solid rgba(56,189,248,.3)}
+.tag.warn{background:rgba(251,191,36,.14);color:var(--amb);border-color:rgba(251,191,36,.35)}
+.tag.ok{background:rgba(74,222,128,.14);color:var(--grn);border-color:rgba(74,222,128,.35)}
+.tag.bad{background:rgba(248,113,113,.14);color:var(--red);border-color:rgba(248,113,113,.35)}
+ul.clean{padding-left:18px;margin-top:4px;display:flex;flex-direction:column;gap:4px}
+
+.slider-box{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.slider-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}
+.slider-row input[type=range]{flex:1;accent-color:var(--ac)}
+.badge-val{font-family:var(--mono);font-weight:700;font-size:13px;color:var(--ac)}
+
+table.ref{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.ref th,table.ref td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+table.ref th{background:var(--card);color:var(--tx2);font-weight:700}
+
+.ft{text-align:center;font-size:11px;color:var(--tx3);margin-top:12px}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html#/book/cardiac-surgery/johns-hopkins/chapter-66">← Ch. 66</a>
+    <span class="nm-t" id="nav-t">AVSD Algorithm &amp; Atlas (Ch. 66)</span>
+  </div>
+  <div class="ctls">
+    <button type="button" class="bt" id="btn-lang">RU</button>
+    <button type="button" class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title"></h1>
+      <p id="hdr-sub"></p>
+    </div>
+    <div class="embed-ctls">
+      <button type="button" class="bt" id="btn-lang-hdr">RU</button>
+      <button type="button" class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn on" id="tab-alg-btn"></button>
+    <button type="button" class="tab-btn" id="tab-tech-btn"></button>
+    <button type="button" class="tab-btn" id="tab-out-btn"></button>
+  </div>
+
+  <!-- TAB 1: FIG 66-1 FLOWCHART -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets-bar"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-inputs"></h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-type"></div>
+          <div class="seg" id="seg-type"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-symp"></div>
+          <div class="seg" id="seg-symp"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-bal"></div>
+          <div class="seg" id="seg-bal"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-assoc"></div>
+          <div class="seg" id="seg-assoc"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-wt"></div>
+          <div class="seg" id="seg-wt"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-tree"></h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 780 390" id="alg-svg" aria-label="Fig 66-1 AVSD Algorithm">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="currentColor"></path>
+              </marker>
+            </defs>
+
+            <!-- Edges -->
+            <path id="e-root-part" class="edge" d="M 105 170 L 145 100 L 175 100"/>
+            <path id="e-root-comp" class="edge" d="M 105 210 L 145 275 L 175 275"/>
+
+            <!-- Partial branch -->
+            <path id="e-part-symp" class="edge" d="M 305 100 L 340 100"/>
+            <path id="e-symp-rep" class="edge" d="M 520 82 L 560 55 L 590 55"/>
+            <path id="e-symp-del" class="edge" d="M 520 116 L 560 135 L 590 135"/>
+
+            <!-- Complete branch -->
+            <path id="e-comp-bal" class="edge" d="M 240 248 L 240 218 L 350 218"/>
+            <path id="e-unbal-sv" class="edge" d="M 520 202 L 590 198"/>
+            <path id="e-unbal-15" class="edge" d="M 520 232 L 555 248 L 590 248"/>
+
+            <path id="e-comp-ass" class="edge" d="M 240 302 L 240 326 L 340 326"/>
+            <path id="e-ass-stg" class="edge" d="M 510 326 L 550 326"/>
+            <path id="e-stg-cre" class="edge dash" d="M 665 352 L 665 372 L 545 372 L 545 360"/>
+            <path id="e-comp-dir" class="edge" d="M 305 278 L 590 296"/>
+
+            <!-- Edge labels -->
+            <text id="lbl-symp-y" class="elbl" x="546" y="60">Yes</text>
+            <text id="lbl-symp-n" class="elbl" x="546" y="132">No</text>
+            <text id="lbl-unbal" class="elbl" x="250" y="212">Unbalanced</text>
+            <text id="lbl-bal" class="elbl" x="405" y="272">Balanced</text>
+            <text id="lbl-ass" class="elbl" x="248" y="340">Associated lesions</text>
+
+            <!-- Nodes -->
+            <g class="node-g" id="n-root" data-node="root">
+              <rect class="node-rect" x="15" y="160" width="90" height="60" rx="10"/>
+              <text class="ntxt" id="t-root-1" x="60" y="186"></text>
+              <text class="nsub" id="t-root-2" x="60" y="203"></text>
+            </g>
+
+            <g class="node-g" id="n-partial" data-node="partial">
+              <rect class="node-rect" x="175" y="72" width="130" height="56" rx="10"/>
+              <text class="ntxt" id="t-part-1" x="240" y="96"></text>
+              <text class="nsub" id="t-part-2" x="240" y="113"></text>
+            </g>
+
+            <g class="node-g" id="n-symp" data-node="symp">
+              <rect class="node-rect" x="340" y="68" width="180" height="64" rx="10"/>
+              <text class="ntxt" id="t-symp-1" x="430" y="90"></text>
+              <text class="nsub" id="t-symp-2" x="430" y="105"></text>
+              <text class="nsub" id="t-symp-3" x="430" y="120"></text>
+            </g>
+
+            <g class="node-g" id="n-rep" data-node="rep">
+              <rect class="node-rect" x="590" y="28" width="175" height="52" rx="10"/>
+              <text class="ntxt" id="t-rep-1" x="677" y="51"></text>
+              <text class="nsub" id="t-rep-2" x="677" y="67"></text>
+            </g>
+
+            <g class="node-g" id="n-del" data-node="del">
+              <rect class="node-rect" x="590" y="108" width="175" height="52" rx="10"/>
+              <text class="ntxt" id="t-del-1" x="677" y="131"></text>
+              <text class="nsub" id="t-del-2" x="677" y="147"></text>
+            </g>
+
+            <g class="node-g" id="n-complete" data-node="complete">
+              <rect class="node-rect" x="175" y="248" width="130" height="54" rx="10"/>
+              <text class="ntxt" id="t-comp-1" x="240" y="272"></text>
+              <text class="nsub" id="t-comp-2" x="240" y="288"></text>
+            </g>
+
+            <g class="node-g" id="n-unbal" data-node="unbal">
+              <rect class="node-rect" x="350" y="190" width="170" height="52" rx="10"/>
+              <text class="ntxt" id="t-unbal-1" x="435" y="213"></text>
+              <text class="nsub" id="t-unbal-2" x="435" y="229"></text>
+            </g>
+
+            <g class="node-g" id="n-sv" data-node="sv">
+              <rect class="node-rect" x="590" y="176" width="175" height="44" rx="10"/>
+              <text class="ntxt" id="t-sv-1" x="677" y="196"></text>
+              <text class="nsub" id="t-sv-2" x="677" y="211"></text>
+            </g>
+
+            <g class="node-g" id="n-15" data-node="v15">
+              <rect class="node-rect" x="590" y="228" width="175" height="44" rx="10"/>
+              <text class="ntxt" id="t-15-1" x="677" y="248"></text>
+              <text class="nsub" id="t-15-2" x="677" y="263"></text>
+            </g>
+
+            <g class="node-g" id="n-cre" data-node="cre">
+              <rect class="node-rect" x="590" y="278" width="175" height="52" rx="10"/>
+              <text class="ntxt" id="t-cre-1" x="677" y="299"></text>
+              <text class="nsub" id="t-cre-2" x="677" y="315"></text>
+            </g>
+
+            <g class="node-g" id="n-assoc" data-node="assoc">
+              <rect class="node-rect" x="340" y="302" width="170" height="52" rx="10"/>
+              <text class="ntxt" id="t-ass-1" x="425" y="324"></text>
+              <text class="nsub" id="t-ass-2" x="425" y="340"></text>
+            </g>
+
+            <g class="node-g" id="n-stg" data-node="stg">
+              <rect class="node-rect" x="550" y="336" width="215" height="44" rx="10"/>
+              <text class="ntxt" id="t-stg-1" x="657" y="355"></text>
+              <text class="nsub" id="t-stg-2" x="657" y="370"></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="insp" id="node-inspector">
+          <div class="insp-t" id="insp-title"></div>
+          <div id="insp-body"></div>
+        </div>
+
+        <div class="kpis" id="kpi-row"></div>
+        <div class="alert" id="rec-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: RASTELLI & REPAIR TECHNIQUE -->
+  <div class="tab-pane" id="pane-tech">
+    <div class="pnl">
+      <h2 id="h-rast"></h2>
+      <div class="seg" id="seg-rast"></div>
+      <div class="matrix-grid" id="rast-detail"></div>
+
+      <h2 id="h-tech" style="margin-top:6px"></h2>
+      <div class="matrix-grid" id="tech-detail"></div>
+
+      <h2 id="h-zoa" style="margin-top:6px"></h2>
+      <div class="slider-box">
+        <div class="slider-row">
+          <label for="in-mural" id="l-mural"></label>
+          <input type="range" id="in-mural" min="15" max="90" step="1" value="52">
+          <span class="badge-val" id="mural-val">52°</span>
+        </div>
+        <div class="seg" id="seg-zoa-risk"></div>
+        <div class="alert" id="zoa-verdict"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: OUTCOMES & PHT CRISIS -->
+  <div class="tab-pane" id="pane-out">
+    <div class="pnl">
+      <h2 id="h-bench"></h2>
+      <div id="out-bench"></div>
+      <h2 id="h-outcomes" style="margin-top:6px"></h2>
+      <div class="matrix-grid" id="out-tables"></div>
+      <h2 id="h-pht" style="margin-top:6px"></h2>
+      <div class="matrix-grid" id="pht-grid"></div>
+    </div>
+  </div>
+
+  <div class="ft" id="ft-text"></div>
+</div>
+
+<script>
+(function(){
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+
+  const st = {
+    type: 'complete',
+    symp: 'yes',
+    bal: 'balanced',
+    assoc: 'none',
+    wt: 'ge5',
+    selectedNode: 'cre',
+    rast: 'A',
+    zoaExcl: 'none',
+    muralDeg: 52
+  };
+
+  const D = {
+    navT: { en: 'AVSD Algorithm & Atlas (Ch. 66)', ru: 'Алгоритм АВСД и Атлас (Гл. 66)' },
+    hdrT: {
+      en: 'Atrioventricular Septal Defects (AVSD): Decision Algorithm, Rastelli Classification & Repair Strategy',
+      ru: 'Атриовентрикулярный септальный дефект (АВСД / АВК): алгоритм Fig. 66-1, Растелли и тактика пластики'
+    },
+    hdrS: {
+      en: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Chapter 66 — Kanani & Elliott',
+      ru: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.), глава 66 — M. Kanani, M. J. Elliott'
+    },
+    tabAlg: { en: '1. Decision Algorithm (Fig. 66-1)', ru: '1. Алгоритм тактики (Fig. 66-1)' },
+    tabTech: { en: '2. Rastelli Types, Patch & Zone of Apposition', ru: '2. Растелли, заплаты и зона сопоставления' },
+    tabOut: { en: '3. Tables 66-1/2, Benchmarks & PHT Crisis', ru: '3. Таблицы 66-1/2, показатели и ЛГ-криз' },
+
+    hInputs: { en: 'Patient Morphology & Clinical Profile', ru: 'Морфология и клинический профиль пациента' },
+    hTree: { en: 'Interactive Flowchart (Fig. 66-1) — Click Any Node', ru: 'Интерактивная блок-схема (Fig. 66-1) — выберите узел' },
+    lType: { en: 'AV Junction Orifice Morphology', ru: 'Морфология АВ-отверстия' },
+    lSymp: { en: 'Symptoms / Significant AVVR / Ventricular Enlargement', ru: 'Симптомы / выраженная регургитация / дилатация камер' },
+    lBal: { en: 'Ventricular Balance', ru: 'Баланс желудочков' },
+    lAssoc: { en: 'Associated Lesions / Comorbidities', ru: 'Сочетанные пороки / коморбидность' },
+    lWt: { en: 'Infant Weight & Suture Tear Risk', ru: 'Масса тела и риск прорезывания швов' },
+
+    hRast: { en: 'Rastelli Classification (SBL Bridging) & Separate Orifice Variants', ru: 'Классификация Растелли (SBL) и раздельные отверстия' },
+    hTech: { en: 'Double-Patch (Great Ormond Street) vs Single & Modified Single-Patch', ru: 'Двухзаплатная (GOSH), однозаплатная и модифицированная пластика' },
+    hZoa: { en: 'Zone of Apposition ("Cleft") Closure Decision Matrix & > 45° Criterion', ru: 'Тактика с зоной сопоставления и угловой критерий > 45°' },
+    lMural: { en: 'Left Mural Leaflet Angular Size (inversely related to IBL):', ru: 'Угловой размер левой муральной створки (обратно связан с IBL):' },
+
+    hBench: { en: 'Chapter 66 Quantitative Surgical Benchmarks & Natural History', ru: 'Количественные показатели и естественное течение (Глава 66)' },
+    hOutcomes: { en: 'Complete Verbatim Risk Factor Tables (Table 66-1 & Table 66-2)', ru: 'Полные таблицы факторов риска первоисточника (Таблица 66-1 и Таблица 66-2)' },
+    hPht: { en: 'Postoperative Pulmonary Hypertensive (PHT) Crisis & Conduction Safety', ru: 'Профилактика и купирование ЛГ-криза и защита проводящей оси' },
+    ft: {
+      en: 'Based strictly on Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed., Ch. 66). Educational reference — verify clinically.',
+      ru: 'Строго по Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд., гл. 66). Справочный симулятор.'
+    }
+  };
+
+  const t = o => o ? (o[lang] || o.en) : '';
+
+  const PRESETS = [
+    {
+      id: 'bal_comp',
+      en: 'Balanced Complete AVSD (< 6 mo)',
+      ru: 'Сбалансированный полный АВСД (< 6 мес)',
+      v: { type: 'complete', symp: 'yes', bal: 'balanced', assoc: 'none', wt: 'ge5' }
+    },
+    {
+      id: 'small_inf',
+      en: 'Complete AVSD (< 5 kg / Severe CHF)',
+      ru: 'Полный АВСД (< 5 кг / СН)',
+      v: { type: 'complete', symp: 'yes', bal: 'balanced', assoc: 'none', wt: 'lt5' }
+    },
+    {
+      id: 'tof_stage',
+      en: 'Complete AVSD + ToF / Sepsis (Staged)',
+      ru: 'Полный АВСД + ТФ / сепсис (этапно)',
+      v: { type: 'complete', symp: 'yes', bal: 'balanced', assoc: 'lesions', wt: 'ge5' }
+    },
+    {
+      id: 'unbal',
+      en: 'Unbalanced Complete AVSD',
+      ru: 'Несбалансированный АВСД',
+      v: { type: 'complete', symp: 'yes', bal: 'unbalanced', assoc: 'none', wt: 'ge5' }
+    },
+    {
+      id: 'part_asymp',
+      en: 'Asymptomatic Partial / Transitional (No AVVR)',
+      ru: 'Бессимптомный частичный / переходный АВСД',
+      v: { type: 'partial', symp: 'no', bal: 'balanced', assoc: 'none', wt: 'ge5' }
+    },
+    {
+      id: 'part_symp',
+      en: 'Symptomatic Partial / LAVVR',
+      ru: 'Симптомный частичный АВСД / LAVVR',
+      v: { type: 'partial', symp: 'yes', bal: 'balanced', assoc: 'none', wt: 'ge5' }
+    }
+  ];
+
+  const SVG_TXT = {
+    't-root-1': { en: 'AVSD', ru: 'АВСД' },
+    't-root-2': { en: 'Common AV junction', ru: 'Общее АВ-соединение' },
+    't-part-1': { en: 'Partial or Transitional', ru: 'Частичный / переходный' },
+    't-part-2': { en: 'Separate AV orifices', ru: 'Раздельные отверстия' },
+    't-symp-1': { en: 'Symptomatic / Sig. AVVR', ru: 'Симптомы / значимая АВР' },
+    't-symp-2': { en: 'or Ventricular enlargement?', ru: 'или дилатация камер?' },
+    't-symp-3': { en: '(ECHO / clinical assessment)', ru: '(ЭхоКГ и клиника)' },
+    't-rep-1': { en: 'Repair', ru: 'Радикальная коррекция' },
+    't-rep-2': { en: 'ASD patch + valve check', ru: 'Пластика ДМПП + клапан' },
+    't-del-1': { en: 'Delay repair (2–4 yr)', ru: 'Отсрочка (2–4 года)' },
+    't-del-2': { en: 'Text also cites 3–4 yr', ru: 'В тексте также 3–4 года' },
+    't-comp-1': { en: 'Complete AVSD', ru: 'Полный АВСД' },
+    't-comp-2': { en: 'Common AV orifice', ru: 'Общее АВ-отверстие' },
+    't-unbal-1': { en: 'Unbalanced ventricles', ru: 'Дисбаланс желудочков' },
+    't-unbal-2': { en: 'Hypoplastic LV or RV', ru: 'Гипоплазия ЛЖ или ПЖ' },
+    't-sv-1': { en: 'Single ventricle strategy', ru: 'Одножелудочковый путь' },
+    't-sv-2': { en: 'Norwood / Glenn / Fontan', ru: 'Паллиация → Фонтен' },
+    't-15-1': { en: '1 and 1/2 ventricle repair', ru: '1,5-желудочковая коррекция' },
+    't-15-2': { en: 'Borderline RV hypoplasia', ru: 'При пограничном ПЖ' },
+    't-cre-1': { en: 'Complete repair (< 6 mo)', ru: 'Радикальная (< 6 мес)' },
+    't-cre-2': { en: 'Sooner if CHF / AVVR', ru: 'Раньше при СН / АВР' },
+    't-ass-1': { en: 'Associated lesions /', ru: 'Сочетанные пороки /' },
+    't-ass-2': { en: 'Comorbidities (ToF, VSDs)', ru: 'Коморбидность (ТФ, сепсис)' },
+    't-stg-1': { en: 'Staged approach', ru: 'Этапный подход' },
+    't-stg-2': { en: 'PA band or Shunt → Complete repair', ru: 'ПА-бэндинг или шунт → коррекция' }
+  };
+
+  const NODES_INFO = {
+    root: {
+      enT: 'Atrioventricular Septal Defect (AVSD)',
+      ruT: 'Атриовентрикулярный септальный дефект (АВСД)',
+      enB: 'Definitive marker: <b>common AV junction</b> with loss of normal mitral–tricuspid valve hinge offsetting, absent membranous AV septum and posteroinferior muscular "sandwich", elongated subaortic LVOT ("gooseneck"), and posteriorly/inferiorly displaced AV node (0.19 per 1,000 live births; 2.9% of CHDs).',
+      ruB: 'Облигатный маркер: <b>единое АВ-соединение</b> с утратой смещения створок митрального и трикуспидального клапанов, отсутствием мембранозной АВ-перегородки и «сэндвича», «лебединой шеей» ВОЛЖ и смещением АВ-узла кзади и книзу (0,19 на 1000 живорождённых; 2,9% всех ВПС).'
+    },
+    partial: {
+      enT: 'Partial & Transitional AVSD (Separate Orifices)',
+      ruT: 'Частичный и переходный АВСД (раздельные отверстия)',
+      enB: 'Accounts for ~<b>60%</b> of AVSDs where bridging leaflets fuse over the septal crest via a connecting tongue of tissue. Partial = primum ASD only; Transitional = restrictive interchordal VSD communications beneath fused leaflets.',
+      ruB: 'Около <b>60%</b> всех АВСД: мостовидные створки соединяются перемычкой ткани над гребнем МЖП. Частичный — только ostium primum ДМПП; переходный — рестриктивные межхордальные ДМЖП под створками.'
+    },
+    symp: {
+      enT: 'Clinical Status & LAVVR Assessment',
+      ruT: 'Оценка клиники, АВ-регургитации и камер сердца',
+      enB: 'Natural history without LAVVR mirrors secundum ASD (~<b>15%</b> develop PHT in adulthood, often unmasked by atrial fibrillation). Significant LAVVR, CHF symptoms, or ventricular enlargement warrants earlier repair.',
+      ruB: 'При отсутствии значимой недостаточности левого АВ-клапана течение напоминает вторичный ДМПП (~<b>15%</b> развивают ЛГ ко взрослому возрасту на фоне ФП). Наличие симптомов, АВР или дилатации камер — показание к коррекции.'
+    },
+    rep: {
+      enT: 'Elective/Prompt Partial AVSD Repair',
+      ruT: 'Радикальная коррекция частичного АВСД',
+      enB: 'Cooling <b>&gt; 32°C</b> (or normothermia). Autologous pericardial patch closes the primum ASD while preserving AV node safety near CS ostium/crux; test left AV valve by saline injection and close zone of apposition selectively if incompetent and non-stenotic.',
+      ruB: 'Перфузия при <b>&gt; 32°C</b> (или нормотермия). Аутоперикардиальная заплата на ДМПП с обходом смещённого АВ-узла у устья ВС/креста сердца; гидравлическая проба левого АВ-клапана и ушивание зоны сопоставления при регургитации без риска стеноза.'
+    },
+    del: {
+      enT: 'Delay Repair to 2–4 Years (or 3–4 Years)',
+      ruT: 'Отсрочка плановой операции до 2–4 (3–4) лет',
+      enB: 'Fig. 66-1 specifies <b>2–4 years</b> (chapter text notes <b>3–4 years</b>) for asymptomatic patients with separate orifices, no significant AV valve regurgitation, and no ventricular enlargement. Operative morbidity/mortality mirrors secundum ASD.',
+      ruB: 'Схема Fig. 66-1 указывает <b>2–4 года</b> (текст главы — <b>3–4 года</b>) для бессимптомных пациентов с раздельными отверстиями без значимой регургитации и дилатации желудочков. Риск сопоставим со вторичным ДМПП.'
+    },
+    complete: {
+      enT: 'Complete AVSD (Common AV Orifice)',
+      ruT: 'Полный АВСД (единое АВ-отверстие)',
+      enB: 'Large unrestrictive ASD + VSD with a single 5-leaflet common AV valve (<b>SBL, IBL, ASL, RML, LML</b>). Strongly associated with <b>Down syndrome (75%)</b>. Uncorrected complete AVSD carries up to <b>80% mortality by 2 years</b> from CHF, PHT, and chest infections.',
+      ruB: 'Крупные ДМПП и ДМЖП с единым 5-створчатым АВ-клапаном (<b>SBL, IBL, ASL, RML, LML</b>). В <b>75%</b> сочетается с синдромом Дауна. Без операции до <b>80%</b> умирают к 2 годам от СН, ЛГ и инфекций.'
+    },
+    unbal: {
+      enT: 'Unbalanced Ventricular Dominance',
+      ruT: 'Несбалансированный АВСД (доминирование одного желудочка)',
+      enB: 'Disproportionate alignment of the common AV orifice toward RV (LV hypoplasia) or LV (RV hypoplasia). Biventricular septation risks fatal low cardiac output or severe valve stenosis.',
+      ruB: 'Смещение общего АВ-отверстия преимущественно в ПЖ (гипоплазия ЛЖ) или в ЛЖ (гипоплазия ПЖ). Попытка двухжелудочковой коррекции грозит фатальным синдромом малого выброса.'
+    },
+    sv: {
+      enT: 'Single-Ventricle Palliation (Fontan Pathway)',
+      ruT: 'Одножелудочковая паллиация (путь Фонтена)',
+      enB: 'For severely unbalanced AVSD unable to sustain systemic or pulmonary output independently: initial PA banding (or DKS/shunt if systemic outflow obstruction), followed by bidirectional Glenn and Fontan completion.',
+      ruB: 'При выраженном дисбалансе, исключающем двухжелудочковую гемодинамику: первичное суживание ЛА (или системно-лёгочный шунт / DKS), затем двунаправленный Гленн и операция Фонтена.'
+    },
+    v15: {
+      enT: '1 and 1/2 Ventricle Repair',
+      ruT: 'Полуторажелудочковая коррекция (1½)',
+      enB: 'Selected borderline RV hypoplasia cases: septation of the AVSD combined with a bidirectional cavopulmonary anastomosis (Glenn shunt) to offload the small right ventricle.',
+      ruB: 'При пограничной гипоплазии ПЖ: септальная пластика АВСД в сочетании с двунаправленным кавопульмональным анастомозом (Гленна) для разгрузки уменьшенного ПЖ.'
+    },
+    cre: {
+      enT: 'Primary Complete Repair (Before 6 Months)',
+      ruT: 'Первичная радикальная коррекция (до 6 мес)',
+      enB: 'Standard of care in infancy: repair before <b>6 months</b> to prevent irreversible PHT. Earlier surgery required for refractory CHF or severe AVVR; note that weight <b>&lt; 5 kg</b> increases risk of leaflet suture tearing in the zone of apposition. Contemporary mortality: <b>&lt; 5% (1.5–3%)</b>.',
+      ruB: 'Золотой стандарт в младенчестве: радикальная пластика до <b>6 месяцев</b> (раньше при тяжёлой СН/АВР; при массе <b>&lt; 5 кг</b> выше риск прорезывания швов в зоне сопоставления). Современная летальность: <b>&lt; 5% (1,5–3%)</b>.'
+    },
+    assoc: {
+      enT: 'Associated Lesions & Comorbidities',
+      ruT: 'Сочетанные пороки и тяжёлая коморбидность',
+      enB: 'Multiple muscular VSDs, sepsis, extreme prematurity/low weight, or <b>Tetralogy of Fallot (2.7–10% of AVSD; AVSD in 1–2% of ToF)</b> often accompanied by Rastelli Type C free-floating SBL.',
+      ruB: 'Множественные мышечные ДМЖП, сепсис, глубокая недоношенность/экстремально малый вес или <b>тетрада Фалло (2,7–10% АВСД; 1–2% ТФ)</b>, обычно с типом Растелли C.'
+    },
+    stg: {
+      enT: 'Staged Approach: PA Band or Systemic–Pulmonary Shunt → Complete Repair',
+      ruT: 'Этапный подход: суживание ЛА или системно-лёгочный шунт → радикальная пластика',
+      enB: 'PA banding (historical ~<b>50%</b> mortality; ineffective if severe LAVVR) is now restricted to complex sepsis, multiple VSDs, or unbalanced anatomy. With AVSD + ToF, most centers first palliate severe cyanosis with a modified BT shunt before subsequent repair (mortality range <b>&lt; 5%–33%</b>). (Note: diagram label in Fig. 66-1 prints "PA band of Shunt", clinically meaning "PA band or Shunt".)',
+      ruB: 'ПА-бэндинг (историческая летальность ~<b>50%</b>, неэффективен при тяжёлой LAVVR) ограничен случаями с сепсисом, множественными ДМЖП или дисбалансом. При АВСД + ТФ при цианозе часто первым этапом накладывают шунт перед радикальной коррекцией (летальность <b>&lt; 5%–33%</b>). (В оригинальной Fig. 66-1 опечатка "PA band of Shunt" = "PA band or Shunt".)'
+    }
+  };
+
+  function makeSeg(id, items, key, onPick){
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t(it);
+      if (it.cls) b.classList.add(it.cls);
+      if (st[key] === it.v) b.classList.add('on');
+      b.onclick = () => { st[key] = it.v; if (onPick) onPick(); else renderAlg(); };
+      el.appendChild(b);
+    });
+  }
+
+  function renderControls(){
+    const pb = document.getElementById('presets-bar');
+    pb.innerHTML = '';
+    PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = lang === 'ru' ? p.ru : p.en;
+      const match = Object.keys(p.v).every(k => st[k] === p.v[k]);
+      if (match) b.classList.add('on');
+      b.onclick = () => { Object.assign(st, p.v); renderControls(); renderAlg(); };
+      pb.appendChild(b);
+    });
+
+    makeSeg('seg-type', [
+      { v: 'complete', en: 'Complete (Common Orifice)', ru: 'Полный (общее отверстие)' },
+      { v: 'partial', en: 'Partial / Transitional', ru: 'Частичный / переходный' }
+    ], 'type', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-symp', [
+      { v: 'yes', en: 'Yes (CHF / Sig. AVVR / Dil.)', ru: 'Да (СН / АВР / дилатация)', cls: 'warn' },
+      { v: 'no', en: 'No (Asymptomatic / Stable)', ru: 'Нет (бессимптомный)', cls: 'ok' }
+    ], 'symp', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-bal', [
+      { v: 'balanced', en: 'Balanced Ventricles', ru: 'Сбалансированные ЛЖ/ПЖ', cls: 'ok' },
+      { v: 'unbalanced', en: 'Unbalanced (Hypoplastic LV/RV)', ru: 'Несбалансированные', cls: 'bad' }
+    ], 'bal', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-assoc', [
+      { v: 'none', en: 'None / Isolated', ru: 'Нет (изолированный)' },
+      { v: 'lesions', en: 'ToF / Multiple VSDs / Sepsis', ru: 'ТФ / множ. ДМЖП / сепсис', cls: 'warn' }
+    ], 'assoc', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-wt', [
+      { v: 'ge5', en: '≥ 5 kg (or > 3 mo)', ru: '≥ 5 кг (стандартный риск)', cls: 'ok' },
+      { v: 'lt5', en: '< 5 kg (Fragile leaflet edge)', ru: '< 5 кг (риск прорезывания)', cls: 'warn' }
+    ], 'wt', () => { renderControls(); renderAlg(); });
+  }
+
+  function renderAlg(){
+    Object.keys(SVG_TXT).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t(SVG_TXT[id]);
+    });
+    document.getElementById('lbl-symp-y').textContent = lang === 'ru' ? 'Да' : 'Yes';
+    document.getElementById('lbl-symp-n').textContent = lang === 'ru' ? 'Нет' : 'No';
+    document.getElementById('lbl-unbal').textContent = lang === 'ru' ? 'Дисбаланс' : 'Unbalanced';
+    document.getElementById('lbl-bal').textContent = lang === 'ru' ? 'Баланс' : 'Balanced';
+    document.getElementById('lbl-ass').textContent = lang === 'ru' ? 'Сочет. пороки' : 'Associated';
+
+    document.querySelectorAll('.node-g').forEach(g => {
+      g.classList.remove('active','active-ok','active-warn','active-bad','dim','sel');
+    });
+    document.querySelectorAll('.edge').forEach(e => {
+      e.classList.remove('on','on-ok','on-warn','on-bad');
+    });
+    document.querySelectorAll('.elbl').forEach(e => {
+      e.classList.remove('on','on-ok','on-warn','on-bad');
+    });
+
+    const act = (nid, cls) => { const g = document.getElementById(nid); if (g) g.classList.add(cls); };
+    const edge = (eid, cls) => { const e = document.getElementById(eid); if (e) e.classList.add(cls); };
+
+    act('n-root', 'active');
+    let pathNodes = ['n-root'];
+    let strat, timing, mort, caveat, recCls, recHtml;
+
+    if (st.type === 'partial') {
+      act('n-partial', 'active');
+      edge('e-root-part', 'on');
+      act('n-symp', 'active');
+      edge('e-part-symp', 'on');
+      pathNodes.push('n-partial','n-symp');
+
+      if (st.symp === 'yes') {
+        act('n-rep', 'active-ok');
+        edge('e-symp-rep', 'on-ok');
+        document.getElementById('lbl-symp-y').classList.add('on-ok');
+        pathNodes.push('n-rep');
+        st.selectedNode = 'rep';
+        strat = lang === 'ru' ? 'Радикальная коррекция (ASD + клапан)' : 'Primary Repair (Primum ASD + Valve)';
+        timing = lang === 'ru' ? 'Планово / безотлагательно при СН или АВР' : 'Prompt / Elective (without delay)';
+        mort = lang === 'ru' ? 'Как при вторичном ДМПП' : 'Comparable to ASD';
+        caveat = lang === 'ru' ? 'Охлаждение > 32°C; оценка зоны сопоставления и АВУ' : 'Cool > 32°C; test left AV valve; guard displaced AV node';
+        recCls = 'ok';
+        recHtml = lang === 'ru'
+          ? '<b>Частичный / переходный АВСД с симптомами, АВР или дилатацией:</b> показана радикальная коррекция. При хронической дилатации кольца у старших пациентов комиссуро-/аннулопластика усиливает герметичность («belt and braces»).'
+          : '<b>Symptomatic Partial / Transitional AVSD (or significant AVVR / enlargement):</b> Proceed to repair. Perfusion > 32°C, autologous pericardial primum patch, and selective zone of apposition closure; annuloplasty may reinforce chronic annular dilation.';
+      } else {
+        act('n-del', 'active-warn');
+        edge('e-symp-del', 'on-warn');
+        document.getElementById('lbl-symp-n').classList.add('on-warn');
+        pathNodes.push('n-del');
+        st.selectedNode = 'del';
+        strat = lang === 'ru' ? 'Плановое наблюдение → пластика' : 'Surveillance → Elective Repair';
+        timing = lang === 'ru' ? '2–4 года (по тексту 3–4 года)' : '2–4 years (3–4 years in text)';
+        mort = lang === 'ru' ? 'Как при вторичном ДМПП' : 'Comparable to secundum ASD';
+        caveat = lang === 'ru' ? 'Без ЛГ, но ~15% взрослых с неоперированным дефектом развивают ЛГ/ФП' : '~15% unoperated adults develop PHT & AF; elective preschool closure prevents late deterioration';
+        recCls = 'warn';
+        recHtml = lang === 'ru'
+          ? '<b>Бессимптомный частичный / переходный АВСД без АВР и дилатации:</b> отсрочка плановой коррекции до <b>2–4 лет</b> (в тексте главы — 3–4 года) при эхокардиографическом наблюдении.'
+          : '<b>Asymptomatic Partial / Transitional AVSD without significant AVVR or chamber enlargement:</b> Delay elective repair until <b>2–4 years</b> (3–4 years in text) under serial echocardiography.';
+      }
+    } else {
+      act('n-complete', 'active');
+      edge('e-root-comp', 'on');
+      pathNodes.push('n-complete');
+
+      if (st.bal === 'unbalanced') {
+        act('n-unbal', 'active-bad');
+        edge('e-comp-bal', 'on-bad');
+        document.getElementById('lbl-unbal').classList.add('on-bad');
+        act('n-sv', 'active-bad');
+        act('n-15', 'active-warn');
+        edge('e-unbal-sv', 'on-bad');
+        edge('e-unbal-15', 'on-warn');
+        pathNodes.push('n-unbal','n-sv','n-15');
+        st.selectedNode = 'unbal';
+        strat = lang === 'ru' ? 'Одножелудочковый путь / 1½-коррекция' : 'Single-Ventricle or 1½-Ventricle Repair';
+        timing = lang === 'ru' ? 'Индивидуальная неонатальная паллиация' : 'Individualized neonatal staging (PAB / Glenn / Fontan)';
+        mort = lang === 'ru' ? 'Высокий риск при попытке 2Ж-коррекции' : 'High biventricular failure risk';
+        caveat = lang === 'ru' ? 'Соблюдать: не ушивать зону сопоставления при малом ЛЖ!' : 'Never close zone of apposition in hypoplastic LV';
+        recCls = 'bad';
+        recHtml = lang === 'ru'
+          ? '<b>Несбалансированный полный АВСД:</b> при выраженной гипоплазии ЛЖ или ПЖ показан <b>одножелудочковый путь</b> (ПА-бэндинг → Гленн → Фонтен); при пограничной гипоплазии ПЖ — <b>1½-желудочковая коррекция</b> (септация + Гленн).'
+          : '<b>Unbalanced Complete AVSD:</b> Significant LV or RV dominance contraindicates standard two-ventricle repair. Pursue <b>single-ventricle palliation</b> (Fontan pathway) or <b>1 and 1/2 ventricle repair</b> for borderline RV hypoplasia.';
+      } else if (st.assoc === 'lesions') {
+        act('n-assoc', 'active-warn');
+        act('n-stg', 'active-warn');
+        act('n-cre', 'active');
+        edge('e-comp-ass', 'on-warn');
+        edge('e-ass-stg', 'on-warn');
+        edge('e-stg-cre', 'on');
+        document.getElementById('lbl-ass').classList.add('on-warn');
+        pathNodes.push('n-assoc','n-stg','n-cre');
+        st.selectedNode = 'stg';
+        strat = lang === 'ru' ? 'Этапный подход → полная коррекция' : 'Staged Approach → Complete Repair';
+        timing = lang === 'ru' ? 'Паллиация (бэндинг / шунт) → коррекция' : 'PA Band or Shunt first → Complete repair later';
+        mort = lang === 'ru' ? 'Бэндинг ~50% ист.; АВСД+ТФ < 5%–33%' : 'Historical PAB ~50%; AVSD+ToF < 5%–33%';
+        caveat = lang === 'ru' ? 'При АВСД+ТФ (тип C Растелли): при цианозе шунт БТ, затем 2-заплатная пластика' : 'AVSD+ToF typically Rastelli C: systemic-PA shunt for cyanosis; 2-patch avoids LVOTO';
+        recCls = 'warn';
+        recHtml = lang === 'ru'
+          ? '<b>Полный АВСД с сочетанными пороками (ТФ, множ. ДМЖП) или сепсисом:</b> показан <b>этапный подход</b> (суживание ЛА при гиперволемии с сепсисом/множественными ДМЖП или системно-лёгочный шунт при цианотической ТФ) перед радикальной коррекцией. Помните: бэндинг не устраняет тяжёлую LAVVR.'
+          : '<b>Complete AVSD with Associated Lesions / Comorbidities:</b> Use a <b>staged approach</b> — PA band (sepsis, multiple VSDs; note ineffective if severe LAVVR) or systemic-to-pulmonary shunt (cyanotic AVSD+ToF) followed by definitive repair (often double-patch in Rastelli C + ToF).';
+      } else {
+        act('n-cre', 'active-ok');
+        edge('e-comp-dir', 'on-ok');
+        document.getElementById('lbl-bal').classList.add('on-ok');
+        pathNodes.push('n-cre');
+        st.selectedNode = 'cre';
+        strat = lang === 'ru' ? 'Первичная радикальная коррекция (2 заплаты)' : 'Primary Complete Repair (Double-Patch GOSH)';
+        timing = st.wt === 'lt5'
+          ? (lang === 'ru' ? 'Раньше 6 мес при СН (масса < 5 кг!)' : 'Early (< 6 mo) for CHF — < 5 kg caution')
+          : (lang === 'ru' ? 'До 6 месяцев жизни' : 'Before 6 months of age');
+        mort = lang === 'ru' ? '< 5% (1,5–3%); реопер. LAVVR 5–7%' : '< 5% (1.5–3%); early LAVVR reop 5–7%';
+        caveat = st.wt === 'lt5'
+          ? (lang === 'ru' ? 'При массе < 5 кг повышен риск прорезывания швов в зоне сопоставления' : '< 5 kg increases risk of suture tearing in thin zone of apposition')
+          : (lang === 'ru' ? 'Охлаждение 25°C; VSD 0,4 мм Gore-Tex; AB-блок 1–2%; контроль ЛГ-кризов 24–36 ч' : 'Cool 25°C; 0.4-mm Gore-Tex VSD + pericardial ASD; 1–2% CHB; monitor PA/LA 24–36 h');
+        recCls = st.wt === 'lt5' ? 'warn' : 'ok';
+        recHtml = st.wt === 'lt5'
+          ? (lang === 'ru'
+            ? '<b>Сбалансированный полный АВСД с тяжёлой СН/АВР (&lt; 5 кг):</b> показана ранняя первичная коррекция до 6 мес, однако у младенцев <b>&lt; 5 кг</b> нежные края зоны сопоставления склонны к прорезыванию швов — допустима взвешенная тактика с оставлением зоны открытой при сомнительной прочности.'
+            : '<b>Balanced Complete AVSD with Severe CHF (&lt; 5 kg):</b> Early primary complete repair is indicated before irreversible PHT, but infants <b>&lt; 5 kg</b> carry heightened risk of suture tearing in the zone of apposition.')
+          : (lang === 'ru'
+            ? '<b>Сбалансированный полный АВСД (оптимальный сценарий):</b> первичная двухзаплатная радикальная коррекция <b>до 6 месяцев</b> (методика Great Ormond Street, 25°C, VSD Gore-Tex 0,4 мм на ПЖ-сторону МЖП, аутоперикард на ДМПП). Без операции летальность достигает 80% к 2 годам.'
+            : '<b>Balanced Complete AVSD:</b> Primary complete repair <b>before 6 months</b> (earlier if symptomatic CHF/LAVVR). Standard double-patch technique (25°C, 0.4-mm Gore-Tex VSD patch on RV side sparing His bundle, autologous pericardium ASD patch). Unrepaired 2-yr mortality reaches 80%.');
+      }
+    }
+
+    document.querySelectorAll('.node-g').forEach(g => {
+      if (!pathNodes.includes(g.id)) g.classList.add('dim');
+    });
+
+    showInspector(st.selectedNode);
+
+    document.getElementById('kpi-row').innerHTML = `
+      <div class="kpi ${recCls}">
+        <div class="k-lbl">${lang==='ru'?'Выбранная тактика':'Primary Strategy'}</div>
+        <div class="k-val">${strat}</div>
+        <div class="k-sub">${lang==='ru'?'По алгоритму Fig. 66-1':'Fig. 66-1 pathway'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'Сроки вмешательства':'Optimal Timing'}</div>
+        <div class="k-val">${timing}</div>
+        <div class="k-sub">${lang==='ru'?'Профилактика ЛГ (80% лет. к 2 г.)':'Prevents PHT (80% 2-yr unop. mort.)'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'Госпитальная летальность':'Operative Mortality'}</div>
+        <div class="k-val">${mort}</div>
+        <div class="k-sub">${lang==='ru'?'Исторически 30–60%':'Down from 30–60% 3 decades ago'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'Ключевой техн. нюанс':'Key Intraop Caveat'}</div>
+        <div class="k-val" style="font-size:12px;font-family:var(--sans)">${caveat}</div>
+        <div class="k-sub">${lang==='ru'?'ПБГ / АВ-блок / ЛГ':'His bundle / LAVVR / PHT'}</div>
+      </div>
+    `;
+
+    const rb = document.getElementById('rec-box');
+    rb.className = 'alert ' + recCls;
+    rb.innerHTML = recHtml;
+  }
+
+  function showInspector(nodeKey){
+    const info = NODES_INFO[nodeKey] || NODES_INFO.root;
+    document.querySelectorAll('.node-g').forEach(g => g.classList.remove('sel'));
+    const ng = document.querySelector(`[data-node="${nodeKey}"]`);
+    if (ng) ng.classList.add('sel');
+    document.getElementById('insp-title').textContent = lang === 'ru' ? info.ruT : info.enT;
+    document.getElementById('insp-body').innerHTML = lang === 'ru' ? info.ruB : info.enB;
+  }
+
+  document.querySelectorAll('.node-g').forEach(g => {
+    g.onclick = () => {
+      st.selectedNode = g.dataset.node;
+      showInspector(g.dataset.node);
+    };
+  });
+
+  // TAB 2: RASTELLI & REPAIR
+  const RAST_DATA = {
+    A: {
+      enT: 'Rastelli Type A (Most Common: 50–75% / ~70% of Complete AVSD)',
+      ruT: 'Тип A по Растелли (самый частый: 50–75% / ~70% полных АВСД)',
+      badgeEn: 'Minimal SBL Bridging · Tethered',
+      badgeRu: 'Минимальный заход SBL · Фиксирована',
+      enPts: [
+        '<b>SBL Bridging:</b> Minimally bridges ventricular septum, mostly confined to LV and tethered to the septal crest. Importantly, <b>the SBL is anatomically undivided over the ventricular septum in all classes</b> (the operative appearance of "division" reflects the zone of apposition between SBL and a well-formed ASL).',
+        '<b>Conduction / LVOT:</b> Highest predisposition among complete AVSDs to subaortic LVOT obstruction (narrower subaortic area, septal tethering).',
+        '<b>Repair Note:</b> Easily identified central "kissing point" for double-patch sandwiching.'
+      ],
+      ruPts: [
+        '<b>Мост SBL:</b> Минимально переходит на ПЖ и прикреплена хордами к гребню МЖП. Принципиально важно: <b>SBL анатомически не разделена над перегородкой ни при одном типе</b> (кажущееся на операции «деление» — лишь зона сопоставления между SBL и хорошо развитой ASL).',
+        '<b>Проводящая система и ВОЛЖ:</b> Наиболее склонна среди полных АВСД к обструкции ВОЛЖ (из-за фиксации SBL к гребню МЖП).',
+        '<b>Тактика:</b> Чётко определяется центральная «точка соприкосновения» (kissing point) для двухзаплатной пластики.'
+      ]
+    },
+    B: {
+      enT: 'Rastelli Type B (Intermediate SBL Bridging)',
+      ruT: 'Тип B по Растелли (умеренный переход SBL)',
+      badgeEn: 'Intermediate Bridging · SMT Attachment',
+      badgeRu: 'Умеренный заход · Крепление к СМТ',
+      enPts: [
+        '<b>SBL Bridging:</b> Intermediate extension of SBL into the right ventricle.',
+        '<b>Subvalvar Attachment:</b> Chordae from SBL insert onto an <b>anomalous papillary muscle arising from the septomarginal trabeculation (SMT)</b> on the RV side of the septum.',
+        '<b>Surgical Relevance:</b> Careful identification prevents entrapment of anomalous RV chordae by the VSD patch.'
+      ],
+      ruPts: [
+        '<b>Мост SBL:</b> Умеренный переход верхней мостовидной створки в полость ПЖ.',
+        '<b>Подклапанный аппарат:</b> Хорды крепятся к <b>аномальной сосочковой мышце на септомаргинальной трабекуле (СМТ)</b> ПЖ.',
+        '<b>Хирургический нюанс:</b> Важно не ущемить аномальную хорду ДМЖП-заплатой.'
+      ]
+    },
+    C: {
+      enT: 'Rastelli Type C (Free-Floating SBL — Associated with ToF)',
+      ruT: 'Тип C по Растелли (свободно парящая SBL — связь с ТФ)',
+      badgeEn: 'Maximal Bridging · Free-Floating · ToF Link',
+      badgeRu: 'Максимальный заход · Связь с тетрадой Фалло',
+      enPts: [
+        '<b>SBL Bridging:</b> Maximally bridges over the ventricular septum with <b>no chordal attachments to the crest</b> ("free-floating").',
+        '<b>Subvalvar Attachment:</b> Inserts into the anterior papillary muscle of the RV.',
+        '<b>Associated Lesions:</b> While Down syndrome occurs in <b>75%</b> of complete AVSD overall, Rastelli Type C is the morphology most frequently associated with <b>Tetralogy of Fallot (2.7–10% of AVSD)</b>. Many prefer <b>double-patch</b> repair using a teardrop-shaped Gore-Tex VSD patch accommodating the malaligned outlet septum.'
+      ],
+      ruPts: [
+        '<b>Мост SBL:</b> Максимально переходит на ПЖ, <b>не имеет хорд к гребню МЖП</b> («свободно парит»).',
+        '<b>Подклапанный аппарат:</b> Прикрепляется к передней папиллярной мышце ПЖ.',
+        '<b>Клинические связи:</b> Если синдром Дауна в целом сопутствует <b>75%</b> всех полных АВСД, то именно тип C наиболее тесно ассоциирован с <b>тетрадой Фалло (2,7–10% АВСД)</b>. Многие хирурги предпочитают <b>двухзаплатную пластику</b> с каплевидной (teardrop) VSD-заплатой под контур смещённой отточной перегородки.'
+      ]
+    },
+    SEP: {
+      enT: 'Separate Orifices (Partial / Transitional AVSD ~60% of cases)',
+      ruT: 'Раздельные отверстия (частичный / переходный АВСД ~60%)',
+      badgeEn: 'Atrial-Level Shunt · >32°C',
+      badgeRu: 'Предсердный сброс · >32°C',
+      enPts: [
+        '<b>Morphology:</b> SBL and IBL are joined by a connecting tongue of leaflet tissue fused to the ventricular crest, eliminating interventricular shunting (or leaving tiny restrictive interchordal channels in transitional AVSD).',
+        '<b>Conduct of CPB:</b> Mild hypothermia (&gt; 32°C) or normothermia; single autologous pericardial patch closes the ostium primum ASD.',
+        '<b>AV Node Protection:</b> AV node sits posteriorly/inferiorly between CS ostium and crux; sutures run either along the base of the bridging leaflet or posteriorly around CS mouth.'
+      ],
+      ruPts: [
+        '<b>Морфология:</b> SBL и IBL соединены тканевой перемычкой над гребнем МЖП (нет крупного ДМЖП; при переходном варианте возможны мелкие межхордальные каналы).',
+        '<b>ИК и пластика:</b> Охлаждение &gt; 32°C (или нормотермия); закрытие ostium primum ДМПП аутоперикардиальной заплатой.',
+        '<b>Защита АВ-узла:</b> Узел смещён кзади и книзу между устьем венечного синуса и крестом сердца; шов проводят по основанию мостовидной створки или кзади вокруг устья венечного синуса.'
+      ]
+    }
+  };
+
+  function renderTech(){
+    makeSeg('seg-rast', [
+      { v: 'A', en: 'Rastelli Type A (50–75% / ~70%)', ru: 'Растелли тип A (50–75% / ~70%)' },
+      { v: 'B', en: 'Rastelli Type B', ru: 'Растелли тип B' },
+      { v: 'C', en: 'Rastelli Type C (Free-floating / ToF)', ru: 'Растелли тип C (ТФ)', cls: 'warn' },
+      { v: 'SEP', en: 'Separate Orifices (Partial ~60%)', ru: 'Раздельные отверстия (~60%)', cls: 'ok' }
+    ], 'rast', () => { renderTech(); });
+
+    const r = RAST_DATA[st.rast];
+    document.getElementById('rast-detail').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?r.ruT:r.enT}</span><span class="tag">${lang==='ru'?r.badgeRu:r.badgeEn}</span></h3>
+        <ul class="clean">${(lang==='ru'?r.ruPts:r.enPts).map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Общие маркеры АВСД (Андерсон)':'Universal AVSD Markers (Five-Leaflet Common Valve)'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Пять створок общего клапана:</b> верхняя мостовидная (SBL), нижняя мостовидная (IBL), передневерхняя (ASL), правая муральная (RML) и левая муральная (LML).</li>
+            <li><b>Утрата смещения створок:</b> нет фиброзного мембранозного АВ-септума и задненижнего мышечного «сэндвича».</li>
+            <li><b>Левые папиллярные мышцы:</b> расположены в <b>одной вертикальной плоскости</b> (верхняя и нижняя), а не косо, как в норме.</li>
+            <li><b>«Зона сопоставления»:</b> морфологически является <b>перегородочной комиссурой</b> трёхстворчатого левого АВ-клапана, а не «расщеплением» (cleft).</li>
+          ` : `
+            <li><b>Five leaflets of common AV valve:</b> Superior bridging (SBL), inferior bridging (IBL), right anterosuperior (ASL), right mural (RML), and left mural (LML).</li>
+            <li><b>Loss of hinge offsetting:</b> Absence of both the membranous AV septum and posteroinferior muscular "sandwich."</li>
+            <li><b>Left papillary muscles:</b> Aligned in the <b>same vertical plane</b> (superior &amp; inferior) rather than oblique anterolateral/posteromedial.</li>
+            <li><b>Zone of apposition:</b> Anatomically a <b>septal commissure</b> between left halves of SBL &amp; IBL in a trifoliate left valve, not a true "cleft."</li>
+          `}
+        </ul>
+      </div>
+    `;
+
+    document.getElementById('tech-detail').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Двухзаплатная методика (Great Ormond Street)':'Double-Patch Technique (Great Ormond Street Standard)'}</span><span class="tag ok">${lang==='ru'?'Эталон Ch. 66':'Ch. 66 Standard'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>ИК и температура:</b> <b>25°C</b> при общем отверстии (<b>&gt; 32°C</b> при раздельных).</li>
+            <li><b>Разметка (kissing point):</b> анатомическое сведение мостовидных створок над левой стороной МЖП для выявления «точки соприкосновения» (<i>kissing point</i>) и маркировки проленом <b>6-0</b> (гидропроба холодным физраствором выполняется на этапе 5 после фиксации обеих заплат).</li>
+            <li><b>ДМЖП-заплата:</b> серповидная заплата из <b>0,4 мм Gore-Tex</b> подшивается с <b>ПЖ-стороны гребня МЖП</b> непрерывным проленом <b>5-0</b> (без прокола на ЛЖ — защита пучка Гиса; допустимо пересечение вторичных хорд при сохранении первичных).</li>
+            <li><b>Сэндвич створок + ДМПП:</b> двойные П-образные швы <b>6-0</b> проводят через SBL/IBL по линии kiss-point и соединяют с <b>аутоперикардиальной заплатой ДМПП</b> (мостовидные створки зажаты между двумя заплатами).</li>
+            <li><b>Венечный синус при ЛВПВ:</b> оставляют в ПП — линия шва вокруг устья ВС вдоль евстахиевого клапана.</li>
+          ` : `
+            <li><b>CPB &amp; Cooling:</b> <b>25°C</b> for common orifice (<b>&gt; 32°C</b> for separate orifices).</li>
+            <li><b>Kissing Point:</b> Anatomically bring bridging leaflets together over the left side of the ventricular septum to define and mark their natural line of closure with <b>6-0</b> polypropylene (cold saline testing is performed later at Step 5 after both patches are anchored).</li>
+            <li><b>VSD Patch:</b> Crescentic <b>0.4-mm Gore-Tex</b> patch sutured on the <b>RV side of the ventricular crest</b> with continuous <b>5-0</b> polypropylene (protecting His bundle; secondary chordae may be divided if needed while preserving primary chordae).</li>
+            <li><b>Leaflet Sandwich + ASD Patch:</b> <b>6-0</b> double-armed interrupted sutures anchor bridging leaflets between the Gore-Tex crest and an <b>autologous pericardial</b> ASD patch.</li>
+            <li><b>Coronary Sinus &amp; LSVC:</b> When LSVC drains to CS, leave CS in RA by curving suture line beside the eustachian valve.</li>
+          `}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Однозаплатная vs модифицированная однозаплатная':'Single-Patch vs Modified Single-Patch (Nunn / Wilcox)'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Классическая однозаплатная (перикардиальная заплата):</b> в современную эпоху почти всегда используют <b>перикардиальную заплату</b> для закрытия обоих дефектов; требует рассечения мостовидных створок над гребнем МЖП с последующим подшиванием к заплате.</li>
+            <li><b>Модифицированная однозаплатная (Nunn / Wilcox):</b> прямое подшивание мостовидных створок к гребню МЖП с аутоперикардиальным закрытием лишь ДМПП. Возможна примерно у <b>30–40%</b> пациентов без глубокого «выреза» (scoop) МЖП.</li>
+            <li><b>Сравнение исходов:</b> достоверного различия выживаемости между однозаплатной, двухзаплатной и модифицированной методиками не доказано.</li>
+          ` : `
+            <li><b>Classic Single-Patch:</b> In the modern era, a <b>pericardial patch</b> is almost always used to close both ASD and VSD, dividing the bridging leaflets to anchor them onto the solitary patch (more extensive valve suture line than double-patch).</li>
+            <li><b>Modified Single-Patch (Nunn / Wilcox):</b> Direct suture of bridging leaflets to the ventricular crest with pericardial ASD closure alone — feasible in <b>30–40%</b> of patients lacking excessive septal scoop.</li>
+            <li><b>Outcome Parity:</b> Survival and reoperation rates are comparable across experienced centers using double-, single-, or modified single-patch techniques.</li>
+          `}
+        </ul>
+      </div>
+    `;
+
+    makeSeg('seg-zoa-risk', [
+      { v: 'none', en: 'Normal Dual Vertical PMs', ru: 'Норма: 2 вертикальные ПМ', cls: 'ok' },
+      { v: 'parachute', en: 'Solitary PM (Parachute Valve)', ru: 'Единственная ПМ (парашют)', cls: 'bad' },
+      { v: 'small_lv', en: 'Small / Borderline LV', ru: 'Малый / пограничный ЛЖ', cls: 'bad' },
+      { v: 'acc', en: 'Accessory Left AV Orifice', ru: 'Добавочное левое отверстие', cls: 'bad' },
+      { v: 'lt5', en: 'Tiny Infant (< 5 kg, friable)', ru: 'Малый вес (< 5 кг, рыхлые ткани)', cls: 'warn' }
+    ], 'zoaExcl', () => { renderTech(); });
+
+    const deg = st.muralDeg;
+    document.getElementById('mural-val').textContent = deg + '°';
+    const zv = document.getElementById('zoa-verdict');
+    if (st.zoaExcl === 'parachute' || st.zoaExcl === 'small_lv' || st.zoaExcl === 'acc') {
+      zv.className = 'alert bad';
+      zv.innerHTML = lang === 'ru'
+        ? '<b>ОСТАВИТЬ ЗОНУ СОПОСТАВЛЕНИЯ ОТКРЫТОЙ (противопоказано ушивание!):</b> при парашютном клапане (одиночная сосочковая мышца), малом ЛЖ или добавочном отверстии левого АВ-клапана ушивание зоны сопоставления вызывает тяжёлый <b>левый АВ-стеноз</b>.'
+        : '<b>LEAVE ZONE OF APPOSITION OPEN (Contraindicated!):</b> In a parachute valve (solitary LV papillary muscle), small LV, or accessory left AV orifice, closing the zone of apposition produces critical <b>left AV valve stenosis</b>.';
+    } else if (st.zoaExcl === 'lt5') {
+      zv.className = 'alert warn';
+      zv.innerHTML = lang === 'ru'
+        ? `<b>Крайняя осторожность (&lt; 5 кг):</b> угловой размер муральной створки ${deg}°. У младенцев &lt; 5 кг швы в зоне сопоставления чаще прорезываются; ряд хирургов ушивает лишь при явной регургитации на гидравлической пробе (1–2 шва проленом 6-0 на перикардиальных прокладках).`
+        : `<b>Selective / Cautious (&lt; 5 kg):</b> Mural leaflet angle is ${deg}°. In infants &lt; 5 kg, zone sutures risk tearing; some surgeons close only if saline testing shows incompetence (1–2 pericardially pledgetted 6-0 sutures).`;
+    } else if (deg > 45) {
+      zv.className = 'alert ok';
+      zv.innerHTML = lang === 'ru'
+        ? `<b>ПОКАЗАНО УШИВАНИЕ (муральная створка ${deg}° &gt; 45°):</b> угловой размер левой муральной створки обратно пропорционален размеру IBL; значение <b>&gt; 45°</b> принято как предиктор необходимости закрытия зоны сопоставления (1–2 шва проленом 6-0 на перикардиальных прокладках, если нет парашютного клапана/малого ЛЖ).`
+        : `<b>CLOSE ZONE OF APPOSITION (Mural leaflet ${deg}° &gt; 45°):</b> Left mural leaflet angular size inversely correlates with IBL size; an angular size <b>&gt; 45°</b> predicts closure (1–2 pericardially pledgetted 6-0 polypropylene sutures) to optimize leaflet coaptation.`;
+    } else {
+      zv.className = 'alert';
+      zv.innerHTML = lang === 'ru'
+        ? `<b>ИНДИВИДУАЛЬНО / ПО ГИДРОПРОБЕ (муральная створка ${deg}° ≤ 45°):</b> крупная IBL при малой муральной створке. По концепции Carpentier трёхстворчатый клапан может быть компетентен и без швов, если гидропроба не выявляет центральной струи.`
+        : `<b>SELECTIVE BY SALINE TEST (Mural leaflet ${deg}° ≤ 45°):</b> Larger IBL with smaller mural leaflet. Per Carpentier's integrated trifoliate concept, if saline testing shows competence without tension, selective non-closure preserves diastolic orifice area.`;
+    }
+  }
+
+  // TAB 3: OUTCOMES & PHT CRISIS
+  function renderOut(){
+    document.getElementById('out-bench').innerHTML = `
+      <div class="card-box">
+        <table class="ref">
+          <thead><tr><th>${lang==='ru'?'Показатель (текст Гл. 66)':'Clinical &amp; Surgical Metric (Ch. 66 Text)'}</th><th>${lang==='ru'?'Значение':'Benchmark'}</th></tr></thead>
+          <tbody>
+            <tr><td>${lang==='ru'?'Госпитальная летальность (сбалансированный полный АВСД без ЛГ)':'Operative mortality (balanced complete AVSD, no vascular PHT)'}</td><td><b>&lt; 5% (usually 1.5–3%)</b> <small>(3 decades ago: 30–60%)</small></td></tr>
+            <tr><td>${lang==='ru'?'Летальность при АВСД + тетрада Фалло':'Operative mortality (AVSD + ToF)'}</td><td><b>&lt; 5% to 33%</b></td></tr>
+            <tr><td>${lang==='ru'?'Послеоперационная АВ-блокада':'Postoperative heart block'}</td><td><b>1–2%</b></td></tr>
+            <tr><td>${lang==='ru'?'Ранняя реоперация по поводу LAVVR':'Early reoperation for left AV valve regurgitation'}</td><td><b>5–7%</b></td></tr>
+            <tr><td>${lang==='ru'?'10-летняя свобода от реоперации на клапане':'10-year freedom from valve reoperation'}</td><td><b>80–90%</b></td></tr>
+            <tr><td>${lang==='ru'?'Летальность без операции (полный АВСД к 2 годам)':'Uncorrected complete AVSD mortality by age 2 yr'}</td><td><b>up to 80%</b></td></tr>
+            <tr><td>${lang==='ru'?'Частичный АВСД: ЛГ ко взрослому возрасту':'Partial AVSD: adult pulmonary hypertension'}</td><td><b>~ 15%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById('out-tables').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Таблица 66-1: Предикторы послеоперационной летальности (все 15)':'Table 66-1: Predictors of Postoperative Mortality (All 15)'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li>Дооперационная лёгочная гипертензия</li>
+            <li>Дооперационная регургитация на ЛАВК, дисплазия створок или диспластичный ЛАВК</li>
+            <li>Несбалансированные желудочки</li>
+            <li>Двухотверстный ЛАВК или одиночная сосочковая мышца</li>
+            <li>Дополнительные дефекты межжелудочковой перегородки</li>
+            <li>Ранний исторический период операции</li>
+            <li>Послеоперационный лёгочный гипертонический криз</li>
+            <li>Послеоперационная регургитация на ЛАВК</li>
+            <li>Малый возраст на момент операции (в ранних сериях до 1976 / 1990 гг.)</li>
+            <li>Низкая масса тела</li>
+            <li>Длительное время пережатия аорты</li>
+            <li>Потребность в дооперационной инотропной поддержке</li>
+            <li>Потребность в дооперационной респираторной поддержке (ИВЛ)</li>
+            <li>Неушивание зоны сопоставления створок</li>
+            <li>Коарктация аорты</li>
+          ` : `
+            <li>Preoperative pulmonary hypertension</li>
+            <li>Preoperative LAVV regurgitation, leaflet dysplasia or dysplastic LAVV</li>
+            <li>Unbalanced ventricles</li>
+            <li>Double-orifice LAVV or solitary papillary muscle</li>
+            <li>Additional ventricular septal defects</li>
+            <li>Early era of operation</li>
+            <li>Postoperative pulmonary hypertensive crisis</li>
+            <li>Postoperative LAVV regurgitation</li>
+            <li>Young age at repair (earlier eras before 1976 / 1990)</li>
+            <li>Low body weight</li>
+            <li>Long aortic cross-clamp time</li>
+            <li>Requirement for preoperative inotropic support</li>
+            <li>Requirement for preoperative ventilatory support</li>
+            <li>Nonclosure of the zone of apposition</li>
+            <li>Coarctation of the aorta</li>
+          `}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Таблица 66-2: Предикторы послеоперационной LAVVR (все 11)':'Table 66-2: Predictors of Postoperative LAVV Regurgitation (All 11)'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li>Дооперационная регургитация на ЛАВК (LAVVR)</li>
+            <li>Неушивание зоны сопоставления</li>
+            <li>АВСД без синдрома Дауна</li>
+            <li>Дисплазия створок</li>
+            <li>Двухотверстный левый АВ-клапан</li>
+            <li>Одиночная сосочковая мышца</li>
+            <li>Более старший возраст на момент операции</li>
+            <li>Рассечение мостовидных створок во время операции</li>
+            <li>Более ранний исторический период операции</li>
+            <li>Несбалансированный атриовентрикулярный септальный дефект</li>
+            <li>Дооперационная лёгочная гипертензия</li>
+          ` : `
+            <li>Preoperative LAVVR</li>
+            <li>Nonclosure of the zone of apposition</li>
+            <li>Non-Down AVSD</li>
+            <li>Leaflet dysplasia</li>
+            <li>Double-orifice left atrioventricular valve</li>
+            <li>Solitary papillary muscle arrangement</li>
+            <li>Older age at operation</li>
+            <li>Division of the bridging leaflets at operation</li>
+            <li>Earlier era of operation</li>
+            <li>Unbalanced atrioventricular septal defects</li>
+            <li>Preoperative pulmonary hypertension</li>
+          `}
+        </ul>
+      </div>
+    `;
+
+    document.getElementById('pht-grid').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Протокол ведения ЛГ-криза (ОРИТ)':'Postoperative Pulmonary Hypertensive Crisis Protocol'}</span><span class="tag warn">PA + LA Lines 24–36 h</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Инвазивный мониторинг:</b> катетеры в ЛА и ЛП в первые <b>24–36 ч</b> (высокий риск в пост-ИК периоде у детей с исходной ЛГ / СД).</li>
+            <li><b>Профилактика триггеров:</b> глубокая седация и <b>миорелаксация</b> при уходе за ТБД; категорически избегать <b>ацидоза, гипоксии и ажитации</b>.</li>
+            <li><b>Вентиляция:</b> гипервентиляция со снижением <b>PaCO₂ &lt; 3,5 кПа</b>.</li>
+            <li><b>Медикаментозная вазодилатация:</b> <b>феноксибензамин</b> (во время ИК и в ОРИТ), инфузия <b>нитропруссида натрия</b> и ингаляционный <b>оксид азота (iNO)</b>.</li>
+          ` : `
+            <li><b>Invasive Lines:</b> Routine pulmonary artery (PA) and left atrial (LA) lines for the first <b>24–36 hours</b> in high-risk complete AVSD infants.</li>
+            <li><b>Avoid Triggers:</b> Prevent <b>acidosis, hypoxia, and agitation</b>; maintain deep sedation and <b>neuromuscular paralysis</b> during suctioning/stimulation.</li>
+            <li><b>Ventilatory Target:</b> Hyperventilation so that <b>PaCO₂ &lt; 3.5 kPa</b>.</li>
+            <li><b>Pharmacotherapy:</b> <b>Phenoxybenzamine</b>, <b>sodium nitroprusside</b>, and <b>inhaled nitric oxide (iNO)</b>.</li>
+          `}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Топография АВ-узла и пучка Гиса (риск АВБ 1–2%)':'Conduction Axis Safety (1–2% Complete Heart Block)'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Смещение АВ-узла:</b> располагается <b>кзади и книзу</b> в задней стенке ПП между устьем венечного синуса и крестом сердца (<i>crux</i>).</li>
+            <li><b>Ход пучка Гиса:</b> прободает фиброзный треугольник у <i>crux</i> и идёт по заднему краю гребня МЖП, непосредственно под основанием <b>IBL</b>.</li>
+            <li><b>Защита при пластике:</b> швы ДМЖП-заплаты накладывают <b>с ПЖ-стороны гребня МЖП</b> (не захватывая гребень); у устья ВС применяют поверхностные швы или обходят синус в сторону ЛП/ПП с осторожностью.</li>
+          ` : `
+            <li><b>AV Node Displacement:</b> Displaced <b>posteriorly and inferiorly</b> in the posterior RA wall between the coronary sinus ostium and the crux cordis.</li>
+            <li><b>His Bundle Course:</b> Passes from the crux onto the posterior ventricular crest, directly beneath the base of the <b>inferior bridging leaflet (IBL)</b>.</li>
+            <li><b>Surgical Safeguard:</b> Anchor the Gore-Tex VSD patch strictly on the <b>RV side of the septal crest</b> without deep bites into the crest; stay shallow near the coronary sinus ostium.</li>
+          `}
+        </ul>
+      </div>
+    `;
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.getElementById('nav-t').textContent = t(D.navT);
+    document.getElementById('hdr-title').textContent = t(D.hdrT);
+    document.getElementById('hdr-sub').textContent = t(D.hdrS);
+    document.getElementById('tab-alg-btn').textContent = t(D.tabAlg);
+    document.getElementById('tab-tech-btn').textContent = t(D.tabTech);
+    document.getElementById('tab-out-btn').textContent = t(D.tabOut);
+
+    document.getElementById('h-inputs').textContent = t(D.hInputs);
+    document.getElementById('h-tree').textContent = t(D.hTree);
+    document.getElementById('l-type').textContent = t(D.lType);
+    document.getElementById('l-symp').textContent = t(D.lSymp);
+    document.getElementById('l-bal').textContent = t(D.lBal);
+    document.getElementById('l-assoc').textContent = t(D.lAssoc);
+    document.getElementById('l-wt').textContent = t(D.lWt);
+
+    document.getElementById('h-rast').textContent = t(D.hRast);
+    document.getElementById('h-tech').textContent = t(D.hTech);
+    document.getElementById('h-zoa').textContent = t(D.hZoa);
+    document.getElementById('l-mural').textContent = t(D.lMural);
+
+    document.getElementById('h-bench').textContent = t(D.hBench);
+    document.getElementById('h-outcomes').textContent = t(D.hOutcomes);
+    document.getElementById('h-pht').textContent = t(D.hPht);
+    document.getElementById('ft-text').textContent = t(D.ft);
+
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('btn-lang').textContent = lt;
+    document.getElementById('btn-lang-hdr').textContent = lt;
+    updateThemeBtn();
+    renderControls();
+    renderAlg();
+    renderTech();
+    renderOut();
+  }
+
+  function setTheme(theme){
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    updateThemeBtn();
+  }
+  function currentTheme(){
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function updateThemeBtn(){
+    const c = currentTheme();
+    const label = c === 'light' ? '☀️ Light' : c === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function cycleTheme(){
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent(){
+    try {
+      const pCls = window.parent?.document?.documentElement?.className || '';
+      if (pCls.includes('light')) setTheme('light');
+      else if (pCls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight(){
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'avsd-decision-algorithm' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab){
+    ['alg','tech','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-tech-btn').onclick = () => activateTab('tech');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  document.getElementById('in-mural').addEventListener('input', e => {
+    st.muralDeg = parseInt(e.target.value, 10) || 45;
+    renderTech();
+  });
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','tech','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

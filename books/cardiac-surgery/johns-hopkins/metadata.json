@@ -472,7 +472,98 @@
         "file": "section-03.md",
         "title": "🟢 SECTION III: Congenital Cardiac Surgery",
         "russian": "🟢 РАЗДЕЛ III. Хирургия врождённых пороков сердца",
-        "subchapters": []
+        "subchapters": [
+          {
+            "file": "chapter-58.md",
+            "title": "58. Milestones in Congenital Cardiac Surgery",
+            "russian": "58. Исторические вехи хирургии врождённых пороков сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-59.md",
+            "title": "59. The Anatomy of Congenital Cardiac Malformations",
+            "russian": "59. Анатомия врождённых пороков сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-60.md",
+            "title": "60. Perioperative Critical Care of the Pediatric Cardiac Surgical Patient",
+            "russian": "60. Периоперационная интенсивная терапия у детей в кардиохирургии",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-61.md",
+            "title": "61. Cardiopulmonary Bypass in the Pediatric Patient",
+            "russian": "61. Искусственное кровообращение у детей",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-62.md",
+            "title": "62. Palliative Operations for Congenital Heart Disease",
+            "russian": "62. Паллиативные операции при врождённых пороках сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-63.md",
+            "title": "63. Patent Ductus Arteriosus",
+            "russian": "63. Открытый артериальный проток",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-64.md",
+            "title": "64. Atrial Septal Defects and Partial Anomalous Pulmonary Venous Connection",
+            "russian": "64. Дефекты межпредсердной перегородки и частичный аномальный дренаж лёгочных вен",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-65.md",
+            "title": "65. Ventricular Septal Defects",
+            "russian": "65. Дефекты межжелудочковой перегородки",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-66.md",
+            "title": "66. Atrioventricular Septal Defects",
+            "russian": "66. Дефекты атриовентрикулярной перегородки",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-67.md",
+            "title": "67. Aortopulmonary Window",
+            "russian": "67. Аортолёгочное окно",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          }
+        ]
       }
     ]
   }

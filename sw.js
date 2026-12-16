@@ -19,8 +19,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
 } else {
 
-  const CACHE_STATIC = 'static-v39';
-  const CACHE_DYNAMIC = 'dynamic-v39';
+  const CACHE_STATIC = 'static-v40';
+  const CACHE_DYNAMIC = 'dynamic-v40';
 
   const APP_SHELL = [
     './',
@@ -82,6 +82,10 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
     './assets/interactive/sam-prevention-simulator.html',
     './assets/interactive/cath-hemodynamics-calculator.html',
     './assets/interactive/svr-pv-laplace-simulator.html',
+    './assets/interactive/asd-papvc-algorithm.html',
+    './assets/interactive/vsd-decision-algorithm.html',
+    './assets/interactive/avsd-decision-algorithm.html',
+    './assets/interactive/apw-decision-algorithm.html',
     './slides.html',
     './assets/css/slides.css',
     './assets/js/slides.js',

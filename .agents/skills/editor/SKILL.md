@@ -128,7 +128,9 @@ books/
 
 <details class="med-details"><summary>
 
-## Executive Summary</summary><div class="details-content">
+## Executive Summary
+
+</summary><div class="details-content">
 
 ### [Тематический блок 1]
 * **Ключевой термин/концепт:** Развернутое определение, физиологический/клинический механизм, критические цифры и пороговые значения.
@@ -153,17 +155,23 @@ books/
 ```markdown
 <details class="med-details"><summary>
 
-## НАЗВАНИЕ РАЗДЕЛА</summary><div class="details-content">
+## НАЗВАНИЕ РАЗДЕЛА
+
+</summary><div class="details-content">
 
 Вводный текст раздела (не более 2–3 абзацев подряд без дробления).
 
 <details class="med-details"><summary>
 
-### Подраздел</summary><div class="details-content">
+### Подраздел
+
+</summary><div class="details-content">
 
 <details class="med-details"><summary>
 
-#### Под-подраздел (вычлененный логический блок)</summary><div class="details-content">
+#### Под-подраздел (вычлененный логический блок)
+
+</summary><div class="details-content">
 
 Текст подраздела с полным сохранением авторского содержания.
 
@@ -173,6 +181,13 @@ books/
 
 </div></details>
 ```
+
+> [!IMPORTANT]
+> **Обязательные пустые строки вокруг заголовков в `<summary>`:**
+> Всегда оставляй пустую строку **до и после** заголовка `##`, `###`, `####` внутри `<details class="med-details"><summary>\n\n## Заголовок\n\n</summary><div class="details-content">`. Без пустых строк парсер `marked.js` в `reader.js` оставляет HTML-блок `<summary>` открытым, не распознаёт `##` как `<h2>`/`<h3>` и выводит в режиме чтения сырые символы `##` вместо корректного шрифта и иерархии.
+> - **Без строки `**Authors:**` в шапке главы** (авторы и источник переносятся в `metadata.json` — см. п. 1.1).
+> - **Каждый `###` подраздел** внутри раздела `##` также оборачивается во вложенный `<details class="med-details">`.
+> - **Обратные кавычки:** внутри `` `...` `` пиши `<` и `>` напрямую (не `&lt;` / `&gt;`), иначе они отобразятся буквально как `&lt;`.
 
 ### 2.3 Инварианты вложенности `<details>`
 1. **Баланс тегов**: число `<details>` обязано строго равняться числу `</details>`.

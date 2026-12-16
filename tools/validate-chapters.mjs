@@ -176,9 +176,17 @@ function checkFile(file) {
   const figAnchors = new Set(), tblAnchors = new Set();
   let headingCount = 0;
 
-  for (const L of lines) {
+  for (let idx = 0; idx < lines.length; idx++) {
+    const L = lines[idx];
     if (L.code) continue;
     const raw = L.raw;
+
+    if (!USE_BASELINE && /<summary>\s*$/.test(raw) && idx + 1 < lines.length && /^#{1,6}\s/.test(lines[idx + 1].raw.trimStart())) {
+      add('error', 'E006', L.n + 1, 'Нет пустой строки между <summary> и заголовком # (сломает рендер marked.js в читалке)');
+    }
+    if (!USE_BASELINE && /^#{1,6}\s/.test(raw.trimStart()) && idx + 1 < lines.length && /^\s*<\/summary>/.test(lines[idx + 1].raw)) {
+      add('error', 'E006', L.n, 'Нет пустой строки между заголовком # и </summary> (сломает рендер marked.js в читалке)');
+    }
 
     // открывающие
     const openMatches = raw.match(/<details\b/g) || [];

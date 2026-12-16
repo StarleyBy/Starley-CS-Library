@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AP Window Decision Algorithm, Mori/CHSS &amp; Repair Selector (Ch. 67)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:345px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:90px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:650px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.42}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.dash{stroke-dasharray:4 3}
+.elbl{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx2)}
+.elbl.on{fill:var(--ac)}.elbl.on-ok{fill:var(--grn)}.elbl.on-warn{fill:var(--amb)}.elbl.on-bad{fill:var(--red)}
+.ntxt{font-family:var(--sans);font-size:10.5px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.kpi .k-lbl{font-size:10.5px;color:var(--tx2);font-weight:600}
+.kpi .k-val{font-size:13.5px;font-weight:700;font-family:var(--mono);color:var(--tx)}
+.kpi .k-sub{font-size:10.5px;color:var(--tx3)}
+.kpi.ok{border-color:rgba(74,222,128,.45)}.kpi.ok .k-val{color:var(--grn)}
+.kpi.warn{border-color:rgba(251,191,36,.45)}.kpi.warn .k-val{color:var(--amb)}
+.kpi.bad{border-color:rgba(248,113,113,.5)}.kpi.bad .k-val{color:var(--red)}
+
+.alert{border-radius:9px;padding:10px 12px;font-size:12.5px;border:1px solid var(--bd);background:var(--bg2);line-height:1.55}
+.alert.ok{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.07)}
+.alert.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.alert.bad{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.09)}
+
+.matrix-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:860px){.matrix-grid{grid-template-columns:1fr}}
+.card-box{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55}
+.card-box h3{font-size:13px;font-weight:700;color:var(--ac);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--ac);border:1px solid rgba(56,189,248,.3)}
+.tag.warn{background:rgba(251,191,36,.14);color:var(--amb);border-color:rgba(251,191,36,.35)}
+.tag.ok{background:rgba(74,222,128,.14);color:var(--grn);border-color:rgba(74,222,128,.35)}
+ul.clean{padding-left:18px;margin-top:4px;display:flex;flex-direction:column;gap:4px}
+
+table.ref{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.ref th,table.ref td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+table.ref th{background:var(--card);color:var(--tx2);font-weight:700}
+
+.ft{text-align:center;font-size:11px;color:var(--tx3);margin-top:12px}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html#/book/cardiac-surgery/johns-hopkins/chapter-67">← Ch. 67</a>
+    <span class="nm-t" id="nav-t">AP Window Algorithm &amp; Atlas (Ch. 67)</span>
+  </div>
+  <div class="ctls">
+    <button type="button" class="bt" id="btn-lang">RU</button>
+    <button type="button" class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title"></h1>
+      <p id="hdr-sub"></p>
+    </div>
+    <div class="embed-ctls">
+      <button type="button" class="bt" id="btn-lang-hdr">RU</button>
+      <button type="button" class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn on" id="tab-alg-btn"></button>
+    <button type="button" class="tab-btn" id="tab-cls-btn"></button>
+    <button type="button" class="tab-btn" id="tab-out-btn"></button>
+  </div>
+
+  <!-- TAB 1: FIG 67-1 FLOWCHART -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets-bar"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-inputs"></h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-pres"></div>
+          <div class="seg" id="seg-pres"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-duct"></div>
+          <div class="seg" id="seg-duct"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-pvd"></div>
+          <div class="seg" id="seg-pvd"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-size"></div>
+          <div class="seg" id="seg-size"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-tree"></h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 780 415" id="alg-svg" aria-label="Fig 67-1 Aortopulmonary Window Decision Flowchart">
+            <!-- Edges -->
+            <path id="e-root-sev" class="edge" d="M 390 54 L 390 68 L 210 68 L 210 86"/>
+            <path id="e-root-mild" class="edge" d="M 390 54 L 390 68 L 590 68 L 590 86"/>
+
+            <path id="e-sev-cath" class="edge" d="M 165 136 L 165 160"/>
+            <path id="e-sev-pge" class="edge" d="M 165 148 L 325 148 L 325 170"/>
+            <path id="e-cath-echo" class="edge" d="M 165 204 L 165 232"/>
+            <path id="e-pge-echo" class="edge" d="M 325 222 L 325 256 L 265 256"/>
+
+            <path id="e-echo-surg" class="edge" d="M 165 280 L 165 300"/>
+            <path id="e-surg-fix" class="edge" d="M 165 344 L 165 354 L 125 354 L 125 362"/>
+            <path id="e-surg-rev" class="edge" d="M 225 344 L 225 354 L 385 354 L 385 362"/>
+
+            <path id="e-mild-echo" class="edge" d="M 590 136 L 590 232"/>
+            <path id="e-mecho-rev" class="edge" d="M 590 280 L 590 354 L 460 354 L 460 362"/>
+            <path id="e-mecho-perc" class="edge" d="M 590 280 L 590 354 L 665 354 L 665 362"/>
+
+            <!-- Nodes -->
+            <g class="node-g" id="n-root" data-node="root">
+              <rect class="node-rect" x="285" y="10" width="210" height="44" rx="9"/>
+              <text class="ntxt" id="t-root-1" x="390" y="29"></text>
+              <text class="nsub" id="t-root-2" x="390" y="44"></text>
+            </g>
+
+            <g class="node-g" id="n-sev" data-node="sev">
+              <rect class="node-rect" x="95" y="86" width="230" height="50" rx="9"/>
+              <text class="ntxt" id="t-sev-1" x="210" y="106"></text>
+              <text class="nsub" id="t-sev-2" x="210" y="122"></text>
+            </g>
+
+            <g class="node-g" id="n-mild" data-node="mild">
+              <rect class="node-rect" x="485" y="86" width="210" height="50" rx="9"/>
+              <text class="ntxt" id="t-mild-1" x="590" y="106"></text>
+              <text class="nsub" id="t-mild-2" x="590" y="122"></text>
+            </g>
+
+            <g class="node-g" id="n-cath" data-node="cath">
+              <rect class="node-rect" x="95" y="160" width="140" height="44" rx="9"/>
+              <text class="ntxt" id="t-cath-1" x="165" y="179"></text>
+              <text class="nsub" id="t-cath-2" x="165" y="194"></text>
+            </g>
+
+            <g class="node-g" id="n-pge" data-node="pge">
+              <rect class="node-rect" x="252" y="170" width="160" height="52" rx="9"/>
+              <text class="ntxt" id="t-pge-1" x="332" y="191"></text>
+              <text class="nsub" id="t-pge-2" x="332" y="207"></text>
+            </g>
+
+            <g class="node-g" id="n-echo1" data-node="echo1">
+              <rect class="node-rect" x="65" y="232" width="200" height="48" rx="9"/>
+              <text class="ntxt" id="t-e1-1" x="165" y="253"></text>
+              <text class="nsub" id="t-e1-2" x="165" y="269"></text>
+            </g>
+
+            <g class="node-g" id="n-echo2" data-node="echo2">
+              <rect class="node-rect" x="490" y="232" width="200" height="48" rx="9"/>
+              <text class="ntxt" id="t-e2-1" x="590" y="253"></text>
+              <text class="nsub" id="t-e2-2" x="590" y="269"></text>
+            </g>
+
+            <g class="node-g" id="n-surg" data-node="surg">
+              <rect class="node-rect" x="75" y="300" width="180" height="44" rx="9"/>
+              <text class="ntxt" id="t-surg-1" x="165" y="319"></text>
+              <text class="nsub" id="t-surg-2" x="165" y="334"></text>
+            </g>
+
+            <g class="node-g" id="n-fix" data-node="fix">
+              <rect class="node-rect" x="14" y="362" width="250" height="46" rx="9"/>
+              <text class="ntxt" id="t-fix-1" x="139" y="381"></text>
+              <text class="nsub" id="t-fix-2" x="139" y="396"></text>
+            </g>
+
+            <g class="node-g" id="n-rev" data-node="rev">
+              <rect class="node-rect" x="285" y="362" width="245" height="46" rx="9"/>
+              <text class="ntxt" id="t-rev-1" x="407" y="381"></text>
+              <text class="nsub" id="t-rev-2" x="407" y="396"></text>
+            </g>
+
+            <g class="node-g" id="n-perc" data-node="perc">
+              <rect class="node-rect" x="555" y="362" width="210" height="46" rx="9"/>
+              <text class="ntxt" id="t-perc-1" x="660" y="381"></text>
+              <text class="nsub" id="t-perc-2" x="660" y="396"></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="insp" id="node-inspector">
+          <div class="insp-t" id="insp-title"></div>
+          <div id="insp-body"></div>
+        </div>
+
+        <div class="kpis" id="kpi-row"></div>
+        <div class="alert" id="rec-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MORI & CHSS + SURGICAL TECHNIQUES -->
+  <div class="tab-pane" id="pane-cls">
+    <div class="pnl">
+      <h2 id="h-mori"></h2>
+      <div class="seg" id="seg-mori"></div>
+      <div class="matrix-grid" id="mori-detail"></div>
+
+      <h2 id="h-tech" style="margin-top:6px"></h2>
+      <div class="matrix-grid" id="tech-grid"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: NATURAL HISTORY, OUTCOMES & IAA -->
+  <div class="tab-pane" id="pane-out">
+    <div class="pnl">
+      <h2 id="h-bench"></h2>
+      <div id="out-bench"></div>
+      <h2 id="h-assoc" style="margin-top:6px"></h2>
+      <div class="matrix-grid" id="assoc-grid"></div>
+    </div>
+  </div>
+
+  <div class="ft" id="ft-text"></div>
+</div>
+
+<script>
+(function(){
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+
+  const st = {
+    pres: 'severe',
+    duct: 'none',
+    pvd: 'rev',
+    size: 'large',
+    selectedNode: 'rev',
+    mori: 'I'
+  };
+
+  const D = {
+    navT: { en: 'AP Window Algorithm & Atlas (Ch. 67)', ru: 'Алгоритм АЛО и Атлас (Гл. 67)' },
+    hdrT: {
+      en: 'Aortopulmonary (AP) Window: Decision Algorithm (Fig. 67-1), Mori / CHSS Classification & Repair Selector',
+      ru: 'Аортолёгочное окно (АЛО): алгоритм Fig. 67-1, классификации Mori / CHSS и выбор пластики'
+    },
+    hdrS: {
+      en: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Chapter 67 — Morell & Kocyildirim',
+      ru: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.), глава 67 — V. O. Morell, E. Kocyildirim'
+    },
+    tabAlg: { en: '1. Decision Flowchart (Fig. 67-1)', ru: '1. Алгоритм тактики (Fig. 67-1)' },
+    tabCls: { en: '2. Mori (Fig. 67-2), CHSS & Repair Approaches', ru: '2. Классификации Mori / CHSS и доступы' },
+    tabOut: { en: '3. Natural History, Outcomes & IAA Risk', ru: '3. Течение, исходы и факторы риска (ПДА)' },
+
+    hInputs: { en: 'Clinical & Hemodynamic Scenario', ru: 'Клинико-гемодинамический профиль' },
+    hTree: { en: 'Interactive Flowchart (Fig. 67-1) — Click Any Node', ru: 'Интерактивная схема (Fig. 67-1) — выберите узел' },
+    lPres: { en: 'Clinical Presentation & Associated Complexity', ru: 'Клиническая тяжесть и сочетанные пороки' },
+    lDuct: { en: 'Ductal-Dependent Lesion (e.g., IAA)', ru: 'Дуктус-зависимый порок (напр., ПДА)' },
+    lPvd: { en: 'Pulmonary Vascular Bed Status', ru: 'Состояние лёгочного сосудистого русла' },
+    lSize: { en: 'Defect Caliber & Anatomy', ru: 'Размер дефекта и изолированность' },
+
+    hMori: { en: 'Mori Classification (Fig. 67-2) & STS/CHSS Nomenclature', ru: 'Классификация Mori (Рис. 67-2) и номенклатура STS/CHSS' },
+    hTech: { en: 'Surgical Repair Strategies & CPB Precautions', ru: 'Хирургические доступы, защита ИК и эндоваскулярное закрытие' },
+    hBench: { en: 'Chapter 67 Quantitative Benchmarks & Natural History', ru: 'Ключевые количественные показатели (Глава 67)' },
+    hAssoc: { en: 'Associated Anomalies (50–60%), Preop Qp/Qs & ICU Priorities', ru: 'Сопутствующие пороки (50–60%), Qp/Qs и интенсивная терапия' },
+    ft: {
+      en: 'Based strictly on Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed., Ch. 67). Educational reference.',
+      ru: 'Строго по Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд., гл. 67). Справочный симулятор.'
+    }
+  };
+
+  const t = o => o ? (o[lang] || o.en) : '';
+
+  const PRESETS = [
+    {
+      id: 'neo_iso',
+      en: 'Neonate / Large Isolated APW (Reversible PVR)',
+      ru: 'Новорождённый / крупное АЛО (обратимая ЛГ)',
+      v: { pres: 'severe', duct: 'none', pvd: 'rev', size: 'large' }
+    },
+    {
+      id: 'neo_iaa',
+      en: 'AP Window + Interrupted Aortic Arch (PGE₁)',
+      ru: 'АЛО + перерыв дуги аорты (PGE₁)',
+      v: { pres: 'severe', duct: 'iaa', pvd: 'rev', size: 'large' }
+    },
+    {
+      id: 'fixed_pht',
+      en: 'Late Diagnosis / "Fixed" Pulmonary Hypertension',
+      ru: 'Позднее выявление / «фиксированная» ЛГ',
+      v: { pres: 'severe', duct: 'none', pvd: 'fixed', size: 'large' }
+    },
+    {
+      id: 'small_perc',
+      en: 'Mild/Moderate: Small Isolated APW (3–4 mm)',
+      ru: 'Лёгкое течение: малое изолированное АЛО (3–4 мм)',
+      v: { pres: 'mild', duct: 'none', pvd: 'rev', size: 'small34' }
+    }
+  ];
+
+  const SVG_TXT = {
+    't-root-1': { en: 'Patient with left-to-right shunt', ru: 'Пациент со сбросом слева направо' },
+    't-root-2': { en: 'Overcirculation · FTT · Recurrent infections', ru: 'Гиперволемия · гипотрофия · инфекции' },
+    't-sev-1': { en: 'Severe clinical presentation', ru: 'Тяжёлая клиническая картина' },
+    't-sev-2': { en: 'Neonates · large defects · complex lesions', ru: 'Новорождённые · крупные / сложные' },
+    't-mild-1': { en: 'Mild / Moderate presentation', ru: 'Лёгкая / умеренная клиника' },
+    't-mild-2': { en: 'Small defects · no associated lesions', ru: 'Малые дефекты без сопутствующих ВПС' },
+    't-cath-1': { en: 'Cardiac catheterization', ru: 'Катетеризация сердца' },
+    't-cath-2': { en: 'Selected complex evaluation', ru: 'При сложных сочетаниях' },
+    't-pge-1': { en: 'PGE₁ infusion', ru: 'Инфузия PGE₁' },
+    't-pge-2': { en: 'If ductal-dependent (IAA etc.)', ru: 'При дуктус-зависимом ВПС (ПДА)' },
+    't-e1-1': { en: 'Echocardiography +/- MRI / Cath', ru: 'ЭхоКГ +/- МРТ / катетеризация' },
+    't-e1-2': { en: 'Anatomy & associated anomalies', ru: 'Оценка дефекта и аномалий' },
+    't-e2-1': { en: 'Echocardiography +/- MRI / Cath', ru: 'ЭхоКГ +/- МРТ / катетеризация' },
+    't-e2-2': { en: 'Confirm small isolated window', ru: 'Подтверждение малого АЛО' },
+    't-surg-1': { en: 'Surgical intervention for APW', ru: 'Хирургическое вмешательство при АЛО' },
+    't-surg-2': { en: 'Immediate repair upon diagnosis', ru: 'Сразу после диагностики' },
+    't-fix-1': { en: '"Fixed" pulmonary hypertension', ru: '«Фиксированная» ЛГ' },
+    't-fix-2': { en: 'Repair+2/1 lung Tx or Heart/Lung Tx', ru: 'Пластика + трансплантация лёгких/комплекса' },
+    't-rev-1': { en: 'Neonates & reversible PHT', ru: 'Новорождённые и обратимая ЛГ' },
+    't-rev-2': { en: 'Complete surgical repair', ru: 'Радикальная хирургическая коррекция' },
+    't-perc-1': { en: 'Percutaneous closure of APW', ru: 'Чрескожное закрытие АЛО' },
+    't-perc-2': { en: 'Small (3–4 mm) isolated defects', ru: 'Малые (3–4 мм) изолированные дефекты' }
+  };
+
+  const NODES_INFO = {
+    root: {
+      enT: 'Patient with Left-to-Right Shunt (AP Window)',
+      ruT: 'Пациент со сбросом крови слева направо (АЛО)',
+      enB: 'Accounts for <b>0.2–0.5%</b> of congenital heart disease. Presents with pulmonary overcirculation, CHF, failure to thrive, and recurrent respiratory infections as neonatal PVR falls.',
+      ruB: 'Составляет <b>0,2–0,5%</b> всех ВПС. Манифестирует гиперволемией малого круга, застойной СН, отставанием в весе и частыми респираторными инфекциями на фоне снижения ЛСС.'
+    },
+    sev: {
+      enT: 'Severe Clinical Presentation',
+      ruT: 'Тяжёлая клиническая картина',
+      enB: 'Large defects equalize aortic and pulmonary pressures, causing brisk diastolic aortic runoff. Associated malformations occur in <b>50–60%</b> of cases (IAA type A, ToF, VACTERL, VSD, AVSD, anomalous coronary artery, TGA, double aortic arch).',
+      ruB: 'Крупные дефекты выравнивают давление в аорте и ЛА и вызывают быстрый диастолический сток из аорты. Сопутствующие аномалии выявляются в <b>50–60%</b> (ПДА типа A, ТФ, VACTERL, ДМЖП, АВСД, отхождение КА от ЛА, ТМА, двойная дуга).'
+    },
+    mild: {
+      enT: 'Mild / Moderate Presentation',
+      ruT: 'Лёгкое / умеренное течение',
+      enB: 'Small isolated defects have smaller L→R shunts and may cause minimal or no symptoms on presentation, typically presenting only with a systolic murmur.',
+      ruB: 'Малые изолированные дефекты имеют небольшой шунт слева направо и могут протекать малосимптомно или бессимптомно (систолический шум при аускультации).'
+    },
+    cath: {
+      enT: 'Cardiac Catheterization (Selective Use)',
+      ruT: 'Катетеризация сердца (по показаниям)',
+      enB: 'Chapter 67 text emphasizes that cardiac catheterization is <b>usually not needed</b> unless significant associated lesions cannot be reliably assessed by echocardiography, CT, or MRI (or to evaluate PVR reactivity in late presenters).',
+      ruB: 'В тексте главы 67 подчёркнуто, что катетеризация сердца <b>обычно не требуется</b>, если только неинвазивные методы (ЭхоКГ, КТ, МРТ) не дают полной оценки сложных сочетанных пороков (либо при оценке ЛСС).'
+    },
+    pge: {
+      enT: 'PGE₁ Infusion for Ductal-Dependent Anomalies',
+      ruT: 'Инфузия PGE₁ при дуктус-зависимых аномалиях',
+      enB: 'Essential when AP window coexists with <b>interrupted aortic arch (IAA)</b>—typically <b>type A</b> with an intact ventricular septum. Ductal closure precipitates metabolic acidosis and poor systemic perfusion.',
+      ruB: 'Необходима при сочетании АЛО с <b>перерывом дуги аорты (ПДА)</b> (обычно <b>тип A</b> с интактной МЖП). Закрытие ОАП ведёт к метаболическому ацидозу и системной гипоперфузии.'
+    },
+    echo1: {
+      enT: '2D Echocardiography (± MRI / CT / Cath)',
+      ruT: 'Двухмерная ЭхоКГ (± МРТ / КТ / зондирование)',
+      enB: 'Two-dimensional echocardiography accurately identifies and localizes the AP window and defines most associated malformations.',
+      ruB: 'Двухмерная ЭхоКГ точно выявляет локализацию АЛО и большинство сочетанных сердечных аномалий.'
+    },
+    echo2: {
+      enT: 'Diagnostic Imaging in Small / Isolated Defects',
+      ruT: 'Визуализация при малом изолированном АЛО',
+      enB: 'Confirms defect caliber (e.g., <b>3–4 mm</b>), rims relative to the semilunar valves/coronary ostia, and excludes associated anomalies prior to percutaneous device closure or surgery.',
+      ruB: 'Позволяет подтвердить малый размер окна (<b>3–4 мм</b>), границы относительно полулунных клапанов и отсутствие сочетанных пороков перед эндоваскулярным закрытием или операцией.'
+    },
+    surg: {
+      enT: 'Immediate Surgical Intervention Upon Diagnosis',
+      ruT: 'Безотлагательная операция при постановке диагноза',
+      enB: 'Prompt surgical closure is indicated at diagnosis—even in low-birth-weight neonates—because irreversible pulmonary vascular obstructive disease can occur as early as <b>12 months of age</b>, and untreated 1-year mortality is <b>40%</b>.',
+      ruB: 'Хирургическое закрытие показано сразу при установлении диагноза (даже у маловесных новорождённых), поскольку необратимая ЛГ может развиться уже к <b>12 месяцам</b> жизни, а летальность без операции на первом году достигает <b>40%</b>.'
+    },
+    fix: {
+      enT: '"Fixed" Pulmonary Hypertension',
+      ruT: '«Фиксированная» лёгочная гипертензия',
+      enB: 'Fig. 67-1 lists three transplant options when irreversible fixed pulmonary vascular disease has already developed: (1) <b>Cardiac repair + double-lung transplant</b>, (2) <b>Cardiac repair + single-lung transplant</b>, or (3) <b>Heart / Lung transplant</b>.',
+      ruB: 'Схема Fig. 67-1 выделяет три варианта трансплантации при развитии фиксированной необратимой ЛГ: (1) <b>коррекция сердца + трансплантация обоих лёгких</b>, (2) <b>коррекция сердца + трансплантация одного лёгкого</b>, (3) <b>трансплантация комплекса сердце–лёгкие</b>.'
+    },
+    rev: {
+      enT: 'Complete Surgical Repair (Reversible PHT / Neonates)',
+      ruT: 'Радикальная хирургическая коррекция',
+      enB: 'Median sternotomy + CPB (mild/moderate hypothermia) + <b>immediate branch PA tourniquet control</b> + cardioplegic arrest: vertical anterior window incision + patch septation (Fig. 67-3), complete division with dual patches, or transaortic repair. (Fig. 67-1 labels this box "Complete intracardiac repair").',
+      ruB: 'Срединная стернотомия, ИК (мягкая/умеренная гипотермия), <b>пережатие обеих ветвей ЛА турникетами</b>, кардиоплегия: пластика заплатой через переднее окно (Рис. 67-3), пересечение с двумя заплатами или трансаортальный доступ.'
+    },
+    perc: {
+      enT: 'Percutaneous Transcatheter Closure (or Ligation)',
+      ruT: 'Чрескожное эндоваскулярное закрытие (или перевязка)',
+      enB: 'Reported with favorable outcomes in carefully selected patients with <b>small (3–4 mm) defects</b> and <b>no associated anomalies</b>.',
+      ruB: 'Успешно выполняется в избранных случаях при <b>малых изолированных дефектах (3–4 мм)</b> без сопутствующих аномалий.'
+    }
+  };
+
+  function makeSeg(id, items, key, cb){
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t(it);
+      if (it.cls) b.classList.add(it.cls);
+      if (st[key] === it.v) b.classList.add('on');
+      b.onclick = () => { st[key] = it.v; if (cb) cb(); else renderAlg(); };
+      el.appendChild(b);
+    });
+  }
+
+  function renderControls(){
+    const pb = document.getElementById('presets-bar');
+    pb.innerHTML = '';
+    PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = lang === 'ru' ? p.ru : p.en;
+      if (Object.keys(p.v).every(k => st[k] === p.v[k])) b.classList.add('on');
+      b.onclick = () => { Object.assign(st, p.v); renderControls(); renderAlg(); };
+      pb.appendChild(b);
+    });
+
+    makeSeg('seg-pres', [
+      { v: 'severe', en: 'Severe (Large / Complex)', ru: 'Тяжёлое (крупное / сочет.)', cls: 'warn' },
+      { v: 'mild', en: 'Mild / Moderate (Small)', ru: 'Лёгкое / умеренное (малое)', cls: 'ok' }
+    ], 'pres', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-duct', [
+      { v: 'none', en: 'None / Normal Arch', ru: 'Нет (дуга интактна)' },
+      { v: 'iaa', en: 'IAA / Ductal-Dependent (PGE₁)', ru: 'ПДА / дуктус-завис. (PGE₁)', cls: 'bad' }
+    ], 'duct', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-pvd', [
+      { v: 'rev', en: 'Reversible PVR / Early Infancy', ru: 'Обратимое ЛСС / ранний возраст', cls: 'ok' },
+      { v: 'fixed', en: '"Fixed" Pulmonary HTN', ru: '«Фиксированная» ЛГ', cls: 'bad' }
+    ], 'pvd', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-size', [
+      { v: 'large', en: 'Large / Equalization', ru: 'Крупный (выравнивание АД)' },
+      { v: 'small34', en: 'Small Isolated (3–4 mm)', ru: 'Малый изолир. (3–4 мм)', cls: 'ok' }
+    ], 'size', () => { renderControls(); renderAlg(); });
+  }
+
+  function renderAlg(){
+    Object.keys(SVG_TXT).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t(SVG_TXT[id]);
+    });
+
+    document.querySelectorAll('.node-g').forEach(g => g.classList.remove('active','active-ok','active-warn','active-bad','dim','sel'));
+    document.querySelectorAll('.edge').forEach(e => e.classList.remove('on','on-ok','on-warn','on-bad'));
+
+    const act = (nid, cls) => { const g = document.getElementById(nid); if (g) g.classList.add(cls); };
+    const edge = (eid, cls) => { const e = document.getElementById(eid); if (e) e.classList.add(cls); };
+
+    act('n-root', 'active');
+    let pathNodes = ['n-root'];
+    let tactic, preop, outcome, caveat, recCls, recHtml;
+
+    if (st.pvd === 'fixed') {
+      act('n-sev', 'active-warn');
+      act('n-cath', 'active');
+      if (st.duct === 'iaa') { act('n-pge', 'active-warn'); edge('e-sev-pge','on-warn'); edge('e-pge-echo','on-warn'); pathNodes.push('n-pge'); }
+      act('n-echo1', 'active');
+      act('n-surg', 'active-warn');
+      act('n-fix', 'active-bad');
+      edge('e-root-sev', 'on-warn'); edge('e-sev-cath', 'on'); edge('e-cath-echo', 'on'); edge('e-echo-surg', 'on'); edge('e-surg-fix', 'on-bad');
+      pathNodes.push('n-sev','n-cath','n-echo1','n-surg','n-fix');
+      st.selectedNode = 'fix';
+      tactic = lang === 'ru' ? 'Трансплантация (рис. 67-1)' : 'Transplant Strategy (Fig. 67-1)';
+      preop = lang === 'ru' ? 'Подтверждение необратимости ЛГ (катетеризация)' : 'Confirm irreversible fixed PVR';
+      outcome = lang === 'ru' ? 'Тяжёлый прогноз при необратимой ЛГ' : 'Guarded prognosis once PVD is fixed';
+      caveat = lang === 'ru' ? 'Необратимая ЛГ возможна уже к 12 месяцам!' : 'Irreversible PVD develops as early as 12 mo';
+      recCls = 'bad';
+      recHtml = lang === 'ru'
+        ? '<b>«Фиксированная» необратимая ЛГ:</b> при развитии необратимой сосудистой болезни лёгких радикальная коррекция без пересадки лёгких противопоказана. По Fig. 67-1 рассматриваются: (1) коррекция + двусторонняя трансплантация лёгких, (2) коррекция + трансплантация одного лёгкого, (3) трансплантация комплекса сердце–лёгкие.'
+        : '<b>"Fixed" Pulmonary Hypertension:</b> Once irreversible pulmonary vascular obstructive disease develops (as early as 12 months in large defects), isolated closure is contraindicated. Fig. 67-1 pathways: (1) Cardiac repair + double-lung transplant, (2) Cardiac repair + single-lung transplant, or (3) Heart/Lung transplant.';
+    } else if (st.pres === 'mild' && st.size === 'small34' && st.duct === 'none') {
+      act('n-mild', 'active-ok');
+      act('n-echo2', 'active');
+      act('n-perc', 'active-ok');
+      edge('e-root-mild', 'on-ok'); edge('e-mild-echo', 'on'); edge('e-mecho-perc', 'on-ok');
+      pathNodes.push('n-mild','n-echo2','n-perc');
+      st.selectedNode = 'perc';
+      tactic = lang === 'ru' ? 'Чрескожное закрытие / хирургия' : 'Percutaneous Closure (or Surgical)';
+      preop = lang === 'ru' ? '2D ЭхоКГ (± МРТ/КТ) подтверждает 3–4 мм окно' : '2D Echo (± MRI) confirms small isolated 3–4 mm window';
+      outcome = lang === 'ru' ? 'Низкая летальность (< 10%)' : 'Very low morbidity/mortality (< 10% overall)';
+      caveat = lang === 'ru' ? 'Пригодность краёв для окклюдера; иначе — мини-доступ/ИК' : 'Verify adequate rims for device vs surgical patch/ligation';
+      recCls = 'ok';
+      recHtml = lang === 'ru'
+        ? '<b>Малое изолированное АЛО (3–4 мм) при лёгком/бессимптомном течении:</b> по данным главы 67 возможно успешное <b>чрескожное эндоваскулярное закрытие</b> окклюдером (или хирургическая перевязка/пластика) без сочетанных пороков.'
+        : '<b>Mild/Moderate Small Isolated AP Window (3–4 mm):</b> Without concomitant defects, favorable results have been reported with <b>percutaneous transcatheter device closure</b> (or surgical ligation/closure).';
+    } else {
+      const isSev = st.pres === 'severe' || st.duct === 'iaa' || st.size === 'large';
+      if (isSev) {
+        act('n-sev', 'active-warn');
+        act('n-cath', 'active');
+        edge('e-root-sev', 'on-warn');
+        edge('e-sev-cath', 'on');
+        if (st.duct === 'iaa') {
+          act('n-pge', 'active-bad');
+          edge('e-sev-pge', 'on-bad');
+          edge('e-pge-echo', 'on-bad');
+          pathNodes.push('n-pge');
+        }
+        act('n-echo1', 'active');
+        act('n-surg', 'active-ok');
+        act('n-rev', 'active-ok');
+        edge('e-cath-echo', 'on'); edge('e-echo-surg', 'on-ok'); edge('e-surg-rev', 'on-ok');
+        pathNodes.push('n-sev','n-cath','n-echo1','n-surg','n-rev');
+      } else {
+        act('n-mild', 'active');
+        act('n-echo2', 'active');
+        act('n-rev', 'active-ok');
+        edge('e-root-mild', 'on'); edge('e-mild-echo', 'on'); edge('e-mecho-rev', 'on-ok');
+        pathNodes.push('n-mild','n-echo2','n-rev');
+      }
+      st.selectedNode = 'rev';
+      tactic = st.duct === 'iaa'
+        ? (lang === 'ru' ? 'Одномоментная пластика АЛО + дуги' : 'Combined APW + IAA Arch Repair')
+        : (lang === 'ru' ? 'Радикальная пластика заплатой на ИК' : 'Prompt Surgical Patch Repair on CPB');
+      preop = st.duct === 'iaa'
+        ? (lang === 'ru' ? 'Инфузия PGE₁ + оптимизация Qp/Qs' : 'PGE₁ infusion + optimize Qp/Qs (prevent acidosis)')
+        : (lang === 'ru' ? 'Оптимизация Qp/Qs; операция при постановке диагноза' : 'Optimize Qp/Qs; prompt surgery upon diagnosis');
+      outcome = st.duct === 'iaa'
+        ? (lang === 'ru' ? 'ПДА — независимый фактор риска (исход от дуги)' : 'IAA = independent risk factor (arch-driven)')
+        : (lang === 'ru' ? 'Очень низкая летальность; 10-лет. выж. 70–90%' : 'Very low mortality (< 10%); 10-yr surv. 70–90%');
+      caveat = lang === 'ru' ? 'Пережать обе ветви ЛА турникетами сразу после старта ИК!' : 'Control both branch PAs with tourniquets at CPB onset!';
+      recCls = st.duct === 'iaa' ? 'bad' : 'ok';
+      recHtml = st.duct === 'iaa'
+        ? (lang === 'ru'
+          ? '<b>АЛО в сочетании с перерывом дуги аорты (ПДА, обычно тип A):</b> немедленная <b>инфузия PGE₁</b> (предотвращение метаболического ацидоза и гипоперфузии после закрытия ОАП), оптимизация Qp/Qs и одномоментная коррекция окна и дуги аорты. <b>ПДА — независимый фактор риска летальности</b>.'
+          : '<b>AP Window + Interrupted Aortic Arch (IAA, typically Type A with intact VS):</b> Initiate <b>PGE₁</b> to maintain ductal systemic perfusion, optimize Qp/Qs, and perform combined arch + APW repair. Concomitant <b>IAA is an independent risk factor for mortality</b>.')
+        : (lang === 'ru'
+          ? '<b>Радикальная хирургическая коррекция сразу после диагноза:</b> срединная стернотомия, ИК (мягкая/умеренная гипотермия), <b>обязательный контроль обеих ветвей ЛА турникетами сразу после старта ИК</b> для исключения избыточного сброса. Не откладывать у симптомных младенцев даже при низком весе!'
+          : '<b>Prompt Surgical Repair Upon Diagnosis:</b> Do not delay repair in symptomatic or low-birth-weight neonates. Median sternotomy, CPB with mild/moderate hypothermia, <b>immediate tourniquet control of both branch PAs</b> on CPB onset, and patch repair (anterior window, division, or transaortic).');
+    }
+
+    document.querySelectorAll('.node-g').forEach(g => { if (!pathNodes.includes(g.id)) g.classList.add('dim'); });
+    showInspector(st.selectedNode);
+
+    document.getElementById('kpi-row').innerHTML = `
+      <div class="kpi ${recCls}">
+        <div class="k-lbl">${lang==='ru'?'Тактика':'Strategy'}</div>
+        <div class="k-val">${tactic}</div>
+        <div class="k-sub">${lang==='ru'?'Алгоритм Fig. 67-1':'Fig. 67-1 pathway'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'До операции':'Preop Focus'}</div>
+        <div class="k-val" style="font-size:12px;font-family:var(--sans)">${preop}</div>
+        <div class="k-sub">${lang==='ru'?'Глава 60 / Глава 79':'Avoid systemic hypoperfusion'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'Прогноз и выживаемость':'Expected Outcomes'}</div>
+        <div class="k-val">${outcome}</div>
+        <div class="k-sub">${lang==='ru'?'Без лечения: 40% гибнут в 1-й год':'Untreated: 40% die in 1st yr'}</div>
+      </div>
+      <div class="kpi warn">
+        <div class="k-lbl">${lang==='ru'?'Критический этап ИК':'Critical CPB Step'}</div>
+        <div class="k-val" style="font-size:12px;font-family:var(--sans)">${caveat}</div>
+        <div class="k-sub">${lang==='ru'?'Профилактика ЛГ-криза после ИК':'Prevent postop PHT crisis'}</div>
+      </div>
+    `;
+
+    const rb = document.getElementById('rec-box');
+    rb.className = 'alert ' + recCls;
+    rb.innerHTML = recHtml;
+  }
+
+  function showInspector(nodeKey){
+    const info = NODES_INFO[nodeKey] || NODES_INFO.root;
+    document.querySelectorAll('.node-g').forEach(g => g.classList.remove('sel'));
+    const ng = document.querySelector(`[data-node="${nodeKey}"]`);
+    if (ng) ng.classList.add('sel');
+    document.getElementById('insp-title').textContent = lang === 'ru' ? info.ruT : info.enT;
+    document.getElementById('insp-body').innerHTML = lang === 'ru' ? info.ruB : info.enB;
+  }
+
+  document.querySelectorAll('.node-g').forEach(g => {
+    g.onclick = () => { st.selectedNode = g.dataset.node; showInspector(g.dataset.node); };
+  });
+
+  // TAB 2: MORI / CHSS & REPAIR
+  const MORI_DATA = {
+    I: {
+      enT: 'Mori Type I (Proximal Defect — Most Common)',
+      ruT: 'Тип I по Mori (проксимальный дефект — самый частый)',
+      badgeEn: 'Between Semilunar Valves & PA Bifurcation',
+      badgeRu: 'Между клапанами и бифуркацией ЛА',
+      enPts: [
+        '<b>Location:</b> The most common Mori type; proximal communication located between the semilunar valves and the pulmonary artery bifurcation.',
+        '<b>Anatomy (Fig. 67-2 I):</b> Retains two separate arterial valves arising from distinct subarterial ventricular outflow tracts.'
+      ],
+      ruPts: [
+        '<b>Локализация:</b> наиболее частый тип по Mori; проксимальный дефект, расположенный между полулунными клапанами и бифуркацией ЛА.',
+        '<b>Анатомия (Рис. 67-2 I):</b> сохраняются два отдельных полулунных клапана и раздельные выводные тракты желудочков.'
+      ]
+    },
+    II: {
+      enT: 'Mori Type II (Distal Defect)',
+      ruT: 'Тип II по Mori (дистальный дефект)',
+      badgeEn: 'Uppermost Ascending Aorta',
+      badgeRu: 'Верхний отдел восходящей аорты',
+      enPts: [
+        '<b>Location:</b> Distal window located in the uppermost portion of the ascending aorta.',
+        '<b>Border (Fig. 67-2 II):</b> The posterior border of the defect is formed directly by the pulmonary artery bifurcation.'
+      ],
+      ruPts: [
+        '<b>Локализация:</b> дистальное окно в самой верхней части восходящей аорты.',
+        '<b>Граница (Рис. 67-2 II):</b> заднюю границу дефекта образует бифуркация лёгочной артерии.'
+      ]
+    },
+    III: {
+      enT: 'Mori Type III (Posterior Aorta → Right PA)',
+      ruT: 'Тип III по Mori (задний к правой ЛА)',
+      badgeEn: 'Posterior Aorta → RPA Communication',
+      badgeRu: 'Задний дефект → правая ЛА',
+      enPts: [
+        '<b>Location (Fig. 67-2 III):</b> The defect sits posteriorly in the ascending aorta, creating a direct communication with the <b>right pulmonary artery (RPA)</b>.',
+        '<b>Surgical Note:</b> An anterior aortotomy (<b>transaortic approach</b>) is particularly useful in cases of communication between the ascending aorta and the right branch pulmonary artery.'
+      ],
+      ruPts: [
+        '<b>Локализация (Рис. 67-2 III):</b> дефект расположен по задней стенке восходящей аорты и формирует сообщение непосредственно с <b>правой лёгочной артерией (ПрЛА)</b>.',
+        '<b>Хирургический нюанс:</b> при сообщении аорты с правой ветвью ЛА особенно удобна пластика через просвет аорты (<b>трансаортальный доступ</b>).'
+      ]
+    }
+  };
+
+  function renderCls(){
+    makeSeg('seg-mori', [
+      { v: 'I', en: 'Mori Type I (Proximal)', ru: 'Mori Тип I (Проксимальный)' },
+      { v: 'II', en: 'Mori Type II (Distal)', ru: 'Mori Тип II (Дистальный)' },
+      { v: 'III', en: 'Mori Type III (Posterior → RPA)', ru: 'Mori Тип III (Задний → ПрЛА)', cls: 'warn' }
+    ], 'mori', () => { renderCls(); });
+
+    const m = MORI_DATA[st.mori];
+    document.getElementById('mori-detail').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?m.ruT:m.enT}</span><span class="tag">${lang==='ru'?m.badgeRu:m.badgeEn}</span></h3>
+        <ul class="clean">${(lang==='ru'?m.ruPts:m.enPts).map(x => `<li>${x}</li>`).join('')}</ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Номенклатура CHSS / STS (4 типа)':'CHSS / STS Nomenclature (4 Categories)'}</span><span class="tag">Jacobs et al.</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Тип 1 (проксимальный):</b> сразу над синусом Вальсальвы, в нескольких мм выше полулунных клапанов; выражен верхний край при минимальном нижнем крае.</li>
+            <li><b>Тип 2 (дистальный):</b> самый верхний отдел восходящей аорты; хорошо сформирован нижний край при скудном верхнем крае.</li>
+            <li><b>Тип 3 (тотальный):</b> захватывает большую часть восходящей аорты с минимальными верхним и нижним краями.</li>
+            <li><b>Промежуточный тип:</b> сходен по протяжённости с типом 3, но имеет чётко выраженные верхний и нижний края.</li>
+          ` : `
+            <li><b>Type 1 (Proximal):</b> Just above the sinus of Valsalva, a few mm above the semilunar valves, with a superior rim but little inferior rim.</li>
+            <li><b>Type 2 (Distal):</b> Uppermost ascending aorta, with a well-formed inferior rim but little superior rim.</li>
+            <li><b>Type 3 (Total):</b> Involves the majority of the ascending aorta with little superior or inferior rims.</li>
+            <li><b>Intermediate:</b> Similar in extent to Type 3, but with well-defined superior and inferior rims.</li>
+          `}
+        </ul>
+      </div>
+    `;
+
+    document.getElementById('tech-grid').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Подготовка ИК и 3 открытых доступа':'CPB Setup & Open Repair Approaches'}</span><span class="tag ok">${lang==='ru'?'Стандарт Ch. 67':'Ch. 67 Standard'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Доступ и ИК:</b> срединная стернотомия, ИК с мягкой/умеренной гипотермией, <b>немедленное пережатие обеих ветвей ЛА турникетами</b> после начала ИК, кардиоплегическая остановка.</li>
+            <li><b>1. Переднее рассечение + заплата (Рис. 67-3):</b> вертикальное вскрытие передней стенки «окна» и септация синтетической заплатой по краям дефекта («сэндвич»).</li>
+            <li><b>2. Полное пересечение (2 заплаты):</b> разделение аорты и ЛА с реконструкцией каждого сосуда отдельной заплатой.</li>
+            <li><b>3. Трансаортальная пластика:</b> аортотомия и закрытие дефекта со стороны аорты — особенно удобно при <b>сообщении с правой ветвью ЛА (Mori III)</b>.</li>
+          ` : `
+            <li><b>Approach &amp; CPB:</b> Median sternotomy, CPB with mild/moderate hypothermia, <b>immediate branch PA tourniquet control</b> upon bypass initiation, cardioplegic arrest.</li>
+            <li><b>1. Anterior Window Incision + Patch (Fig. 67-3):</b> Vertical incision across the anterior wall of the AP window; septate with a prosthetic patch sewn to defect edges.</li>
+            <li><b>2. Complete Division:</b> Completely divide AP window to separate aorta from PA and patch both vessels separately.</li>
+            <li><b>3. Transaortic Repair:</b> Anterior aortotomy closing the window from inside the aorta — particularly advantageous for <b>aorta-to-RPA defects (Mori III)</b>.</li>
+          `}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Эндоваскулярное закрытие, эмбриология и вехи':'Percutaneous Closure, Embryology & Milestones'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Дифференциация:</b> нет истинной АЛ-перегородки; в отличие от общего артериального ствола имеются <b>два отдельных клапана</b> и два выводных тракта; «гемитрункус» классифицируют отдельно.</li>
+            <li><b>Чрескожное закрытие:</b> благоприятные результаты описаны при <b>малых изолированных дефектах (3–4 мм)</b> без сопутствующих аномалий.</li>
+            <li><b>Исторические вехи:</b> аутопсия — Elliotson (1830); перевязка — Gross (1948, во время торакотомии при ОАП); первая пластика на ИК — Cooley (1957).</li>
+          ` : `
+            <li><b>Embryologic Distinction:</b> No postnatal AP septum exists; distinct from truncus arteriosus (two separate arterial valves/outflow tracts) and from anomalous PA origin ("hemitruncus").</li>
+            <li><b>Percutaneous Transcatheter Closure:</b> Favorable outcomes in carefully selected small (<b>3–4 mm</b>) defects without associated lesions.</li>
+            <li><b>Historical Milestones:</b> Autopsy report by Elliotson (1830); ligation by Gross (1948); first CPB repair by Cooley (1957).</li>
+          `}
+        </ul>
+      </div>
+    `;
+  }
+
+  // TAB 3: OUTCOMES & ASSOCIATED ANOMALIES
+  function renderOut(){
+    document.getElementById('out-bench').innerHTML = `
+      <div class="card-box">
+        <table class="ref">
+          <thead><tr><th>${lang==='ru'?'Клинический показатель (Гл. 67)':'Clinical &amp; Surgical Metric (Ch. 67)'}</th><th>${lang==='ru'?'Значение':'Value'}</th></tr></thead>
+          <tbody>
+            <tr><td>${lang==='ru'?'Доля среди всех врождённых пороков сердца':'Prevalence among congenital heart disease'}</td><td><b>0.2–0.5%</b></td></tr>
+            <tr><td>${lang==='ru'?'Частота сопутствующих пороков':'Associated cardiovascular/syndromic anomalies'}</td><td><b>50–60%</b></td></tr>
+            <tr><td>${lang==='ru'?'Сроки развития необратимой сосудистой болезни лёгких':'Onset of irreversible pulmonary vascular disease'}</td><td>${lang==='ru'?'уже к <b>12 месяцам (1 году)</b> жизни':'as early as first <b>12 months (1 year)</b> of life'}</td></tr>
+            <tr><td>${lang==='ru'?'Летальность без лечения в течение 1-го года жизни':'Untreated 1st-year mortality (intractable CHF)'}</td><td><b>40%</b></td></tr>
+            <tr><td>${lang==='ru'?'Госпитальная летальность (Key Concepts)':'Reported operative mortality (Key Concepts)'}</td><td><b>&lt; 10%</b> <small>(${lang==='ru'?'при изолированном АЛО очень низкая':'very low for isolated APW'})</small></td></tr>
+            <tr><td>${lang==='ru'?'10-летняя актуарная выживаемость':'10-year actuarial survival'}</td><td><b>70–90%</b></td></tr>
+            <tr><td>${lang==='ru'?'Порог малого дефекта для чрескожного закрытия':'Defect caliber for percutaneous closure'}</td><td><b>3–4 mm</b> (${lang==='ru'?'без сочет. ВПС':'isolated, no associated lesions'})</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    document.getElementById('assoc-grid').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Сопутствующие аномалии (50–60%) и риск ПДА':'Associated Malformations (50–60%) & IAA Impact'}</span><span class="tag warn">${lang==='ru'?'ПДА = фактор риска':'IAA = Indep. Risk Factor'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Перерыв дуги аорты (ПДА):</b> одна из самых частых ассоциаций (обычно <b>тип A</b>, МЖП интактна); манифестирует метаболическим ацидозом и гипоперфузией при закрытии ОАП.</li>
+            <li><b>Независимый фактор риска летальности:</b> одновременное наличие ПДА (глава 79) определяет риск смерти и повторных вмешательств, которые напрямую связаны с <b>реконструкцией дуги аорты</b>.</li>
+            <li><b>Прочие ассоциации:</b> синдром <b>VACTERL</b>, тетрада Фалло (ТФ), ДМЖП, АВСД, аномальное отхождение коронарных артерий от ЛА, транспозиция магистральных артерий (ТМА), двойная дуга аорты.</li>
+          ` : `
+            <li><b>Interrupted Aortic Arch (IAA):</b> One of the most common lesions (usually <b>Type A</b> with intact ventricular septum); presents with metabolic acidosis &amp; poor perfusion after PDA closure.</li>
+            <li><b>Independent Risk Factor for Mortality:</b> Concomitant IAA (Ch. 79) drives both mortality and reintervention, directly related to the <b>aortic arch repair</b>.</li>
+            <li><b>Other Associations:</b> <b>VACTERL</b> syndrome, Tetralogy of Fallot (ToF), VSD, AVSD, anomalous origin of either coronary artery from the PA, TGA, and double aortic arch.</li>
+          `}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Предоперационное ведение и ОРИТ':'Preoperative Qp/Qs & ICU Strategy'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Оптимизация Qp/Qs:</b> выраженный диастолический сток из аорты снижает системный кровоток — необходима стабилизация баланса Qp/Qs (глава 60) и <b>PGE₁</b> при ПДА.</li>
+            <li><b>Сроки операции:</b> при симптомных крупных дефектах операцию не откладывают даже у новорождённых с низкой массой тела.</li>
+            <li><b>Послеоперационный ОРИТ:</b> профилактика лёгочного гипертонического криза является решающей, особенно у пациентов с поздней диагностикой.</li>
+          ` : `
+            <li><b>Optimize Qp/Qs Ratio:</b> Rapid diastolic aortic runoff threatens systemic perfusion; preop management targets Qp/Qs balance (Ch. 60) plus <b>PGE₁</b> if ductal-dependent IAA coexists.</li>
+            <li><b>No Delay in Symptomatic Neonates:</b> Given excellent outcomes in young infants without complex lesions, delaying surgery is not warranted even in low-birth-weight neonates.</li>
+            <li><b>Postoperative ICU Vigilance:</b> Aggressive hemodynamic prevention of <b>pulmonary hypertensive crisis</b> is essential, particularly following late diagnosis.</li>
+          `}
+        </ul>
+      </div>
+    `;
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.getElementById('nav-t').textContent = t(D.navT);
+    document.getElementById('hdr-title').textContent = t(D.hdrT);
+    document.getElementById('hdr-sub').textContent = t(D.hdrS);
+    document.getElementById('tab-alg-btn').textContent = t(D.tabAlg);
+    document.getElementById('tab-cls-btn').textContent = t(D.tabCls);
+    document.getElementById('tab-out-btn').textContent = t(D.tabOut);
+
+    document.getElementById('h-inputs').textContent = t(D.hInputs);
+    document.getElementById('h-tree').textContent = t(D.hTree);
+    document.getElementById('l-pres').textContent = t(D.lPres);
+    document.getElementById('l-duct').textContent = t(D.lDuct);
+    document.getElementById('l-pvd').textContent = t(D.lPvd);
+    document.getElementById('l-size').textContent = t(D.lSize);
+
+    document.getElementById('h-mori').textContent = t(D.hMori);
+    document.getElementById('h-tech').textContent = t(D.hTech);
+    document.getElementById('h-bench').textContent = t(D.hBench);
+    document.getElementById('h-assoc').textContent = t(D.hAssoc);
+    document.getElementById('ft-text').textContent = t(D.ft);
+
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('btn-lang').textContent = lt;
+    document.getElementById('btn-lang-hdr').textContent = lt;
+    updateThemeBtn();
+    renderControls();
+    renderAlg();
+    renderCls();
+    renderOut();
+  }
+
+  function setTheme(theme){
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    updateThemeBtn();
+  }
+  function currentTheme(){
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function updateThemeBtn(){
+    const c = currentTheme();
+    const label = c === 'light' ? '☀️ Light' : c === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function cycleTheme(){
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent(){
+    try {
+      const pCls = window.parent?.document?.documentElement?.className || '';
+      if (pCls.includes('light')) setTheme('light');
+      else if (pCls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight(){
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'apw-decision-algorithm' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab){
+    ['alg','cls','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-cls-btn').onclick = () => activateTab('cls');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','cls','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

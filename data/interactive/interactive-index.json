@@ -273,5 +273,130 @@
         "titleEn": "SVR Pressure-Volume Loop & Law of Laplace Wall Stress Simulator"
       }
     ]
+  },
+  {
+    "id": "asd-papvc-algorithm",
+    "titleRu": "Интерактивный алгоритм ведения пациентов с изолированным ДМПП и ЧАДЛВ (Рис. 64-11)",
+    "titleEn": "Interactive Algorithm for Management of Isolated ASD & PAPVC (Fig. 64-11)",
+    "descriptionRu": "Интерактивный клинический алгоритм ведения пациентов с изолированным ДМПП и ЧАДЛВ (по Рис. 64-11 и гл. 64): стратификация по клинике, ТТЭхоКГ/ЧПЭхоКГ/МРТ/КТА, тест вазореактивности при ЛГ (O₂, iNO, простациклин, пороги PVR 8–12 Ед·м² и Qp:Qs < 1,2:1), риски эрозии окклюдера (< 5 мм ретроаортальный край), а также матрица выбора хирургической техники (две заплаты, скользящая пластика, операция Уордена, синдром ятагана, венечный синус) и доступа.",
+    "descriptionEn": "Interactive clinical decision-making algorithm for isolated ASD and PAPVC (Fig. 64-11, Ch. 64): diagnostic escalation (TTE vs TEE/MRI/CTA/cath), symptom and shunt stratification, pulmonary vasodilator reactivity (O₂, iNO, prostacyclin; PVR 8–12 U/m², Qp:Qs < 1.2:1 thresholds), ASO/Gore Helix rim & erosion criteria (< 5 mm retro-aortic rim), and surgical repair & incision selector (two-patch, sliding plasty, Warden, Scimitar, CoS).",
+    "path": "assets/interactive/asd-papvc-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "asd",
+      "papvc",
+      "sinus_venosus",
+      "scimitar_syndrome",
+      "warden_procedure",
+      "pulmonary_hypertension",
+      "amplatzer"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 64 (Atrial Septal Defect and Partial Anomalous Pulmonary Venous Connection, Fig. 64-11)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-64",
+        "section": "SURGICAL TREATMENT",
+        "titleRu": "Интерактивный алгоритм ведения ДМПП и ЧАДЛВ (Рис. 64-11) и выбор тактики",
+        "titleEn": "Interactive ASD & PAPVC Decision Algorithm (Fig. 64-11) & Closure Strategy Selector"
+      }
+    ]
+  },
+  {
+    "id": "vsd-decision-algorithm",
+    "titleRu": "Интерактивный алгоритм ведения изолированного ДМЖП (Рис. 65-6), топография пучка Гиса и Эхо/катетер-калькулятор",
+    "titleEn": "Interactive Decision Algorithm for Isolated VSD (Fig. 65-6), Conduction Map & Hemodynamic Calculator",
+    "descriptionRu": "Интерактивный клинический модуль по главе 65: блок-схема принятия решений Рис. 65-6 (цианоз/проба вазореактивности на FiO₂ и iNO, синдром Эйзенменгера, рестриктивные vs нерестриктивные ДМЖП, аортальная регургитация, ПА-бэндинг), карта риска проводящей системы и доступов по Андерсону, показатели окклюдеров (Cardio-SEAL, Amplatzer Muscular/Membranous) и калькулятор ЭхоКГ (Бернулли ΔP = 4v²) и катетеризации (Qp:Qs, PVR).",
+    "descriptionEn": "Interactive clinical module for Ch. 65: interactive Fig. 65-6 decision-making flowchart (cyanosis, FiO₂/iNO vasodilator response, Eisenmenger syndrome, restrictive vs nonrestrictive VSD, aortic regurgitation, PA banding), Anderson anatomic conduction-hazard map & surgical approach selector, device benchmarks (Cardio-SEAL, Amplatzer Muscular/Membranous), and Echo Bernoulli & Catheterization (Qp:Qs, PVR) calculator.",
+    "path": "assets/interactive/vsd-decision-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "vsd",
+      "perimembranous_vsd",
+      "conduction_system",
+      "eisenmenger",
+      "pa_banding",
+      "amplatzer",
+      "bernoulli"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 65 (Ventricular Septal Defects, Fig. 65-6; Morales, Scully, Fraser)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-65",
+        "section": "THERAPEUTIC MANAGEMENT",
+        "titleRu": "Интерактивный алгоритм ведения изолированного ДМЖП (Рис. 65-6) и выбор хирургической тактики",
+        "titleEn": "Interactive Decision Algorithm for Isolated VSD (Fig. 65-6) & Surgical Strategy Selector"
+      }
+    ]
+  },
+  {
+    "id": "avsd-decision-algorithm",
+    "titleRu": "Интерактивный алгоритм ведения АВСД / АВК (Рис. 66-1), классификация Растелли и хирургическая тактика",
+    "titleEn": "Interactive Decision Algorithm for AVSD (Fig. 66-1), Rastelli Classification & Repair Selector",
+    "descriptionRu": "Интерактивный клинический модуль по главе 66: блок-схема принятия решений Рис. 66-1 (частичный/переходный vs полный АВСД, сбалансированные vs несбалансированные желудочки, сопутствующая ТФ и этапная тактика), классификация Растелли (типы A/B/C), двухзаплатная методика Great Ormond Street vs модифицированная однозаплатная, угловой критерий муральной створки (> 45°) для закрытия зоны сопоставления и протокол ЛГ-криза.",
+    "descriptionEn": "Interactive clinical module for Ch. 66: Fig. 66-1 decision algorithm (partial/transitional vs complete AVSD, balanced vs unbalanced ventricles, associated lesions/ToF staged repair), Rastelli types A/B/C, Great Ormond Street double-patch vs single/modified single-patch techniques, left mural leaflet angular size (> 45°) criterion for zone of apposition closure, Table 66-1/2 outcomes, and PHT crisis protocol.",
+    "path": "assets/interactive/avsd-decision-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "avsd",
+      "complete_atrioventricular_septal_defect",
+      "partial_atrioventricular_septal_defect",
+      "rastelli",
+      "double_patch",
+      "pulmonary_hypertension"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 66 (Atrioventricular Septal Defects, Fig. 66-1; Kanani & Elliott)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-66",
+        "section": "SURGICAL MANAGEMENT",
+        "titleRu": "Интерактивный алгоритм ведения АВСД / АВК (Рис. 66-1), классификация Растелли и хирургическая тактика",
+        "titleEn": "Interactive Decision Algorithm for AVSD (Fig. 66-1), Rastelli Classification & Repair Selector"
+      }
+    ]
+  },
+  {
+    "id": "apw-decision-algorithm",
+    "titleRu": "Интерактивный алгоритм ведения АЛО (Рис. 67-1), классификации Mori / CHSS и выбор хирургической тактики",
+    "titleEn": "Interactive Decision Algorithm for AP Window (Fig. 67-1), Mori / CHSS Classifications & Repair Selector",
+    "descriptionRu": "Интерактивный клинический модуль по главе 67: блок-схема принятия решений Рис. 67-1 (тяжёлая vs лёгкая клиника, инфузия PGE₁ при перерыве дуги аорты, обратимая vs фиксированная ЛГ, трансплантационные стратегии, чрескожное закрытие при малых дефектах 3–4 мм), классификация Mori (I/II/III) и STS/CHSS (1/2/3/промежуточный), хирургические доступы (контроль ветвей ЛА турникетами, пластика заплатой Рис. 67-3, полное пересечение, трансаортальный доступ) и показатели выживаемости (70–90% к 10 годам, ПДА как независимый фактор риска).",
+    "descriptionEn": "Interactive clinical module for Ch. 67: Fig. 67-1 decision algorithm (severe vs mild/moderate presentation, PGE1 for IAA, reversible vs fixed pulmonary hypertension transplant pathways, percutaneous closure for small 3–4 mm isolated defects), Mori (I/II/III) and STS/CHSS classifications, surgical repair approaches (branch PA tourniquets, anterior window patch Fig. 67-3, complete division, transaortic repair), and outcomes (40% 1-yr untreated mortality, < 10% operative mortality, 70–90% 10-yr survival, IAA independent risk factor).",
+    "path": "assets/interactive/apw-decision-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "aortopulmonary_window",
+      "interrupted_aortic_arch",
+      "pulmonary_hypertension",
+      "mori_classification",
+      "transcatheter_closure"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 67 (Aortopulmonary Window, Fig. 67-1; Morell & Kocyildirim)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-67",
+        "section": "SURGICAL MANAGEMENT AND OUTCOMES",
+        "titleRu": "Интерактивный алгоритм ведения АЛО (Рис. 67-1), классификации Mori / CHSS и выбор хирургической тактики",
+        "titleEn": "Interactive Decision Algorithm for AP Window (Fig. 67-1), Mori / CHSS Classifications & Repair Selector"
+      }
+    ]
   }
 ]
