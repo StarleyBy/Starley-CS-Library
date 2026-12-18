@@ -19,8 +19,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
 } else {
 
-  const CACHE_STATIC = 'static-v40';
-  const CACHE_DYNAMIC = 'dynamic-v40';
+  const CACHE_STATIC = 'static-v41';
+  const CACHE_DYNAMIC = 'dynamic-v41';
 
   const APP_SHELL = [
     './',
@@ -86,6 +86,14 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
     './assets/interactive/vsd-decision-algorithm.html',
     './assets/interactive/avsd-decision-algorithm.html',
     './assets/interactive/apw-decision-algorithm.html',
+    './assets/interactive/tof-management-algorithm.html',
+    './assets/interactive/pa-vsd-mapcas-algorithm.html',
+    './assets/interactive/pa-ivs-ps-management-algorithm.html',
+    './assets/interactive/dorv-management-selector.html',
+  './assets/interactive/truncus-management-algorithm.html',
+  './assets/interactive/tapvc-management-simulator.html',
+  './assets/interactive/dtga-management-simulator.html',
+  './assets/interactive/cctga-management-simulator.html',
     './slides.html',
     './assets/css/slides.css',
     './assets/js/slides.js',

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>TAPVC: Subtypes, Obstruction Triage, Surgical Strategy &amp; Sutureless Repair (Ch. 73)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13.5px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.tbl th,.tbl td{border:1px solid var(--bd);padding:8px 9px;text-align:left;vertical-align:top}
+.tbl th{background:var(--bg2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx2)}
+.tbl tr.hl td{background:rgba(56,189,248,.1)}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.bar-lbl{width:170px;flex-shrink:0;color:var(--tx2);font-weight:600}
+.bar-trk{flex:1;height:14px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fil{height:100%;border-radius:999px;transition:width .25s}
+.bar-num{width:85px;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.note{font-size:12px;color:var(--tx2);line-height:1.5}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-73" id="lnk-back">← Ch. 73 Reader</a>
+    <span class="nm-t" id="nav-title">TAPVC Anatomic Subtypes, Triage &amp; Surgical Strategy</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Total Anomalous Pulmonary Venous Connection (TAPVC): Subtypes, Obstruction Triage &amp; Repair</h1>
+      <p id="hdr-sub">Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 73 — Kocyildirim &amp; Morell</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. Triage &amp; Surgical Pathway</button>
+    <button class="tab-btn" id="tab-cls-btn">2. Subtypes (Figs. 73-1–73-4) &amp; Imaging</button>
+    <button class="tab-btn" id="tab-out-btn">3. Outcomes &amp; Sutureless Repair (Fig. 73-7)</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p-hdr">Patient Anatomy &amp; Clinical State</h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-type">1. Anatomic Subtype</div>
+          <div class="seg" id="seg-type">
+            <button data-v="supra" class="on">Supracardiac<br><span style="font-weight:500">40–50% (Fig. 73-1)</span></button>
+            <button data-v="card" class="ok">Cardiac<br><span style="font-weight:500">20–25% (Fig. 73-2)</span></button>
+            <button data-v="infra" class="bad">Infracardiac<br><span style="font-weight:500">10–15% (Fig. 73-3)</span></button>
+            <button data-v="mixed" class="warn">Mixed<br><span style="font-weight:500">10% (Fig. 73-4)</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-obs">2. Pulmonary Venous Obstruction</div>
+          <div class="seg" id="seg-obs">
+            <button data-v="none" class="on ok">Unobstructed<br><span style="font-weight:500">Later CHF / Snowman</span></button>
+            <button data-v="obs" class="warn">Obstructed<br><span style="font-weight:500">Urgent Neonatal PH</span></button>
+            <button data-v="ecmo" class="bad">Intractable Hypoxia<br><span style="font-weight:500">Acidosis → Preop ECMO</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-tech">3. Venous Confluence &amp; Scenario</div>
+          <div class="seg" id="seg-tech">
+            <button data-v="std" class="on">Adequate Confluence<br><span style="font-weight:500">Primary Repair</span></button>
+            <button data-v="hawkins">Hawkins Trans-RA<br><span style="font-weight:500">Augment Small LA</span></button>
+            <button data-v="sut" class="warn">Small Veins / Mixed / PVS<br><span style="font-weight:500">Sutureless (73-7)</span></button>
+          </div>
+        </div>
+
+        <div class="insp">
+          <div class="insp-t" id="insp-title">Step Inspector</div>
+          <div id="insp-body">Click any step in the decision diagram to view Ch. 73 operative and diagnostic details.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">Interactive Triage, Bypass Strategy &amp; Operative Pathway</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+        <div class="kpis" id="alg-kpis"></div>
+        <div class="rec" id="alg-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-cls">
+    <div class="pnl" style="margin-bottom:12px">
+      <h2 id="cls-hdr">Four TAPVC Subtypes: Drainage, Chest X-Ray, Echo &amp; Bypass Technique</h2>
+      <div class="seg" id="seg-cls" style="max-width:740px">
+        <button data-v="supra" class="on">Supracardiac (40–50%)</button>
+        <button data-v="card">Cardiac (20–25%)</button>
+        <button data-v="infra">Infracardiac (10–15%)</button>
+        <button data-v="mixed">Mixed (10%)</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="tbl" id="cls-table"></table>
+      </div>
+    </div>
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="dist-hdr">Epidemiology &amp; Anatomic Frequency Distribution</h2>
+        <div id="dist-bars"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="dx-hdr">Diagnostic Pearls, Differentials &amp; Associated Syndromes</h2>
+        <div id="dx-box" class="note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2" style="margin-bottom:12px">
+      <div class="pnl">
+        <h2 id="tech-hdr">Operative Approaches &amp; Sutureless Technique (Fig. 73-7)</h2>
+        <div class="seg" id="seg-op">
+          <button data-v="ext" class="on">Extracardiac (Williams, 73-5)</button>
+          <button data-v="hawkins">Hawkins Trans-RA</button>
+          <button data-v="cs">CS Unroofing (73-6)</button>
+          <button data-v="sut" class="warn">Sutureless In Situ (73-7)</button>
+        </div>
+        <div id="op-detail" class="rec"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="res-hdr">Chapter 73 Outcomes &amp; Risk Benchmarks</h2>
+        <div id="res-bars"></div>
+      </div>
+    </div>
+    <div class="pnl">
+      <h2 id="pvs-hdr">Pulmonary Venous Obstruction (PVS) Risk &amp; Intraoperative Safeguards</h2>
+      <div id="pvs-grid" class="cards2"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+  const st = { type: 'supra', obs: 'none', tech: 'std', selNode: 'n_phca', cls: 'supra', op: 'ext' };
+
+  const PRESETS = [
+    { id:'sup_un', en:'Supracardiac Unobstructed ("Snowman")', ru:'Супракардиальный без обструкции', s:{type:'supra', obs:'none', tech:'std', selNode:'n_phca'} },
+    { id:'inf_em', en:'Infracardiac Obstructed → ECMO → Repair', ru:'Инфракардиальный обструктивный → ЭКМО', s:{type:'infra', obs:'ecmo', tech:'std', selNode:'n_ecmo'} },
+    { id:'card_cs', en:'Cardiac (Coronary Sinus Unroofing)', ru:'Кардиальный (вскрытие кор. синуса)', s:{type:'card', obs:'none', tech:'std', selNode:'n_card'} },
+    { id:'mix_sut', en:'Mixed / Small Veins → Primary Sutureless', ru:'Смешанный / мелкие ЛВ → Бесшовная (73-7)', s:{type:'mixed', obs:'obs', tech:'sut', selNode:'n_sut'} },
+    { id:'hawk', en:'Hawkins Intra-Atrial (LA Augmentation)', ru:'Чреспредсердный доступ Hawkins', s:{type:'supra', obs:'obs', tech:'hawkins', selNode:'n_phca'} }
+  ];
+
+  const NODES = {
+    n_dx:   { x:260, y:16, w:300, h:46, en:['Postnatal Echo + Complete Mixing','Large RA/RV, small LA/LV, obligatory ASD/PFO'], ru:['Диагностика: ЭхоКГ (зонд не показан)','Большие ПП/ПЖ, малые ЛП/ЛЖ, обяз. ДМПП/ООО'],
+      infoEn:'Postnatal echocardiography is diagnostic (large right-sided, small left-sided chambers). Identical O2 saturation across all chambers; R->L shunt via ASD/PFO required for LV filling. Angiography is not indicated; 3D MRI supplements mixed cases.',
+      infoRu:'Диагноз ставит послеродовая ЭхоКГ (крупные ПП/ПЖ, малые ЛП/ЛЖ). Одинаковая сатурация во всех камерах; обязателен нерестриктивный сброс справа налево через ДМПП/ООО. Ангиография не показана; при смешанной анатомии полезна 3D-МРТ.' },
+    n_med:  { x:35, y:108, w:215, h:48, en:['Stable Unobstructed: Diuretics','Elective Repair (~First Months)'], ru:['Стабильный без обструкции: Диуретики','Плановая коррекция'],
+      infoEn:'Stable unobstructed infants present later with failure to thrive, CHF, "snowman heart" + ground-glass lungs on CXR, and receive diuretics before surgery.',
+      infoRu:'Стабильные пациенты без обструкции поступают позже с задержкой веса, СН и симптомом «сердца снеговика» на рентгене; предоперационно назначают диуретики.' },
+    n_ecmo: { x:565, y:108, w:220, h:48, en:['Obstructed Emergency / ECMO','Stabilize 1–2 d if Refractory Acidosis'], ru:['Обструктивное экстренное / ЭКМО','Стабилизация 1–2 сут при ацидозе'],
+      infoEn:'Obstructed TAPVC causes normal heart size + gross pulmonary edema (DDx: surfactant deficiency, pneumonia, lymphangiectasia) and is a true surgical emergency. Intractable hypoxemia/acidosis may require preoperative ECMO for 1–2 days.',
+      infoRu:'Обструктивный ТАДЛВ даёт нормальные размеры сердца и резкий отёк лёгких (дифдиагноз: дефицит сурфактанта, пневмония, лимфангиэктазия). При рефрактерной гипоксемии и ацидозе показана предоперационная ЭКМО на 1–2 суток.' },
+    n_phca: { x:35, y:214, w:235, h:52, en:['PHCA (18°C) Extracardiac / Hawkins','Ligate PDA & Vertical Vein; 7-0 LA Anast.'], ru:['ГГЦА (18°C): Экстракардиально / Hawkins','Перевязка ОАП и вертик. вены; шов 7-0'],
+      infoEn:'Supracardiac/infracardiac repair (Fig. 73-5): CPB, ligate PDA, PHCA at 18°C, retract apex superior/rightward (Williams), ligate vertical vein (spare left phrenic nerve), continuous 7-0 anastomosis away from PV ostia, close ASD, wean at 36°C (some avoid rigid TEE probe). Or Hawkins trans-RA posterior LA incision + septum patch augmentation.',
+      infoRu:'Супра-/инфракардиальная коррекция (Рис. 73-5): ИК, перевязка ОАП, ГГЦА при 18°C, отведение сердца вправо (Williams), перевязка вертикальной вены (беречь левый диафрагмальный нерв), непрерывный шов 7-0 вне устьев ЛВ, закрытие ДМПП, выход при 36°C (ЧПЭхоКГ по выбору). Альтернатива — доступ по Hawkins через ПП.' },
+    n_card: { x:295, y:214, w:230, h:52, en:['Cardiac Type: Bicaval CPB (34°C)','Unroof Coronary Sinus / Funnel ASD'], ru:['Кардиальный тип: Бикавально (34°C)','Раскрытие кор. синуса / Туннель ДМПП'],
+      infoEn:'Cardiac TAPVC (Fig. 73-6): Bicaval cannulation + mild hypothermia (34°C; no PHCA required). Unroof coronary sinus into LA + patch-close CS & ASD (protect AV node), or baffle direct RA pulmonary veins through enlarged ASD with pericardium.',
+      infoRu:'Кардиальный ТАДЛВ (Рис. 73-6): Бикавальное ИК с лёгкой гипотермией 34°C (ГГЦА не нужен). При дренаже в коронарный синус — его вскрытие (unroofing) в ЛП и пластика единой заплатой (беречь АВ-узел), при прямом впадении в ПП — туннель из перикарда через расширенный ДМПП.' },
+    n_sut:  { x:550, y:214, w:235, h:52, en:['In Situ "Sutureless" Pericardial','Small Veins, Mixed TAPVC, or Postop PVS'], ru:['«Бесшовная» техника (Рис. 73-7)','Малые вены, смешанный тип, стеноз ЛВ'],
+      infoEn:'Lacour-Gayet & Najm sutureless technique (Fig. 73-7): incise pulmonary veins and suture surrounding in situ pericardium to left atriotomy edges, creating a pouch into LA without direct ostial stitches. Used for postop PVS and primarily for small veins / mixed TAPVC.',
+      infoRu:'Техника Lacour-Gayet и Najm (Рис. 73-7): рассечение ЛВ и подшивание окружающего перикарда in situ к краям левой атриотомии без швов на устьях вен. Применяется при послеоперационном стенозе ЛВ и первично при мелких венах / смешанном ТАДЛВ.' },
+    n_res:  { x:245, y:322, w:330, h:48, en:['Outcomes & Recurrent PVS Vigilance','10% Op. Mortality | ~85% Long-Term Survival'], ru:['Исходы и контроль стеноза ЛВ','Летальность 10% | Выживаемость ~85%'],
+      infoEn:'Operative mortality is 10% and long-term survival approaches 85%. Poor-outcome predictors: residual/recurrent pulmonary venous obstruction (mostly develops in first few months; highest in infracardiac & mixed) and associated cardiac anomalies.',
+      infoRu:'Госпитальная летальность 10%, отдалённая выживаемость около 85%. Предикторы худшего исхода: резидуальный или рецидивирующий стеноз ЛВ (обычно в первые месяцы, чаще при инфрадиафрагмальной и смешанной формах) и сопутствующие ВПС.' }
+  };
+
+  const CLS_ROWS = [
+    { id:'supra', nameEn:'Supracardiac', nameRu:'Супракардиальный', freq:'40–50%',
+      drainEn:'Retrocardiac confluence -> ascending vertical vein -> left innominate vein (rarely direct SVC / tributaries).',
+      drainRu:'Ретрокардиальный коллектор -> восходящая вертикальная вена -> левая безымянная вена (реже прямо в ВПВ).',
+      imgEn:'Echo: left SVC flow; CXR (if unobstructed): classic "snowman heart" + ground-glass lung fields.',
+      imgRu:'ЭхоКГ: поток по левой ВПВ; Рентген (без обструкции): «сердце снеговика» и «матовое стекло» в лёгких.',
+      repEn:'PHCA (18°C), ligate PDA & vertical vein (protect left phrenic nerve), continuous 7-0 confluence–LA anastomosis (Williams / Hawkins).',
+      repRu:'ГГЦА (18°C), перевязка ОАП и вертикальной вены (беречь левый диафрагмальный нерв), шов 7-0 коллектор–ЛП (Williams / Hawkins).' },
+    { id:'card', nameEn:'Cardiac', nameRu:'Кардиальный', freq:'20–25%',
+      drainEn:'All 4 PVs -> common PV -> coronary sinus (Fig. 73-2) or directly into right atrium.',
+      drainRu:'Все 4 ЛВ -> общая ЛВ -> коронарный синус (Рис. 73-2) или напрямую в правое предсердие.',
+      imgEn:'Echo: dilated (large) coronary sinus and large right-sided / small left-sided cardiac chambers.',
+      imgRu:'ЭхоКГ: резко расширенный коронарный синус и дилатация правых / уменьшение левых отделов сердца.',
+      repEn:'Bicaval CPB at mild hypothermia (34°C, no PHCA): unroof coronary sinus into LA + single patch CS/ASD (protect AV node); or RA pericardial baffle.',
+      repRu:'Бикавальное ИК 34°C (без ГГЦА): вскрытие коронарного синуса в ЛП и пластика единой заплатой (беречь АВ-узел) или туннель через ДМПП.' },
+    { id:'infra', nameEn:'Infracardiac', nameRu:'Инфракардиальный', freq:'10–15%',
+      drainEn:'Retrocardiac confluence passes through diaphragm -> portal vein, ductus venosus, or rarely direct IVC.',
+      drainRu:'Коллектор проходит через диафрагму -> воротная вена, венозный проток или (редко) напрямую в НПВ.',
+      imgEn:'Echo: common PV traversing diaphragm. CXR: normal heart size + gross pulmonary edema (rarely unobstructed). Highest postop PVS risk.',
+      imgRu:'ЭхоКГ: ход коллектора через диафрагму. Рентген: нормальное сердце + резкий отёк лёгких (почти всегда обструктивен). Высокий риск стеноза ЛВ.',
+      repEn:'Emergent repair (± 1–2 d preop ECMO): PHCA (18°C), ligate PDA & descending vertical vein, 7-0 side-to-side anastomosis.',
+      repRu:'Экстренная операция (± ЭКМО 1–2 сут): ГГЦА (18°C), перевязка ОАП и нисходящей вертикальной вены, анастомоз нитью 7-0.' },
+    { id:'mixed', nameEn:'Mixed / Miscellaneous', nameRu:'Смешанный', freq:'10%',
+      drainEn:'Combination of >= 2 drainage pathways (e.g., Fig. 73-4: RUL/RML to SVC + both lower lobes infracardiac).',
+      drainRu:'Комбинация 2 и более путей дренажа (напр. Рис. 73-4: правые верхняя/средняя в ВПВ + обе нижние инфракардиально).',
+      imgEn:'Postnatal echo + 3D cardiac MRI reconstruction helpful to delineate asymmetrical pulmonary venous drainage and focal obstruction.',
+      imgRu:'ЭхоКГ + 3D-МРТ сердца для точной визуализации разнонаправленного впадения долевых вен и локальных стенозов.',
+      repEn:'Combine supracardiac/cardiac methods, LAA reimplantation, or primary "sutureless" in situ pericardial repair (Fig. 73-7); isolated single PV occasionally left.',
+      repRu:'Комбинация методик, реимплантация в ушко ЛП или первичная «бесшовная» пластика перикардом in situ (Рис. 73-7); иногда 1 вену оставляют.' }
+  ];
+
+  const OPS = {
+    ext: { tone:'ok', tEn:'Extracardiac Retrocardiac Anastomosis (Williams / Fig. 73-5)', tRu:'Экстракардиальный анастомоз по Williams (Рис. 73-5)',
+      bEn:'Initiate CPB, ligate PDA, cool to 18°C, arrest with single-dose antegrade cardioplegia, and initiate PHCA (asanguinous field, single venous cannula, extensive retraction). Elevate and retract apex superiorly & rightward; ligate ascending/descending vertical vein (protect left phrenic nerve). Make matching incisions in LA and PV confluence and suture continuously with 7-0 polypropylene away from PV ostia. Close ASD directly or with patch, de-air, rewarm, and wean at 36°C.',
+      bRu:'Начинают ИК, перевязывают ОАП, охлаждают до 18°C, однократная антеградная кардиоплегия и ГГЦА (сухое поле, одна венозная канюля, свободная тракция). Верхушку приподнимают и отводят вправо (Williams); лигируют вертикальную вену (беречь левый диафрагмальный нерв). Непрерывный анастомоз коллектор–ЛП нитью 7-0 вне устьев ЛВ. Закрывают ДМПП, согревают, отлучение от ИК при 36°C.' },
+    hawkins: { tone:'ac', tEn:'Trans-Right Atrial Intra-Atrial Technique (Hawkins)', tRu:'Чреспредсердная методика по Hawkins',
+      bEn:'Right atrial approach with excision of the interatrial septum to access the LA from within. The posterior LA wall is opened and anastomosed directly to the common pulmonary venous confluence intra-atrially (rather than extracardiacally). The interatrial septum is then closed with a patch to effectively augment LA volume (modifications described by Doty, Schumacker & King).',
+      bRu:'Доступ через правое предсердие с иссечением межпредсердной перегородки. Рассекают заднюю стенку ЛП и сшивают её с коллектором лёгочных вен изнутри предсердия. После этого перегородку закрывают заплатой, что увеличивает объём левого предсердия (описаны модификации Doty, Schumacker и King).' },
+    cs: { tone:'ok', tEn:'Coronary Sinus Unroofing & Patch Channel (Fig. 73-6)', tRu:'Раскрытие коронарного синуса (Рис. 73-6)',
+      bEn:'Indicated for cardiac TAPVC draining into coronary sinus or directly to RA. Uses CPB with bicaval cannulation and mild hypothermia (34°C; PHCA unnecessary). Unroof coronary sinus into LA and close both the coronary sinus ostium and ASD with a single patch (or pericardial baffle via enlarged ASD for direct RA veins). Guard carefully against AV node injury.',
+      bRu:'При кардиальном ТАДЛВ: бикавальное ИК с лёгкой гипотермией 34°C (ГГЦА не нужен). Коронарный синус рассекают (unroofing) в полость ЛП и укрывают устье синуса с ДМПП единой заплатой (при прямом дренаже в ПП — тоннель из перикарда через расширенный ДМПП). Обязательна защита АВ-узла.' },
+    sut: { tone:'warn', tEn:'In Situ Pericardial "Sutureless" Technique (Lacour-Gayet / Najm / Fig. 73-7)', tRu:'«Бесшовная» техника перикардом in situ (Рис. 73-7)',
+      bEn:'Incise the narrowed or small pulmonary veins longitudinally without placing direct stitches into venous intima/ostia; suture the surrounding in situ pericardium to the edges of the left atriotomy, creating a wide pericardial pouch that drains freely into the LA. Essential for recurrent postoperative pulmonary venous stenosis and effective as primary repair in small-vein or difficult mixed TAPVC.',
+      bRu:'Рассекают суженные или мелкие лёгочные вены продольно и подшивают окружающий перикард in situ к краям левой атриотомии без швов на стенке и устьях вен. Метод выбора при рецидивирующем послеоперационном стенозе ЛВ, а также в качестве первичной коррекции при узких венах и сложных смешанных формах.' }
+  };
+
+  function resolveFlow() {
+    const nodes = new Set(['n_dx', 'n_res']);
+    const edges = new Set();
+    let tone = 'ok';
+
+    if (st.obs === 'none') {
+      nodes.add('n_med'); edges.add('e_dx_med');
+    } else {
+      nodes.add('n_ecmo'); edges.add('e_dx_ecmo');
+      tone = st.obs === 'ecmo' ? 'bad' : 'warn';
+    }
+
+    if (st.tech === 'sut') {
+      nodes.add('n_sut'); edges.add(st.obs === 'none' ? 'e_med_sut' : 'e_ecmo_sut'); edges.add('e_sut_res');
+      if (tone === 'ok') tone = 'warn';
+    } else if (st.type === 'card') {
+      nodes.add('n_card'); edges.add(st.obs === 'none' ? 'e_med_card' : 'e_ecmo_card'); edges.add('e_card_res');
+    } else if (st.type === 'mixed') {
+      nodes.add('n_phca'); nodes.add('n_card'); nodes.add('n_sut');
+      edges.add(st.obs === 'none' ? 'e_med_phca' : 'e_ecmo_phca');
+      edges.add(st.obs === 'none' ? 'e_med_card' : 'e_ecmo_card');
+      edges.add(st.obs === 'none' ? 'e_med_sut' : 'e_ecmo_sut');
+      edges.add('e_phca_res'); edges.add('e_card_res'); edges.add('e_sut_res');
+      if (tone === 'ok') tone = 'warn';
+    } else {
+      nodes.add('n_phca'); edges.add(st.obs === 'none' ? 'e_med_phca' : 'e_ecmo_phca'); edges.add('e_phca_res');
+    }
+    return { nodes, edges, tone };
+  }
+
+  function renderAlg() {
+    const fl = resolveFlow();
+    const EDGES = [
+      { id:'e_dx_med',   d:'M260,39 L142,39 L142,104', cls:'on-ok' },
+      { id:'e_dx_ecmo',  d:'M560,39 L675,39 L675,104', cls:'on-bad' },
+      { id:'e_med_phca', d:'M142,156 L142,210', cls:'on-ok' },
+      { id:'e_med_card', d:'M200,156 L200,184 L410,184 L410,210', cls:'on-ok' },
+      { id:'e_med_sut',  d:'M250,140 L667,140 L667,210', cls:'on-warn' },
+      { id:'e_ecmo_phca',d:'M565,132 L152,132 L152,210', cls:'on-warn' },
+      { id:'e_ecmo_card',d:'M565,146 L410,146 L410,210', cls:'on' },
+      { id:'e_ecmo_sut', d:'M675,156 L675,210', cls:'on-warn' },
+      { id:'e_phca_res', d:'M152,266 L152,346 L241,346', cls:'on-ok' },
+      { id:'e_card_res', d:'M410,266 L410,318', cls:'on-ok' },
+      { id:'e_sut_res',  d:'M667,266 L667,346 L579,346', cls:'on-warn' }
+    ];
+
+    document.getElementById('svg-edges').innerHTML = EDGES.map(e => {
+      const cls = 'edge' + (fl.edges.has(e.id) ? ' ' + e.cls : '');
+      return `<path class="${cls}" d="${e.d}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    document.getElementById('svg-nodes').innerHTML = Object.entries(NODES).map(([id, n]) => {
+      const on = fl.nodes.has(id);
+      const sel = st.selNode === id ? ' sel' : '';
+      let aCls = ' dim';
+      if (on) {
+        if (id === 'n_ecmo') aCls = st.obs === 'ecmo' ? ' active-bad' : ' active-warn';
+        else if (id === 'n_sut') aCls = ' active-warn';
+        else if (id === 'n_phca' || id === 'n_card' || id === 'n_med') aCls = ' active-ok';
+        else aCls = ' active';
+      }
+      const lines = lang === 'ru' ? n.ru : n.en;
+      return `<g class="node-g${aCls}${sel}" data-id="${id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 18}">${lines[0]}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 34}">${lines[1]}</text>
+      </g>`;
+    }).join('');
+
+    document.querySelectorAll('#svg-nodes .node-g').forEach(g => {
+      g.onclick = () => { st.selNode = g.dataset.id; renderAlg(); };
+    });
+
+    const sn = NODES[st.selNode] || NODES.n_phca;
+    document.getElementById('insp-title').textContent = (lang === 'ru' ? sn.ru : sn.en)[0];
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.infoRu : sn.infoEn;
+
+    const ru = lang === 'ru';
+    const kpis = ru ? [
+      { l:'Подтип (частота)', v:{supra:'Супракард. (40–50%)',card:'Кардиальный (20–25%)',infra:'Инфракард. (10–15%)',mixed:'Смешанный (10%)'}[st.type], c:st.type==='infra'?'bad':st.type==='mixed'?'warn':'ac' },
+      { l:'Предоперац. статус', v:st.obs==='ecmo'?'ЭКМО 1–2 сут → Опер.':st.obs==='obs'?'Экстренная операция':'Диуретики → Планово', c:st.obs==='ecmo'?'bad':st.obs==='obs'?'warn':'ok' },
+      { l:'Температура / ИК', v:(st.type==='card'&&st.tech!=='sut')?'Бикавально 34°C (без ГГЦА)':'ГГЦА 18°C / согр. 36°C', c:(st.type==='card'&&st.tech!=='sut')?'ok':'warn' },
+      { l:'Риск стеноза ЛВ', v:(st.type==='infra'||st.type==='mixed')?'Повышен (первые мес.)':'Ниже (осторожно с устьями)', c:(st.type==='infra'||st.type==='mixed')?'bad':'ok' }
+    ] : [
+      { l:'Subtype (Incidence)', v:{supra:'Supracardiac (40–50%)',card:'Cardiac (20–25%)',infra:'Infracardiac (10–15%)',mixed:'Mixed (10%)'}[st.type], c:st.type==='infra'?'bad':st.type==='mixed'?'warn':'ac' },
+      { l:'Preop Triage', v:st.obs==='ecmo'?'Preop ECMO 1–2 d':'Urgent Repair', c:st.obs==='ecmo'?'bad':st.obs==='obs'?'warn':'ok' },
+      { l:'CPB & Temperature', v:(st.type==='card'&&st.tech!=='sut')?'Bicaval 34°C (No PHCA)':'PHCA 18°C / Wean 36°C', c:(st.type==='card'&&st.tech!=='sut')?'ok':'warn' },
+      { l:'Recurrent PVS Risk', v:(st.type==='infra'||st.type==='mixed')?'Highest (First Months)':'Lower (Avoid Ostia)', c:(st.type==='infra'||st.type==='mixed')?'bad':'ok' }
+    ];
+    if (st.obs === 'none') kpis[1].v = ru ? 'Диуретики → Планово' : 'Diuretics → Repair';
+
+    document.getElementById('alg-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rec = document.getElementById('alg-rec');
+    rec.className = 'rec ' + fl.tone;
+    if (ru) {
+      if (st.tech === 'sut') {
+        rec.innerHTML = '<h3>🛠️ «Бесшовная» пластика перикардом in situ (Рис. 73-7, Lacour-Gayet / Najm)</h3>Показана при послеоперационном стенозе ЛВ, а также первично при мелких венах и сложных смешанных формах. Лёгочные вены рассекают и подшивают окружающий перикард <em>in situ</em> к краям левой атриотомии без швов в зоне устьев.';
+      } else if (st.type === 'card') {
+        rec.innerHTML = `<h3>✅ Кардиальный ТАДЛВ: бикавальное ИК 34°C без ГГЦА (Рис. 73-6)</h3>При дренаже в коронарный синус — его <strong>вскрытие (unroofing) в ЛП</strong> и закрытие устья синуса и ДМПП единой заплатой с особой защитой <strong>АВ-узла</strong>. При прямом впадении в ПП — расширение ДМПП и перикардиальный туннель в ЛП.`;
+      } else if (st.type === 'mixed') {
+        rec.innerHTML = `<h3>⚖️ Смешанный ТАДЛВ: комбинация методик / «бесшовный» резерв (Рис. 73-4, 73-7)</h3>Уточните дренаж по 3D-МРТ. Комбинируйте супракардиальный и кардиальный приёмы либо реимплантацию левых вен в ушко ЛП; при мелких венах эффективна первичная «бесшовная» пластика. При инфрадиафрагмальном компоненте риск рецидивирующей обструкции ЛВ повышен.`;
+      } else {
+        const pre = st.obs === 'ecmo' ? ' <strong>Неотложно:</strong> при рефрактерном ацидозе/гипоксемии — предоперационная <strong>ЭКМО на 1–2 суток</strong> перед экстренной операцией.' : (st.obs === 'obs' ? ' <strong>Экстренная операция:</strong> обструктивный ТАДЛВ (особенно инфракардиальный) не терпит отсрочки.' : '');
+        const techNote = st.tech === 'hawkins' ? ' <strong>Доступ Hawkins:</strong> через ПП с иссечением и заплатой МПП (увеличивает объём ЛП).' : ' <strong>Экстракардиально (Williams, Рис. 73-5):</strong> приподнять верхушку вправо, непрерывный анастомоз 7-0 полипропилен вне устьев ЛВ.';
+        rec.innerHTML = `<h3>${st.obs!=='none'?'🚨':'✅'} ${st.type==='infra'?'Инфракардиальный':'Супракардиальный'} ТАДЛВ: ГГЦА 18°C и перевязка вертикальной вены</h3>ИК, перевязка <strong>ОАП</strong>, ГГЦА при <strong>18°C</strong> (одна венозная канюля), перевязка вертикальной вены (при восходящей в безымянную — <strong>беречь левый диафрагмальный нерв</strong>), отлучение от ИК при <strong>36°C</strong>.${techNote}${pre}`;
+      }
+    } else {
+      if (st.tech === 'sut') {
+        rec.innerHTML = '<h3>🛠️ Primary or Rescue "Sutureless" In Situ Pericardial Repair (Fig. 73-7)</h3>Described by Lacour-Gayet &amp; Najm for recurrent postoperative PVS and useful primarily for small veins or difficult mixed TAPVC. Incise pulmonary veins and suture surrounding <em>in situ</em> pericardium to left atriotomy edges—avoiding direct ostial stitches.';
+      } else if (st.type === 'card') {
+        rec.innerHTML = '<h3>✅ Cardiac TAPVC: Bicaval CPB at 34°C (No PHCA Needed, Fig. 73-6)</h3>Unroof the coronary sinus into the LA and close both the coronary sinus and ASD with a single patch (guarding the <strong>AV node</strong>); or enlarge the ASD and baffle direct RA veins to LA with pericardium.';
+      } else if (st.type === 'mixed') {
+        rec.innerHTML = '<h3>⚖️ Mixed TAPVC: Hybrid Repair or Primary Sutureless Strategy (Figs. 73-4, 73-7)</h3>Supplement echo with 3D MRI. Combine supracardiac/cardiac techniques or reimplant left-sided PVs into the LA appendage (an isolated single anomalous vein can occasionally be left uncorrected); use primary sutureless repair when veins are small. Monitor closely for recurrent PVS.';
+      } else {
+        const pre = st.obs === 'ecmo' ? ' <strong>Critical Stabilization:</strong> Preoperative <strong>ECMO for 1–2 days</strong> stabilizes refractory hypoxemia/acidosis prior to emergent OR repair.' : (st.obs === 'obs' ? ' <strong>Surgical Emergency:</strong> Obstructed TAPVC requires emergent repair.' : '');
+        const techNote = st.tech === 'hawkins' ? ' <strong>Hawkins Trans-RA:</strong> Excise interatrial septum, anastomose from within atrium, and patch septum to augment LA volume.' : ' <strong>Extracardiac (Williams, Fig. 73-5):</strong> Retract apex superiorly/rightward; continuous <strong>7-0 polypropylene</strong> away from PV ostia.';
+        rec.innerHTML = `<h3>${st.obs!=='none'?'🚨':'✅'} ${st.type==='infra'?'Infracardiac':'Supracardiac'} TAPVC: PHCA 18°C &amp; Mandatory Vertical Vein Ligation</h3>CPB, routine <strong>PDA ligation</strong>, cool to <strong>18°C</strong> for PHCA (asanguinous field, single venous cannula), <strong>always ligate vertical vein</strong> (spare left phrenic nerve if ascending to innominate vein), rewarm and wean at <strong>36°C</strong>.${techNote}${pre}`;
+      }
+    }
+    postHeight();
+  }
+
+  function renderCls() {
+    const ru = lang === 'ru';
+    const hdr = ru
+      ? '<tr><th>Подтип (частота)</th><th>Дренаж лёгочных вен</th><th>ЭхоКГ и рентгенография</th><th>Хирургическая коррекция</th></tr>'
+      : '<tr><th>Subtype (Frequency)</th><th>Anomalous Drainage Pathway</th><th>Echo &amp; CXR Features</th><th>Surgical Strategy</th></tr>';
+    document.getElementById('cls-table').innerHTML = hdr + CLS_ROWS.map(r =>
+      `<tr class="${st.cls===r.id?'hl':''}" data-id="${r.id}" style="cursor:pointer">
+        <td><strong>${ru?r.nameRu:r.nameEn}</strong><br><span style="color:var(--ac);font-family:var(--mono)">${r.freq}</span></td>
+        <td>${ru?r.drainRu:r.drainEn}</td>
+        <td>${ru?r.imgRu:r.imgEn}</td>
+        <td>${ru?r.repRu:r.repEn}</td>
+      </tr>`
+    ).join('');
+    document.querySelectorAll('#cls-table tr[data-id]').forEach(tr => {
+      tr.onclick = () => { st.cls = tr.dataset.id; setSeg('seg-cls', st.cls); renderCls(); };
+    });
+
+    const bars = ru ? [
+      ['Доля от всех ВПС (Введение)', 2, '2% (1–3% Ключ. пол.)', 'var(--pur)'],
+      ['Супракардиальный подтип', 45, '40–50%', 'var(--ac)'],
+      ['Кардиальный подтип', 22.5, '20–25%', 'var(--grn)'],
+      ['Инфракардиальный подтип', 12.5, '10–15%', 'var(--red)'],
+      ['Смешанный подтип', 10, '10%', 'var(--amb)']
+    ] : [
+      ['Share of all CHD (Intro / Key)', 2, '2% (1–3%)', 'var(--pur)'],
+      ['Supracardiac subtype', 45, '40–50%', 'var(--ac)'],
+      ['Cardiac subtype', 22.5, '20–25%', 'var(--grn)'],
+      ['Infracardiac subtype', 12.5, '10–15%', 'var(--red)'],
+      ['Mixed / Miscellaneous subtype', 10, '10%', 'var(--amb)']
+    ];
+    document.getElementById('dist-bars').innerHTML = bars.map(([l,pct,txt,col]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${Math.min(100,pct*1.8)}%;background:${col}"></div></div><div class="bar-num">${txt}</div></div>`
+    ).join('');
+
+    document.getElementById('dx-box').innerHTML = ru
+      ? `<p><strong>Рентген и дифференциальный диагноз:</strong> При обструктивном ТАДЛВ размер сердца <strong>нормальный</strong> на фоне резкого отёка лёгких — исключают <strong>дефицит сурфактанта, тяжёлую пневмонию и лимфангиэктазию</strong>. При необструктивном варианте: усиленный кровоток, <strong>«сердце снеговика»</strong> и «матовое стекло».</p>
+         <p style="margin-top:8px"><strong>Визуализация и ассоциации:</strong> Послеродовая ЭхоКГ диагностична; <strong>катетеризация/ангиография не показаны</strong>; <strong>3D-МРТ</strong> уточняет смешанные формы. Фетальная ЭхоКГ малоинформативна. Ассоциированные синдромы: <strong>полиспления, аспления (предсердный изомеризм) и синдром «кошачьего глаза»</strong>. Для жизни обязателен <strong>ДМПП или ООО</strong>.</p>`
+      : `<p><strong>Chest X-Ray &amp; Differential Diagnosis:</strong> Obstructed neonates show a <strong>normal heart size with gross pulmonary edema</strong> (differentiate from <strong>surfactant deficiency, severe pneumonia, and lymphangiectasia</strong>). Unobstructed infants later show plethora and the classic <strong>"snowman heart" with ground-glass lung fields</strong>.</p>
+         <p style="margin-top:8px"><strong>Imaging &amp; Syndromes:</strong> Postnatal echocardiography is diagnostic; <strong>cardiac catheterization/angiography is NOT indicated</strong>; <strong>3D MRI</strong> aids complex/mixed cases (prenatal echo is suboptimal). Associations include <strong>polysplenia, asplenia (atrial isomerism), and cat's eye syndrome</strong>. An <strong>ASD or PFO</strong> is obligatory to sustain life.</p>`;
+  }
+
+  function renderOut() {
+    const o = OPS[st.op] || OPS.ext;
+    const ru = lang === 'ru';
+    const d = document.getElementById('op-detail');
+    d.className = 'rec ' + o.tone;
+    d.innerHTML = `<h3>${ru?o.tRu:o.tEn}</h3>${ru?o.bRu:o.bEn}`;
+
+    const rBars = ru ? [
+      ['Отдалённая выживаемость', 85, '~85%', 'var(--grn)'],
+      ['Операционная летальность', 10, '10%', 'var(--red)']
+    ] : [
+      ['Long-Term Survival', 85, 'Approaching 85%', 'var(--grn)'],
+      ['Operative Mortality', 10, '10%', 'var(--red)']
+    ];
+    document.getElementById('res-bars').innerHTML = rBars.map(([l,pct,txt,col]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${pct}%;background:${col}"></div></div><div class="bar-num">${txt}</div></div>`
+    ).join('') + `<p class="note" style="margin-top:10px">${ru
+      ? '<strong>Предикторы неблагоприятного исхода:</strong> (1) резидуальная или возникшая <em>de novo</em> послеоперационная обструкция лёгочных вен (обычно развивается в первые несколько месяцев после операции; чаще при инфрадиафрагмальной и смешанной формах) и (2) сопутствующие врождённые пороки сердца.'
+      : '<strong>Predictors of Poor Outcome:</strong> (1) residual or <em>de novo</em> postoperative pulmonary venous obstruction (typically develops within the first few months after repair; highest in infradiaphragmatic and mixed types) and (2) coexisting cardiac anomalies.'}</p>`;
+
+    document.getElementById('pvs-grid').innerHTML = ru
+      ? `<div class="rec warn"><h3>📌 Интраоперационные правила профилактики осложнений</h3>• <strong>Всегда перевязывать вертикальную (декомпрессирующую) вену</strong> для профилактики послеоперационного лево-правого сброса.<br>• <strong>Перевязка ОАП</strong> на старте ИК; избегать травмы <strong>левого диафрагмального нерва</strong> и <strong>АВ-узла</strong> (при кардиальной форме).<br>• При <strong>7-0 пропиленовом шве</strong> не захватывать устья лёгочных вен; некоторые хирурги избегают <strong>жёсткого датчика ЧПЭхоКГ</strong> из-за риска сдавления ЛВ.</div>
+         <div class="rec ok"><h3>🔬 Послеоперационный стеноз ЛВ (PVS) и прогноз</h3>Рецидивирующая обструкция развивается преимущественно в <strong>первые несколько месяцев</strong> после операции. Помимо простого иссечения зоны стеноза, <strong>«бесшовная» методика с перикардом <em>in situ</em> (Lacour-Gayet, Najm, Рис. 73-7)</strong> позволяет сформировать широкий карман в ЛП и улучшить исход. При отсутствии раннего рестеноза отдалённый прогноз благоприятный.</div>`
+      : `<div class="rec warn"><h3>📌 Intraoperative Technical Safeguards</h3>• <strong>Always ligate the vertical / decompressing vein</strong> to prevent postoperative left-to-right shunting.<br>• <strong>Routinely ligate PDA</strong> on CPB; protect <strong>left phrenic nerve</strong> (ascending vertical vein) and <strong>AV node</strong> (cardiac repair).<br>• Keep continuous <strong>7-0 polypropylene sutures away from PV ostia</strong>; some avoid <strong>rigid TEE probes</strong> because of potential pulmonary venous compression.</div>
+         <div class="rec ok"><h3>🔬 Recurrent PVS Management &amp; Outlook</h3>Recurrent pulmonary venous obstruction typically appears in the <strong>first few months post-repair</strong> (highest in infracardiac and mixed TAPVC). Alongside simple excision, the <strong>in situ pericardial "sutureless" technique (Lacour-Gayet, Najm, Fig. 73-7)</strong> relieves PVS and succeeds as primary repair for small/mixed veins. Survivors free of early recurrent PVS enjoy a fair long-term outlook.</div>`;
+  }
+
+  function setSeg(id, val) {
+    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === val));
+  }
+
+  function renderPresets() {
+    document.getElementById('presets').innerHTML = PRESETS.map(p =>
+      `<button data-id="${p.id}">${lang==='ru'?p.ru:p.en}</button>`
+    ).join('');
+    document.querySelectorAll('#presets button').forEach(b => {
+      b.onclick = () => {
+        const p = PRESETS.find(x => x.id === b.dataset.id);
+        Object.assign(st, p.s);
+        setSeg('seg-type', st.type); setSeg('seg-obs', st.obs); setSeg('seg-tech', st.tech);
+        document.querySelectorAll('#presets button').forEach(x => x.classList.toggle('on', x === b));
+        renderAlg();
+      };
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    const ru = lang === 'ru';
+    document.getElementById('lnk-back').textContent = ru ? '← К главе 73' : '← Ch. 73 Reader';
+    document.getElementById('nav-title').textContent = ru ? 'ТАДЛВ: подтипы, обструкция и тактика коррекции' : 'TAPVC Anatomic Subtypes, Triage & Surgical Strategy';
+    document.getElementById('hdr-title').textContent = ru ? 'Тотальный аномальный дренаж лёгочных вен (ТАДЛВ): классификация и хирургия' : 'Total Anomalous Pulmonary Venous Connection (TAPVC): Subtypes, Obstruction Triage & Repair';
+    document.getElementById('hdr-sub').textContent = ru ? 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Глава 73 — Kocyildirim & Morell' : 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 73 — Kocyildirim & Morell';
+    document.getElementById('tab-alg-btn').textContent = ru ? '1. Триаж и хирургическая тактика' : '1. Triage & Surgical Pathway';
+    document.getElementById('tab-cls-btn').textContent = ru ? '2. Подтипы (Рис. 73-1–73-4) и диагностика' : '2. Subtypes (Figs. 73-1–73-4) & Imaging';
+    document.getElementById('tab-out-btn').textContent = ru ? '3. Исходы и «бесшовная» пластика (Рис. 73-7)' : '3. Outcomes & Sutureless Repair (Fig. 73-7)';
+    document.getElementById('p-hdr').textContent = ru ? 'Анатомия и клинический статус' : 'Patient Anatomy & Clinical State';
+    document.getElementById('lbl-type').textContent = ru ? '1. Анатомический подтип' : '1. Anatomic Subtype';
+    document.getElementById('lbl-obs').textContent = ru ? '2. Обструкция лёгочных вен' : '2. Pulmonary Venous Obstruction';
+    document.getElementById('lbl-tech').textContent = ru ? '3. Коллектор и хирургический подход' : '3. Venous Confluence & Scenario';
+    document.getElementById('f-hdr').textContent = ru ? 'Алгоритм триажа, выбора ИК и коррекции' : 'Interactive Triage, Bypass Strategy & Operative Pathway';
+    document.getElementById('cls-hdr').textContent = ru ? 'Четыре подтипа ТАДЛВ: дренаж, рентген, ЭхоКГ и операция' : 'Four TAPVC Subtypes: Drainage, Chest X-Ray, Echo & Bypass Technique';
+    document.getElementById('dist-hdr').textContent = ru ? 'Эпидемиология и частота подтипов' : 'Epidemiology & Anatomic Frequency Distribution';
+    document.getElementById('dx-hdr').textContent = ru ? 'Диагностические правила и ассоциации' : 'Diagnostic Pearls, Differentials & Associated Syndromes';
+    document.getElementById('tech-hdr').textContent = ru ? 'Хирургические доступы и «бесшовная» техника (Рис. 73-7)' : 'Operative Approaches & Sutureless Technique (Fig. 73-7)';
+    document.getElementById('res-hdr').textContent = ru ? 'Результаты и факторы риска (Глава 73)' : 'Chapter 73 Outcomes & Risk Benchmarks';
+    document.getElementById('pvs-hdr').textContent = ru ? 'Профилактика стеноза ЛВ и интраоперационные правила' : 'Pulmonary Venous Obstruction (PVS) Risk & Intraoperative Safeguards';
+
+    const tL = ru ? {supra:'Супракардиальный<br><span style="font-weight:500">40–50% (Рис. 73-1)</span>', card:'Кардиальный<br><span style="font-weight:500">20–25% (Рис. 73-2)</span>', infra:'Инфракардиальный<br><span style="font-weight:500">10–15% (Рис. 73-3)</span>', mixed:'Смешанный<br><span style="font-weight:500">10% (Рис. 73-4)</span>'} : {supra:'Supracardiac<br><span style="font-weight:500">40–50% (Fig. 73-1)</span>', card:'Cardiac<br><span style="font-weight:500">20–25% (Fig. 73-2)</span>', infra:'Infracardiac<br><span style="font-weight:500">10–15% (Fig. 73-3)</span>', mixed:'Mixed<br><span style="font-weight:500">10% (Fig. 73-4)</span>'};
+    document.querySelectorAll('#seg-type button').forEach(b => b.innerHTML = tL[b.dataset.v]);
+
+    const oL = ru ? {none:'Без обструкции<br><span style="font-weight:500">СН / «Снеговик»</span>', obs:'С обструкцией<br><span style="font-weight:500">Экстренно ЛГ</span>', ecmo:'Рефракт. гипоксия<br><span style="font-weight:500">Ацидоз → ЭКМО</span>'} : {none:'Unobstructed<br><span style="font-weight:500">Later CHF / Snowman</span>', obs:'Obstructed<br><span style="font-weight:500">Urgent Neonatal PH</span>', ecmo:'Intractable Hypoxia<br><span style="font-weight:500">Acidosis → Preop ECMO</span>'};
+    document.querySelectorAll('#seg-obs button').forEach(b => b.innerHTML = oL[b.dataset.v]);
+
+    const teL = ru ? {std:'Достаточный коллектор<br><span style="font-weight:500">Прямой анастомоз</span>', hawkins:'Чрез ПП (Hawkins)<br><span style="font-weight:500">Увеличение малого ЛП</span>', sut:'Малые ЛВ / Смеш. / PVS<br><span style="font-weight:500">Бесшовная (73-7)</span>'} : {std:'Adequate Confluence<br><span style="font-weight:500">Primary Repair</span>', hawkins:'Hawkins Trans-RA<br><span style="font-weight:500">Augment Small LA</span>', sut:'Small Veins / Mixed / PVS<br><span style="font-weight:500">Sutureless (73-7)</span>'};
+    document.querySelectorAll('#seg-tech button').forEach(b => b.innerHTML = teL[b.dataset.v]);
+
+    const clsL = ru ? {supra:'Супракард. (40–50%)', card:'Кардиальный (20–25%)', infra:'Инфракард. (10–15%)', mixed:'Смешанный (10%)'} : {supra:'Supracardiac (40–50%)', card:'Cardiac (20–25%)', infra:'Infracardiac (10–15%)', mixed:'Mixed (10%)'};
+    document.querySelectorAll('#seg-cls button').forEach(b => b.textContent = clsL[b.dataset.v]);
+
+    const opL = ru ? {ext:'Экстракардиально (73-5)', hawkins:'Чреспредсердно Hawkins', cs:'Вскрытие синуса (73-6)', sut:'Бесшовная in situ (73-7)'} : {ext:'Extracardiac (Williams, 73-5)', hawkins:'Hawkins Trans-RA', cs:'CS Unroofing (73-6)', sut:'Sutureless In Situ (73-7)'};
+    document.querySelectorAll('#seg-op button').forEach(b => b.textContent = opL[b.dataset.v]);
+
+    renderPresets(); renderAlg(); renderCls(); renderOut();
+  }
+
+  document.querySelectorAll('#seg-type button').forEach(b => b.onclick = () => { st.type = b.dataset.v; setSeg('seg-type', st.type); if(st.type==='card') st.selNode='n_card'; else if(st.type==='mixed'&&st.tech==='sut') st.selNode='n_sut'; else st.selNode='n_phca'; renderAlg(); });
+  document.querySelectorAll('#seg-obs button').forEach(b => b.onclick = () => { st.obs = b.dataset.v; setSeg('seg-obs', st.obs); st.selNode = st.obs==='none'?'n_med':'n_ecmo'; renderAlg(); });
+  document.querySelectorAll('#seg-tech button').forEach(b => b.onclick = () => { st.tech = b.dataset.v; setSeg('seg-tech', st.tech); if(st.tech==='sut') st.selNode='n_sut'; renderAlg(); });
+  document.querySelectorAll('#seg-cls button').forEach(b => b.onclick = () => { st.cls = b.dataset.v; setSeg('seg-cls', st.cls); renderCls(); });
+  document.querySelectorAll('#seg-op button').forEach(b => b.onclick = () => { st.op = b.dataset.v; setSeg('seg-op', st.op); renderOut(); });
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'tapvc-management-simulator' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','cls','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-cls-btn').onclick = () => activateTab('cls');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','cls','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

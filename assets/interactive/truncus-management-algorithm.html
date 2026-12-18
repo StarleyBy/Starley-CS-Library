@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Truncus Arteriosus: Classification, Decision Algorithm (Fig. 72-3) &amp; Conduit Outcomes (Ch. 72)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13.5px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+.tbl th,.tbl td{border:1px solid var(--bd);padding:8px 9px;text-align:left;vertical-align:top}
+.tbl th{background:var(--bg2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx2)}
+.tbl tr.hl td{background:rgba(56,189,248,.1)}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700}
+.b-ok{background:rgba(74,222,128,.16);color:var(--grn)}
+.b-warn{background:rgba(251,191,36,.16);color:var(--amb)}
+.b-bad{background:rgba(248,113,113,.16);color:var(--red)}
+.b-ac{background:rgba(56,189,248,.16);color:var(--ac)}
+.b-pur{background:rgba(167,139,250,.16);color:var(--pur)}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+.bar-lbl{width:165px;flex-shrink:0;color:var(--tx2);font-weight:600}
+.bar-trk{flex:1;height:14px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fil{height:100%;border-radius:999px;transition:width .25s}
+.bar-num{width:85px;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.note{font-size:11.5px;color:var(--tx2);line-height:1.45}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-72" id="lnk-back">← Ch. 72 Reader</a>
+    <span class="nm-t" id="nav-title">Truncus Arteriosus Clinical Decision &amp; Outcomes Simulator</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Truncus Arteriosus: Classifications, Fig. 72-3 Decision Flowchart &amp; Conduit Outcomes</h1>
+      <p id="hdr-sub">Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 72 — Karamlou, McMullan &amp; Cohen</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. Algorithm (Fig. 72-3) &amp; Repair</button>
+    <button class="tab-btn" id="tab-cls-btn">2. Classifications &amp; Morphology</button>
+    <button class="tab-btn" id="tab-out-btn">3. Conduits, Truncal Root &amp; 20-Yr Outcomes</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p-hdr">Patient Profile &amp; Operative Strategy</h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-anat">1. Arch &amp; Pulmonary Artery Morphology</div>
+          <div class="seg" id="seg-anat">
+            <button data-v="conf" class="on ok">Confluent PAs<br><span style="font-weight:500">I–III / A1–A2</span></button>
+            <button data-v="disc" class="warn">Discontinuous PAs<br><span style="font-weight:500">A3 / Absent 1 PA</span></button>
+            <button data-v="iaa" class="bad">With IAA<br><span style="font-weight:500">Van Praagh A4 (~15%)</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-stat">2. Weight, Age &amp; Clinical Stability</div>
+          <div class="seg" id="seg-stat">
+            <button data-v="std" class="on ok">Neonate ≥ 3 kg<br><span style="font-weight:500">Clear Echo</span></button>
+            <button data-v="lt3" class="warn">Neonate &lt; 3 kg<br><span style="font-weight:500">Brizard Risk</span></button>
+            <button data-v="elbw" class="warn">Extreme LBW<br><span style="font-weight:500">Premature / Sano</span></button>
+            <button data-v="late" class="warn">Unclear / Late<br><span style="font-weight:500">Need Cath</span></button>
+            <button data-v="nonop" class="bad">Sepsis / Shock / ICH<br><span style="font-weight:500">Nonoperative</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-tv">3. Truncal Valve Function</div>
+          <div class="seg" id="seg-tv">
+            <button data-v="ok" class="on ok">Competent / Mild<br><span style="font-weight:500">No repair</span></button>
+            <button data-v="mod" class="warn">Moderate+ Regurg<br><span style="font-weight:500">&gt;1/3 pts; Repair</span></button>
+            <button data-v="root" class="bad">Crit. Stenosis / Failed<br><span style="font-weight:500">Homograft Root</span></button>
+          </div>
+        </div>
+
+        <div class="insp">
+          <div class="insp-t" id="insp-title">Node Inspector</div>
+          <div id="insp-body">Click any step in Fig. 72-3 flowchart to inspect technical details.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">Fig. 72-3 Clinical Decision Flowchart &amp; Surgical Plan</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+        <div class="kpis" id="alg-kpis"></div>
+        <div class="rec" id="alg-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-cls">
+    <div class="pnl" style="margin-bottom:12px">
+      <h2 id="cls-hdr">Classification Cross-Map: Collett–Edwards (1949) vs Van Praagh (1965) vs STS–EACTS (2000)</h2>
+      <div class="seg" id="seg-cls" style="max-width:740px">
+        <button data-v="t1" class="on">Collett I / Van Praagh A1</button>
+        <button data-v="t2">Collett II–III / Van Praagh A2</button>
+        <button data-v="t3">Van Praagh A3 (Hemitruncus)</button>
+        <button data-v="t4">Van Praagh A4 (With IAA)</button>
+        <button data-v="civ">Collett IV ("Pseudotruncus")</button>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="tbl" id="cls-table"></table>
+      </div>
+    </div>
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="morph-hdr">Key Anatomic &amp; Coronary Variants (Ch. 72 Morphology)</h2>
+        <div id="morph-bars"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="emb-hdr">22q11 Syndrome &amp; Embryology Milestones</h2>
+        <div id="emb-box" class="note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2" style="margin-bottom:12px">
+      <div class="pnl">
+        <h2 id="cond-hdr">RV-to-PA Conduit Options &amp; Reported Failure / Freedom Rates</h2>
+        <div class="seg" id="seg-cond">
+          <button data-v="phomo" class="on ok">Pulmonary Homograft</button>
+          <button data-v="ahomo" class="warn">Aortic Homograft</button>
+          <button data-v="contegra" class="ac">Contegra® (12–22 mm)</button>
+          <button data-v="xeno" class="bad">Composite Xenograft</button>
+          <button data-v="autoperi">Autologous Pericardial</button>
+          <button data-v="direct">Direct RV–PA</button>
+        </div>
+        <div id="cond-detail" class="rec"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="surv-hdr">20-Year Survival &amp; Reintervention Benchmarks</h2>
+        <div id="surv-bars"></div>
+      </div>
+    </div>
+    <div class="pnl">
+      <h2 id="root-hdr">Truncal Valve Repair Techniques vs Root Replacement (Fig. 72-5) &amp; Postoperative ICU Rules</h2>
+      <div id="root-grid" class="cards2"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+  const st = { anat: 'conf', stat: 'std', tv: 'ok', selNode: 'n_rep', cls: 't1', cond: 'phomo' };
+
+  const PRESETS = [
+    { id:'std', en:'Standard Neonate ≥ 3 kg', ru:'Новорождённый ≥ 3 кг', s:{anat:'conf', stat:'std', tv:'ok', selNode:'n_rep'} },
+    { id:'iaa', en:'Van Praagh A4 + IAA (PGE₁)', ru:'Van Praagh A4 + ПДА (PGE₁)', s:{anat:'iaa', stat:'std', tv:'ok', selNode:'n_iaa'} },
+    { id:'elbw', en:'Extreme LBW / 6-mm Sano Palliation', ru:'Крайне низкая масса / Sano 6 мм', s:{anat:'conf', stat:'elbw', tv:'ok', selNode:'n_sano'} },
+    { id:'root', en:'Truncal Dysfunction / Root (Fig. 72-5)', ru:'Дисфункция клапана / Корень (Рис. 72-5)', s:{anat:'conf', stat:'std', tv:'root', selNode:'n_root'} },
+    { id:'disc', en:'Discontinuous PAs (A3)', ru:'Разобщённые ветви ЛА (A3)', s:{anat:'disc', stat:'std', tv:'mod', selNode:'n_rep'} },
+    { id:'late', en:'Late / Unclear Anatomy → Cath', ru:'Позднее обращение / Неясная анатомия', s:{anat:'conf', stat:'late', tv:'ok', selNode:'n_cath'} },
+    { id:'nonop', en:'Sepsis / Shock / ICH → PAB', ru:'Сепсис / Шок / ВЖК → Суживание ЛА', s:{anat:'conf', stat:'nonop', tv:'ok', selNode:'n_pab'} }
+  ];
+
+  const NODES = {
+    n_dx:   { x:275, y:16, w:270, h:46, en:['Diagnosis of Truncus Arteriosus','Echo (2D/Doppler) ± CT / MRI + 22q11 test'], ru:['Диагноз: Общий артериальный ствол','ЭхоКГ ± КТ/МРТ + тест на делецию 22q11'],
+      infoEn:'Echocardiography usually suffices for surgical planning: defines truncal type, truncal valve cusps/function, VSD location, coronary ostia, PAs, and arch. Screen all patients for 22q11 deletion and correct hypocalcemia.',
+      infoRu:'ЭхоКГ обычно достаточна для выхода на операцию: определяет тип ствола, створки/функцию клапана, ДМЖП, устья коронарных артерий и дугу. Всем показан скрининг на 22q11 и коррекция гипокальциемии.' },
+    n_cath: { x:35, y:108, w:210, h:48, en:['Unclear Anatomy / Late Pres.','Cardiac Catheterization & PVR'], ru:['Неясная анатомия / Поздно','Зондирование сердца и ЛСС'],
+      infoEn:'Cardiac catheterization and coronary angiography assess pulmonary vascular reactivity (PVOD risk in older infants) and coronary artery anomalies suspected on echo.',
+      infoRu:'Катетеризация с коронарографией оценивает реактивность лёгочных сосудов (риск ЛСОБ у старших детей) и уточняет аномалии коронарных артерий при сомнениях на ЭхоКГ.' },
+    n_pab:  { x:35, y:214, w:210, h:46, en:['Nonoperative Candidate','PA Banding (Rarely: Sepsis/ICH)'], ru:['Неоперабельный больной','Суживание ЛА (сепсис/шок/ВЖК)'],
+      infoEn:'PA banding is reserved ONLY when coexisting sepsis, shock, or intracranial hemorrhage contraindicates CPB (or rarely bilateral branch PA banding + arch repair for unstable Truncus + IAA).',
+      infoRu:'Суживание ЛА применяют ТОЛЬКО при сепсисе, шоке или ВЖК, не позволяющих ИК (либо изредка двустороннее суживание ветвей ЛА с пластикой дуги при ОАС + ПДА).' },
+    n_sano: { x:285, y:108, w:240, h:48, en:['Extreme LBW / Severe Dysfunction','6-mm RV–PA (Sano) Palliation'], ru:['Крайне малый вес / Дисфункция','Паллиация: 6-мм шунт ПЖ–ЛА (Sano)'],
+      infoEn:'Authors favor neonatal complete repair, reserving initial palliation (detaching PAs from truncus to a 6-mm RV-to-PA Sano-type conduit) for extreme LBW/prematurity, severe truncal dysfunction, or complex arch anomalies; Brizard flagged weight < 3 kg as an independent risk factor.',
+      infoRu:'Авторы предпочитают полную неонатальную коррекцию, оставляя этапное отсечение ЛА от ствола и 6-мм кондуит ПЖ–ЛА (по типу Sano) для крайне низкой массы/недоношенности, тяжёлой дисфункции клапана или сложных аномалий дуги (Brizard: вес < 3 кг — независимый фактор риска).' },
+    n_iaa:  { x:565, y:108, w:220, h:48, en:['Interrupted Aortic Arch (A4)','IV PGE1 + 18°C Antegrade Perf.'], ru:['Перерыв дуги аорты (A4)','В/в PGE1 + ГЦА 18°C / САЦП'],
+      infoEn:'Van Praagh A4 (~15%, mostly Type B distal to LCCA): Immediate IV PGE1. Repair under 18°C HCA + selective right subclavian antegrade cerebral perfusion, divide 2–3 intercostals, high 6-0 end-to-side Ao anastomosis at LCCA origin (avoids left mainstem bronchus compression; CHSS 6-mo survival 44%).',
+      infoRu:'Van Praagh A4 (~15%, чаще тип B): немедленная инфузия PGE1. Коррекция при 18°C + селективная антеградная церебральная перфузия через ППА, пересечение 2–3 межрёберных артерий, высокий анастомоз у ЛСОН нитью 6-0 (профилактика сдавления левого главного бронха; 6-мес выживаемость CHSS — 44%).' },
+    n_rep:  { x:285, y:214, w:240, h:52, en:['COMPLETE NEONATAL REPAIR','Truncal Septation + VSD + Conduit'], ru:['ПОЛНАЯ КОРРЕКЦИЯ (Рис. 72-4)','Септация + ДМЖП + Кондуит ПЖ–ЛА'],
+      infoEn:'Fig. 72-4: CPB at 32°C, snare PAs & ligate PDA, Dacron patch or transverse Ao primary closure, longitudinal RVOT incision + Sauvage Dacron VSD patch (6-0), 2–4 mm atrial fenestration, pulmonary homograft (preferred) or Contegra®. Contemporary 30-day mortality 4–7% (multi-institutional neonatal 15.4%).',
+      infoRu:'Рис. 72-4: ИК 32°C, турникеты на ЛА и перевязка ОАП, заплата Dacron или прямой поперечный шов аорты, вентрикулотомия ПЖ + заплата ДМЖП (6-0), фенестрация МПП 2–4 мм, лёгочный гомографт (предпочтительнее) или Contegra®. 30-дневная летальность 4–7% (мультицентровая неонатальная 15,4%).' },
+    n_root: { x:565, y:214, w:220, h:52, en:['Truncal Valve Repair / Root','Repair First; Homograft Root (72-5)'], ru:['Клапан / Корень (Рис. 72-5)','Сначала пластика; Гомографт корня'],
+      infoEn:'Any dysfunction addressed initially; > 1/3 have insufficiency. Repair without narrowing orifice (pledgeted 6-0 resuspension, cusp shave/extension, bicuspidization). Critical annular stenosis or failed repair -> aortic homograft root replacement (mitral leaflet closes VSD; 8-0 coronaries; 2nd homograft RV–PA).',
+      infoRu:'Дисфункцию корригируют первично (> 1/3 имеют недостаточность). Приоритет — пластике без сужения отверстия (комиссуральная ресуспензия 6-0, шейвинг, бикуспидализация). Критический стеноз или неудача -> замена корня аортальным гомографтом (митральная створка закрывает ДМЖП, коронарные кнопки 8-0, второй гомографт ПЖ–ЛА).' },
+    n_post: { x:245, y:324, w:330, h:52, en:['Postop ICU & Long-Term Surveillance','PH Crisis (iNO/Hypervent), NEC Watch, 60% @ 20 yr'], ru:['ОРИТ и отдалённое наблюдение','Кризы ЛГ (iNO/гипервент.), НЭК, 60% к 20 г.'],
+      infoEn:'Early extubation, analgesia/anxiolysis, hyperventilation + FiO2 + iNO for PH crises; maintain high filling pressures for stiff RV; less JET than other CHDs; high vigilance for NEC. Survival: 92% (1y), 90% (5y), 71–85% (10y), 83% (15y), 60% (20y).',
+      infoRu:'Ранняя экстубация, аналгезия/седация, гипервентиляция + FiO2 + iNO при кризах ЛГ; наблюдение по НЭК; JET реже других ВПС. Выживаемость: 92% (1 г.), 90% (5 л.), 71–85% (10 л.), 83% (15 л.), 60% (20 л.).' }
+  };
+
+  const CLS_ROWS = [
+    { id:'t1', ce:'Type I', vp:'Type A1', sts:'Confluent PAs',
+      enDesc:'Short main PA trunk arises from posterior truncus above valve (partial AP septum); branch PAs arise from this trunk.',
+      ruDesc:'Короткий общий ствол ЛА отходит от задней стенки трункуса над клапаном (частичная перегородка) и делится на ЛЛА/ПЛА.',
+      surgEn:'Excise PA cuff -> Dacron patch closure of truncus; or long-segment direct RVOT anastomosis in select Type I.',
+      surgRu:'Отсечение ствола ЛА и закрытие дефекта заплатой Dacron; при длинном сегменте возможен прямой анастомоз с ВОПЖ.' },
+    { id:'t2', ce:'Types II & III', vp:'Type A2', sts:'Confluent / near-confluent PAs',
+      enDesc:'Left and right PAs arise separately from truncus without a main trunk: closely adjacent posteriorly (CE II) or laterally separated (CE III).',
+      ruDesc:'ЛЛА и ПЛА отходят раздельно без общего ствола: рядом по задней стенке (CE II) или широко латерально (CE III).',
+      surgEn:'Transverse truncal transection above PA origins often permits primary Ao closure without coronary distortion; join PA cuff/button.',
+      surgRu:'Поперечное пересечение ствола выше устьев ЛА часто позволяет ушить аорту первичным швом без искажения коронарных устьев.' },
+    { id:'t3', ce:'—', vp:'Type A3', sts:'Absence of one PA ("Hemitruncus")',
+      enDesc:'Single PA arises from truncus; contralateral lung fed by a collateral from descending aorta or PDA (absent PA usually ipsilateral to Ao arch).',
+      ruDesc:'От ствола отходит одна ЛА («гемитрункус»); второе лёгкое питается коллатералью от аорты/ОАП (обычно со стороны дуги аорты).',
+      surgEn:'Discontinuous PAs: detach LPA from PDA + RPA from trunk; reconstruct with aortic homograft (excised brachiocephalic vessels) or long pulmonary homograft.',
+      surgRu:'Разобщённые ЛА: мобилизация ЛЛА от ОАП и ПЛА от ствола; аортальный гомографт (устья брахиоцефальных сосудов) или длинный лёгочный гомографт.' },
+    { id:'t4', ce:'—', vp:'Type A4', sts:'Truncus with IAA or CoA (~15%)',
+      enDesc:'Hypoplastic or interrupted aortic arch (mostly Type B distal to LCCA) with both PAs arising from a large PDA.',
+      ruDesc:'Гипоплазия или перерыв дуги аорты (чаще тип B дистальнее ЛСОН); обе ЛА отходят от широкого ОАП.',
+      surgEn:'Immediate IV PGE1. 18°C HCA + selective right subclavian ACP; divide 2–3 intercostals (± anomalous RSA); high 6-0 Ao anastomosis at LCCA (avoid LMB compression).',
+      surgRu:'Срочно PGE1. ГЦА 18°C + САЦП через ППА; пересечь 2–3 межрёберные артерии (± аберрантная ППА); высокий анастомоз 6-0 у ЛСОН (CHSS 6-мес выживаемость 44%).' },
+    { id:'civ', ce:'Type IV (Obsolete)', vp:'Note: VP Type B = no VSD', sts:'Excluded: PA-VSD + MAPCAs (Ch. 69)',
+      enDesc:'Extrapericardial PAs arising from descending aorta — historically called "pseudotruncus", now classified as PA with VSD and MAPCAs (not true truncus). VP Type B (no VSD) is questionable/seldom used.',
+      ruDesc:'Экстраперикардиальные ЛА от нисходящей аорты — исторический «псевдотрункус», ныне относится к АЛА + ДМЖП + БАЛКА (Глава 69), а не к ОАС. VP B (без ДМЖП) почти не применяется.',
+      surgEn:'Manage per PA-VSD with MAPCAs (staged unifocalization + VSD closure / RV–PA conduit).',
+      surgRu:'Тактика как при АЛА с ДМЖП и БАЛКА (унифокализация + закрытие ДМЖП / кондуит ПЖ–ЛА).' }
+  ];
+
+  const CONDUITS = {
+    phomo: {
+      tone:'ok',
+      tEn:'Pulmonary Homograft (Preferred Choice)', tRu:'Лёгочный гомографт (метод выбора)',
+      bEn:'Preferred over aortic homograft due to superior valve longevity and easier suturing than Dacron composite grafts. Reported freedom from replacement across homograft series: ~50% at 3 yr to ~75% at 10 yr. Oversized adult homografts can be bicuspidized via longitudinal wall excision. Limitation: scarce small pediatric sizes; CHSS < 2 yr study showed 40% overall conduit intervention within 2 yr (risks: younger age, PA arborization anomalies, initial Z-score < +1).',
+      bRu:'Предпочтительнее аортального: дольше сохраняется функция клапана и технически легче шить, чем композитные дакроновые кондуиты. Свобода от замены гомографта по сериям: от ~50% к 3 годам до ~75% к 10 годам. Крупный взрослый гомографт можно уменьшить бикуспидализацией. Ограничение — дефицит малых размеров; по данным CHSS (< 2 лет) 40% требуют вмешательства в первые 2 года (предикторы: ранний возраст, аномалии ветвления ЛА, Z-score < +1).'
+    },
+    ahomo: {
+      tone:'warn',
+      tEn:'Aortic Homograft (Alternative / Root / Discontinuous PAs)', tRu:'Аортальный гомографт (корень / разобщённые ЛА)',
+      bEn:'Develops conduit stenosis at an accelerated rate in infants and children compared with pulmonary homografts. However, valuable in two specific settings: (1) Truncal root replacement (Fig. 72-5: native anterior mitral leaflet closes VSD) and (2) Discontinuous PAs (excise 2 proximal brachiocephalic vessels + ligate LSCA stump for branch PA anastomoses). When used for RV–PA, orient anterior mitral leaflet as proximal hood.',
+      bRu:'У младенцев и детей стенозируется быстрее лёгочного гомографта. Однако незаменим в двух ситуациях: (1) протезирование корня ствола (Рис. 72-5: передней митральной створкой закрывают ДМЖП) и (2) разобщённые ветви ЛА (иссекают устья 2 брахиоцефальных сосудов для анастомоза ветвей). При позиции ПЖ–ЛА митральную створку используют как проксимальный капюшон.'
+    },
+    contegra: {
+      tone:'pur',
+      tEn:'Contegra® Valved Bovine Jugular Vein Graft (12–22 mm)', tRu:'Ксенокондуит Contegra® (яремная вена быка, 12–22 мм)',
+      bEn:'Contains naturally integrated trileaflet venous valve with sinuses; available in 12–22 mm. Key advantages: superior handling, eliminates proximal "hood" extension, allows distal positioning of the valve, and improved early/midterm durability vs homografts in young children (long-term data still limited). Tempered by anecdotal reports of aneurysmal dilation, thrombus formation, and distal fibrotic membrane stenosis.',
+      bRu:'Содержит естественный трёхстворчатый венозный клапан с синусами (размеры 12–22 мм). Плюсы: удобство шитья, не требует проксимального капюшона, клапан можно сдвинуть дистально, лучшие средне-срочные результаты у малышей по сравнению с гомографтом (длительный катамнез ограничен). Возможны казуистические аневризматическая дилатация, тромбоз и дистальный фиброзный стеноз.'
+    },
+    xeno: {
+      tone:'bad',
+      tEn:'Composite Bioprosthetic Xenograft Conduits', tRu:'Композитные ксенокондуиты (Dacron / бескаркасные)',
+      bEn:'More prone to calcification and early failure than homografts: significant RVOTO occurs in up to 77% within 12 months. Actuarial freedom from reintervention: 48% at 18 months to 64% at 4 years. Small conduit size is a risk factor. Stentless xenograft roots also show limited durability. Inherent stiffness risks branch PA distortion in discontinuous PAs.',
+      bRu:'Подвержены раннему кальцинозу и стенозу чаще гомографтов: выраженная обструкция ВОПЖ — до 77% за 12 месяцев. Свобода от реинтервенции: 48% к 18 мес и 64% к 4 годам; малый диаметр ускоряет отказ. Бескаркасные ксенокорни также недолговечны. Жёсткость протеза искажает ветви при разобщённых ЛА.'
+    },
+    autoperi: {
+      tone:'warn',
+      tEn:'Fresh Autologous Pericardial Valved Conduit', tRu:'Клапанный кондуит из свежего аутоперикарда',
+      bEn:'Preliminary follow-up showed 66% freedom from reoperation at ~7 years (mean age at initial repair 6 months). In younger neonates, however, associated with higher in-hospital mortality despite excellent freedom from reoperation.',
+      bRu:'По предварительным данным, 66% свободы от реоперации через ~7 лет (средний возраст коррекции — 6 мес). При выполнении у меньших новорождённых связана с более высокой госпитальной летальностью.'
+    },
+    direct: {
+      tone:'warn',
+      tEn:'Direct RV-to-PA Anastomosis (Non-conduit)', tRu:'Прямой анастомоз ПЖ–ЛА без кондуита',
+      bEn:'Direct posterior approximation + anterior pericardial/Dacron patch (with or without pericardial monocusp) in favorable Type I / long-trunk anatomy. Offers growth potential and improved freedom from reoperation at 8–10 years, balanced against increased early mortality and early pulmonary insufficiency.',
+      bRu:'Задняя стенка сшивается напрямую с передней заплатой (± моностворка из перикарда) при благоприятной анатомии (длинный ствол типа I). Обеспечивает потенциал роста и лучшую свободу от реопераций к 8–10 годам ценой более высокой ранней летальности и ранней недостаточности КЛА.'
+    }
+  };
+
+  function resolveFlow() {
+    const activeNodes = new Set(['n_dx', 'n_post']);
+    const activeEdges = new Set();
+    let badgeTone = 'ok';
+
+    if (st.stat === 'nonop') {
+      activeNodes.add('n_cath'); activeNodes.add('n_pab');
+      activeEdges.add('e_dx_c'); activeEdges.add('e_c_pab'); activeEdges.add('e_pab_post');
+      badgeTone = 'bad';
+      return { activeNodes, activeEdges, badgeTone, mode:'nonop' };
+    }
+    if (st.stat === 'late') {
+      activeNodes.add('n_cath'); activeEdges.add('e_dx_c'); activeEdges.add('e_c_rep');
+    }
+    if (st.stat === 'elbw') {
+      activeNodes.add('n_sano'); activeEdges.add('e_dx_sano'); activeEdges.add('e_sano_rep');
+      badgeTone = 'warn';
+    }
+    if (st.anat === 'iaa') {
+      activeNodes.add('n_iaa'); activeEdges.add('e_dx_iaa'); activeEdges.add('e_iaa_rep');
+      badgeTone = 'bad';
+    } else {
+      activeEdges.add('e_dx_rep');
+    }
+
+    activeNodes.add('n_rep');
+    activeEdges.add('e_rep_post');
+
+    if (st.tv !== 'ok') {
+      activeNodes.add('n_root');
+      activeEdges.add('e_rep_root'); activeEdges.add('e_root_post');
+      if (st.tv === 'root') badgeTone = 'bad';
+      else if (badgeTone === 'ok') badgeTone = 'warn';
+    } else if (st.stat === 'lt3' || st.anat === 'disc') {
+      if (badgeTone === 'ok') badgeTone = 'warn';
+    }
+    return { activeNodes, activeEdges, badgeTone, mode:'rep' };
+  }
+
+  function renderAlg() {
+    const fl = resolveFlow();
+    const EDGES = [
+      { id:'e_dx_c',    d:'M275,39 L140,39 L140,104', cls:'on-warn' },
+      { id:'e_c_pab',   d:'M140,156 L140,210', cls:'on-bad' },
+      { id:'e_c_rep',   d:'M245,132 L262,132 L262,232 L281,232', cls:'on-warn' },
+      { id:'e_dx_sano', d:'M405,62 L405,104', cls:'on-warn' },
+      { id:'e_sano_rep',d:'M405,156 L405,210', cls:'on-warn' },
+      { id:'e_dx_iaa',  d:'M545,39 L675,39 L675,104', cls:'on-bad' },
+      { id:'e_iaa_rep', d:'M565,132 L542,132 L542,226 L529,226', cls:'on-bad' },
+      { id:'e_dx_rep',  d:'M350,62 L350,84 L268,84 L268,240 L281,240', cls:'on-ok' },
+      { id:'e_rep_root',d:'M525,240 L561,240', cls: st.tv==='root'?'on-bad':'on-warn' },
+      { id:'e_pab_post',d:'M140,260 L140,350 L241,350', cls:'on-bad' },
+      { id:'e_rep_post',d:'M405,266 L405,320', cls:'on-ok' },
+      { id:'e_root_post',d:'M675,266 L675,350 L579,350', cls: st.tv==='root'?'on-bad':'on-warn' }
+    ];
+
+    document.getElementById('svg-edges').innerHTML = EDGES.map(e => {
+      const cls = 'edge' + (fl.activeEdges.has(e.id) ? ' ' + e.cls : '');
+      return `<path class="${cls}" d="${e.d}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    document.getElementById('svg-nodes').innerHTML = Object.entries(NODES).map(([id, n]) => {
+      const on = fl.activeNodes.has(id);
+      const sel = st.selNode === id ? ' sel' : '';
+      let aCls = ' dim';
+      if (on) {
+        if (id === 'n_pab' || id === 'n_iaa' || (id === 'n_root' && st.tv === 'root')) aCls = ' active-bad';
+        else if (id === 'n_cath' || id === 'n_sano' || id === 'n_root') aCls = ' active-warn';
+        else if (id === 'n_rep') aCls = ' active-ok';
+        else aCls = ' active';
+      }
+      const lines = lang === 'ru' ? n.ru : n.en;
+      return `<g class="node-g${aCls}${sel}" data-id="${id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 18}">${lines[0]}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 34}">${lines[1]}</text>
+      </g>`;
+    }).join('');
+
+    document.querySelectorAll('#svg-nodes .node-g').forEach(g => {
+      g.onclick = () => { st.selNode = g.dataset.id; renderAlg(); };
+    });
+
+    const sn = NODES[st.selNode] || NODES.n_rep;
+    document.getElementById('insp-title').textContent = (lang === 'ru' ? sn.ru : sn.en)[0];
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.infoRu : sn.infoEn;
+
+    const kpis = lang === 'ru' ? [
+      { l:'Категория / Срок', v:st.stat==='nonop'?'Паллиатив (без ИК)':st.stat==='elbw'?'Этапно: 6-мм Sano':'Неонат. радикально', c:st.stat==='nonop'?'bad':st.stat==='elbw'?'warn':'ok' },
+      { l:'Риск / Летальность', v:st.anat==='iaa'?'44% (6 мес CHSS)':st.stat==='lt3'?'Вес <3 кг (Brizard)':'4–7% (30д) / 15,4% МИ', c:st.anat==='iaa'?'bad':st.stat==='lt3'?'warn':'ok' },
+      { l:'Кондуит ПЖ–ЛА', v:st.anat==='disc'?'Аорт. гомографт':'Лёг. гомографт', c:st.anat==='disc'?'warn':'ac' },
+      { l:'Трункальный клапан', v:st.tv==='root'?'Гомографт корня (72-5)':st.tv==='mod'?'Пластика без стеноза':'Сохранный / наблюд.', c:st.tv==='root'?'bad':st.tv==='mod'?'warn':'ok' }
+    ] : [
+      { l:'Primary Pathway', v:st.stat==='nonop'?'PAB (Non-CPB)':st.stat==='elbw'?'6-mm Sano -> Repair':'Neonatal Complete', c:st.stat==='nonop'?'bad':st.stat==='elbw'?'warn':'ok' },
+      { l:'Risk Benchmark', v:st.anat==='iaa'?'44% 6-mo (CHSS)':st.stat==='lt3'?'<3 kg Brizard Risk':'4–7% 30d / 15.4% MI', c:st.anat==='iaa'?'bad':st.stat==='lt3'?'warn':'ok' },
+      { l:'RV–PA Conduit', v:st.anat==='disc'?'Aortic Homograft':'Pulm. Homograft', c:st.anat==='disc'?'warn':'ac' },
+      { l:'Truncal Valve', v:st.tv==='root'?'Homograft Root (72-5)':st.tv==='mod'?'Repair (No Stenosis)':'No Intervention', c:st.tv==='root'?'bad':st.tv==='mod'?'warn':'ok' }
+    ];
+    document.getElementById('alg-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rec = document.getElementById('alg-rec');
+    rec.className = 'rec ' + fl.badgeTone;
+    if (lang === 'ru') {
+      if (st.stat === 'nonop') {
+        rec.innerHTML = '<h3>⚠️ Сепсис, шок или ВЖК — паллиативное суживание ЛА</h3>Полная коррекция в условиях ИК противопоказана. Применяется временное суживание ЛА (при ОАС + ПДА возможно двустороннее суживание ветвей ЛА с пластикой дуги и отсроченной внутрисердечной коррекцией).';
+      } else if (st.anat === 'iaa') {
+        rec.innerHTML = '<h3>🚨 ОАС + перерыв дуги аорты (Van Praagh A4): протокол экстренной стабилизации и 18°C</h3>Срочно в/в <strong>PGE₁</strong> + коррекция гипокальциемии (22q11). Операция: гипотермия <strong>18°C</strong> + селективная антеградная церебральная перфузия через ППА, пересечение <strong>2–3 межрёберных артерий</strong> (± аберрантной ППА), высокий анастомоз нитью 6-0 на уровне <strong>ЛСОН</strong> во избежание компрессии левого главного бронха (при готической дуге — 10-мм Gore-Tex). Выживаемость CHSS к 6 мес — 44%; при крайней тяжести возможны двустороннее суживание ЛА + пластика дуги или трансплантация.';
+      } else if (st.stat === 'elbw') {
+        rec.innerHTML = '<h3>⚖️ Этапная паллиация 6-мм шунтом ПЖ–ЛА (Sano)</h3>При экстремально низкой массе тела, глубокой недоношенности или тяжёлых сопутствующих факторах отсечение ЛА от ствола и соединение с <strong>6-мм шунтом ПЖ–ЛА</strong> откладывает закрытие ДМЖП и имплантацию окончательного кондуита до более благоприятного возраста/веса.';
+      } else {
+        const extraDisc = st.anat === 'disc' ? ' <strong>Разобщённые ЛА:</strong> использовать аортальный гомографт (устья 2 брахиоцефальных сосудов + перевязка культи левой подключичной артерии) либо длинный лёгочный гомографт; жёстких композитных протезов лучше избегать (риск деформации ветвей).' : '';
+        const extraTv = st.tv === 'root' ? ' <strong>Корень аортальным гомографтом (Рис. 72-5):</strong> передняя митральная створка гомографта закрывает ДМЖП, коронарные кнопки вшиваются <strong>8-0 пропиленом</strong>, ПЖ–ЛА — вторым гомографтом.' : (st.tv === 'mod' ? ' <strong>Пластика клапана:</strong> комиссуральная ресуспензия 6-0, шейвинг, би-/трикуспидализация <em>без сужения кольца</em>.' : '');
+        const extraLt3 = st.stat === 'lt3' ? ' (По Brizard, вес < 3 кг повышает риск; авторы всё же предпочитают неонатальную коррекцию.)' : '';
+        rec.innerHTML = `<h3>✅ Полная неонатальная коррекция (Рис. 72-4)${extraLt3}</h3>ИК при <strong>32°C</strong>, турникеты на ЛА, перевязка ОАП, заплата Dacron (или прямой поперечный шов аорты при раздельных устьях), вентрикулотомия ПЖ + заплата Dacron Sauvage (6-0), <strong>фенестрация МПП 2–4 мм</strong> (поддержка выброса при кризах ЛГ) и <strong>лёгочный гомографт</strong>.${extraDisc}${extraTv}`;
+      }
+    } else {
+      if (st.stat === 'nonop') {
+        rec.innerHTML = '<h3>⚠️ Coexisting Sepsis, Shock, or ICH — Palliative PA Banding</h3>Complete repair on CPB is contraindicated. PA banding is reserved for this subgroup (or bilateral branch PA banding + arch repair when unstable Truncus coexists with IAA).';
+      } else if (st.anat === 'iaa') {
+        rec.innerHTML = '<h3>🚨 Truncus + IAA (Van Praagh A4): PGE₁ &amp; 18°C Antegrade Cerebral Perfusion</h3>Immediate IV <strong>PGE₁</strong> + correct 22q11 hypocalcemia. Cool to <strong>18°C</strong> with bicaval + selective right subclavian ACP; divide <strong>2–3 intercostal arteries</strong> (± anomalous RSA); perform high <strong>6-0 end-to-side anastomosis at LCCA origin</strong> to prevent left mainstem bronchus compression (use 10-mm Gore-Tex interposition if "Gothic" compression occurs). CHSS 6-month survival 44%; alternatives: bilateral branch PA banding + arch repair or primary transplant.';
+      } else if (st.stat === 'elbw') {
+        rec.innerHTML = '<h3>⚖️ Staged Palliation with 6-mm RV–PA (Sano-Type) Conduit</h3>Reserved by the authors for extreme LBW/prematurity, severe truncal dysfunction, or complex arch anomalies: detach PAs from the truncus to a <strong>6-mm RV–PA conduit</strong>, deferring intracardiac VSD repair to a more favorable weight/age.';
+      } else {
+        const extraDisc = st.anat === 'disc' ? ' <strong>Discontinuous PAs:</strong> prepare aortic homograft (excise 2 brachiocephalic vessels + ligate LSCA stump) or long pulmonary homograft; avoid stiff composite grafts.' : '';
+        const extraTv = st.tv === 'root' ? ' <strong>Homograft Root Replacement (Fig. 72-5):</strong> aortic homograft anterior mitral leaflet closes VSD, coronary buttons reimplanted with <strong>8-0 polypropylene</strong>, second homograft RV–PA.' : (st.tv === 'mod' ? ' <strong>Valve Repair:</strong> pledgeted 6-0 commissural resuspension, cusp shaving, bicuspidization/tricuspidization <em>without narrowing valve orifice</em>.' : '');
+        const extraLt3 = st.stat === 'lt3' ? ' (Brizard flagged weight < 3 kg as an independent risk factor; authors still favor neonatal repair.)' : '';
+        rec.innerHTML = `<h3>✅ Complete Neonatal Repair (Fig. 72-4)${extraLt3}</h3>CPB at <strong>32°C</strong>, snare PAs &amp; ligate PDA, Dacron patch (or transverse primary Ao closure if separate PAs), RVOT ventriculotomy + Sauvage Dacron VSD patch (6-0), <strong>2–4 mm atrial fenestration</strong> (PH crisis decompression), and <strong>pulmonary homograft</strong>.${extraDisc}${extraTv}`;
+      }
+    }
+    postHeight();
+  }
+
+  function renderCls() {
+    const hdr = lang === 'ru'
+      ? '<tr><th>Collett–Edwards (1949)</th><th>Van Praagh (1965)</th><th>STS–EACTS (2000)</th><th>Анатомия ветвей ЛА / дуги</th><th>Хирургическая тактика</th></tr>'
+      : '<tr><th>Collett–Edwards (1949)</th><th>Van Praagh (1965)</th><th>STS–EACTS (2000)</th><th>PA / Arch Anatomy</th><th>Surgical Strategy</th></tr>';
+    const body = CLS_ROWS.map(r => `<tr class="${st.cls===r.id?'hl':''}" data-id="${r.id}" style="cursor:pointer">
+      <td><strong>${r.ce}</strong></td><td><strong>${r.vp}</strong></td><td>${r.sts}</td>
+      <td>${lang==='ru'?r.ruDesc:r.enDesc}</td><td>${lang==='ru'?r.surgRu:r.surgEn}</td>
+    </tr>`).join('');
+    document.getElementById('cls-table').innerHTML = hdr + body;
+    document.querySelectorAll('#cls-table tr[data-id]').forEach(tr => {
+      tr.onclick = () => { st.cls = tr.dataset.id; setSeg('seg-cls', st.cls); renderCls(); };
+    });
+
+    const vars = lang === 'ru' ? [
+      ['Трёхстворчатый трунк. клапан', 50, '~50%', 'var(--grn)'],
+      ['Четырёхстворчатый клапан', 30, '~30%', 'var(--amb)'],
+      ['Двустворчатый клапан', 5, '~5%', 'var(--ac)'],
+      ['Недостаточность клапана (>1/3)', 35, '> 33%', 'var(--red)'],
+      ['Делеция 22q11 (Ди Джорджи)', 40, 'до 40%', 'var(--pur)'],
+      ['Правая дуга аорты', 30, '~30%', 'var(--ac)'],
+      ['Единое коронарное устье', 18, 'до 18%', 'var(--amb)'],
+      ['Перерыв дуги аорты (тип B)', 15, '~15%', 'var(--red)']
+    ] : [
+      ['Tricuspid truncal valve', 50, '~50%', 'var(--grn)'],
+      ['Quadricuspid truncal valve', 30, '~30%', 'var(--amb)'],
+      ['Bicuspid truncal valve', 5, '~5%', 'var(--ac)'],
+      ['Truncal insufficiency (>1/3)', 35, '> 33%', 'var(--red)'],
+      ['22q11 deletion (DiGeorge)', 40, 'up to 40%', 'var(--pur)'],
+      ['Right aortic arch', 30, '~30%', 'var(--ac)'],
+      ['Single coronary ostium', 18, 'up to 18%', 'var(--amb)'],
+      ['Interrupted aortic arch (Type B)', 15, '~15%', 'var(--red)']
+    ];
+    document.getElementById('morph-bars').innerHTML = vars.map(([l,pct,txt,col]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${pct}%;background:${col}"></div></div><div class="bar-num">${txt}</div></div>`
+    ).join('');
+
+    document.getElementById('emb-box').innerHTML = lang === 'ru'
+      ? `<p><strong>Эмбриология:</strong> <strong>20-е сут</strong> — эндокардиальные трубки; <strong>23-и сут</strong> — <em>bulbus cordis</em>; <strong>29-е сут</strong> — конотрункальные валики; <strong>37-е сут</strong> — спиральное разделение аорты (заднелатерально) и ЛА (переднемедиально). Абляция <strong>клеток нервного гребня</strong> (или инактивация <strong>GATA-6</strong>) вызывает ОАС + аплазию/гипоплазию тимуса, щитовидной и паращитовидных желез.</p>
+         <p style="margin-top:8px"><strong>Генетика и клиника:</strong> Делеция <strong>22q11</strong> поражает ~700 младенцев/год в США (1,5% всех ВПС; до 40% ОАС; у 10% носителей 22q11 имеется ОАС). Ищите гипокальциемию, отсутствие тени тимуса, микрогнатию, атрезию хоан, расщелину нёба. Также описаны <strong>NKX2.5</strong>, <strong>Pitx2</strong> и дупликации <strong>8p/8q</strong>.</p>`
+      : `<p><strong>Embryology:</strong> <strong>Day 20</strong> — endocardial tubes; <strong>Day 23</strong> — <em>bulbus cordis</em>; <strong>Day 29</strong> — conotruncal ridges; <strong>Day 37</strong> — spiral separation of posterolateral Ao and anteromedial PA. Ablation of <strong>neural crest cells</strong> (or conditional <strong>GATA-6</strong> inactivation) yields truncus + thymic/thyroid/parathyroid aplasia/hypoplasia.</p>
+         <p style="margin-top:8px"><strong>Genetics:</strong> <strong>22q11 deletion</strong> affects ~700 US infants/yr (1.5% of all CHD; up to 40% of truncus; 10% of 22q11 patients have truncus). Check calcium and thymic shadow; screen for micrognathia, choanal atresia, cleft palate. Also implicated: <strong>NKX2.5</strong>, <strong>Pitx2</strong>, and <strong>8p/8q</strong> duplications.</p>`;
+  }
+
+  function renderOut() {
+    const c = CONDUITS[st.cond] || CONDUITS.phomo;
+    const det = document.getElementById('cond-detail');
+    det.className = 'rec ' + c.tone;
+    det.innerHTML = `<h3>${lang==='ru'?c.tRu:c.tEn}</h3>${lang==='ru'?c.bRu:c.bEn}`;
+
+    const sRows = lang === 'ru' ? [
+      ['Выживаемость 1 год', 92, '92%', 'var(--grn)'],
+      ['Выживаемость 5 лет', 90, '90%', 'var(--grn)'],
+      ['Выживаемость 10 лет', 85, '71–85%', 'var(--ac)'],
+      ['Выживаемость 15 лет', 83, '83%', 'var(--ac)'],
+      ['Выживаемость 20 лет', 60, '60%', 'var(--amb)'],
+      ['Без протезир. клапана (10 л, без регург.)', 95, 'до 95%', 'var(--grn)'],
+      ['Без протезир. клапана (10 л, исход. регург.)', 33, '~33% (~1/3)', 'var(--red)'],
+      ['Свобода от отказа кондуита (1 год)', 80, '~80%', 'var(--ac)'],
+      ['Свобода от отказа кондуита (10 лет)', 50, '50%', 'var(--amb)'],
+      ['Свобода от отказа кондуита (15 лет)', 33, '33%', 'var(--red)']
+    ] : [
+      ['1-year Survival', 92, '92%', 'var(--grn)'],
+      ['5-year Survival', 90, '90%', 'var(--grn)'],
+      ['10-year Survival', 85, '71–85%', 'var(--ac)'],
+      ['15-year Survival', 83, '83%', 'var(--ac)'],
+      ['20-year Survival', 60, '60%', 'var(--amb)'],
+      ['10-yr Free of Valve Repl. (No baseline TR)', 95, 'up to 95%', 'var(--grn)'],
+      ['10-yr Free of Valve Repl. (Baseline TR)', 33, '~33% (~1/3)', 'var(--red)'],
+      ['Freedom from Conduit Failure (1 yr)', 80, '~80%', 'var(--ac)'],
+      ['Freedom from Conduit Failure (10 yr)', 50, '50%', 'var(--amb)'],
+      ['Freedom from Conduit Failure (15 yr)', 33, '33%', 'var(--red)']
+    ];
+    document.getElementById('surv-bars').innerHTML = sRows.map(([l,pct,txt,col]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${pct}%;background:${col}"></div></div><div class="bar-num">${txt}</div></div>`
+    ).join('');
+
+    document.getElementById('root-grid').innerHTML = lang === 'ru'
+      ? `<div class="rec pur"><h3>🛠️ Клапан и корень трункуса (Рис. 72-5)</h3>> 1/3 больных имеют недостаточность клапана. Приоритет — <strong>пластике при первой операции</strong> (П-образное подвешивание створки 6-0 с прокладкой, шейвинг, перикард, би-/трикуспидализация, аннулопластика) <strong>без сужения отверстия клапана</strong>. При критическом стенозе кольца или неудачной пластике (&gt; лёгкой регургитации на ЧПЭхоКГ) — замена корня <strong>аортальным гомографтом</strong> (передняя митральная створка гомографта закрывает ДМЖП, коронарные кнопки 8-0, второй гомографт ПЖ–ЛА).</div>
+         <div class="rec ok"><h3>🏥 Протокол ОРИТ и транскатетерный резерв</h3>Профилактика кризов ЛГ: <strong>ранняя экстубация, аналгезия/седация, гипервентиляция, высокий FiO₂ и iNO</strong>. Фенестрация МПП 2–4 мм поддерживает выброс при высокой ЛГ; <strong>JET развивается реже</strong>; обязателен мониторинг по <strong>НЭК</strong> (вздутие живота, непереносимость кормления). При стенозе кондуита применяют <strong>саморасширяющиеся стенты</strong> и <strong>TPVI</strong>, откладывая открытую реоперацию.</div>`
+      : `<div class="rec pur"><h3>🛠️ Truncal Valve Repair &amp; Root Replacement (Fig. 72-5)</h3>&gt; 1/3 have insufficiency. Prioritize <strong>repair at initial surgery</strong> (pledgeted 6-0 commissural resuspension, cusp shaving, autologous pericardial extension, bicuspidization/tricuspidization, reduction annuloplasty) <strong>without narrowing the valve orifice</strong>. Critical annular stenosis or persistent &gt; mild regurgitation on TEE requires <strong>aortic homograft root replacement</strong> (mitral leaflet closes VSD, 8-0 coronary buttons, 2nd homograft RV–PA).</div>
+         <div class="rec ok"><h3>🏥 Postoperative ICU &amp; Transcatheter Rescue</h3>Prevent PH crises: <strong>early extubation, analgesia/anxiolysis, hyperventilation, high FiO₂, iNO</strong>. A 2–4 mm atrial fenestration sustains CO during RV stiffness/PH; <strong>JET is less common</strong> than in other CHDs; watch closely for <strong>NEC</strong> (abdominal distention/feeding intolerance). Conduit stenosis can be postponed via <strong>percutaneous self-expanding stents</strong> or <strong>TPVI</strong>.</div>`;
+  }
+
+  function setSeg(id, val) {
+    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === val));
+  }
+
+  function renderPresets() {
+    document.getElementById('presets').innerHTML = PRESETS.map(p =>
+      `<button data-id="${p.id}">${lang==='ru'?p.ru:p.en}</button>`
+    ).join('');
+    document.querySelectorAll('#presets button').forEach(b => {
+      b.onclick = () => {
+        const p = PRESETS.find(x => x.id === b.dataset.id);
+        Object.assign(st, p.s);
+        setSeg('seg-anat', st.anat); setSeg('seg-stat', st.stat); setSeg('seg-tv', st.tv);
+        document.querySelectorAll('#presets button').forEach(x => x.classList.toggle('on', x === b));
+        renderAlg();
+      };
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    const ru = lang === 'ru';
+    document.getElementById('lnk-back').textContent = ru ? '← К главе 72' : '← Ch. 72 Reader';
+    document.getElementById('nav-title').textContent = ru ? 'Общий артериальный ствол (ОАС): алгоритм тактики и исходы' : 'Truncus Arteriosus Clinical Decision & Outcomes Simulator';
+    document.getElementById('hdr-title').textContent = ru ? 'Общий артериальный ствол: классификации, алгоритм (Рис. 72-3) и исходы кондуитов' : 'Truncus Arteriosus: Classifications, Fig. 72-3 Decision Flowchart & Conduit Outcomes';
+    document.getElementById('hdr-sub').textContent = ru ? 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Глава 72 — Karamlou, McMullan & Cohen' : 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 72 — Karamlou, McMullan & Cohen';
+    document.getElementById('tab-alg-btn').textContent = ru ? '1. Алгоритм (Рис. 72-3) и выбор операции' : '1. Algorithm (Fig. 72-3) & Repair';
+    document.getElementById('tab-cls-btn').textContent = ru ? '2. Классификации и морфология' : '2. Classifications & Morphology';
+    document.getElementById('tab-out-btn').textContent = ru ? '3. Кондуиты, корень и 20-летние исходы' : '3. Conduits, Truncal Root & 20-Yr Outcomes';
+    document.getElementById('p-hdr').textContent = ru ? 'Профиль пациента и стратегия коррекции' : 'Patient Profile & Operative Strategy';
+    document.getElementById('lbl-anat').textContent = ru ? '1. Анатомия ветвей ЛА и дуги аорты' : '1. Arch & Pulmonary Artery Morphology';
+    document.getElementById('lbl-stat').textContent = ru ? '2. Масса тела, возраст и стабильность' : '2. Weight, Age & Clinical Stability';
+    document.getElementById('lbl-tv').textContent = ru ? '3. Функция трункального клапана' : '3. Truncal Valve Function';
+    document.getElementById('f-hdr').textContent = ru ? 'Блок-схема клинических решений (Рис. 72-3) и план операции' : 'Fig. 72-3 Clinical Decision Flowchart & Surgical Plan';
+    document.getElementById('cls-hdr').textContent = ru ? 'Сравнение классификаций: Collett–Edwards (1949), Van Praagh (1965) и STS–EACTS (2000)' : 'Classification Cross-Map: Collett–Edwards (1949) vs Van Praagh (1965) vs STS–EACTS (2000)';
+    document.getElementById('morph-hdr').textContent = ru ? 'Ключевые варианты анатомии и коронарных артерий (Гл. 72)' : 'Key Anatomic & Coronary Variants (Ch. 72 Morphology)';
+    document.getElementById('emb-hdr').textContent = ru ? 'Синдром 22q11 и вехи эмбриогенеза' : '22q11 Syndrome & Embryology Milestones';
+    document.getElementById('cond-hdr').textContent = ru ? 'Кондуиты ПЖ–ЛА и частота дегенерации' : 'RV-to-PA Conduit Options & Reported Failure / Freedom Rates';
+    document.getElementById('surv-hdr').textContent = ru ? '20-летняя выживаемость и свобода от реопераций' : '20-Year Survival & Reintervention Benchmarks';
+    document.getElementById('root-hdr').textContent = ru ? 'Пластика/протезирование трункального клапана (Рис. 72-5) и правила ОРИТ' : 'Truncal Valve Repair Techniques vs Root Replacement (Fig. 72-5) & Postoperative ICU Rules';
+
+    const anatL = ru ? {conf:'Сливные ЛА<br><span style="font-weight:500">I–III / A1–A2</span>', disc:'Разобщённые ЛА<br><span style="font-weight:500">A3 / отс. ЛА</span>', iaa:'С ПДА (IAA)<br><span style="font-weight:500">Van Praagh A4 (~15%)</span>'} : {conf:'Confluent PAs<br><span style="font-weight:500">I–III / A1–A2</span>', disc:'Discontinuous PAs<br><span style="font-weight:500">A3 / Absent 1 PA</span>', iaa:'With IAA<br><span style="font-weight:500">Van Praagh A4 (~15%)</span>'};
+    document.querySelectorAll('#seg-anat button').forEach(b => b.innerHTML = anatL[b.dataset.v]);
+
+    const statL = ru ? {std:'Неонат ≥ 3 кг<br><span style="font-weight:500">Ясная ЭхоКГ</span>', lt3:'Неонат < 3 кг<br><span style="font-weight:500">Риск Brizard</span>', elbw:'Экстр. мал. вес<br><span style="font-weight:500">Недонош. / Sano</span>', late:'Неясно / Поздно<br><span style="font-weight:500">Зондирование</span>', nonop:'Сепсис / Шок / ВЖК<br><span style="font-weight:500">Неопераб.</span>'} : {std:'Neonate ≥ 3 kg<br><span style="font-weight:500">Clear Echo</span>', lt3:'Neonate < 3 kg<br><span style="font-weight:500">Brizard Risk</span>', elbw:'Extreme LBW<br><span style="font-weight:500">Premature / Sano</span>', late:'Unclear / Late<br><span style="font-weight:500">Need Cath</span>', nonop:'Sepsis / Shock / ICH<br><span style="font-weight:500">Nonoperative</span>'};
+    document.querySelectorAll('#seg-stat button').forEach(b => b.innerHTML = statL[b.dataset.v]);
+
+    const tvL = ru ? {ok:'Сохранный / Лёгк.<br><span style="font-weight:500">Без пластики</span>', mod:'Умер.+ регург.<br><span style="font-weight:500">&gt;1/3 б-х; Пластика</span>', root:'Крит. стеноз / Отказ<br><span style="font-weight:500">Гомографт корня</span>'} : {ok:'Competent / Mild<br><span style="font-weight:500">No repair</span>', mod:'Moderate+ Regurg<br><span style="font-weight:500">&gt;1/3 pts; Repair</span>', root:'Crit. Stenosis / Failed<br><span style="font-weight:500">Homograft Root</span>'};
+    document.querySelectorAll('#seg-tv button').forEach(b => b.innerHTML = tvL[b.dataset.v]);
+
+    const condL = ru ? {phomo:'Лёгочный гомографт', ahomo:'Аортальный гомографт', contegra:'Contegra® (12–22 мм)', xeno:'Композит. ксенографт', autoperi:'Аутоперикард', direct:'Прямой ПЖ–ЛА'} : {phomo:'Pulmonary Homograft', ahomo:'Aortic Homograft', contegra:'Contegra® (12–22 mm)', xeno:'Composite Xenograft', autoperi:'Autologous Pericardial', direct:'Direct RV–PA'};
+    document.querySelectorAll('#seg-cond button').forEach(b => b.textContent = condL[b.dataset.v]);
+
+    renderPresets(); renderAlg(); renderCls(); renderOut();
+  }
+
+  document.querySelectorAll('#seg-anat button').forEach(b => b.onclick = () => { st.anat = b.dataset.v; setSeg('seg-anat', st.anat); if(st.anat==='iaa') st.selNode='n_iaa'; renderAlg(); });
+  document.querySelectorAll('#seg-stat button').forEach(b => b.onclick = () => { st.stat = b.dataset.v; setSeg('seg-stat', st.stat); if(st.stat==='nonop') st.selNode='n_pab'; else if(st.stat==='elbw') st.selNode='n_sano'; else if(st.stat==='late') st.selNode='n_cath'; renderAlg(); });
+  document.querySelectorAll('#seg-tv button').forEach(b => b.onclick = () => { st.tv = b.dataset.v; setSeg('seg-tv', st.tv); if(st.tv!=='ok') st.selNode='n_root'; renderAlg(); });
+  document.querySelectorAll('#seg-cls button').forEach(b => b.onclick = () => { st.cls = b.dataset.v; setSeg('seg-cls', st.cls); renderCls(); });
+  document.querySelectorAll('#seg-cond button').forEach(b => b.onclick = () => { st.cond = b.dataset.v; setSeg('seg-cond', st.cond); renderOut(); });
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'truncus-management-algorithm' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','cls','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-cls-btn').onclick = () => activateTab('cls');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','cls','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

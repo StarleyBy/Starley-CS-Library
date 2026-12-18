@@ -398,5 +398,248 @@
         "titleEn": "Interactive Decision Algorithm for AP Window (Fig. 67-1), Mori / CHSS Classifications & Repair Selector"
       }
     ]
+  },
+  {
+    "id": "tof-management-algorithm",
+    "titleRu": "Интерактивный алгоритм SickKids (Рис. 68-6), поэтапное сохранение КЛА и критерии ПЛА при тетраде Фалло",
+    "titleEn": "Interactive SickKids TOF Decision Algorithm (Fig. 68-6), Stepwise PV Preservation & PVR Criteria Calculator",
+    "descriptionRu": "Интерактивный клинический модуль по главе 68: алгоритм ведения новорождённых и грудных детей с тетрадой Фалло (Рис. 68-6: дуктус-зависимый vs независимый кровоток, порог 2,3–2,5 кг, противопоказания, стентирование ВОПЖ vs PGE₁), поэтапное сохранение клапана ЛА (Рис. 68-8: кольцо > 70–80%, давление ПЖ < 75% системного), протокол ОРИТ при рестриктивной физиологии ПЖ (ЦВД ≥ 15 мм рт. ст., Рис. 68-10) и калькулятор показаний к реоперации / ПЛА (Таблица 68-1: КДОи > 170/180 мл/м², QRS > 180 мс, Qp/Qs > 1,5:1, корень аорты > 55 мм).",
+    "descriptionEn": "Interactive clinical module for Ch. 68: SickKids Toronto TOF decision algorithm (Fig. 68-6: ductal dependence, SaO2 < 80%, 2.3–2.5 kg cutoff, contraindications, RVOT stent vs PGE1), stepwise pulmonary valve preservation (Fig. 68-8: > 70–80% annulus, < 75% systemic RV pressure), restrictive RV physiology ICU protocol (Fig. 68-10, CVP ≥ 15 mmHg), special subgroups (absent PV, TOF/AVSD), and interactive Table 68-1 / PVR evaluator (RVEDVi > 170/180 mL/m2, QRS > 180 ms, Qp/Qs > 1.5:1, aortic root > 55 mm, percutaneous PV ≤ 22 mm).",
+    "path": "assets/interactive/tof-management-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "tetralogy_of_fallot",
+      "pulmonary_valve_replacement",
+      "rvot_stent",
+      "transannular_patch",
+      "restrictive_rv_physiology"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 68 (Tetralogy of Fallot, Fig. 68-6, Table 68-1; Honjo & Van Arsdell)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-68",
+        "section": "TREATMENT ALGORITHM—THE HOSPITAL FOR SICK CHILDREN, TORONTO",
+        "titleRu": "Интерактивный алгоритм SickKids (Рис. 68-6), поэтапное сохранение КЛА и критерии ПЛА при тетраде Фалло",
+        "titleEn": "Interactive SickKids TOF Decision Algorithm (Fig. 68-6), Stepwise PV Preservation & PVR Criteria Calculator"
+      }
+    ]
+  },
+  {
+    "id": "pa-vsd-mapcas-algorithm",
+    "titleRu": "Интерактивный алгоритм АЛА-ДМЖП и БАЛКА (Рис. 69-1), интраоперационная проба кровотока и результаты Hanley",
+    "titleEn": "Interactive PA-VSD & MAPCAs Decision Algorithm (Fig. 69-1), Intraoperative Flow Study & Hanley Outcomes",
+    "descriptionRu": "Интерактивный клинический модуль по главе 69: алгоритм принятия решений Рис. 69-1 (77% одноэтапная унифокализация из стернотомии, 12% неонатальное аортолёгочное окно, 11% последовательные торакотомии), оценка интраоперационной пробы кровотока (среднее давление ЛА < 25 мм рт. ст.), критерии регулируемого ДМЖП по Spray (≤ 50% системного), порог ЛСОБ (> 20–25 мм рт. ст.), Qp:Qs > 2:1 через 3 мес, давление ИК > 40 мм рт. ст. и результаты серии Hanley (462 пациента).",
+    "descriptionEn": "Interactive clinical module for Ch. 69: interactive Fig. 69-1 decision algorithm (77% single-stage midline unifocalization, 12% neonatal surgical AP window, 11% staged thoracotomies), intraoperative CPB flow-study evaluator (mean PA < 25 mmHg), Spray adjustable VSD (RV ≤ 50% systemic), preop distal MAPCA PVOD (> 20–25 mmHg), 3-month Qp:Qs (> 2:1) cutoff, CPB perfusion guardrail (> 40 mmHg), and Hanley 462-patient benchmarks.",
+    "path": "assets/interactive/pa-vsd-mapcas-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "pulmonary_atresia",
+      "mapcas",
+      "unifocalization",
+      "aortopulmonary_window",
+      "intraoperative_flow_study",
+      "tetralogy_of_fallot"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 69 (Pulmonary Atresia with VSD and MAPCAs, Fig. 69-1; MacDonald & Hanley)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-69",
+        "section": "GOALS AND PRINCIPLES OF THERAPY",
+        "titleRu": "Интерактивный алгоритм АЛА-ДМЖП и БАЛКА (Рис. 69-1), интраоперационная проба кровотока и результаты Hanley",
+        "titleEn": "Interactive PA-VSD & MAPCAs Decision Algorithm (Fig. 69-1), Intraoperative Flow Study & Hanley Outcomes"
+      }
+    ]
+  },
+  {
+    "id": "pa-ivs-ps-management-algorithm",
+    "titleRu": "Интерактивный алгоритм ведения СЛА и АЛА/ИМЖП (Таблицы 70-1 и 70-2), Z-score ТК и модуль Фонтена / CHSS",
+    "titleEn": "Interactive PS & PA/IVS Decision Algorithm (Tables 70-1 & 70-2), TV Z-Score Stratifier & Fontan/CHSS Module",
+    "descriptionRu": "Интерактивный клинический модуль по главе 70: трёхуровневая стратификация гипоплазии ПЖ и Z-score ТК (0 до -2 / -2 до -4 / -4 до -6), защита от ПЖЗКЦ/RVDCC и аномалии Эбштейна (> 50% летальности), маршрутизация на 2V / 1,5V (Гленн) / этапный Фонтен (латеральный туннель 4/6/8 мм и экстракардиальный 16–20 мм), порог СЛА ≥ 50 мм рт. ст., проба пережатия ВПВ (≥ 30 мм рт. ст.), цели регулируемого ДМПП (ПП 12–14 мм рт. ст., Фонтен ≤ 16 мм рт. ст.) и исходы когорты CHSS (408 новорождённых).",
+    "descriptionEn": "Interactive clinical module for Ch. 70: 3-tier PA/IVS RV hypoplasia & TV Z-score grading (0 to -2 / -2 to -4 / -4 to -6), RVDCC/Ebstein guardrails (> 50% mortality), 2V vs 1.5V Glenn vs staged Fontan routing (lateral tunnel 4/6/8 mm vs extracardiac 16–20 mm, warfarin ≤ 1 yr), isolated PS mean RVOT gradient ≥ 50 mmHg, clamped SVC ≥ 30 mmHg Y-shunt rule, adjustable ASD targets (RA 12–14 mmHg, SaO2 ≥ 88%, Fontan ≤ 16 mmHg), and CHSS 408-neonate & critical PS outcomes.",
+    "path": "assets/interactive/pa-ivs-ps-management-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "pulmonary_stenosis",
+      "pa_ivs",
+      "rvdcc",
+      "bidirectional_glenn",
+      "fontan",
+      "ebstein_anomaly"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 70 (Pulmonary Stenosis and PA/IVS, Tables 70-1 & 70-2; Lawrence, Kozik & Plunkett)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-70",
+        "section": "SURGICAL MANAGEMENT OF NEONATES",
+        "titleRu": "Интерактивный алгоритм ведения СЛА и АЛА/ИМЖП (Таблицы 70-1 и 70-2), стратификатор Z-score ТК и модуль Фонтена / CHSS",
+        "titleEn": "Interactive PS & PA/IVS Decision Algorithm (Tables 70-1 & 70-2), TV Z-Score Stratifier & Fontan/CHSS Module"
+      }
+    ]
+  },
+  {
+    "id": "dorv-management-selector",
+    "titleRu": "Интерактивный классификатор ДОС от ПЖ, матрица ДМЖП/конус (Табл. 71-1) и выбор операции",
+    "titleEn": "Interactive DORV Classification, Conus/VSD Table (71-1) & Repair Strategy Selector",
+    "descriptionRu": "Интерактивный клинический модуль по главе 71: выбор операции по номенклатуре STS–EACTS (тип ДМЖП < 6 мес, тип Фалло + кондуит при аномальной ПНА, аномалия Taussig–Bing + ASO/дуга или REV по Lecompte, некоммиттированный ДМЖП — Фонтен vs ДМЖП->ЛА + ASO), таблицы 71-1 (конус) и 71-2 (179 больных Mayo Clinic), карта пучка Гиса при АВ-конкордантности/дискордантности и 15-летние исходы Brown / септопластика Belli (Рис. 71-6).",
+    "descriptionEn": "Interactive clinical module for Ch. 71: STS–EACTS repair selector (VSD-type tunnel < 6 mo, TOF-type + conduit for anomalous LAD, Taussig–Bing ASO + 1-stage arch vs Lecompte REV for PS/LVOTO, non-committed VSD Fontan vs VSD->PA + ASO), Tables 71-1 (conus patterns) & 71-2 (179 Mayo patients), AV concordance vs discordance conduction mapping, and Brown 15-year outcomes & Belli extended septoplasty (Fig. 71-6).",
+    "path": "assets/interactive/dorv-management-selector.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "dorv",
+      "taussig_bing",
+      "arterial_switch",
+      "rev_procedure",
+      "intraventricular_tunnel",
+      "subaortic_stenosis"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 71 (Double Outlet Right Ventricle, Tables 71-1 & 71-2; Thompson & Dearani)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-71",
+        "section": "SURGICAL THERAPY",
+        "titleRu": "Интерактивный классификатор ДОС от ПЖ, матрица ДМЖП/конус (Табл. 71-1) и выбор операции",
+        "titleEn": "Interactive DORV Classification, Conus/VSD Table (71-1) & Repair Strategy Selector"
+      }
+    ]
+  },
+  {
+    "id": "truncus-management-algorithm",
+    "titleRu": "Интерактивный классификатор ОАС, алгоритм тактики (Рис. 72-3) и результаты кондуитов/клапана",
+    "titleEn": "Interactive Truncus Arteriosus Classification, Repair Strategy & Conduit Outcomes Simulator",
+    "descriptionRu": "Интерактивный клинический модуль по главе 72: алгоритм принятия решений Рис. 72-3 (неясная анатомия/зонд/суживание ЛА при сепсисе или ВЖК, перерыв дуги аорты Van Praagh A4 и инфузия PGE₁, этапный 6-мм шунт Sano при крайне низкой массе), сравнение классификаций Collett–Edwards (I–IV), Van Praagh (A1–A4/B) и STS–EACTS (2000), выбор кондуита ПЖ–ЛА (лёгочный/аортальный гомографты, Contegra® 12–22 мм, ксенокондуиты) и протезирование корня (Рис. 72-5) с 20-летними исходами.",
+    "descriptionEn": "Interactive clinical module for Ch. 72: Fig. 72-3 decision flowchart (unclear/late catheterization, nonoperative PA banding for sepsis/shock/ICH, Van Praagh A4/IAA PGE1 + 18°C ACP protocol, 6-mm Sano RV–PA palliation for extreme LBW), Collett–Edwards (I–IV) vs Van Praagh (A1–A4/B) vs STS–EACTS (2000) classification cross-map, RV–PA conduit durability benchmarks (pulmonary vs aortic homografts, Contegra® 12–22 mm, composite xenografts, direct RV–PA), truncal root replacement (Fig. 72-5), and 20-year survival outcomes.",
+    "path": "assets/interactive/truncus-management-algorithm.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "truncus_arteriosus",
+      "interrupted_aortic_arch",
+      "22q11_deletion",
+      "rv_pa_conduit",
+      "truncal_valve"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 72 (Truncus Arteriosus, Figs. 72-1–72-5; Karamlou, McMullan & Cohen)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-72",
+        "section": "Surgical Therapy",
+        "titleRu": "Интерактивный классификатор ОАС, алгоритм тактики (Рис. 72-3) и результаты кондуитов/клапана",
+        "titleEn": "Interactive Truncus Arteriosus Classification, Repair Strategy & Conduit Outcomes Simulator"
+      }
+    ]
+  },
+  {
+    "id": "tapvc-management-simulator",
+    "titleRu": "Интерактивный симулятор анатомических типов ТАДЛВ, обструкции и тактики коррекции",
+    "titleEn": "Interactive TAPVC Subtypes, Obstruction Triage & Surgical Strategy Simulator",
+    "descriptionRu": "Интерактивный клинический модуль по главе 73: 4 подтипа ТАДЛВ (супракардиальный 40–50%, кардиальный 20–25%, инфракардиальный 10–15%, смешанный 10%), триаж при обструкции лёгочных вен и предоперационная ЭКМО (1–2 суток), экстракардиальная коррекция под ГГЦА 18°C (Williams, перевязка вертикальной вены, шов 7-0), чреспредсердный доступ Hawkins, вскрытие коронарного синуса при 34°C и «бесшовная» методика перикардом in situ (Lacour-Gayet / Najm, Рис. 73-7).",
+    "descriptionEn": "Interactive clinical module for Ch. 73: 4 anatomic TAPVC subtypes (supracardiac 40–50%, cardiac 20–25%, infracardiac 10–15%, mixed 10%), pulmonary venous obstruction triage & preoperative ECMO (1–2 d), PHCA 18°C extracardiac repair (Williams, vertical vein ligation, 7-0 suture), Hawkins trans-RA approach, coronary sinus unroofing at 34°C (Fig. 73-6), and in situ pericardial sutureless repair (Lacour-Gayet / Najm, Fig. 73-7) with 10% operative mortality & ~85% survival.",
+    "path": "assets/interactive/tapvc-management-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "total_anomalous_pulmonary_venous_connection",
+      "pulmonary_vein_stenosis",
+      "sutureless_repair",
+      "circulatory_arrest",
+      "ecmo"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 73 (Total Anomalous Pulmonary Venous Connection, Figs. 73-1–73-7; Kocyildirim & Morell)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-73",
+        "section": "SURGICAL THERAPY",
+        "titleRu": "Интерактивный симулятор анатомических типов ТАДЛВ, обструкции и тактики коррекции",
+        "titleEn": "Interactive TAPVC Subtypes, Obstruction Triage & Surgical Strategy Simulator"
+      }
+    ]
+  },
+  {
+    "id": "dtga-management-simulator",
+    "titleRu": "Интерактивный алгоритм тактики при D-ТМА (Рис. 74-9), лейденские коронарные варианты и выбор ASO / Растелли / Никайдо",
+    "titleEn": "Interactive D-TGA Clinical Flowchart (Fig. 74-9), Leiden Coronaries & ASO / Rastelli / Nikaidoh Simulator",
+    "descriptionRu": "Интерактивный клинический модуль по главе 74: блок-схема принятия решений Рис. 74-9 (PGE₁, баллонная атриосептостомия Рашкинда, D-ТМА/ИМЖП 55–60%, D-ТМА/ДМЖП 40–45%, D-ТМА/ДМЖП/СЛА ~10%), лейденская конвенция (синус 1 / синус 2) и распределение 10 коронарных паттернов по Wernovsky (1LCx2R 67%, 1L2RCx 16%, интрамуральные), метод первичности неоаорты (Brown), операции ASO (Рис. 74-7), Растелли (Рис. 74-8) и Никайдо (Рис. 74-10), критерии тренировки ЛЖ (LV/RV > 0,7) и 15–20-летние исходы.",
+    "descriptionEn": "Interactive clinical module for Ch. 74: Fig. 74-9 clinical decision flowchart (PGE1, Rashkind BAS, D-TGA/IVS 55–60%, D-TGA/VSD 40–45%, D-TGA/VSD/PS ~10%), Leiden convention (Sinus 1 vs Sinus 2) and 10 Wernovsky coronary patterns (1LCx2R 67%, 1L2RCx 16%, intramural variants), Brown neoaorta-first technique, ASO (Fig. 74-7), Rastelli (Fig. 74-8), and Nikaidoh (Fig. 74-10), LV retraining (LV/RV > 0.7), accelerated PVOD, and long-term survival outcomes.",
+    "path": "assets/interactive/dtga-management-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "transposition_of_the_great_arteries",
+      "arterial_switch_operation",
+      "rastelli_procedure",
+      "nikaidoh_procedure",
+      "balloon_atrial_septostomy"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 74 (Transposition of the Great Arteries, Figs. 74-1–74-12; Ohye, Si, Hirsch-Romano, Qamar & Bove)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-74",
+        "section": "SURGICAL THERAPY",
+        "titleRu": "Интерактивный алгоритм тактики при D-ТМА (Рис. 74-9), лейденские коронарные варианты и выбор ASO / Растелли / Никайдо",
+        "titleEn": "Interactive D-TGA Clinical Flowchart (Fig. 74-9), Leiden Coronaries & ASO / Rastelli / Nikaidoh Simulator"
+      }
+    ]
+  },
+  {
+    "id": "cctga-management-simulator",
+    "titleRu": "Интерактивный симулятор ККТМА (L-ТМА): тактика, правило руки (Рис. 75-1), пучок Гиса (Рис. 75-5) и тренировка ЛЖ (Mee)",
+    "titleEn": "CC-TGA (L-TGA) Clinical Strategy, Hand Rule (Fig. 75-1), Conduction Protection (Fig. 75-5) & LV Retraining Simulator",
+    "descriptionRu": "Интерактивный клинический модуль к главе 75: выбор тактики при (S,L,L) и (I,D,D), мезокардия (Mustard > Senning), шунт vs Гленн (< 4–6 мес vs ≥ 4–6 мес), правило руки и защита передне-верхнего пучка Гиса, запреты резекции конусной перегородки и заплаты ВОЛЖ, а также калькулятор тренировки ЛЖ по Роджеру Ми (≥ 2/3 системного, МРТ > 1.5, < 15 лет).",
+    "descriptionEn": "Interactive clinical module for Ch. 75: clinical pathway for (S,L,L) vs (I,D,D), mesocardia (Mustard > Senning), shunt vs Glenn (< 4–6 mo vs ≥ 4–6 mo), hand topology (Fig. 75-1) and anterosuperior His bundle protection (Figs. 75-3, 75-5), conal septum / outflow patch contraindications, and Roger Mee LV retraining readiness calculator (cath ≥ 2/3 systemic, CMR mass/volume > 1.5, < 15 yr).",
+    "path": "assets/interactive/cctga-management-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "congenitally_corrected_transposition",
+      "double_switch_operation",
+      "pulmonary_artery_banding",
+      "bundle_of_his",
+      "lv_retraining"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 75 (Congenitally Corrected Transposition, Figs. 75-1–75-7; Emile A. Bacha)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-75",
+        "section": "SURGICAL TREATMENT",
+        "titleRu": "Интерактивный алгоритм тактики при ККТМА, защита пучка Гиса и калькулятор тренировки ЛЖ",
+        "titleEn": "Interactive CC-TGA Clinical Pathway, Conduction Safety & LV Retraining Simulator"
+      }
+    ]
   }
 ]

@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CC-TGA (L-TGA): Clinical Pathway, Conduction &amp; Double Switch (Ch. 75)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{color:var(--tx2);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.note{font-size:12px;color:var(--tx2);line-height:1.5}
+.pill{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:700;border:1px solid var(--bd);margin-right:4px}
+.pill.bad{border-color:rgba(248,113,113,.5);color:var(--red);background:rgba(248,113,113,.1)}
+.pill.ok{border-color:rgba(74,222,128,.5);color:var(--grn);background:rgba(74,222,128,.1)}
+.pill.warn{border-color:rgba(251,191,36,.5);color:var(--amb);background:rgba(251,191,36,.1)}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-75" id="lnk-back">← Ch. 75 Reader</a>
+    <span class="nm-t" id="nav-title">CC-TGA: Clinical Pathway, Conduction Protection &amp; Double Switch</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Congenitally Corrected Transposition (CC-TGA): Strategy, Conduction &amp; LV Retraining</h1>
+      <p id="hdr-sub">Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 75 — Emile A. Bacha</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. Clinical Strategy &amp; Repair</button>
+    <button class="tab-btn" id="tab-cond-btn">2. Hand Rule (Fig. 75-1) &amp; His Safety (Figs. 75-3, 75-5)</button>
+    <button class="tab-btn" id="tab-ret-btn">3. Mee LV Retraining &amp; Double Switch vs Physiologic</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p-hdr">Anatomy, Hemodynamics &amp; Repair Choice</h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-clin">1. Clinical Presentation &amp; Age</div>
+          <div class="seg" id="seg-clin">
+            <button data-v="unres" class="warn">Unrestricted PBF<br><span style="font-weight:500">Qp/Qs &gt; 2:1, CHF</span></button>
+            <button data-v="rest" class="bad">Restrictive PBF<br><span style="font-weight:500">VSD + PS, Cyanosis</span></button>
+            <button data-v="asymp" class="on ok">Asymptomatic &lt; 7 yr<br><span style="font-weight:500">IVS, ≤ Mild TR</span></button>
+            <button data-v="biv" class="pur">Biventricular Repair<br><span style="font-weight:500">Balanced VSD ± PS</span></button>
+            <button data-v="adult" class="bad">Older + Severe TR<br><span style="font-weight:500">± RV Dysfunction</span></button>
+            <button data-v="unbal" class="warn">Unbalanced / Straddling<br><span style="font-weight:500">Hypoplastic V / AVV</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-situs">2. Segmental Situs &amp; Cardiac Position</div>
+          <div class="seg" id="seg-situs">
+            <button data-v="sll" class="on">(S, L, L)<br><span style="font-weight:500">Typical L-Loop</span></button>
+            <button data-v="meso" class="warn">(S, L, L) + Mesocardia<br><span style="font-weight:500">Apicocaval Juxtapos.</span></button>
+            <button data-v="idd" class="pur">(I, D, D)<br><span style="font-weight:500">Mirror-Image Dextro.</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-age">3. Shunt Age / Surgical Philosophy</div>
+          <div class="seg" id="seg-age">
+            <button data-v="neo" class="on">&lt; 4–6 mo / Anatomic<br><span style="font-weight:500">Shunt or Double Switch</span></button>
+            <button data-v="inf" class="ok">≥ 4–6 mo / Phys. or 1.5V<br><span style="font-weight:500">Glenn or Phys. Repair</span></button>
+          </div>
+        </div>
+
+        <div class="insp">
+          <div class="insp-t" id="insp-title">Node Inspector</div>
+          <div id="insp-body">Click any step in the Ch. 75 algorithm to inspect exact surgical rules.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">CC-TGA Management Algorithm (Palliative → Physiologic vs Anatomic / 1.5V / Fontan)</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+
+        <div class="kpis" id="kpis"></div>
+        <div class="rec ok" id="rec-box">
+          <h3 id="rec-title">Recommendation</h3>
+          <div id="rec-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-cond">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="cond-hdr">Topology &amp; Conduction Mode</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-topo">Select Segmental Loop</div>
+          <div class="seg" id="seg-topo">
+            <button data-v="sll" class="on">(S, L, L) L-Loop<br><span style="font-weight:500">Left Hand Rule (Fig. 75-1)</span></button>
+            <button data-v="norm" class="ok">(S, D, S) Normal D-Loop<br><span style="font-weight:500">Right Hand Rule</span></button>
+            <button data-v="idd" class="pur">(I, D, D) Mirror-Image<br><span style="font-weight:500">Situs Inversus + D-Loop</span></button>
+          </div>
+        </div>
+
+        <div class="rec bad" id="cond-danger-box">
+          <h3 id="cond-danger-t">Absolute Contraindications (Physiologic Repair)</h3>
+          <div id="cond-danger-b"></div>
+        </div>
+
+        <div class="rec ok" id="cond-patch-box">
+          <h3 id="cond-patch-t">Safe VSD Patch Placement (Fig. 75-5)</h3>
+          <div id="cond-patch-b"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="cond-svg-hdr">Interactive Segmental Hand Topology, Conduction Axis &amp; VSD Patch Side</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 385" xmlns="http://www.w3.org/2000/svg" id="cond-svg"></svg>
+        </div>
+        <div class="note" id="cond-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-pane" id="pane-ret">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="ret-hdr">Dr. Roger Mee LV Retraining &amp; Readiness Calculator</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-rage">1. Patient Age for PAB Retraining</div>
+          <div class="seg" id="seg-rage">
+            <button data-v="u7" class="on ok">&lt; 7 yr<br><span style="font-weight:500">Optimal Plasticity</span></button>
+            <button data-v="7_15" class="warn">7–15 yr<br><span style="font-weight:500">Harder (&gt;10 yr)</span></button>
+            <button data-v="o15" class="bad">&gt; 15 yr<br><span style="font-weight:500">Generally Contraind.</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-rpress">2. Cath LV / Systemic Pressure Ratio</div>
+          <div class="seg" id="seg-rpress">
+            <button data-v="low" class="bad">&lt; 50% Systemic<br><span style="font-weight:500">Deconditioned</span></button>
+            <button data-v="mid" class="warn">50–66% Systemic<br><span style="font-weight:500">Partial</span></button>
+            <button data-v="hi" class="on ok">≥ 67% (≥ 2/3 Syst.)<br><span style="font-weight:500">Good Function</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-rmri">3. CMR Indexed LV Mass-to-Volume Ratio</div>
+          <div class="seg" id="seg-rmri">
+            <button data-v="low" class="bad">≤ 1.0<br><span style="font-weight:500">Insufficient Mass</span></button>
+            <button data-v="mid" class="warn">1.1 – 1.5<br><span style="font-weight:500">Borderline</span></button>
+            <button data-v="hi" class="on ok">&gt; 1.5<br><span style="font-weight:500">Target Threshold</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-rtr">4. TR Mechanism &amp; Baseline RV Status</div>
+          <div class="seg" id="seg-rtr">
+            <button data-v="sept" class="on ok">Septal Shift + Intact RV<br><span style="font-weight:500">PAB Reduces TR</span></button>
+            <button data-v="dys" class="bad">Severe RV Dysfunc. / Old<br><span style="font-weight:500">Early TVR / Transplant</span></button>
+          </div>
+        </div>
+
+        <div class="rec ok" id="ret-verdict">
+          <h3 id="ret-vt">Retraining Readiness Verdict</h3>
+          <div id="ret-vb"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="cmp-hdr">Physiologic vs Anatomic (Double Switch) vs 1.5-Ventricle Repair</h2>
+        <table class="tbl" id="cmp-tbl"></table>
+        <div class="rec warn" id="ret-quinn-box">
+          <h3 id="ret-qt">Intraoperative PAB Titration &amp; Late Risks</h3>
+          <div id="ret-qb"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = (Q.get('lang') === 'ru') ? 'ru' : 'en';
+  const state = { clin:'asymp', situs:'sll', age:'neo', selNode:'n_asymp', preset:'asymp', topo:'sll', rage:'u7', rpress:'hi', rmri:'hi', rtr:'sept' };
+
+  const I18N = {
+    en: {
+      back: '← Ch. 75 Reader',
+      nav: 'CC-TGA: Clinical Pathway, Conduction Protection & Double Switch',
+      title: 'Congenitally Corrected Transposition (CC-TGA): Strategy, Conduction & LV Retraining',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 75 — Emile A. Bacha',
+      t1: '1. Clinical Strategy & Repair',
+      t2: '2. Hand Rule (Fig. 75-1) & His Safety (Figs. 75-3, 75-5)',
+      t3: '3. Mee LV Retraining & Double Switch vs Physiologic',
+      phdr: 'Anatomy, Hemodynamics & Repair Choice',
+      fhdr: 'CC-TGA Management Algorithm (Palliative → Physiologic vs Anatomic / 1.5V / Fontan)',
+      lclin: '1. Clinical Presentation & Age',
+      lsitus: '2. Segmental Situs & Cardiac Position',
+      lage: '3. Shunt Age / Surgical Philosophy',
+      condHdr: 'Topology & Conduction Mode',
+      ltopo: 'Select Segmental Loop',
+      condSvgHdr: 'Interactive Segmental Hand Topology, Conduction Axis & VSD Patch Side',
+      retHdr: 'Dr. Roger Mee LV Retraining & Readiness Calculator',
+      cmpHdr: 'Physiologic vs Anatomic (Double Switch) vs 1.5-Ventricle Repair',
+      lrage: '1. Patient Age for PAB Retraining',
+      lrpress: '2. Cath LV / Systemic Pressure Ratio',
+      lrmri: '3. CMR Indexed LV Mass-to-Volume Ratio',
+      lrtr: '4. TR Mechanism & Baseline RV Status',
+      inspDefaultT: 'Node Inspector',
+      inspDefaultB: 'Click any node in the Ch. 75 algorithm to inspect exact surgical indications and pitfalls.'
+    },
+    ru: {
+      back: '← К главе 75',
+      nav: 'ККТМА (L-ТМА): тактика, защита проводящей системы и Double Switch',
+      title: 'Врождённо корригированная транспозиция магистральных артерий (ККТМА): тактика, пучок Гиса и тренировка ЛЖ',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.), гл. 75 — Эмиль А. Баха',
+      t1: '1. Клиническая тактика и выбор операции',
+      t2: '2. Правило руки (Рис. 75-1) и пучок Гиса (Рис. 75-3, 75-5)',
+      t3: '3. Тренировка ЛЖ (Mee) и Double Switch vs физиол.',
+      phdr: 'Анатомия, гемодинамика и выбор тактики',
+      fhdr: 'Алгоритм ведения ККТМА (паллиация → физиологическая / анатомическая / 1.5V / Фонтен)',
+      lclin: '1. Клинический профиль и возраст',
+      lsitus: '2. Сегментарный situs и положение сердца',
+      lage: '3. Возраст шунта / хирургическая стратегия',
+      condHdr: 'Топология и проводящая система',
+      ltopo: 'Выберите сегментарную петлю',
+      condSvgHdr: 'Правило руки, ход пучка Гиса и безопасная фиксация заплаты ДМЖП',
+      retHdr: 'Калькулятор тренировки ЛЖ по Роджеру Ми (Cleveland Clinic)',
+      cmpHdr: 'Физиологическая vs анатомическая (Double Switch) vs 1.5-желудочковая коррекция',
+      lrage: '1. Возраст для бандажирования ЛА (PAB)',
+      lrpress: '2. Катетеризация: давление ЛЖ / системное',
+      lrmri: '3. МРТ (CMR): индекс масса/объём ЛЖ',
+      lrtr: '4. Механизм ТР и исходная функция ПЖ',
+      inspDefaultT: 'Инспектор узла',
+      inspDefaultB: 'Нажмите на любой узел алгоритма (гл. 75), чтобы увидеть показания и ограничения.'
+    }
+  };
+
+  const PRESETS = [
+    { id:'asymp', en:'Asymptomatic < 7 yr (IVS)', ru:'Бессимптомный < 7 лет (МЖП инт.)', clin:'asymp', situs:'sll', age:'neo', node:'n_asymp' },
+    { id:'pab', en:'Unrestricted PBF → PAB', ru:'Гиперволемия МКК → PAB', clin:'unres', situs:'sll', age:'neo', node:'n_pab' },
+    { id:'shunt', en:'VSD+PS < 4–6 mo → Shunt', ru:'ДМЖП+СЛА < 4–6 мес → Шунт', clin:'rest', situs:'sll', age:'neo', node:'n_shunt' },
+    { id:'glenn', en:'VSD+PS ≥ 4–6 mo → Glenn', ru:'ДМЖП+СЛА ≥ 4–6 мес → Гленн', clin:'rest', situs:'sll', age:'inf', node:'n_glenn' },
+    { id:'ds_meso', en:'Double Switch (Mesocardia: Mustard)', ru:'Double Switch (мезокардия: Мастард)', clin:'biv', situs:'meso', age:'neo', node:'n_anat' },
+    { id:'adult_tvr', en:'Older + Severe TR → Early TVR', ru:'Взрослый + тяжёлая ТР → раннее ПТК', clin:'adult', situs:'sll', age:'inf', node:'n_tvr' },
+    { id:'idd_1v', en:'(I,D,D) / Unbalanced → Fontan', ru:'(I,D,D) / несбаланс. → Фонтен', clin:'unbal', situs:'idd', age:'inf', node:'n_fontan' }
+  ];
+
+  const SEG_TX = {
+    clin: {
+      unres: { en:'Unrestricted PBF\nQp/Qs > 2:1, CHF', ru:'Неогранич. ЛК\nQp/Qs > 2:1, СН' },
+      rest:  { en:'Restrictive PBF\nVSD + PS, Cyanosis', ru:'Огранич. ЛК\nДМЖП + СЛА, цианоз' },
+      asymp: { en:'Asymptomatic < 7 yr\nIVS, ≤ Mild TR', ru:'Бессимптомн. < 7 лет\nБез ДМЖП, ТР ≤ лёгк.' },
+      biv:   { en:'Biventricular Repair\nBalanced VSD ± PS', ru:'Бивентр. коррекция\nСбаланс. ДМЖП ± СЛА' },
+      adult: { en:'Older + Severe TR\n± RV Dysfunction', ru:'Старше + тяж. ТР\n± дисфункция ПЖ' },
+      unbal: { en:'Unbalanced / Straddl.\nHypoplastic V / AVV', ru:'Несбаланс. / straddl.\nГипоплазия Ж / АВК' }
+    },
+    situs: {
+      sll:  { en:'(S, L, L)\nTypical L-Loop', ru:'(S, L, L)\nТипичная L-петля' },
+      meso: { en:'(S, L, L) + Mesocard.\nApicocaval Juxtapos.', ru:'(S, L, L) + мезокардия\nАпикокавальное сближ.' },
+      idd:  { en:'(I, D, D)\nMirror-Image Dextro.', ru:'(I, D, D)\nЗеркальн. декстро.' }
+    },
+    age: {
+      neo: { en:'< 4–6 mo / Anatomic\nShunt or Double Switch', ru:'< 4–6 мес / Анатомич.\nШунт или Double Switch' },
+      inf: { en:'≥ 4–6 mo / Phys. or 1.5V\nGlenn or Phys. Repair', ru:'≥ 4–6 мес / Физиол. / 1.5V\nГленн или физиол. корр.' }
+    },
+    topo: {
+      sll:  { en:'(S, L, L) L-Loop\nLeft Hand Rule (Fig. 75-1)', ru:'(S, L, L) L-петля\nЛевая рука (Рис. 75-1)' },
+      norm: { en:'(S, D, S) Normal D-Loop\nRight Hand Rule', ru:'(S, D, S) Норма D-петля\nПравая рука' },
+      idd:  { en:'(I, D, D) Mirror-Image\nSitus Inversus + D-Loop', ru:'(I, D, D) Зеркальный\nSitus inversus + D-петля' }
+    },
+    rage: {
+      u7:    { en:'< 7 yr\nOptimal Plasticity', ru:'< 7 лет\nОпт. пластичность' },
+      '7_15':{ en:'7–15 yr\nHarder (>10 yr)', ru:'7–15 лет\nТруднее (>10 лет)' },
+      o15:   { en:'> 15 yr\nGenerally Contraind.', ru:'> 15 лет\nОбычно не показано' }
+    },
+    rpress: {
+      low: { en:'< 50% Systemic\nDeconditioned', ru:'< 50% системного\nДетренирован' },
+      mid: { en:'50–66% Systemic\nPartial', ru:'50–66% системного\nЧастично' },
+      hi:  { en:'≥ 67% (≥ 2/3 Syst.)\nGood Function', ru:'≥ 67% (≥ 2/3 сист.)\nХорошая функция' }
+    },
+    rmri: {
+      low: { en:'≤ 1.0\nInsufficient Mass', ru:'≤ 1.0\nМасса недостаточна' },
+      mid: { en:'1.1 – 1.5\nBorderline', ru:'1.1 – 1.5\nПогранично' },
+      hi:  { en:'> 1.5\nTarget Threshold', ru:'> 1.5\nЦелевой порог' }
+    },
+    rtr: {
+      sept: { en:'Septal Shift + Intact RV\nPAB Reduces TR', ru:'Сдвиг перег. + сохр. ПЖ\nPAB уменьшает ТР' },
+      dys:  { en:'Severe RV Dysfunc. / Old\nEarly TVR / Transplant', ru:'Дисфункция ПЖ / взрослый\nРаннее ПТК / трансплант.' }
+    }
+  };
+
+  const NODES = [
+    { id:'n_root', x:305, y:14, w:210, h:48,
+      enT:'CC-TGA (Double Discordance)', enS:'(S,L,L) Typical | (I,D,D) Rare | No Heterotaxy',
+      ruT:'ККТМА (Двойная дискордантность)', ruS:'(S,L,L) типичн. | (I,D,D) редк. | без гетеротаксии',
+      enD:'AV + VA discordance: RA → MV → morphologic LV → PA; LA → TV → morphologic RV → Ao. Ebstein malformation functionally affects ~1/3 of patients.',
+      ruD:'АВ + ЖА дискордантность: ПП → МК → морф. ЛЖ → ЛА; ЛП → ТК → морф. ПЖ → Ао. Аномалия Эбштейна функционально значима у ~1/3 пациентов.' },
+
+    { id:'n_pab', x:25, y:96, w:175, h:48,
+      enT:'PA Banding (PAB)', enS:'Unrestricted PBF (Qp/Qs > 2:1)',
+      ruT:'Бандажирование ЛА (PAB)', ruS:'Гиперволемия (Qp/Qs > 2:1)',
+      enD:'For CHF / FTT from unrestricted PBF when great arteries lack severe discrepancy (otherwise Stage I Norwood). Target Qp/Qs ≈ 1:1; also retrains LV.',
+      ruD:'При СН / гипотрофии от гиперволемии МКК без грубой диспропорции сосудов (иначе Norwood I). Цель Qp/Qs ≈ 1:1; также тренирует ЛЖ.' },
+
+    { id:'n_shunt', x:220, y:96, w:175, h:48,
+      enT:'Systemic-to-PA Shunt', enS:'Restrictive PBF, Age < 4–6 mo',
+      ruT:'Системно-лёгочный шунт', ruS:'Огранич. ЛК, возраст < 4–6 мес',
+      enD:'Preferred palliative bridge in infants < 4–6 months with VSD + PS/atresia and progressive cyanosis. Target Qp/Qs ≈ 1:1.',
+      ruD:'Предпочтительная паллиация до 4–6 месяцев при ДМЖП + СЛА/атрезии и цианозе. Целевое соотношение Qp/Qs ≈ 1:1.' },
+
+    { id:'n_glenn', x:415, y:96, w:175, h:48,
+      enT:'Bidirectional Glenn', enS:'Restrictive PBF, ≥ 4–6 mo',
+      ruT:'Двунаправленный Гленн', ruS:'Огранич. ЛК, ≥ 4–6 мес',
+      enD:'In infants ≥ 4–6 months, preferred over arterial shunt: unloads systemic RV volume and protects pulmonary vascular bed; also used as 1.5V hemi-Mustard.',
+      ruD:'У детей ≥ 4–6 мес предпочтительнее артериального шунта: разгружает системный ПЖ и защищает лёгочное русло; применяется и в схеме 1.5V.' },
+
+    { id:'n_asymp', x:615, y:96, w:180, h:48,
+      enT:'Observe + MRI @ ~7 yr', enS:'Asymptomatic < 7 yr, IVS, ≤ Mild TR',
+      ruT:'Наблюдение + МРТ в ~7 лет', ruS:'Бессимптомн. < 7 лет, ТР ≤ лёгк.',
+      enD:'Do NOT operate if < 7 yr, IVS, no/mild TR. Close follow-up + CMR around 7 yr. Proceed to PAB retraining + Double Switch if TR progresses (since retraining > 10–15 yr is much harder).',
+      ruD:'НЕ оперировать при возрасте < 7 лет, интактной МЖП и ТР ≤ лёгкой. Наблюдение + МРТ к ~7 годам; при прогрессировании ТР — тренировка ЛЖ и Double Switch.' },
+
+    { id:'n_phys', x:25, y:205, w:245, h:54,
+      enT:'Physiologic Biventricular Repair', enS:'VSD Patch Left of His + Valvotomy / LV→PA Conduit',
+      ruT:'Физиологическая коррекция', ruS:'Заплата слева от Гиса + вальвулотомия / кондуит ЛЖ→ЛА',
+      enD:'Leaves morphologic RV systemic. Close VSD securing patch anteriorly & leftward (arteries + His LEFT of patch, Fig. 75-5). Valvotomy if normal annulus; NO conal resection, NO outflow patch → LV→PA conduit (Fig. 75-6).',
+      ruD:'Оставляет морф. ПЖ системным. Заплата ДМЖП спереди и слева (сосуды и пучок Гиса СЛЕВА от заплаты, Рис. 75-5). Вальвулотомия при сохранном кольце; резекция конуса/заплата ВОЛЖ ЗАПРЕЩЕНЫ → кондуит ЛЖ→ЛА (Рис. 75-6).' },
+
+    { id:'n_anat', x:290, y:205, w:255, h:54,
+      enT:'Anatomic Repair (Double Switch)', enS:'Senning/Mustard + ASO or Rastelli (± 1.5V Glenn)',
+      ruT:'Анатомическая коррекция (Double Switch)', ruS:'Сеннинг/Мастард + ASO или Растелли (± 1.5V Гленн)',
+      enD:'Restores morphologic LV to systemic circulation (Fig. 75-7). Mustard preferred over Senning in mesocardia / apicocaval juxtaposition. Combine with ASO (after PAB if IVS) or Rastelli (LV→Ao baffle + RV→PA conduit).',
+      ruD:'Возвращает морф. ЛЖ на системную позицию (Рис. 75-7). При мезокардии / апикокавальном сближении предпочтителен Мастард. С ASO (после PAB при инт. МЖП) или Растелли (туннель ЛЖ→Ао + кондуит ПЖ→ЛА).' },
+
+    { id:'n_fontan', x:565, y:205, w:230, h:54,
+      enT:'Single-Ventricle (Fontan)', enS:'Unbalanced V / Straddling AVV / (I,D,D) Hypopl.',
+      ruT:'Одножелудочковый путь (Фонтен)', ruS:'Несбалансир. Ж / straddling / гипоплазия (I,D,D)',
+      enD:'Preferred when severe ventricular imbalance, straddling AV valves, or uncommitted VSD preclude septation, and frequently required in (I,D,D) with hypoplastic RV/AV valve.',
+      ruD:'Показан при выраженном дисбалансе желудочков, straddling АВ-клапане или некоммитированном ДМЖП, а также часто при (I,D,D) с гипоплазией ПЖ/АВК.' },
+
+    { id:'n_retrain', x:165, y:308, w:240, h:54,
+      enT:'Mee LV Retraining Protocol', enS:'< 15 yr | 6–18 mo | Cath ≥ 2/3 | MRI Mass/Vol > 1.5',
+      ruT:'Тренировка ЛЖ (протокол Mee)', ruS:'< 15 лет | 6–18 мес | катетер ≥ 2/3 | МРТ > 1.5',
+      enD:'Gradual PAB guided by TEE septal shift + direct LV needle pressure. Septal shift pulls Lancisi/septal papillary muscle back, often improving TR. Late LV dysfunction remains a risk (Quinn).',
+      ruD:'Поэтапный PAB под контролем ЧПЭхо (сдвиг перегородки) и прямой манометрии ЛЖ. Выпрямление перегородки уменьшает ТР. Риск поздней дисфункции ЛЖ сохраняется (Quinn).' },
+
+    { id:'n_tvr', x:455, y:308, w:265, h:54,
+      enT:'Early TV Replacement / Transplant', enS:'Older + Severe TR: Replace TV Early (No TV Repair)',
+      ruT:'Раннее ПТК / трансплантация сердца', ruS:'Старше + тяж. ТР: ПТК ДО дисфункции ПЖ (не пластика)',
+      enD:'In older patients with severe TR, perform early tricuspid valve replacement PRIOR to significant RV dysfunction (TV repair NOT recommended). High operative risk once RV fails; end-stage → heart transplant.',
+      ruD:'У старших пациентов с тяжёлой ТР показано раннее протезирование ТК ДО выраженной дисфункции ПЖ (пластика ТК не рекомендуется). В терминальной стадии — трансплантация сердца.' }
+  ];
+
+  const EDGES = [
+    ['n_root','n_pab'], ['n_root','n_shunt'], ['n_root','n_glenn'], ['n_root','n_asymp'],
+    ['n_pab','n_anat'], ['n_pab','n_phys'], ['n_shunt','n_anat'], ['n_glenn','n_anat'], ['n_glenn','n_phys'],
+    ['n_asymp','n_retrain'], ['n_retrain','n_anat'], ['n_root','n_fontan'], ['n_root','n_tvr']
+  ];
+
+  const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+  function renderPresets() {
+    const box = document.getElementById('presets');
+    box.innerHTML = PRESETS.map(p => `<button data-p="${p.id}" class="${state.preset === p.id ? 'on' : ''}">${lang === 'ru' ? p.ru : p.en}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const p = PRESETS.find(x => x.id === b.dataset.p);
+      state.preset = p.id; state.clin = p.clin; state.situs = p.situs; state.age = p.age; state.selNode = p.node;
+      syncSegs(); renderAlg();
+    });
+  }
+
+  function syncSegs() {
+    Object.keys(SEG_TX).forEach(k => {
+      const el = document.getElementById('seg-' + k);
+      if (!el) return;
+      el.querySelectorAll('button').forEach(btn => {
+        const v = btn.dataset.v;
+        btn.classList.toggle('on', state[k] === v);
+        const lines = (SEG_TX[k][v][lang]).split('\n');
+        btn.innerHTML = lines[0] + (lines[1] ? `<br><span style="font-weight:500">${lines[1]}</span>` : '');
+      });
+    });
+  }
+
+  function computeAlg() {
+    let active = ['n_root'], cls = 'ok', kpis = [], recT = '', recB = '';
+    const isMeso = state.situs === 'meso';
+    const isIDD = state.situs === 'idd';
+    const hisStr = isIDD
+      ? (lang === 'ru' ? 'Задне-нижний (нормальный)' : 'Posteroinferior (normal)')
+      : (lang === 'ru' ? 'Передне-верхний (длинный)' : 'Anterosuperior (long)');
+    const atrialStr = isMeso
+      ? (lang === 'ru' ? 'Mustard (> Senning при мезокардии)' : 'Mustard (> Senning for mesocardia)')
+      : (lang === 'ru' ? 'Senning или Mustard' : 'Senning or Mustard');
+
+    if (state.clin === 'asymp') {
+      active = ['n_root','n_asymp','n_retrain','n_anat']; cls = 'ok';
+      recT = lang === 'ru' ? 'Наблюдение до ~7 лет; без немедленной операции' : 'Observation + Serial Follow-Up (CMR at ~7 yr)';
+      recB = lang === 'ru'
+        ? 'Пациент < 7 лет, МЖП интактна, ТР ≤ лёгкой: <b>НЕ оперировать</b>. Близкое наблюдение кардиолога и МРТ в ~7 лет. Если ТР прогрессирует (даже бессимптомно), переходить к тренировке ЛЖ (PAB) и Double Switch до 10–15 лет.'
+        : 'Young asymptomatic patient (< 7 yr, IVS, ≤ mild TR): <b>Do NOT operate</b>. Close cardiology follow-up + CMR around age 7 yr. Because LV retraining > 10–15 yr is much harder/impossible and TR precedes RV dysfunction, proceed to PAB retraining + Double Switch if TR progresses.';
+    } else if (state.clin === 'unres') {
+      active = ['n_root','n_pab', state.age === 'neo' ? 'n_anat' : 'n_phys']; cls = 'warn';
+      recT = lang === 'ru' ? 'Паллиация: бандажирование ЛА (PAB) или Norwood I' : 'Palliation: PA Banding (or Stage I Norwood if Discrepancy)';
+      recB = lang === 'ru'
+        ? 'При гиперволемии МКК (Qp/Qs > 2:1, СН/гипотрофия) и отсутствии грубой диспропорции сосудов выполнить <b>PAB</b> с целью Qp/Qs ≈ 1:1 (защита сосудов лёгких + тренировка ЛЖ под Double Switch).'
+        : 'For unrestricted pulmonary blood flow (Qp/Qs > 2:1, CHF/FTT) without severe great-artery discrepancy, perform <b>PA banding</b> targeting Qp/Qs ≈ 1:1 (otherwise Stage I Norwood). PAB simultaneously conditions the morphologic LV.';
+    } else if (state.clin === 'rest') {
+      const sh = state.age === 'neo' ? 'n_shunt' : 'n_glenn';
+      active = ['n_root', sh, 'n_anat']; cls = 'bad';
+      recT = state.age === 'neo'
+        ? (lang === 'ru' ? 'Возраст < 4–6 мес: системно-лёгочный шунт (цель Qp/Qs ≈ 1:1)' : 'Age < 4–6 mo: Systemic-to-PA Shunt (Target Qp/Qs ≈ 1:1)')
+        : (lang === 'ru' ? 'Возраст ≥ 4–6 мес: двунаправленный шунт Гленна' : 'Age ≥ 4–6 mo: Bidirectional Glenn Shunt');
+      recB = state.age === 'neo'
+        ? (lang === 'ru' ? 'До 4–6 месяцев при цианозе (ДМЖП + СЛА/атрезия) предпочтителен системно-лёгочный шунт; далее — Double Switch (Растелли + предсердный этап) или 1.5V.' : 'Under 4–6 months with cyanotic VSD + PS/atresia, perform a systemic-to-PA shunt (target Qp/Qs ≈ 1:1), bridging to Rastelli Double Switch or 1.5V.')
+        : (lang === 'ru' ? 'С 4–6 месяцев предпочтителен двунаправленный Гленн: он разгружает системный ПЖ по объёму и защищает лёгочное сосудистое русло.' : 'At ≥ 4–6 months, bidirectional Glenn is preferred over an arterial shunt because it volume-unloads the systemic RV and protects the pulmonary vascular bed.');
+    } else if (state.clin === 'biv') {
+      const op = state.age === 'neo' ? 'n_anat' : 'n_phys';
+      active = ['n_root', op]; cls = state.age === 'neo' ? 'pur' : 'ok';
+      recT = state.age === 'neo'
+        ? (lang === 'ru' ? 'Анатомическая коррекция: Double Switch (± 1.5V Гленн)' : 'Anatomic Biventricular Repair (Double Switch ± 1.5V Glenn)')
+        : (lang === 'ru' ? 'Физиологическая коррекция (осторожность в зоне пучка Гиса и ВОЛЖ)' : 'Physiologic Biventricular Repair (Strict Conduction & Outflow Safeguards)');
+      recB = state.age === 'neo'
+        ? (lang === 'ru' ? `${atrialStr} + ASO (без СЛА) или Растелли (туннель ЛЖ→Ао + кондуит ПЖ→ЛА при ДМЖП + СЛА). При малом ПЖ/предсердии — полу-Мастард + Гленн (1.5V).` : `${atrialStr} combined with ASO (no PS) or Rastelli (LV→Ao baffle + RV→PA conduit for VSD + PS). Add bidirectional Glenn (hemi-Mustard 1.5V) if pulmonary RV or atrium is compromised.`)
+        : (lang === 'ru' ? 'Заплата ДМЖП фиксируется спереди и слева (сосуды и пучок Гиса СЛЕВА от заплаты, Рис. 75-5). Резекция конусной перегородки и заплата ВОЛЖ ПРОТИВОПОКАЗАНЫ → кондуит ЛЖ→ЛА с перевязкой проксимальной ЛА (Рис. 75-6).' : 'Anchor VSD patch anteriorly & leftward so both great arteries and His bundle remain LEFT of the patch (Fig. 75-5). Direct conal septum resection & outflow patch are CONTRAINDICATED → place LV→PA valved conduit & divide/oversew proximal PA (Fig. 75-6).');
+    } else if (state.clin === 'adult') {
+      active = ['n_root','n_tvr']; cls = 'bad';
+      recT = lang === 'ru' ? 'Старший пациент с тяжёлой ТР: раннее ПТК (до дисфункции ПЖ)' : 'Older Patient with Severe TR: Early TV Replacement (Prior to RV Dysfunction)';
+      recB = lang === 'ru'
+        ? 'Выполнять <b>раннее протезирование ТК (ПТК) ДО развития значимой дисфункции ПЖ</b> (пластика ТК не рекомендуется). При уже развившейся дисфункции ПЖ операционный риск высок; при терминальной СН — трансплантация сердца.'
+        : 'Perform <b>early tricuspid valve replacement PRIOR to significant RV dysfunction</b> (TV repair is NOT recommended). Operative risk is high once RV dysfunction is established; end-stage failure requires heart transplantation.';
+    } else {
+      active = ['n_root','n_fontan']; cls = 'warn';
+      recT = lang === 'ru' ? 'Одножелудочковая паллиация (путь Фонтена)' : 'Single-Ventricle Pathway (Fontan Palliation)';
+      recB = lang === 'ru'
+        ? 'При тяжёлой несбалансированности желудочков, straddling АВ-клапане или некоммитированном ДМЖП предпочтителен путь Фонтена. Редкий (I,D,D) часто требует 1V-подхода из-за гипоплазии желудочков/АВК.'
+        : 'Preferred when severely unbalanced ventricles, straddling AV valves, or an uncommitted VSD preclude septation; (I,D,D) frequently requires a 1V approach due to hypoplastic ventricles/AV valves.';
+    }
+
+    if (isIDD && state.clin === 'biv') {
+      recB += lang === 'ru'
+        ? ' <b>Особенность (I,D,D):</b> пучок Гиса идёт задне-нижне, поэтому рестриктивный ДМЖП можно безопасно расширить спереди-сверху.'
+        : ' <b>(I,D,D) Note:</b> Normal posteroinferior His course allows safe anterosuperior enlargement of a restrictive VSD.';
+    }
+
+    kpis = [
+      { l: lang === 'ru' ? 'Стратегия' : 'Strategy', v: nodeMap[active[active.length-1]][lang==='ru'?'ruT':'enT'], c: cls },
+      { l: lang === 'ru' ? 'Пучок Гиса' : 'His Bundle', v: hisStr, c: isIDD ? 'ok' : 'bad' },
+      { l: lang === 'ru' ? 'Предсердный этап' : 'Atrial Switch', v: atrialStr, c: isMeso ? 'warn' : 'ac' },
+      { l: lang === 'ru' ? 'Цель паллиации' : 'Palliation Target', v: 'Qp/Qs ≈ 1:1', c: 'pur' }
+    ];
+
+    return { active, cls, kpis, recT, recB };
+  }
+
+  function renderAlg() {
+    const res = computeAlg();
+    const edgesG = document.getElementById('svg-edges');
+    const nodesG = document.getElementById('svg-nodes');
+    const actSet = new Set(res.active);
+
+    edgesG.innerHTML = EDGES.map(([a, b]) => {
+      const na = nodeMap[a], nb = nodeMap[b];
+      const on = actSet.has(a) && actSet.has(b);
+      const x1 = na.x + na.w/2, y1 = na.y + na.h, x2 = nb.x + nb.w/2, y2 = nb.y;
+      const my = (y1 + y2) / 2;
+      const c = on ? `edge on-${res.cls === 'ac' ? '' : res.cls}`.replace('on-','on-') : 'edge';
+      const eCls = on ? ('edge ' + (res.cls === 'ok' ? 'on-ok' : res.cls === 'warn' ? 'on-warn' : res.cls === 'bad' ? 'on-bad' : 'on-pur')) : 'edge';
+      return `<path class="${eCls}" d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    nodesG.innerHTML = NODES.map(n => {
+      const on = actSet.has(n.id);
+      const sel = state.selNode === n.id;
+      const aCls = on ? ('active-' + res.cls) : 'dim';
+      const t = lang === 'ru' ? n.ruT : n.enT;
+      const s = lang === 'ru' ? n.ruS : n.enS;
+      return `<g class="node-g ${aCls} ${sel ? 'sel' : ''}" data-nid="${n.id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 20}">${t}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 36}">${s}</text>
+      </g>`;
+    }).join('');
+
+    nodesG.querySelectorAll('.node-g').forEach(g => g.onclick = () => {
+      state.selNode = g.dataset.nid;
+      renderAlg();
+    });
+
+    const sn = nodeMap[state.selNode] || nodeMap.n_root;
+    document.getElementById('insp-title').textContent = lang === 'ru' ? sn.ruT : sn.enT;
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.ruD : sn.enD;
+
+    document.getElementById('kpis').innerHTML = res.kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rb = document.getElementById('rec-box');
+    rb.className = 'rec ' + res.cls;
+    document.getElementById('rec-title').textContent = res.recT;
+    document.getElementById('rec-body').innerHTML = res.recB;
+    postHeight();
+  }
+
+  function renderCond() {
+    const t = state.topo;
+    const dangerT = lang === 'ru' ? 'Абсолютные запреты при физиологической коррекции' : 'Absolute Contraindications (Physiologic Repair)';
+    const dangerB = lang === 'ru'
+      ? '<span class="pill bad">ЗАПРЕЩЕНО</span> <b>1) Прямая резекция конусной перегородки</b> — повреждает передне-верхний пучок Гиса.<br><span class="pill bad">ЗАПРЕЩЕНО</span> <b>2) Расширяющая заплата ВОЛЖ</b> — риск пересечения надлежащей коронарной артерии (ЛА вклинена позади ПКА). Ставится <b>внекардиальный клапанный кондуит ЛЖ→ЛА</b> с ушиванием/перевязкой проксимальной ЛА (Рис. 75-6).'
+      : '<span class="pill bad">CONTRAINDICATED</span> <b>1) Direct resection of conal septum</b> — destroys anterosuperior His bundle.<br><span class="pill bad">CONTRAINDICATED</span> <b>2) Patch enlargement of pulmonary outflow tract</b> — risks dividing overlying coronary artery (PA wedged posterior to RCA). Place an <b>extracardiac LV→PA valved conduit</b> and divide/oversew proximal PA (Fig. 75-6).';
+    const patchT = lang === 'ru' ? 'Безопасная фиксация заплаты ДМЖП (Рис. 75-5) и заметка к Рис. 75-7C' : 'Safe VSD Patch Placement (Fig. 75-5) & Fig. 75-7C Note';
+    const patchB = lang === 'ru'
+      ? '<b>Физиологическая:</b> заплата ДМЖП фиксируется <b>спереди и слева</b> (швы на левожелудочковой / септальной стороне), оставляя <b>обе магистральные артерии И пучок Гиса СЛЕВА от заплаты</b>.<br><b>Растелли (Double Switch):</b> туннель ЛЖ→Ао + <b>кондуит ПЖ→ЛА</b> (Рис. 75-7C; при (I,D,D) рестриктивный ДМЖП можно расширить спереди-сверху).'
+      : '<b>Physiologic:</b> Secure the VSD patch <b>anteriorly and leftward</b> so <b>both great arteries AND the conduction bundles remain to the LEFT of the patch</b> (Fig. 75-5).<br><b>Rastelli (Double Switch):</b> LV→Ao baffle + <b>morphologic RV→PA conduit</b> (Fig. 75-7C; in (I,D,D), restrictive VSD may be enlarged anterosuperiorly).';
+
+    document.getElementById('cond-danger-t').textContent = dangerT;
+    document.getElementById('cond-danger-b').innerHTML = dangerB;
+    document.getElementById('cond-patch-t').textContent = patchT;
+    document.getElementById('cond-patch-b').innerHTML = patchB;
+
+    const svg = document.getElementById('cond-svg');
+    const lbls = {
+      sll: {
+        en: { h:'(S, L, L) Typical CC-TGA — Left Hand Topology (Fig. 75-1)', sub:'Thumb = TV (left) | Fingers = Apex | Index = Anterior-Left AoV',
+              l1:'Left-Sided Systemic RV (TV)', l2:'Right-Sided Subpulm. LV (MV)',
+              his:'Anterosuperior AV Node & LONG His Bundle (Leftward/LV Margin of VSD)',
+              patch:'VSD Patch Anchored Anteriorly & Leftward → Great Arteries & His LEFT of Patch',
+              warn:'Apex: Mesocardia common | PA wedged posterior to RCA' },
+        ru: { h:'(S, L, L) Типичная ККТМА — правило ЛЕВОЙ руки (Рис. 75-1)', sub:'Большой палец = ТК | Пальцы = верхушка | Указательный = передне-левая АоК',
+              l1:'Леворасполож. системный ПЖ (ТК)', l2:'Праворасполож. сублёгочный ЛЖ (МК)',
+              his:'Передне-верхний АВ-узел и ДЛИННЫЙ пучок Гиса (по левому/ЛЖ краю ДМЖП)',
+              patch:'Заплата ДМЖП спереди и слева → сосуды и пучок Гиса СЛЕВА от заплаты',
+              warn:'Часто мезокардия | ЛА вклинена позади ПКА' }
+      },
+      norm: {
+        en: { h:'(S, D, S) Normal Heart — Right Hand Topology (Fig. 75-1)', sub:'Thumb = TV (right) | Fingers = Apex | Index = PV (Anterior)',
+              l1:'Left-Sided Systemic LV (MV)', l2:'Right-Sided Subpulm. RV (TV)',
+              his:'Normal Posterior AV Node & Short Posteroinferior Penetrating His Bundle',
+              patch:'Standard Perimembranous VSD Closure (Posteroinferior Conduction Protection)',
+              warn:'Normal concordance: RA→TV→RV→PA | LA→MV→LV→Ao' },
+        ru: { h:'(S, D, S) Нормальное сердце — правило ПРАВОЙ руки (Рис. 75-1)', sub:'Большой палец = ТК | Пальцы = верхушка | Указательный = КЛА (спереди)',
+              l1:'Леворасполож. системный ЛЖ (МК)', l2:'Праворасполож. сублёгочный ПЖ (ТК)',
+              his:'Обычный задний АВ-узел и короткий задне-нижний пучок Гиса',
+              patch:'Стандартная пластика ДМЖП (защита задне-нижней зоны)',
+              warn:'Нормальная конкордантность: ПП→ТК→ПЖ→ЛА | ЛП→МК→ЛЖ→Ао' }
+      },
+      idd: {
+        en: { h:'(I, D, D) Mirror-Image CC-TGA — Situs Inversus + D-Loop', sub:'Dextrocardia | Right Hand Topology | Inverted Atria (LA Right, RA Left)',
+              l1:'Left-Sided Subpulm. LV (MV, RA on Left)', l2:'Right-Sided Systemic RV (TV, LA on Right)',
+              his:'Normal Posteroinferior His Bundle Course → Less Spontaneous Heart Block!',
+              patch:'Restrictive VSD May Be Enlarged Anterosuperiorly (His is Posteroinferior)',
+              warn:'Often hypoplastic ventricles / AV valves / PV stenosis → 1V Fontan common' },
+        ru: { h:'(I, D, D) Зеркальная ККТМА — Situs inversus + D-петля', sub:'Декстрокардия | Правило правой руки | Инвертированные предсердия',
+              l1:'Леворасполож. сублёгочный ЛЖ (МК, ПП слева)', l2:'Праворасполож. системный ПЖ (ТК, ЛП справа)',
+              his:'Нормальный задне-нижний ход пучка Гиса → меньше спонтанной АВ-блокады!',
+              patch:'Рестриктивный ДМЖП можно безопасно расширить спереди-сверху',
+              warn:'Часто гипоплазия Ж / АВК / стеноз КЛА → нередко путь Фонтена (1V)' }
+      }
+    }[t][lang];
+
+    const isSLL = t === 'sll', isIDD = t === 'idd';
+    const handColor = isSLL ? 'var(--amb)' : isIDD ? 'var(--pur)' : 'var(--grn)';
+    const hisColor = isSLL ? 'var(--red)' : 'var(--grn)';
+    const hisPath = isSLL
+      ? 'M 412 108 C 462 100, 520 138, 520 205 L 520 290'
+      : 'M 415 220 C 415 255, 420 275, 435 305';
+
+    const rSideLbl = lang === 'ru' ? 'Правая ст. (П)' : 'Patient R';
+    const lSideLbl = lang === 'ru' ? 'Левая ст. (Л)' : 'Patient L';
+    const vsdTxt = lang === 'ru' ? 'ДМЖП' : 'VSD';
+
+    let vesselsSvg = '';
+    if (isSLL) {
+      const aoTxt = lang === 'ru' ? 'Ао (перед.-лев.)' : 'Ao (Ant-L)';
+      const paTxt = lang === 'ru' ? 'ЛА (центр.)' : 'PA (Central)';
+      const condTxt = lang === 'ru' ? 'Кондуит ЛЖ→ЛА (Рис. 75-6)' : 'LV→PA conduit (Fig. 75-6)';
+      const patchTxt = lang === 'ru' ? 'Заплата: оба сосуда + Гис СЛЕВА' : 'Patch: Both Arteries + His LEFT';
+      vesselsSvg = `
+        <circle cx="595" cy="144" r="32" fill="var(--card)" stroke="var(--red)" stroke-width="2"/>
+        <text class="ntxt" x="595" y="148">${aoTxt}</text>
+        <circle cx="468" cy="158" r="29" fill="var(--card)" stroke="var(--ac)" stroke-width="2"/>
+        <text class="ntxt" x="468" y="162">${paTxt}</text>
+        <path d="M 382 244 L 382 158 Q 382 114 442 114" fill="none" stroke="var(--grn)" stroke-width="5" stroke-linecap="round"/>
+        <text class="nsub" x="258" y="218" style="fill:var(--grn);font-weight:700">${patchTxt}</text>
+        <path d="M 205 175 Q 245 102 442 132" fill="none" stroke="var(--ac)" stroke-width="2" stroke-dasharray="5 3"/>
+        <text class="nsub" x="255" y="122" style="fill:var(--ac);font-weight:700">${condTxt}</text>
+      `;
+    } else if (isIDD) {
+      const aoTxt = lang === 'ru' ? 'Ао (перед.-прав.)' : 'Ao (Ant-R)';
+      const paTxt = lang === 'ru' ? 'ЛА' : 'PA';
+      vesselsSvg = `
+        <circle cx="305" cy="150" r="32" fill="var(--card)" stroke="var(--red)" stroke-width="2"/>
+        <text class="ntxt" x="305" y="154">${aoTxt}</text>
+        <circle cx="515" cy="158" r="29" fill="var(--card)" stroke="var(--ac)" stroke-width="2"/>
+        <text class="ntxt" x="515" y="162">${paTxt}</text>
+      `;
+    } else {
+      const paTxt = lang === 'ru' ? 'ЛА (передн.)' : 'PA (Ant)';
+      const aoTxt = lang === 'ru' ? 'Ао (задн.)' : 'Ao (Post)';
+      vesselsSvg = `
+        <circle cx="305" cy="154" r="30" fill="var(--card)" stroke="var(--ac)" stroke-width="2"/>
+        <text class="ntxt" x="305" y="158">${paTxt}</text>
+        <circle cx="515" cy="154" r="30" fill="var(--card)" stroke="var(--red)" stroke-width="2"/>
+        <text class="ntxt" x="515" y="158">${aoTxt}</text>
+      `;
+    }
+
+    svg.innerHTML = `
+      <rect x="14" y="12" width="792" height="44" rx="8" fill="var(--card)" stroke="var(--bd)"/>
+      <text class="ntxt" x="410" y="31" style="font-size:12px;fill:${handColor}">${lbls.h}</text>
+      <text class="nsub" x="410" y="47" style="font-size:10px">${lbls.sub}</text>
+
+      <!-- Patient Right (Screen Left) vs Patient Left (Screen Right) -->
+      <rect x="30" y="72" width="350" height="235" rx="14" fill="${isIDD ? 'rgba(248,113,113,.07)' : 'rgba(56,189,248,.07)'}" stroke="${isIDD ? 'var(--red)' : 'var(--ac)'}" stroke-width="1.5"/>
+      <rect x="440" y="72" width="350" height="235" rx="14" fill="${isSLL ? 'rgba(248,113,113,.07)' : isIDD ? 'rgba(56,189,248,.07)' : 'rgba(74,222,128,.07)'}" stroke="${isSLL ? 'var(--red)' : isIDD ? 'var(--ac)' : 'var(--grn)'}" stroke-width="1.5"/>
+      <text class="nsub" x="42" y="88" style="text-anchor:start;font-weight:700">${rSideLbl}</text>
+      <text class="nsub" x="778" y="88" style="text-anchor:end;font-weight:700">${lSideLbl}</text>
+      <text class="ntxt" x="205" y="96" style="font-size:11px">${lbls.l2}</text>
+      <text class="ntxt" x="615" y="96" style="font-size:11px">${lbls.l1}</text>
+
+      <!-- Septum & VSD -->
+      <rect x="394" y="130" width="32" height="170" rx="6" fill="var(--card)" stroke="var(--bd)" stroke-dasharray="4 3"/>
+      <rect x="388" y="180" width="44" height="58" rx="6" fill="rgba(251,191,36,.18)" stroke="var(--amb)" stroke-width="2"/>
+      <text class="ntxt" x="410" y="212" style="fill:var(--amb)">${vsdTxt}</text>
+
+      ${vesselsSvg}
+
+      <!-- Conduction Pathway -->
+      <path d="${hisPath}" fill="none" stroke="${hisColor}" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="${isSLL ? 412 : 415}" cy="${isSLL ? 108 : 220}" r="7" fill="${hisColor}"/>
+      <text class="ntxt" x="410" y="330" style="font-size:10.5px;fill:${hisColor}">${lbls.his}</text>
+
+      <!-- Footer bar -->
+      <rect x="14" y="344" width="792" height="30" rx="7" fill="var(--card)" stroke="var(--bd)"/>
+      <text class="nsub" x="410" y="363" style="font-size:10px;fill:var(--tx)">${lbls.patch}  |  ${lbls.warn}</text>
+    `;
+
+    document.getElementById('cond-note').textContent = lang === 'ru'
+      ? 'Примечание к ЭКГ и Рентгену (гл. 75): на ЭКГ характерно отсутствие перехода комплексов QRS в прекардиальных отведениях; на рентгенограмме ОГК — срединно расположенное сердце (мезокардия) и выпрямленная/линейная левая верхняя граница тени сердца (левопозиция восходящей аорты).'
+      : 'ECG & CXR Clues (Ch. 75): ECG shows absent precordial QRS transition complex; CXR characteristically reveals a midline heart (mesocardia) and a linear left upper cardiac border formed by the levopositioned ascending aorta.';
+    postHeight();
+  }
+
+  function renderRetrain() {
+    const { rage, rpress, rmri, rtr } = state;
+    const vb = document.getElementById('ret-verdict');
+    let cls = 'ok', vt = '', vmsg = '';
+
+    if (rtr === 'dys' || rage === 'o15') {
+      cls = 'bad';
+      vt = lang === 'ru' ? 'Тренировка ЛЖ не показана / Высокий риск (переход к ПТК или пересадке)' : 'LV Retraining Not Indicated / High Failure Risk';
+      vmsg = lang === 'ru'
+        ? '<b>Причины:</b> возраст > 15 лет (тренировка после 10–15 лет крайне трудна или невозможна) или уже развившаяся значимая дисфункция системного ПЖ. При тяжёлой ТР у старших пациентов показано <b>раннее протезирование ТК (ПТК) ДО дисфункции ПЖ</b> (пластика ТК не рекомендуется); при терминальной СН — <b>трансплантация сердца</b>.'
+        : '<b>Rationale:</b> Age > 15 yr (LV retraining > 10–15 yr is much harder/impossible) or established severe RV dysfunction. Older patients with severe TR require <b>early TV replacement prior to significant RV dysfunction</b> (TV repair NOT recommended); end-stage failure → <b>heart transplantation</b>.';
+    } else if (rpress === 'hi' && rmri === 'hi') {
+      cls = 'ok';
+      vt = lang === 'ru' ? 'ЛЖ готов к Double Switch (критерии Роджера Ми выполнены)' : 'LV Ready for Double Switch (Mee Criteria Met)';
+      vmsg = lang === 'ru'
+        ? 'Выполнены оба целевых критерия после <b>6–18 месяцев</b> тренировки: 1) катетеризация <b>давление ЛЖ ≥ 2/3 системного</b> при хорошей сократимости; 2) МРТ <b>индексированное отношение масса/объём ЛЖ &gt; 1.5</b>. Сдвиг перегородки к ПЖ сблизил септальную папиллярную мышцу (мышца Ланчизи) и уменьшил ТР.'
+        : 'Both targets achieved (typically after <b>6–18 months</b>): 1) catheterization <b>LV pressure ≥ 2/3 systemic</b> with preserved function; 2) CMR <b>indexed LV mass-to-volume ratio &gt; 1.5</b>. Septal shift back toward the RV pulls the septal papillary muscle (muscle of Lancisi) closer and improves TR.';
+    } else {
+      cls = 'warn';
+      vt = lang === 'ru' ? 'Продолжить поэтапное бандажирование ЛА (критерии не достигнуты)' : 'Continue Sequential PAB Retraining (Not Yet Ready)';
+      vmsg = lang === 'ru'
+        ? 'Необходима дальнейшая постепенная тренировка ЛЖ (обычно <b>6–18 мес</b>) до достижения давления ЛЖ ≥ 2/3 системного и индекса масса/объём ЛЖ по МРТ &gt; 1.5. При возрасте 7–15 лет пластичность миокарда ниже (&gt;10 лет — выше риск срыва).'
+        : 'Continue gradual/sequential PAB conditioning (typical timeline <b>6–18 months</b>) until cath LV pressure reaches ≥ 2/3 systemic with good function and CMR indexed LV mass-to-volume ratio exceeds <b>1.5</b>. Plasticity decreases notably after age 10 yr.';
+    }
+    vb.className = 'rec ' + cls;
+    document.getElementById('ret-vt').textContent = vt;
+    document.getElementById('ret-vb').innerHTML = vmsg;
+
+    document.getElementById('ret-qt').textContent = lang === 'ru' ? 'Интраоперационный контроль PAB и отдалённый риск (Quinn)' : 'Intraoperative PAB Guidance & Late Dysfunction Risk (Quinn)';
+    document.getElementById('ret-qb').innerHTML = lang === 'ru'
+      ? '• Наложение PAB выполняют под контролем <b>ЧПЭхо (TEE) сдвига МЖП</b> и <b>прямой игольной манометрии ЛЖ</b>.<br>• ТР часто <b>ускоряется после изолированной физиологической пластики ДМЖП</b>.<br>• По данным <b>Quinn и соавт.</b>, поздняя дисфункция ЛЖ после тренировки и Double Switch остаётся реальным риском.'
+      : '• PAB is titrated using <b>intraoperative TEE septal shift</b> + <b>direct needle LV pressure</b>.<br>• Accelerating TR frequently follows physiologic VSD closure alone.<br>• Late LV dysfunction after retraining + double switch remains a documented risk (<b>Quinn et al.</b>).';
+
+    const rows = lang === 'ru' ? [
+      ['Параметр', 'Физиологическая', 'Анатомическая (Double Switch)', '1.5-желудочковая (Hemi-Mustard)'],
+      ['Системный желудочек', 'Морфологический ПЖ (1 коронарная арт.)', 'Морфологический ЛЖ (2 коронарные арт.)', 'Морфологический ЛЖ'],
+      ['Ключевые элементы', 'Заплата ДМЖП слева от Гиса + вальвулотомия / кондуит ЛЖ→ЛА', 'Mustard (>Senning при мезокардии) + ASO или Растелли (ЛЖ→Ао + ПЖ→ЛА)', 'Hemi-Mustard + двунаправленный Гленн + ASO/Растелли'],
+      ['Когда выбирать', 'Недоступность тренировки ЛЖ / зрелый пациент с сохр. ПЖ и функцией ТК', 'Баланс желудочков; для ИМЖП — предварительная тренировка ЛЖ (< 15 лет)', 'Малый ПЖ/предсердие, риск обструкции тоннеля; короче пережатие аорты'],
+      ['Основные риски', 'Поздняя недостаточность ПЖ/ТК (протезирование ТК ухудшает прогноз)', 'Сложная операция; обструкция венозных тоннелей; поздняя дисфункция ЛЖ', 'Отсутствие верхнего венозного тоннеля; меньше предсердных аритмий']
+    ] : [
+      ['Feature', 'Physiologic Repair', 'Anatomic (Double Switch)', '1.5-Ventricle (Hemi-Mustard)'],
+      ['Systemic Ventricle', 'Morphologic RV (1 coronary artery)', 'Morphologic LV (2 coronary arteries)', 'Morphologic LV'],
+      ['Core Steps', 'VSD patch left of His + valvotomy or LV→PA conduit', 'Mustard (>Senning if mesocardia) + ASO or Rastelli (LV→Ao + RV→PA)', 'Hemi-Mustard + bidirectional Glenn + ASO/Rastelli'],
+      ['Primary Indication', 'Older / intact RV + competent TV where retraining unavailable', 'Balanced ventricles; IVS requires prior LV retraining (< 15 yr)', 'Compromised pulmonary ventricle/atrium; shortens cross-clamp'],
+      ['Main Hazards', 'Late systemic RV failure & TR (TVR predicts poor prognosis)', 'Baffle obstruction / sinus node dysfunction; late LV dysfunction', 'Eliminates superior baffle limb; lower sinus/atrial arrhythmia risk']
+    ];
+    document.getElementById('cmp-tbl').innerHTML = '<tr>' + rows[0].map(c => `<th>${c}</th>`).join('') + '</tr>'
+      + rows.slice(1).map(r => '<tr>' + r.map((c, i) => `<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('') + '</tr>').join('');
+    postHeight();
+  }
+
+  function applyLang() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('lnk-back').textContent = t.back;
+    document.getElementById('nav-title').textContent = t.nav;
+    document.getElementById('hdr-title').textContent = t.title;
+    document.getElementById('hdr-sub').textContent = t.sub;
+    document.getElementById('tab-alg-btn').textContent = t.t1;
+    document.getElementById('tab-cond-btn').textContent = t.t2;
+    document.getElementById('tab-ret-btn').textContent = t.t3;
+    document.getElementById('p-hdr').textContent = t.phdr;
+    document.getElementById('f-hdr').textContent = t.fhdr;
+    document.getElementById('lbl-clin').textContent = t.lclin;
+    document.getElementById('lbl-situs').textContent = t.lsitus;
+    document.getElementById('lbl-age').textContent = t.lage;
+    document.getElementById('cond-hdr').textContent = t.condHdr;
+    document.getElementById('lbl-topo').textContent = t.ltopo;
+    document.getElementById('cond-svg-hdr').textContent = t.condSvgHdr;
+    document.getElementById('ret-hdr').textContent = t.retHdr;
+    document.getElementById('cmp-hdr').textContent = t.cmpHdr;
+    document.getElementById('lbl-rage').textContent = t.lrage;
+    document.getElementById('lbl-rpress').textContent = t.lrpress;
+    document.getElementById('lbl-rmri').textContent = t.lrmri;
+    document.getElementById('lbl-rtr').textContent = t.lrtr;
+    renderPresets();
+    syncSegs();
+    renderAlg();
+    renderCond();
+    renderRetrain();
+  }
+
+  ['clin','situs','age','topo','rage','rpress','rmri','rtr'].forEach(k => {
+    const el = document.getElementById('seg-' + k);
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      state[k] = b.dataset.v;
+      if (['clin','situs','age'].includes(k)) state.preset = '';
+      renderPresets();
+      syncSegs();
+      if (['clin','situs','age'].includes(k)) renderAlg();
+      if (k === 'topo') renderCond();
+      if (['rage','rpress','rmri','rtr'].includes(k)) renderRetrain();
+    });
+  });
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'cctga-management-simulator' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','cond','ret'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-cond-btn').onclick = () => activateTab('cond');
+  document.getElementById('tab-ret-btn').onclick = () => activateTab('ret');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','cond','ret'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

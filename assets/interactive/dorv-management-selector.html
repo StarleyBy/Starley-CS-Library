@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Double Outlet Right Ventricle (DORV): Classification, Conus Patterns &amp; Repair Selector (Ch. 71)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:14px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:9px;padding:11px 13px;font-size:12.5px;line-height:1.55;border:1px solid var(--bd);background:var(--bg2)}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.ac{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.07)}
+.rec h3{font-size:13px;margin-bottom:4px}
+
+.bar-row{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.bar-hd{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600}
+.bar-track{height:9px;border-radius:99px;background:var(--bg2);border:1px solid var(--bd);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .25s ease}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{font-size:11px;text-transform:uppercase;color:var(--tx2);background:var(--bg2)}
+.tbl tr.hi td{background:rgba(56,189,248,.12);font-weight:700}
+
+.ft{margin-top:12px;font-size:11px;color:var(--tx3);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" id="nav-back" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-71">← Back to Ch. 71</a>
+    <span class="nm-t" id="nav-title">DORV: Classification, Conus Matrix &amp; Repair Strategy</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Double Outlet Right Ventricle (DORV): STS–EACTS Types, Conus Matrix &amp; Repair Selector</h1>
+      <p id="hdr-sub">Thompson &amp; Dearani (Ch. 71): Subaortic / Subpulmonic (Taussig–Bing) / Doubly-Committed / Non-Committed VSD, Tables 71-1 &amp; 71-2, &amp; Brown 15-Year Benchmarks</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. STS–EACTS Repair Algorithm</button>
+    <button class="tab-btn" id="tab-tbl-btn">2. Tables 71-1 &amp; 71-2 + Conduction Map</button>
+    <button class="tab-btn" id="tab-out-btn">3. Brown 15-Yr Outcomes &amp; Subaortic Obstruction</button>
+  </div>
+
+  <!-- TAB 1: DECISION ALGORITHM -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="preset-row"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-inputs">Anatomic &amp; Dimensional Inputs</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-vsd">VSD Relation to Semilunar Valves (Fig. 71-1)</div>
+          <div class="seg" id="seg-vsd"></div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-rvoto">Right Ventricular Outflow Obstruction (RVOTO / PS)</div>
+          <div class="seg" id="seg-rvoto"></div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-comp">Concomitant High-Impact Modifiers</div>
+          <div class="seg" id="seg-comp"></div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-dim">VSD Diameter &amp; TV–PV Distance (vs Aortic Annulus)</div>
+          <div class="seg" id="seg-dim"></div>
+        </div>
+        <div class="insp" id="node-insp">
+          <div class="insp-t" id="insp-title">Click any node in Diagram</div>
+          <div id="insp-body"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-tree">DORV Surgical Selection Flowchart</h2>
+        <div class="kpis" id="alg-kpis"></div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 500" id="alg-svg" aria-label="DORV Surgical Decision Flowchart">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+        <div class="rec" id="alg-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: TABLES 71-1 & 71-2 + CONDUCTION -->
+  <div class="tab-pane" id="pane-tbl">
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <div class="pnl">
+        <h2 id="h-t1">Table 71-1: VSD Position vs Conus Pattern (n = 42 Autopsy)</h2>
+        <table class="tbl" id="tbl-71-1"></table>
+        <div class="ctl-grp" style="margin-top:6px">
+          <div class="ctl-lbl" id="l-av">Atrioventricular Alignment -> Conduction Bundle Course</div>
+          <div class="seg" id="seg-av"></div>
+        </div>
+        <div class="rec ac" id="av-rec"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="h-t2">Table 71-2: Mayo Clinic Associated Anomalies (n = 179; 48.6% Affected)</h2>
+        <div id="t2-bars"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: OUTCOMES & BELLI SEPTOPLASTY -->
+  <div class="tab-pane" id="pane-out">
+    <div class="pnl">
+      <div class="kpis" id="out-kpis"></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="pnl" style="padding:12px">
+          <h2 id="h-bars">Brown 20-Yr Experience (n = 124) &amp; Lacour-Gayet ASO Series</h2>
+          <div id="out-bars"></div>
+        </div>
+        <div class="pnl" style="padding:12px">
+          <h2 id="h-risk">Late Subaortic Obstruction (5–50%) &amp; Early Risk Factors</h2>
+          <table class="tbl" id="risk-tbl"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft">
+    <span id="ft-text">Source: Thompson J, Dearani JA. Double Outlet Right Ventricle. Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 71.</span>
+    <span>Starley Medical Library • DORV Decision Module</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(window.location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+
+  const st = {
+    vsd: 'subao',   // subao, subpa, dc, nc
+    rvoto: 'no',    // no, yes
+    comp: 'none',   // none, coa, lad, lvoto
+    dim: 'adq',     // adq, rest, unbal
+    av: 'conc',     // conc, disc
+    selNode: 'n_vsd_rep'
+  };
+
+  const T = {
+    en: {
+      back: '← Back to Ch. 71',
+      navT: 'DORV: Classification, Conus Matrix & Repair Strategy',
+      hdrT: 'Double Outlet Right Ventricle (DORV): STS–EACTS Types, Conus Matrix & Repair Selector',
+      hdrS: 'Thompson & Dearani (Ch. 71): Subaortic / Subpulmonic (Taussig–Bing) / Doubly-Committed / Non-Committed VSD, Tables 71-1 & 71-2, & Brown 15-Year Benchmarks',
+      t1: '1. STS–EACTS Repair Algorithm',
+      t2: '2. Tables 71-1 & 71-2 + Conduction Map',
+      t3: '3. Brown 15-Yr Outcomes & Subaortic Obstruction',
+      hIn: 'Anatomic & Dimensional Inputs',
+      hTree: 'DORV Surgical Selection Flowchart',
+      lVsd: 'VSD Relation to Semilunar Valves (Fig. 71-1)',
+      lRvoto: 'Right Ventricular Outflow Obstruction (RVOTO / PS)',
+      lComp: 'Concomitant High-Impact Modifiers',
+      lDim: 'VSD Diameter & TV–PV Distance (vs Aortic Annulus)',
+      hT1: 'Table 71-1: VSD Position vs Conus Pattern (n = 42 Autopsy)',
+      hT2: 'Table 71-2: Mayo Clinic Associated Anomalies (n = 179; 48.6% Affected)',
+      lAv: 'Atrioventricular Alignment -> Conduction Bundle Course',
+      hBars: 'Brown 20-Yr Experience (n = 124) & Lacour-Gayet ASO Series',
+      hRisk: 'Late Subaortic Obstruction (5–50%) & Early Risk Factors',
+      ft: 'Source: Thompson J, Dearani JA. Double Outlet Right Ventricle. Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 71.',
+      vsdOpts: [
+        {id:'subao', l:'Subaortic (50–55%)', cls:'ok'},
+        {id:'subpa', l:'Subpulmonary / TB (~30%)', cls:'ac'},
+        {id:'dc', l:'Doubly-Committed (3–10%)', cls:'pur'},
+        {id:'nc', l:'Non-Committed (3–20%)', cls:'warn'}
+      ],
+      rvotoOpts: [
+        {id:'no', l:'No RVOTO (CHF / High PBF)', cls:'ok'},
+        {id:'yes', l:'RVOTO / PS Present (Cyanosis)', cls:'warn'}
+      ],
+      compOpts: [
+        {id:'none', l:'None', cls:'ok'},
+        {id:'coa', l:'CoA / Arch Hypoplasia (~50% TB)', cls:'warn'},
+        {id:'lad', l:'LAD from RCA Across RVOT (16%)', cls:'bad'},
+        {id:'lvoto', l:'PS / LVOTO (No ASO)', cls:'bad'}
+      ],
+      dimOpts: [
+        {id:'adq', l:'VSD & TV–PV ≥ Aortic Annulus', cls:'ok'},
+        {id:'rest', l:'Restrictive VSD (~10%, enlarge)', cls:'warn'},
+        {id:'unbal', l:'Unbalanced / Straddling / <TV–PV', cls:'bad'}
+      ],
+      avOpts: [
+        {id:'conc', l:'AV Concordance (Standard)', cls:'ok'},
+        {id:'disc', l:'AV Discordance (Corrected)', cls:'warn'}
+      ],
+      presets: [
+        {l:'VSD-Type (<6 mo Tunnel)', s:{vsd:'subao',rvoto:'no',comp:'none',dim:'adq'}},
+        {l:'TOF-Type + Anomalous LAD', s:{vsd:'subao',rvoto:'yes',comp:'lad',dim:'adq'}},
+        {l:'Taussig–Bing + CoA (ASO + Arch)', s:{vsd:'subpa',rvoto:'no',comp:'coa',dim:'adq'}},
+        {l:'Taussig–Bing + PS (REV Procedure)', s:{vsd:'subpa',rvoto:'yes',comp:'lvoto',dim:'adq'}},
+        {l:'Non-Committed VSD (Fontan vs ASO)', s:{vsd:'nc',rvoto:'no',comp:'none',dim:'unbal'}}
+      ]
+    },
+    ru: {
+      back: '← Назад к гл. 71',
+      navT: 'ДОС от ПЖ: классификация, матрица конуса и выбор операции',
+      hdrT: 'Двойное отхождение сосудов от правого желудочка (ДОС от ПЖ): алгоритм STS–EACTS и таблицы 71-1 / 71-2',
+      hdrS: 'Thompson и Dearani (гл. 71): субаортальный / субпульмональный (Taussig–Bing) / двойной / некоммиттированный ДМЖП, тактика коррекции и 15-летние исходы Brown',
+      t1: '1. Алгоритм STS–EACTS и выбор операции',
+      t2: '2. Таблицы 71-1 / 71-2 и проводящая система',
+      t3: '3. 15-летние исходы Brown и септопластика Belli',
+      hIn: 'Анатомические и размерные параметры',
+      hTree: 'Интерактивная схема хирургического выбора (гл. 71)',
+      lVsd: 'Локализация ДМЖП относительно клапанов (Рис. 71-1)',
+      lRvoto: 'Обструкция ВОПЖ / стеноз ЛА',
+      lComp: 'Значимые сопутствующие факторы',
+      lDim: 'Диаметр ДМЖП и дистанция ТК–КЛА (к кольцу аорты)',
+      hT1: 'Таблица 71-1: Позиция ДМЖП и тип конуса (n = 42 аутопсии)',
+      hT2: 'Таблица 71-2: Сопутствующие ВПС в Mayo Clinic (n = 179; 48,6%)',
+      lAv: 'Предсердно-желудочковое соединение -> ход пучка Гиса',
+      hBars: '20-летний опыт Brown (n = 124) и серия Lacour-Gayet',
+      hRisk: 'Субаортальная обструкция (5–50%) и факторы ранней смерти',
+      ft: 'Источник: Thompson J, Dearani JA. ДОС от ПЖ. Johns Hopkins Textbook of Cardiothoracic Surgery, 2-е изд., гл. 71.',
+      vsdOpts: [
+        {id:'subao', l:'Субаортальный (50–55%)', cls:'ok'},
+        {id:'subpa', l:'Субпульмон. / TB (~30%)', cls:'ac'},
+        {id:'dc', l:'Двойной (3–10%)', cls:'pur'},
+        {id:'nc', l:'Некоммиттиров. (3–20%)', cls:'warn'}
+      ],
+      rvotoOpts: [
+        {id:'no', l:'Нет ВОПЖ-стеноза (ЗСН)', cls:'ok'},
+        {id:'yes', l:'Стеноз ВОПЖ (Цианоз)', cls:'warn'}
+      ],
+      compOpts: [
+        {id:'none', l:'Без осложняющих', cls:'ok'},
+        {id:'coa', l:'Коарктация / дуга (~50% TB)', cls:'warn'},
+        {id:'lad', l:'ПНА от ПКА через ВОПЖ (16%)', cls:'bad'},
+        {id:'lvoto', l:'СЛА / обстр. ВОЛЖ (без ASO)', cls:'bad'}
+      ],
+      dimOpts: [
+        {id:'adq', l:'ДМЖП и ТК–КЛА ≥ кольца Ао', cls:'ok'},
+        {id:'rest', l:'Рестриктивный ДМЖП (~10%)', cls:'warn'},
+        {id:'unbal', l:'Дисбаланс / Straddling / < ТК–КЛА', cls:'bad'}
+      ],
+      avOpts: [
+        {id:'conc', l:'АВ-конкордантность (норма)', cls:'ok'},
+        {id:'disc', l:'АВ-дискордантность', cls:'warn'}
+      ],
+      presets: [
+        {l:'Тип ДМЖП (<6 мес туннель)', s:{vsd:'subao',rvoto:'no',comp:'none',dim:'adq'}},
+        {l:'Тип Фалло + аномальная ПНА', s:{vsd:'subao',rvoto:'yes',comp:'lad',dim:'adq'}},
+        {l:'Taussig–Bing + КоА (ASO + дуга)', s:{vsd:'subpa',rvoto:'no',comp:'coa',dim:'adq'}},
+        {l:'Taussig–Bing + СЛА (Операция REV)', s:{vsd:'subpa',rvoto:'yes',comp:'lvoto',dim:'adq'}},
+        {l:'Некоммиттированный ДМЖП', s:{vsd:'nc',rvoto:'no',comp:'none',dim:'unbal'}}
+      ]
+    }
+  };
+
+  const NODES = {
+    n_def: {x:260,y:6,w:300,h:34, en:['DORV Definition (Echo / MRI / Cath)','≥ 50% aortic override + VSD = sole LV outlet'], ru:['Диагноз ДОС от ПЖ (ЭхоКГ / МРТ / Зонд)','Декстрапозиция ≥ 50% + ДМЖП = выход ЛЖ'],
+      infoEn:'0.09 per 1,000 births. Typical presentation ~2 months (1 day–4 yr). Echo confirms aortic-mitral discontinuity & VSD relationship; MRI maps 3D anatomy (crucial for remote VSD).',
+      infoRu:'0,09 на 1000 рождений, манифестация ~2 мес. ЭхоКГ выявляет фиброзный разрыв и связь ДМЖП; МРТ нужна для 3D-оценки некоммиттированного ДМЖП.'},
+    n_g1: {x:25,y:76,w:180,h:46, en:['1. VSD-Type (No RVOTO)','Subaortic / Doubly-committed'], ru:['1. Тип ДМЖП (без ВОПЖ)','Субаортальный / Двойной'],
+      infoEn:'50–55% subaortic, 3–10% doubly-committed. Unrestrictive VSD without RVOTO causes pulmonary overcirculation and CHF -> repair within first 6 months to prevent PVOD.',
+      infoRu:'50–55% субаортальный, 3–10% двойной. Без обструкции ВОПЖ даёт ЗСН и быстрое развитие ЛСОБ — радикальная пластика в первые 6 мес.'},
+    n_g2: {x:220,y:76,w:180,h:46, en:['2. Fallot-Type (+ RVOTO)','Subaortic / DC + Infundibular PS'], ru:['2. Тип Фалло (+ обстр. ВОПЖ)','Субаортальный / Двойной + СЛА'],
+      infoEn:'Anterior infundibular septal deviation causes cyanosis & squatting (TOF physiology). Most centers repair in 1st year; shunt only if needed at 2–3 months.',
+      infoRu:'Смещение конусной перегородки вызывает цианоз по типу ТФ. Пластика в 1-й год жизни (шунт только при операции в 2–3 мес).'},
+    n_g3: {x:415,y:76,w:180,h:46, en:['3. TGA-Type (Taussig–Bing)','Subpulmonary (~30%)'], ru:['3. Тип ТМА (Taussig–Bing)','Субпульмональный (~30%)'],
+      infoEn:'Posterior TSM limb alignment places VSD beneath PA: D-TGA physiology with cyanosis + early PVOD. Up to 35% have subaortic stenosis and up to 50% have CoA/arch hypoplasia.',
+      infoRu:'ДМЖП под ЛА даёт цианоз (физиология D-ТМА) и быструю ЛСОБ; до 35% — субаортальный стеноз, до 50% — коарктация/гипоплазия дуги.'},
+    n_g4: {x:610,y:76,w:185,h:46, en:['4. Non-Committed VSD','Remote (> Ao annulus, 3–20%)'], ru:['4. Некоммиттированный ДМЖП','Удалённый (> кольца Ао, 3–20%)'],
+      infoEn:'Remote inlet (complete AV canal) or trabecular VSD > 1 aortic annulus away; frequent AV valve straddling.',
+      infoRu:'Удалён от обоих клапанов (приточный/АВСД или трабекулярный), часто со straddling АВ-клапанов.'},
+    n_vsd_rep: {x:25,y:156,w:180,h:62, en:['Tunnel Repair (< 6 mo)','Opened-tube Dacron / Gore-Tex + RVOT patch'], ru:['Туннель (< 6 мес)','Трубчатая заплата Dacron/Gore-Tex + ВОПЖ'],
+      infoEn:'Longitudinal RV incision; VSD & TV–PV distance must equal ≥ aortic annulus (resect anterosuperior wedge if restrictive; stay off posteroinferior rim for conduction). Patch RVOT!',
+      infoRu:'Правая вентрикулотомия; ДМЖП и дистанция ТК–КЛА ≥ кольца Ао (расширение передневерхне, отступ шва задненижне). Закрытие разреза ПЖ заплатой.'},
+    n_tof_rep: {x:220,y:156,w:180,h:62, en:['TOF-Type Tunnel (≤ 1 yr)','Resect infundib. os + RVOT patch (or conduit)'], ru:['Пластика типа Фалло (≤ 1 г)','Резекция ВОПЖ + заплата / кондуит'],
+      infoEn:'Infundibular resection + VSD-to-Ao baffle + RVOT patch. If anomalous LAD crosses RVOT (up to 16% coronary anomalies) -> use valved extracardiac RV–PA conduit!',
+      infoRu:'Резекция устья инфундибулума + туннель + заплата ВОПЖ. При пересечении ВОПЖ аномальной ПНА (до 16%) -> экстракардиальный клапанный кондуит ПЖ–ЛА!'},
+    n_aso: {x:415,y:156,w:180,h:62, en:['ASO + VSD->PA Tunnel','+ 1-stage Arch Repair (Fig. 71-5)'], ru:['ASO + туннель к ЛА','+ одномоментная дуга (Рис. 71-5)'],
+      infoEn:'Operation of choice for Taussig–Bing without PS: arterial switch + VSD patch to neoaorta; single-stage arch repair + assess RVOT. Supplants Kawashima tunnel.',
+      infoRu:'Выбор при Taussig–Bing: артериальное переключение + туннель в неоаорту; одномоментная пластика дуги и проверка ВОПЖ.'},
+    n_rev: {x:415,y:248,w:180,h:52, en:['Lecompte REV Procedure','If Coexisting PS/LVOTO Precludes ASO'], ru:['Операция REV (Lecompte)','При СЛА / обструкции ВОЛЖ'],
+      infoEn:'Directs LV to Ao via tunnel, transects MPA and directly anastomoses distal PA to RV without prosthetic conduit (reduces conduit reops at risk of RV dilation).',
+      infoRu:'ЛЖ туннелируется к аорте, ствол ЛА пересекается и подшивается напрямую к ПЖ без протеза (риск поздней дилатации ПЖ).'},
+    n_1v: {x:610,y:156,w:185,h:62, en:['Staged Fontan Track','PA Band -> Glenn (4–6m) -> Fontan (1.5–4y)'], ru:['Этапный Фонтен','Суживание ЛА -> Гленн (4–6м) -> Фонтен'],
+      infoEn:'Used in 26.6% of Brown DORV cohort (~5% early mortality) for remote VSD, straddling AV valves, AVSD, hypoplastic LV, or heterotaxy.',
+      infoRu:'Выполнен у 26,6% больных в серии Brown (летальность ~5%) при удалённом ДМЖП, straddling, АВСД, гипоплазии ЛЖ или изомеризме.'},
+    n_nc_2v: {x:610,y:248,w:185,h:52, en:['Complex 2V Alternative','VSD->PA + ASO (Lacour-Gayet) / Multipatch'], ru:['Сложная 2V-альтернатива','Туннель к ЛА + ASO / многозаплатный'],
+      infoEn:'VSD->PA + ASO (n=10: 9 of 9 survivors NYHA I, grad ≤15 mmHg at 20 mo) avoids long Ao baffles (which have 70% VSD enlargement, 60% conal resection, pacemaker risk).',
+      infoRu:'Туннель к ЛА + ASO (n=10: все 9 из 9 выживших в I классе NYHA, град. ≤15 мм рт. ст.); длинные туннели к аорте требуют расширения ДМЖП (70%) и резекции конуса (60%).'},
+    n_late: {x:210,y:348,w:400,h:48, en:['Late Follow-Up & Subaortic Obstruction (5–50%)','Belli Extended Septoplasty (Fig. 71-6) | Neoaortic Regurgitation Monitor'], ru:['Наблюдение: субаортальная обструкция (5–50%)','Расширенная септопластика Belli (Рис. 71-6) | Неоаортальная регург.'],
+      infoEn:'Subaortic obstruction (5–50%) from tunnel rim protrusion or fibrous tissue -> Belli extended septoplasty. ASO has higher late neoaortic AR than simple TGA.',
+      infoRu:'Субаортальная обструкция (5–50%) устраняется расширенной септопластикой (Belli, Рис. 71-6). После ASO необходим контроль неоаортальной недостаточности.'}
+  };
+
+  function resolvePlan() {
+    let typeNum = 1, activeNode = 'n_vsd_rep', branchTone = 'ok';
+    if (st.vsd === 'nc' || st.dim === 'unbal') {
+      typeNum = 4;
+      activeNode = (st.dim === 'adq' && st.comp !== 'lvoto') ? 'n_nc_2v' : 'n_1v';
+      branchTone = activeNode === 'n_1v' ? 'warn' : 'ac';
+    } else if (st.vsd === 'subpa' || (st.vsd === 'dc' && st.comp === 'lvoto')) {
+      typeNum = 3;
+      if (st.comp === 'lvoto' || st.rvoto === 'yes') {
+        activeNode = 'n_rev';
+        branchTone = 'warn';
+      } else {
+        activeNode = 'n_aso';
+        branchTone = 'ac';
+      }
+    } else if (st.rvoto === 'yes') {
+      typeNum = 2;
+      activeNode = 'n_tof_rep';
+      branchTone = st.comp === 'lad' ? 'warn' : 'ok';
+    } else {
+      typeNum = 1;
+      activeNode = 'n_vsd_rep';
+      branchTone = st.dim === 'rest' ? 'warn' : 'ok';
+    }
+    return { typeNum, activeNode, branchTone };
+  }
+
+  function renderAlg() {
+    const plan = resolvePlan();
+    const nodes = new Set(['n_def', 'n_g' + plan.typeNum, plan.activeNode, 'n_late']);
+    const edges = new Set();
+    if (plan.typeNum === 1) { edges.add('e_d_1'); edges.add('e_1_rep'); edges.add('e_1_l'); }
+    if (plan.typeNum === 2) { edges.add('e_d_2'); edges.add('e_2_rep'); edges.add('e_2_l'); }
+    if (plan.typeNum === 3) {
+      edges.add('e_d_3'); edges.add('e_3_aso');
+      if (plan.activeNode === 'n_rev') { edges.add('e_aso_rev'); edges.add('e_rev_l'); }
+      else edges.add('e_aso_l');
+    }
+    if (plan.typeNum === 4) {
+      edges.add('e_d_4'); edges.add('e_4_1v');
+      if (plan.activeNode === 'n_nc_2v') { edges.add('e_1v_2v'); edges.add('e_nc2_l'); }
+      else edges.add('e_1v_l');
+    }
+
+    const EDGES = [
+      {id:'e_d_1', d:'M330,40 L330,56 L115,56 L115,76', cls:'on-ok'},
+      {id:'e_d_2', d:'M380,40 L380,56 L310,56 L310,76', cls:'on-warn'},
+      {id:'e_d_3', d:'M440,40 L440,56 L505,56 L505,76', cls:'on'},
+      {id:'e_d_4', d:'M490,40 L490,56 L702,56 L702,76', cls:'on-pur'},
+      {id:'e_1_rep', d:'M115,122 L115,156', cls:'on-ok'},
+      {id:'e_2_rep', d:'M310,122 L310,156', cls:'on-warn'},
+      {id:'e_3_aso', d:'M505,122 L505,156', cls:'on'},
+      {id:'e_aso_rev', d:'M505,218 L505,248', cls:'on-warn'},
+      {id:'e_4_1v', d:'M702,122 L702,156', cls:'on-pur'},
+      {id:'e_1v_2v', d:'M702,218 L702,248', cls:'on'},
+      {id:'e_1_l', d:'M115,218 L115,326 L310,326 L310,348', cls:'on-ok'},
+      {id:'e_2_l', d:'M310,218 L310,348', cls:'on-warn'},
+      {id:'e_aso_l', d:'M595,187 L604,187 L604,326 L470,326 L470,348', cls:'on'},
+      {id:'e_rev_l', d:'M505,300 L505,326 L470,326 L470,348', cls:'on-warn'},
+      {id:'e_1v_l', d:'M795,187 L808,187 L808,372 L610,372', cls:'on-pur'},
+      {id:'e_nc2_l', d:'M702,300 L702,372 L610,372', cls:'on'}
+    ];
+
+    document.getElementById('svg-edges').innerHTML = EDGES.map(e => {
+      const cls = 'edge' + (edges.has(e.id) ? ' ' + e.cls : '');
+      return `<path class="${cls}" d="${e.d}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    document.getElementById('svg-nodes').innerHTML = Object.entries(NODES).map(([id, n]) => {
+      const on = nodes.has(id);
+      const sel = st.selNode === id ? ' sel' : '';
+      let aCls = ' dim';
+      if (on) {
+        if (id === 'n_g1' || id === 'n_vsd_rep') aCls = ' active-ok';
+        else if (id === 'n_g2' || id === 'n_tof_rep' || id === 'n_rev') aCls = ' active-warn';
+        else if (id === 'n_g4' || id === 'n_1v') aCls = ' active-pur';
+        else aCls = ' active';
+      }
+      const lines = lang === 'ru' ? n.ru : n.en;
+      return `<g class="node-g${aCls}${sel}" data-id="${id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 16}">${lines[0]}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + (lines.length>1?30:16)}">${lines[1]||''}</text>
+      </g>`;
+    }).join('');
+
+    document.querySelectorAll('#svg-nodes .node-g').forEach(g => {
+      g.onclick = () => { st.selNode = g.dataset.id; renderAlg(); };
+    });
+
+    const sn = NODES[st.selNode] || NODES.n_vsd_rep;
+    document.getElementById('insp-title').textContent = (lang === 'ru' ? sn.ru : sn.en)[0];
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.infoRu : sn.infoEn;
+
+    const conusSummary = {
+      subao: '77% Bilat / 23% SubPA',
+      subpa: '45% Bilat / 55% SubAo',
+      dc: '67% Bilat / 33% Absent',
+      nc: '50% Bilat / 50% SubAo'
+    }[st.vsd];
+
+    const kpis = lang === 'ru' ? [
+      {l:'Класс STS–EACTS', v:`Тип ${plan.typeNum} (${['ДМЖП','Фалло','ТМА','Неком.'][plan.typeNum-1]})`, c:plan.typeNum===4?'pur':plan.typeNum===3?'ac':'ok'},
+      {l:'Конус (Табл. 71-1)', v:conusSummary.replace('Bilat','Двуст.').replace('SubPA','ПодЛА').replace('SubAo','ПодАо').replace('Absent','Отс.'), c:'ac'},
+      {l:'Оптимальный срок', v:plan.typeNum===1?'≤ 6 месяцев':plan.typeNum===2?'≤ 1 года':plan.typeNum===3?'Неонатально':'1,5–4 г. Фонтен', c:'ok'},
+      {l:'Ключевое правило', v:st.dim==='rest'?'Клин. резекция':st.comp==='lad'?'Кондуит ПЖ–ЛА':st.comp==='coa'?'Дуга 1 этапом':'ТК–КЛА ≥ Ао', c:st.comp==='none'&&st.dim==='adq'?'ok':'warn'}
+    ] : [
+      {l:'STS–EACTS Group', v:`Type ${plan.typeNum} (${['VSD','Fallot','TGA','Non-Com'][plan.typeNum-1]})`, c:plan.typeNum===4?'pur':plan.typeNum===3?'ac':'ok'},
+      {l:'Conus (Table 71-1)', v:conusSummary, c:'ac'},
+      {l:'Target Timing', v:plan.typeNum===1?'Within 6 mo':plan.typeNum===2?'1st Year':plan.typeNum===3?'Early Infancy':'Glenn->Fontan', c:'ok'},
+      {l:'Critical Safeguard', v:st.dim==='rest'?'Anterosup. Wedge':st.comp==='lad'?'RV–PA Conduit':st.comp==='coa'?'1-Stage Arch':'TV–PV ≥ Ao Annulus', c:st.comp==='none'&&st.dim==='adq'?'ok':'warn'}
+    ];
+    document.getElementById('alg-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rec = document.getElementById('alg-rec');
+    rec.className = 'rec ' + plan.branchTone;
+    if (lang === 'ru') {
+      rec.innerHTML = plan.activeNode === 'n_vsd_rep'
+        ? `<h3>✅ Внутрижелудочковый туннель к аорте в первые 6 мес (Рис. 71-4)</h3>Продольная правая вентрикулотомия (беречь ПНА). Диаметр ДМЖП и дистанция ТК–КЛА ≥ кольца аорты ${st.dim==='rest'?'(⚠️ при рестриктивном ДМЖП — клиновидная резекция перегородки передневерхне!)':''}. Трубчатая заплата Dacron/Gore-Tex, задненижний отступ шва от края ДМЖП (защита пучка Гиса) и заплата на разрез ПЖ.`
+        : plan.activeNode === 'n_tof_rep'
+        ? `<h3>✅ Пластика типа тетрады Фалло (1-й год жизни)</h3>Резекция мышечных пучков инфундибулума + тубулярный туннель к аорте + заплата ВОПЖ. ${st.comp==='lad'?'<b>⚠️ Аномальная ПНА от ПКА (до 16%) пересекает ВОПЖ:</b> НЕ пересекать сосуд — используйте клапанный экстракардиальный кондуит ПЖ–ЛА!':''}`
+        : plan.activeNode === 'n_aso'
+        ? `<h3>✅ Артериальное переключение (ASO) + туннель к неоаорте (Рис. 71-5)</h3>Метод выбора при аномалии Taussig–Bing без стеноза ЛА (вытеснил операцию Kawashima). ${st.comp==='coa'?'<b>⚠️ Сопутствующая коарктация / гипоплазия дуги (до 50%):</b> корригируйте дугу одномоментно и обязательно проверьте ВОПЖ на гипоплазию!':''}`
+        : plan.activeNode === 'n_rev'
+        ? `<h3>⚠️ Операция Lecompte REV (при стенозе ВОЛЖ / СЛА)</h3>Когда стеноз ЛА/ВОЛЖ исключает ASO и простой туннель: ЛЖ туннелируется к аорте, ствол ЛА пересекается и подшивается напрямую к ПЖ без кондуита (реже реоперации, но риск дилатации ПЖ).`
+        : plan.activeNode === 'n_nc_2v'
+        ? `<h3>ℹ️ Сложная бивентрикулярная пластика некоммиттированного ДМЖП</h3>Туннель ДМЖП→ЛА + ASO (Lacour-Gayet, n=10: 9 из 9 выживших NYHA I, градиент ≤ 15 мм рт. ст.) позволяет избежать длинного туннеля к аорте (требующего расширения ДМЖП у 70% и резекции конуса у 60%).`
+        : `<h3>⚠️ Этапная одножелудочковая паллиация (Фонтен)</h3>Оптимально при выраженном удалении ДМЖП, straddling/гипоплазии желудочка: суживание ЛА у новорождённого → Гленн (4–6 мес) → Фонтен (1,5–4 г.; 26,6% серии Brown, ранняя летальность ~5%).`;
+    } else {
+      rec.innerHTML = plan.activeNode === 'n_vsd_rep'
+        ? `<h3>✅ Opened-Tube Intraventricular Tunnel Within 6 Months (Fig. 71-4)</h3>Longitudinal right ventriculotomy (protect LAD/conal vessels). Confirm VSD diameter & TV–PV annulus distance ≥ aortic annulus ${st.dim==='rest'?'(⚠️ resect anterosuperior wedge for restrictive VSD!)':''}. Fashion Dacron/Gore-Tex tunnel, deviate sutures posteroinferiorly away from VSD margin (AV conduction), and patch RVOT.`
+        : plan.activeNode === 'n_tof_rep'
+        ? `<h3>✅ TOF-Type Tunnel + RVOT Enlargement (First Year of Life)</h3>Resect infundibular os, tunnel LV through VSD to Ao, and patch RVOT. ${st.comp==='lad'?'<b>⚠️ Anomalous LAD from RCA crosses RVOT (up to 16%):</b> Use a valved extracardiac RV–PA conduit rather than risking coronary injury!':''}`
+        : plan.activeNode === 'n_aso'
+        ? `<h3>✅ Arterial Switch Operation (ASO) + VSD-to-Neoaorta Tunnel (Fig. 71-5)</h3>Preferred over Kawashima repair for Taussig–Bing anomaly. ${st.comp==='coa'?'<b>⚠️ CoA / Arch Hypoplasia (up to 50% of TB):</b> Perform single-stage arch repair and systematically evaluate RVOT for hypoplasia/obstruction!':''}`
+        : plan.activeNode === 'n_rev'
+        ? `<h3>⚠️ Lecompte REV Procedure (LVOTO / PS Present)</h3>When pulmonary stenosis/LVOTO precludes ASO and direct Ao baffle: baffle LV to aorta, transect pulmonary trunk, and anastomose directly to RV without a conduit (spares conduit changes at the risk of RV dilatation).`
+        : plan.activeNode === 'n_nc_2v'
+        ? `<h3>ℹ️ Complex 2V Repair for Non-Committed VSD</h3>VSD-to-PA baffle + ASO (Lacour-Gayet, n=10: 9/9 survivors NYHA I, gradient ≤ 15 mmHg at 20 mo) avoids subaortic stenosis from long LV-to-Ao tunnels (70% VSD enlargement, 60% conal resection).`
+        : `<h3>⚠️ Staged Univentricular Track (Fontan Palliation)</h3>Optimal when straddling AV valves, ventricular hypoplasia, or complex remote VSD precludes septation: neonatal PA band -> Glenn (4–6 mo) -> Fontan (18 mo–4 yr; 26.6% of Brown cohort, ~5% early mortality).`;
+    }
+  }
+
+  function renderTables() {
+    const t1Rows = [
+      {k:'subao', nEn:'Subaortic (50–55%)', nRu:'Субаортальный (50–55%)', d:['77%','0%','23%','0%']},
+      {k:'subpa', nEn:'Subpulmonary (~30%)', nRu:'Субпульмональный (~30%)', d:['45%','55%','0%','0%']},
+      {k:'dc', nEn:'Doubly committed (3–10%)', nRu:'Двойной (3–10%)', d:['67%','0%','0%','33%']},
+      {k:'nc', nEn:'Non-committed (3–20%)', nRu:'Некоммиттированный (3–20%)', d:['50%','50%','0%','0%']}
+    ];
+    const hdrs = lang === 'ru'
+      ? ['ДМЖП','Двуст.','ПодАо','ПодЛА','Отсут.']
+      : ['VSD Position','Bilateral','SubAo','SubPA','Absent'];
+    document.getElementById('tbl-71-1').innerHTML = `<thead><tr>${hdrs.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+      t1Rows.map(r => `<tr class="${st.vsd===r.k?'hi':''}"><td>${lang==='ru'?r.nRu:r.nEn}</td>${r.d.map(v=>`<td style="font-family:var(--mono)">${v}</td>`).join('')}</tr>`).join('') +
+      '</tbody>';
+
+    const avEl = document.getElementById('seg-av');
+    avEl.innerHTML = T[lang].avOpts.map(o => `<button type="button" class="${o.cls} ${st.av===o.id?'on':''}" data-v="${o.id}">${o.l}</button>`).join('');
+    avEl.querySelectorAll('button').forEach(b => { b.onclick = () => { st.av = b.dataset.v; renderTables(); postHeight(); }; });
+
+    document.getElementById('av-rec').innerHTML = lang === 'ru'
+      ? (st.av === 'conc'
+        ? '<b>АВ-конкордантность:</b> Перимембранозный (коновентрикулярный) ДМЖП — пучок Гиса и АВ-узел идут по <b>задненижнему краю дефекта</b> (при подшивании туннеля отступать от края ДМЖП).'
+        : '<b>⚠️ АВ-дискордантность:</b> Проводящая ткань располагается <b>спереди и непосредственно у лёгочной артерии</b>!')
+      : (st.av === 'conc'
+        ? '<b>AV Concordance:</b> Perimembranous (conoventricular) VSD carries AV node &amp; His bundle along its <b>posteroinferior border</b> (deviate baffle sutures away from VSD rim).'
+        : '<b>⚠️ AV Discordance:</b> Conduction tissue courses <b>anteriorly and adjacent to the pulmonary artery</b>!');
+
+    const t2 = [
+      {en:'ASD', ru:'ДМПП', n:99, p:55},
+      {en:'Persistent L SVC', ru:'Персистирующая левая ВПВ', n:34, p:19},
+      {en:'Coronary anomalies', ru:'Аномалии коронарных артерий', n:28, p:16},
+      {en:'Multiple VSDs', ru:'Множественные ДМЖП', n:22, p:12},
+      {en:'Nonconfluent PA', ru:'Разобщённые ветви ЛА', n:21, p:12},
+      {en:'Situs inversus / PDA', ru:'Situs inversus / ОАП (по 18)', n:18, p:10},
+      {en:'Right aortic arch', ru:'Правая дуга аорты', n:16, p:9},
+      {en:'Coarctation / AV canal', ru:'Коарктация / АВ-канал (по 6)', n:6, p:3},
+      {en:'AV discordance / Common atrium', ru:'АВ-диск. / общее предс. (по 5)', n:5, p:3},
+      {en:'MS (2%) / TAPVC-PAPVC (2%) / URS (1%)', ru:'МС (2%) / АДЛВ (2%) / В. синус (1%)', n:4, p:2}
+    ];
+    document.getElementById('t2-bars').innerHTML = t2.map(r =>
+      `<div class="bar-row"><div class="bar-hd"><span>${lang==='ru'?r.ru:r.en}</span><span style="font-family:var(--mono);font-weight:700">${r.n} (${r.p}%)</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, r.p*1.65)}%;background:${r.p>=15?'var(--ac)':r.p>=10?'var(--amb)':'var(--pur)'}"></div></div></div>`
+    ).join('');
+  }
+
+  function renderOut() {
+    const ok = lang === 'ru' ? [
+      {l:'Ранняя летальность', v:'2,6–9%', c:'warn'},
+      {l:'15-л. выжив. (прост. / ТБ / слож.)', v:'96 / 90 / 90%', c:'ok'},
+      {l:'Свобода от реопер. (15 л.)', v:'87 / 72 / 100%', c:'ac'},
+      {l:'Субаортальная обстр.', v:'5–50% (Belli)', c:'bad'}
+    ] : [
+      {l:'Contemporary Early Mort.', v:'2.6–9%', c:'warn'},
+      {l:'15-Yr Surv. (Simp / SubPA / Comp)', v:'96 / 90 / 90%', c:'ok'},
+      {l:'15-Yr Free Reop (S / TB / ASO)', v:'87 / 72 / 100%', c:'ac'},
+      {l:'Subaortic Obstruction', v:'5–50% (Belli)', c:'bad'}
+    ];
+    document.getElementById('out-kpis').innerHTML = ok.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const bars = lang === 'ru' ? [
+      {l:'Brown (n=124): 15-л. выжив. — простая внутрисердечная коррекция', p:96, c:'var(--grn)'},
+      {l:'Brown: 15-л. выжив. — субпульмональный ДМЖП и straddling/гипопл.', p:90, c:'var(--ac)'},
+      {l:'Brown: 15-л. свобода от реоперации — простая пластика', p:87, c:'var(--grn)'},
+      {l:'Brown: 15-л. свобода от реоперации — субпульмональный ДМЖП', p:72, c:'var(--amb)'},
+      {l:'Brown: 15-л. свобода от реоперации — сложная анатомия (ASO + ДМЖП)', p:100, c:'var(--pur)'},
+      {l:'Фонтен в 20-летней серии Brown (ранняя летальность ~5%)', p:26.6, c:'var(--ac)'},
+      {l:'Lacour-Gayet (ДМЖП->ЛА + ASO, n=10): NYHA I, град. ≤15 мм (9/9 выж.)', p:90, c:'var(--grn)'}
+    ] : [
+      {l:'Brown (n=124): 15-Yr Survival — Simple Intracardiac Repair', p:96, c:'var(--grn)'},
+      {l:'Brown: 15-Yr Survival — Subpulmonary VSD & Straddling/Hypoplasia', p:90, c:'var(--ac)'},
+      {l:'Brown: 15-Yr Freedom from Reoperation — Simple Repair', p:87, c:'var(--grn)'},
+      {l:'Brown: 15-Yr Freedom from Reoperation — Subpulmonary VSD', p:72, c:'var(--amb)'},
+      {l:'Brown: 15-Yr Freedom from Reoperation — Complex Anatomy (ASO + VSD)', p:100, c:'var(--pur)'},
+      {l:'Modified Fontan Share in Brown 20-Yr Cohort (~5% early mort.)', p:26.6, c:'var(--ac)'},
+      {l:'Lacour-Gayet (VSD->PA + ASO, n=10): 9/9 surv. NYHA I, grad ≤15 mmHg @ 20 mo', p:90, c:'var(--grn)'}
+    ];
+    document.getElementById('out-bars').innerHTML = bars.map(b =>
+      `<div class="bar-row"><div class="bar-hd"><span>${b.l}</span><span style="font-family:var(--mono);font-weight:700">${b.p}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${b.p}%;background:${b.c}"></div></div></div>`
+    ).join('');
+
+    const rows = lang === 'ru' ? [
+      ['Расширенная септопластика (Belli, Рис. 71-6)','Рассечение МЖП через заплату (1) к верхушке + вшивание второй заплаты (2) для расширения ВОЛЖ при субаортальном стенозе (5–50%).'],
+      ['Неоаортальная недостаточность после ASO','Встречается достоверно чаще при ДОС от ПЖ, чем при простой ТМА; может требовать повторной пластики/протезирования клапана.'],
+      ['Паллиативные операции (42–75% в сериях)','Преимущественно mBT-шунт (~25% > 1 паллиации), снижается в эру первичной неонатальной коррекции.'],
+      ['Независимые факторы ранней смерти','Обструкция дуги аорты, АВСД, митральный стеноз/недостаточность, множественные ДМЖП и возраст < 1 месяца.']
+    ] : [
+      ['Extended Septoplasty (Belli, Fig. 71-6)','Incise septum leftward through initial baffle (1) toward apex + place second patch (2) to augment LVOT for subaortic stenosis (5–50%).'],
+      ['Neoaortic Regurgitation Post-ASO','Higher late incidence after ASO for DORV than after simple D-TGA; requires lifelong surveillance for valve repair/replacement.'],
+      ['Prior Palliation Rate (42–75%)','Historically mBT shunt (~25% required > 1 palliative stage); falling steadily with modern neonatal primary repair.'],
+      ['Early Mortality Risk Factors','Aortic arch obstruction, AV septal defect, mitral stenosis/regurgitation, multiple VSDs, and age < 1 month at repair.']
+    ];
+    document.getElementById('risk-tbl').innerHTML = `<thead><tr><th>${lang==='ru'?'Осложнение / Предиктор':'Event / Factor'}</th><th>${lang==='ru'?'Тактика и данные гл. 71':'Ch. 71 Evidence'}</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td style="font-weight:700">${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody>';
+  }
+
+  function renderControls() {
+    const D = T[lang];
+    document.getElementById('preset-row').innerHTML = D.presets.map((p,i) =>
+      `<button type="button" data-i="${i}">${p.l}</button>`
+    ).join('');
+    document.querySelectorAll('#preset-row button').forEach(b => {
+      b.onclick = () => { Object.assign(st, D.presets[+b.dataset.i].s); renderControls(); renderAlg(); renderTables(); };
+    });
+
+    const mkSeg = (id, key, opts) => {
+      const el = document.getElementById(id);
+      el.innerHTML = opts.map(o => `<button type="button" class="${o.cls||''} ${st[key]===o.id?'on':''}" data-v="${o.id}">${o.l}</button>`).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          st[key] = btn.dataset.v;
+          renderControls();
+          renderAlg();
+          renderTables();
+          postHeight();
+        };
+      });
+    };
+    mkSeg('seg-vsd', 'vsd', D.vsdOpts);
+    mkSeg('seg-rvoto', 'rvoto', D.rvotoOpts);
+    mkSeg('seg-comp', 'comp', D.compOpts);
+    mkSeg('seg-dim', 'dim', D.dimOpts);
+  }
+
+  function applyLang() {
+    const D = T[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('nav-back').textContent = D.back;
+    document.getElementById('nav-title').textContent = D.navT;
+    document.getElementById('hdr-title').textContent = D.hdrT;
+    document.getElementById('hdr-sub').textContent = D.hdrS;
+    document.getElementById('tab-alg-btn').textContent = D.t1;
+    document.getElementById('tab-tbl-btn').textContent = D.t2;
+    document.getElementById('tab-out-btn').textContent = D.t3;
+    document.getElementById('h-inputs').textContent = D.hIn;
+    document.getElementById('h-tree').textContent = D.hTree;
+    document.getElementById('l-vsd').textContent = D.lVsd;
+    document.getElementById('l-rvoto').textContent = D.lRvoto;
+    document.getElementById('l-comp').textContent = D.lComp;
+    document.getElementById('l-dim').textContent = D.lDim;
+    document.getElementById('h-t1').textContent = D.hT1;
+    document.getElementById('h-t2').textContent = D.hT2;
+    document.getElementById('l-av').textContent = D.lAv;
+    document.getElementById('h-bars').textContent = D.hBars;
+    document.getElementById('h-risk').textContent = D.hRisk;
+    document.getElementById('ft-text').textContent = D.ft;
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('btn-lang').textContent = lt;
+    document.getElementById('btn-lang-hdr').textContent = lt;
+    renderControls();
+    renderAlg();
+    renderTables();
+    renderOut();
+    postHeight();
+  }
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'dorv-management-selector' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','tbl','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-tbl-btn').onclick = () => activateTab('tbl');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','tbl','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

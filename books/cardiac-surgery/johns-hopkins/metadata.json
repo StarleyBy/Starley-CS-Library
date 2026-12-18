@@ -562,6 +562,78 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-68.md",
+            "title": "68. Tetralogy of Fallot",
+            "russian": "68. Тетрада Фалло",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-69.md",
+            "title": "69. Pulmonary Atresia with VSD and MAPCAs",
+            "russian": "69. Атрезия лёгочной артерии с ДМЖП и БАЛКА",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-70.md",
+            "title": "70. Pulmonary Stenosis and PA-IVS",
+            "russian": "70. Стеноз ЛА и АЛА с интактной МЖП",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-71.md",
+            "title": "71. Double Outlet Right Ventricle",
+            "russian": "71. Двойное отхождение сосудов от правого желудочка",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-72.md",
+            "title": "72. Truncus Arteriosus",
+            "russian": "72. Общий артериальный ствол",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-73.md",
+            "title": "73. Total Anomalous Pulmonary Venous Connection",
+            "russian": "73. Тотальный аномальный дренаж лёгочных вен",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-74.md",
+            "title": "74. Transposition of the Great Arteries",
+            "russian": "74. Транспозиция магистральных артерий",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-75.md",
+            "title": "75. Congenitally Corrected Transposition",
+            "russian": "75. Врождённо корригированная транспозиция",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       }

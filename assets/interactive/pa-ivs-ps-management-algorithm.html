@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pulmonary Stenosis &amp; PA/IVS: Stratified Algorithm, Z-Score &amp; CHSS Outcomes (Ch. 70)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:90px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:680px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:14px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:9px;padding:11px 13px;font-size:12.5px;line-height:1.55;border:1px solid var(--bd);background:var(--bg2)}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec h3{font-size:13px;margin-bottom:4px}
+
+.sl-row{display:flex;flex-direction:column;gap:4px}
+.sl-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.sl-top span.val{font-family:var(--mono);color:var(--ac);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+
+.bar-row{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.bar-hd{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600}
+.bar-track{height:9px;border-radius:99px;background:var(--bg2);border:1px solid var(--bd);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .25s ease}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.scard{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.scard.ok{border-color:var(--grn);background:rgba(74,222,128,.07)}
+.scard.warn{border-color:var(--amb);background:rgba(251,191,36,.08)}
+.scard.bad{border-color:var(--red);background:rgba(248,113,113,.08)}
+.scard h4{font-size:12.5px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:10px;padding:2px 6px;border-radius:99px;font-weight:700;background:var(--card);border:1px solid var(--bd);color:var(--tx2)}
+.scard p{font-size:11.5px;color:var(--tx2);line-height:1.45}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{font-size:11px;text-transform:uppercase;color:var(--tx2);background:var(--bg2)}
+
+.ft{margin-top:12px;font-size:11px;color:var(--tx3);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" id="nav-back" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-70">← Back to Ch. 70</a>
+    <span class="nm-t" id="nav-title">Pulmonary Stenosis &amp; PA/IVS Decision Algorithm &amp; Outcomes</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">PS &amp; PA/IVS: Stratified Repair Algorithm (Tables 70-1 &amp; 70-2), Z-Score &amp; CHSS Outcomes</h1>
+      <p id="hdr-sub">Lawrence, Kozik &amp; Plunkett (Ch. 70): TV Z-Score Grading (0 to -2 / -2 to -4 / -4 to -6), RVDCC/Ebstein Rules, Glenn/Fontan Snare Targets, &amp; CHSS 408-Neonate Cohort</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. PA/IVS Z-Score &amp; Repair Algorithm</button>
+    <button class="tab-btn" id="tab-hem-btn">2. Isolated PS &amp; Adjustable ASD / Fontan</button>
+    <button class="tab-btn" id="tab-out-btn">3. CHSS (408) &amp; Neonatal PS Benchmarks</button>
+  </div>
+
+  <!-- TAB 1: PA/IVS ALGORITHM -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="preset-row"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-inputs">Neonatal &amp; Interstage Cath Inputs</h2>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-z">Tricuspid Valve Annulus Z-Score</span><span class="val" id="v-z">-1.5</span></div>
+          <input type="range" id="in-z" min="-6.0" max="0.0" step="0.1" value="-1.5">
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-rv">RV Cavity &amp; Interstage TV Size</div>
+          <div class="seg" id="seg-rv"></div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-cor">Coronary Circulation (Cath Assessment)</div>
+          <div class="seg" id="seg-cor"></div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-eb">Tricuspid Valve Ebstein Malformation</div>
+          <div class="seg" id="seg-eb"></div>
+        </div>
+        <div class="insp" id="node-insp">
+          <div class="insp-t" id="insp-title">Click any node in Flowchart</div>
+          <div id="insp-body"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-tree">PA/IVS Stratified Pathway (Tables 70-1 &amp; 70-2)</h2>
+        <div class="kpis" id="alg-kpis"></div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 530" id="alg-svg" aria-label="PA/IVS Management Flowchart">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+        <div class="rec" id="alg-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PS & ADJUSTABLE ASD / FONTAN GUARDRAILS -->
+  <div class="tab-pane" id="pane-hem">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-hem-in">PS Gradient, Glenn SVC &amp; Fontan Snare Inputs</h2>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-grad">Isolated PS Mean RVOT Gradient</span><span class="val" id="v-grad">55 mmHg</span></div>
+          <input type="range" id="in-grad" min="15" max="90" step="1" value="55">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-svc">Bidirectional Glenn Clamped SVC Pressure</span><span class="val" id="v-svc">26 mmHg</span></div>
+          <input type="range" id="in-svc" min="15" max="45" step="1" value="26">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-ra">Adjustable ASD Target RA / SVP Pressure</span><span class="val" id="v-ra">13 mmHg</span></div>
+          <input type="range" id="in-ra" min="8" max="22" step="1" value="13">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-sao2">Post-CPB / Fontan Arterial SaO₂ (%)</span><span class="val" id="v-sao2">84%</span></div>
+          <input type="range" id="in-sao2" min="68" max="98" step="1" value="84">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-age">Lateral Tunnel Fenestration Age (yr)</span><span class="val" id="v-age">4 yr</span></div>
+          <input type="range" id="in-age" min="2" max="10" step="1" value="4">
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-hem-out">Hemodynamic Thresholds &amp; Operative Targets (Ch. 70)</h2>
+        <div class="kpis" id="hem-kpis"></div>
+        <div class="rec" id="hem-rec"></div>
+        <div class="cards" id="hem-cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: CHSS & PS OUTCOMES -->
+  <div class="tab-pane" id="pane-out">
+    <div class="pnl">
+      <div class="ctl-grp">
+        <div class="ctl-lbl" id="l-series">Select Outcome Cohort (Ch. 70)</div>
+        <div class="seg" id="seg-series"></div>
+      </div>
+      <div class="kpis" id="out-kpis"></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="pnl" style="padding:12px">
+          <h2 id="h-bars">CHSS 408-Neonate Survival &amp; 15-Year Endpoints</h2>
+          <div id="out-bars"></div>
+        </div>
+        <div class="pnl" style="padding:12px">
+          <h2 id="h-tech">Procedural Details &amp; ICU Guardrails</h2>
+          <table class="tbl" id="tech-tbl"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft">
+    <span id="ft-text">Source: Lawrence CL, Kozik DJ, Plunkett MD. Pulmonary Stenosis and PA/IVS. Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 70.</span>
+    <span>Starley Medical Library • PS &amp; PA/IVS Module</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(window.location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+
+  const st = {
+    z: -1.5,
+    rv: 'mild',     // mild (>2/3), mod2 (1/2-2/3), mod1 (1/3-1/2), sev (<1/3)
+    cor: 'none',    // none, narrow, rvdcc
+    eb: 'no',       // no, yes
+    selNode: 'n_d_mild',
+    grad: 55,
+    svc: 26,
+    ra: 13,
+    sao2: 84,
+    age: 4,
+    series: 'chss'
+  };
+
+  const T = {
+    en: {
+      back: '← Back to Ch. 70',
+      navT: 'Pulmonary Stenosis & PA/IVS Decision Algorithm & Outcomes',
+      hdrT: 'PS & PA/IVS: Stratified Repair Algorithm (Tables 70-1 & 70-2), Z-Score & CHSS Outcomes',
+      hdrS: 'Lawrence, Kozik & Plunkett (Ch. 70): TV Z-Score Grading (0 to -2 / -2 to -4 / -4 to -6), RVDCC/Ebstein Rules, Glenn/Fontan Snare Targets, & CHSS 408-Neonate Cohort',
+      t1: '1. PA/IVS Z-Score & Repair Algorithm',
+      t2: '2. Isolated PS & Adjustable ASD / Fontan',
+      t3: '3. CHSS (408) & Neonatal PS Benchmarks',
+      hIn: 'Neonatal & Interstage Cath Inputs',
+      hTree: 'PA/IVS Stratified Pathway (Tables 70-1 & 70-2)',
+      lZ: 'Tricuspid Valve Annulus Z-Score',
+      lRv: 'RV Cavity & Interstage TV Size',
+      lCor: 'Coronary Circulation (Cath Assessment)',
+      lEb: 'Tricuspid Valve Ebstein Malformation',
+      hHemIn: 'PS Gradient, Glenn SVC & Fontan Snare Inputs',
+      hHemOut: 'Hemodynamic Thresholds & Operative Targets (Ch. 70)',
+      lGrad: 'Isolated PS Mean RVOT Gradient',
+      lSvc: 'Bidirectional Glenn Clamped SVC Pressure',
+      lRa: 'Adjustable ASD Target RA / SVP Pressure',
+      lSao2: 'Post-CPB / Fontan Arterial SaO₂ (%)',
+      lAge: 'Lateral Tunnel Fenestration Age (yr)',
+      lSeries: 'Select Outcome Cohort (Ch. 70)',
+      hBars: 'CHSS 408-Neonate Survival & 15-Year Endpoints',
+      hTech: 'Procedural Details & ICU Guardrails',
+      ft: 'Source: Lawrence CL, Kozik DJ, Plunkett MD. Pulmonary Stenosis and PA/IVS. Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 70.',
+      rvOpts: [
+        {id:'mild', l:'Mild >2/3 Normal', cls:'ok'},
+        {id:'mod2', l:'Mod (TV 1/2–2/3)', cls:'ac'},
+        {id:'mod1', l:'Mod (TV 1/3–1/2)', cls:'warn'},
+        {id:'sev', l:'Severe <1/3 Normal', cls:'bad'}
+      ],
+      corOpts: [
+        {id:'none', l:'Intact / No Fistulas', cls:'ok'},
+        {id:'narrow', l:'Narrow Sinusoids (No RVDCC)', cls:'warn'},
+        {id:'rvdcc', l:'RVDCC (10–15%)', cls:'bad'}
+      ],
+      ebOpts: [
+        {id:'no', l:'No Ebstein', cls:'ok'},
+        {id:'yes', l:'Ebstein TV (10%)', cls:'bad'}
+      ],
+      seriesOpts: [
+        {id:'chss', l:'CHSS PA/IVS (408 Neonates)'},
+        {id:'ps', l:'Critical & Balloon PS (Hanley / Rao)'}
+      ],
+      presets: [
+        {l:'Mild PA/IVS (Z -1.2) -> 2V Repair', s:{z:-1.2,rv:'mild',cor:'none',eb:'no'}},
+        {l:'Mod PA/IVS (Z -3.0, TV 1/2–2/3) -> Conduit 2V', s:{z:-3.0,rv:'mod2',cor:'none',eb:'no'}},
+        {l:'Mod PA/IVS (Z -3.4, TV 1/3–1/2) -> 1.5V Glenn', s:{z:-3.4,rv:'mod1',cor:'none',eb:'no'}},
+        {l:'Severe PA/IVS (Z -5.0) -> Staged Fontan', s:{z:-5.0,rv:'sev',cor:'narrow',eb:'no'}},
+        {l:'RVDCC Present -> No Decompression!', s:{z:-4.8,rv:'sev',cor:'rvdcc',eb:'no'}},
+        {l:'Ebstein PA/IVS (10%) -> Consider OHT', s:{z:-1.0,rv:'mild',cor:'none',eb:'yes'}}
+      ]
+    },
+    ru: {
+      back: '← Назад к гл. 70',
+      navT: 'Стеноз ЛА и АЛА/ИМЖП: алгоритм, Z-score и результаты',
+      hdrT: 'СЛА и АЛА/ИМЖП: алгоритм (Таблицы 70-1 и 70-2), Z-score ТК и исходы CHSS',
+      hdrS: 'Протокол Lawrence, Kozik и Plunkett (гл. 70): градация по Z-score ТК (0 до -2 / -2 до -4 / -4 до -6), ПЖЗКЦ/Эбштейн, ориентиры Гленна/Фонтена и когорта CHSS (408)',
+      t1: '1. Алгоритм АЛА/ИМЖП (Z-score ТК)',
+      t2: '2. СЛА и регулируемый ДМПП / Фонтен',
+      t3: '3. Серия CHSS (408) и результаты СЛА',
+      hIn: 'Параметры новорождённого и зондирования',
+      hTree: 'Стратифицированная схема АЛА/ИМЖП (Таблицы 70-1 и 70-2)',
+      lZ: 'Z-score фиброзного кольца ТК',
+      lRv: 'Полость ПЖ и рост ТК к этапу коррекции',
+      lCor: 'Коронарное русло (по зондированию)',
+      lEb: 'Аномалия Эбштейна трикуспидального клапана',
+      hHemIn: 'Градиент СЛА, давление ВПВ и турникет Фонтена',
+      hHemOut: 'Гемодинамические пороги и операционные ориентиры (гл. 70)',
+      lGrad: 'Средний градиент ВОПЖ при изолированном СЛА',
+      lSvc: 'Давление в пережатой ВПВ при операции Гленна',
+      lRa: 'Целевое ЦВД ПП / системное венозное давление',
+      lSao2: 'Артериальная сатурация SaO₂ после ИК (%)',
+      lAge: 'Возраст для размера фенестрации Фонтена (лет)',
+      lSeries: 'Выберите клиническую когорту (гл. 70)',
+      hBars: 'Выживаемость и 15-летние исходы CHSS (N = 408)',
+      hTech: 'Ключевые технические детали и ориентиры ОРИТ',
+      ft: 'Источник: Lawrence CL, Kozik DJ, Plunkett MD. СЛА и АЛА/ИМЖП. Johns Hopkins Textbook of Cardiothoracic Surgery, 2-е изд., гл. 70.',
+      rvOpts: [
+        {id:'mild', l:'Лёгкая >2/3', cls:'ok'},
+        {id:'mod2', l:'Умерен. (ТК 1/2–2/3)', cls:'ac'},
+        {id:'mod1', l:'Умерен. (ТК 1/3–1/2)', cls:'warn'},
+        {id:'sev', l:'Тяжёлая <1/3', cls:'bad'}
+      ],
+      corOpts: [
+        {id:'none', l:'Интактные / без фистул', cls:'ok'},
+        {id:'narrow', l:'Узкие синусоиды (без ПЖЗКЦ)', cls:'warn'},
+        {id:'rvdcc', l:'ПЖЗКЦ / RVDCC (10–15%)', cls:'bad'}
+      ],
+      ebOpts: [
+        {id:'no', l:'Нет Эбштейна', cls:'ok'},
+        {id:'yes', l:'Аномалия Эбштейна (10%)', cls:'bad'}
+      ],
+      seriesOpts: [
+        {id:'chss', l:'CHSS АЛА/ИМЖП (408 новорожд.)'},
+        {id:'ps', l:'Критический и баллонный СЛА (Hanley / Rao)'}
+      ],
+      presets: [
+        {l:'Лёгкая АЛА/ИМЖП (Z -1,2) -> 2V', s:{z:-1.2,rv:'mild',cor:'none',eb:'no'}},
+        {l:'Умерен. (Z -3,0, ТК 1/2–2/3) -> 2V кондуит', s:{z:-3.0,rv:'mod2',cor:'none',eb:'no'}},
+        {l:'Умерен. (Z -3,4, ТК 1/3–1/2) -> 1,5V Гленн', s:{z:-3.4,rv:'mod1',cor:'none',eb:'no'}},
+        {l:'Тяжёлая (Z -5,0) -> Этапный Фонтен', s:{z:-5.0,rv:'sev',cor:'narrow',eb:'no'}},
+        {l:'ПЖЗКЦ / RVDCC -> Без декомпрессии!', s:{z:-4.8,rv:'sev',cor:'rvdcc',eb:'no'}},
+        {l:'Эбштейн (10%) -> Трансплантация сердца', s:{z:-1.0,rv:'mild',cor:'none',eb:'yes'}}
+      ]
+    }
+  };
+
+  const NODES = {
+    n_stab: {x:260,y:8,w:300,h:34, en:['PGE₁ Stabilization + Cath (Echo + L/R Heart)','Balloon ASD septostomy if restrictive ASD'], ru:['Стабилизация на PGE₁ + Зондирование (Эхо + Л/П)','Баллонная атриосептостомия при рестриктивном ДМПП'],
+      infoEn:'Immediate PGE1 keeps PDA open (untreated PA/IVS mortality is 50% at 2 wk, ~85% at 6 mo). Selective coronary + RV injections exclude RVDCC before any surgical RV decompression.',
+      infoRu:'Инфузия PGE1 удерживает ОАП (без операции летальность 50% к 2 нед, ~85% к 6 мес). Селективная коронарография + вентрикулография ПЖ обязательны для исключения ПЖЗКЦ.'},
+    n_ebs: {x:15,y:58,w:175,h:46, en:['Ebstein TV (10%)','Massive RA, LV compression (>50% mort)'], ru:['Аномалия Эбштейна (10%)','Дилатация ПП/ПЖ (летальность >50%)'],
+      infoEn:'10% of PA/IVS neonates have Ebstein malformation with dilated RV compressing the LV (>50% conventional surgical mortality). Consider primary orthotopic heart transplantation.',
+      infoRu:'10% больных с АЛА/ИМЖП имеют аномалию Эбштейна со сдавлением ЛЖ дилатированным ПЖ (летальность >50%). Показано рассмотрение первичной трансплантации сердца.'},
+    n_rvd: {x:630,y:58,w:175,h:46, en:['RVDCC (10–15%)','Proximal coronary stenosis / fistulas'], ru:['ПЖЗКЦ / RVDCC (10–15%)','Стеноз коронарных артерий'],
+      infoEn:'Right ventricle–dependent coronary circulation: RV decompression (RVOT patch, PV or TV valvotomy) causes acute MI and death! Maintain systemic RV pressure -> Fontan track.',
+      infoRu:'ПЖ-зависимая коронарная циркуляция: любая декомпрессия ПЖ смертельно опасна (острый ИМ)! Сохранять системное давление ПЖ и вести на этапный Фонтен.'},
+    n_n_mild: {x:205,y:120,w:135,h:48, en:['Mild (Z 0 to -2)','PV valvotomy + shunt + PDA ligation'], ru:['Лёгкая (Z 0..-2)','Вальвулотомия + шунт + ОАП'],
+      infoEn:'RV >2/3 normal, well-developed RVOT. Body favors PV valvotomy + small aorta-to-PA shunt + PDA ligation (Table 70-1 notes TAP+shunt or valvotomy only).',
+      infoRu:'ПЖ >2/3 нормы, развитый ВОПЖ. Вальвулотомия ЛА + системно-лёгочный шунт + перевязка ОАП (в Табл. 70-1 указана также заплата + шунт или только вальвулотомия).'},
+    n_n_mod: {x:350,y:120,w:135,h:48, en:['Moderate (Z -2 to -4)','PV valvotomy + TAP + shunt'], ru:['Умеренная (Z -2..-4)','Вальвулотомия + ТЗ + шунт'],
+      infoEn:'RV 1/3–2/3 normal. PV valvotomy + transannular patch (pericardium or Gore-Tex; Fig. 70-2 off-pump optional) + aorta-PA shunt + PDA ligation to grow TV & RV.',
+      infoRu:'ПЖ 1/3–2/3 нормы. Вальвулотомия + трансаннулярная заплата (возможна без ИК, Рис. 70-2) + шунт + перевязка ОАП для стимуляции роста ПЖ и ТК.'},
+    n_n_sev: {x:495,y:120,w:135,h:48, en:['Severe (Z -4 to -6)','BAS + PDA stent / shunt (± TV valvotomy)'], ru:['Тяжёлая (Z -4..-6)','БАС + стент ОАП / шунт (± ТК)'],
+      infoEn:'RV <1/3 normal. Balloon atrial septostomy + PDA stent or Ao-PA/mBT shunt. Narrow tortuous sinusoids (no RVDCC): closed/open TV valvotomy can decompress RV; ligate broad epicardial fistulas at shunt.',
+      infoRu:'ПЖ <1/3 нормы. БАС + стент ОАП или шунт mBT. Без ПЖЗКЦ при узких синусоидах возможна вальвулотомия ТК; широкие эпикардиальные фистулы перевязывают.'},
+    n_cath: {x:260,y:192,w:300,h:34, en:['Interstage Cath: 3–6 mo (2–3 mo if Severe)','Reassess TV/RV cavity growth (may diverge)'], ru:['Контрольное зондирование: 3–6 мес (2–3 тяж.)','Оценка раздельного роста ТК и полости ПЖ'],
+      infoEn:'Assess RV/TV growth before definitive repair; unlike neonates, TV size and RV cavity size may diverge in older infants.',
+      infoRu:'Оценка роста ТК и ПЖ; в старшем возрасте размеры ТК и полости ПЖ могут не совпадать.'},
+    n_d_mild: {x:45,y:252,w:170,h:52, en:['Mild: 2-Ventricle Repair','RV/RVOT enl. + monocusp/homograft + Adj. ASD'], ru:['Лёгкая: 2V-коррекция','ПЖ/ВОПЖ + моностворка/гомогр. + рег. ДМПП'],
+      infoEn:'Table 70-2: Adjustable ASD snare (Fig. 70-3; target RA 12–14 mmHg, SaO2 ≥88%), trabecular muscle resection sparing papillary muscles, monocusp/bioprosthetic/homograft/Contegra®, shunt takedown.',
+      infoRu:'Таблица 70-2: регулируемый ДМПП (Рис. 70-3), расширение ПЖ/ВОПЖ, моностворка/биопротез/гомографт/Contegra®, перевязка шунта.'},
+    n_d_mod2: {x:225,y:252,w:170,h:52, en:['Mod (TV 1/2–2/3): 2V Repair','Adj. ASD + RV enl. + valved RV–PA conduit'], ru:['Умерен. (ТК 1/2–2/3): 2V','Рег. ДМПП + расширение ПЖ + кондуит'],
+      infoEn:'When TV grows to 1/2–2/3 normal: partial/adjustable ASD closure + RV cavity enlargement + valved RV-to-PA conduit (or homograft/oversized porcine under TAP, Fig. 70-4).',
+      infoRu:'При ТК 1/2–2/3 нормы: регулируемый ДМПП + резекция трабекул ПЖ + клапанный кондуит ПЖ–ЛА или биопротез (Рис. 70-4).'},
+    n_d_mod1: {x:405,y:252,w:185,h:52, en:['Mod (TV 1/3–1/2): 1.5V Repair','Bidirectional Glenn (1/3 SVC) + RV–PA + Adj. ASD'], ru:['Умерен. (ТК 1/3–1/2): 1,5V','Гленн (1/3 ВПВ) + ПЖ–ЛА + рег. ДМПП'],
+      infoEn:'Partial biventricular ("1.5-ventricle") repair: Bidirectional Glenn (Fig. 70-5) offloads 1/3 SVC directly to PAs while 2/3 IVC traverses TV/RV; adjustable ASD maintains RA-LA gradient promoting RV growth toward future 2V or Fontan.',
+      infoRu:'«Полуторажелудочковая» коррекция: шунт Гленна (Рис. 70-5) разгружает 1/3 возврата ВПВ в ЛА, 2/3 (НПВ) идут через ПЖ; градиент на рег. ДМПП стимулирует рост к возможной 2V-пластике или Фонтену.'},
+    n_d_sev: {x:600,y:252,w:205,h:52, en:['Severe / RVDCC: 1V Track','Bidirectional Glenn (3–6 mo) -> Fontan (2–4 yr)'], ru:['Тяжёлая / ПЖЗКЦ: 1V','Шунт Гленна (3–6 мес) -> Фонтен (2–4 г)'],
+      infoEn:'Staged Glenn (3–6 mo; NO RV decompression if RVDCC) -> Lateral tunnel (Fig. 70-6, 4/6/8 mm fenestration) or Extracardiac Fontan (Fig. 70-7, 16–20 mm, warfarin ≤1 yr). For RVDCC add atrial septectomy + coronary sinus unroofing at Fontan.',
+      infoRu:'Этапный Гленн (3–6 мес; БЕЗ декомпрессии ПЖ при ПЖЗКЦ) -> Фонтен в 2–4 года (латеральный туннель Рис. 70-6 или экстракардиальный Рис. 70-7 с варфарином ≤1 года; при ПЖЗКЦ + иссечение МПП и фенестрация венечного синуса).'},
+    n_end_oht: {x:15,y:346,w:220,h:44, en:['Primary Heart Transplant Track','High mortality (>50%) in Ebstein / refractory RVDCC'], ru:['Трансплантация сердца','Высокая летальность (>50%) при Эбштейне / ПЖЗКЦ'],
+      infoEn:'Considered upfront for PA/IVS + Ebstein malformation with LV compression (>50% surgical mortality), or after early shunt in RVDCC with severe RV dysfunction.',
+      infoRu:'Рассматривается первично при сочетании АЛА/ИМЖП с аномалией Эбштейна (>50% летальности) или при ПЖЗКЦ с тяжёлой дисфункцией ПЖ.'},
+    n_end_2v: {x:255,y:346,w:260,h:44, en:['Biventricular / 1.5V Circulation','Target RA 12–14 mmHg, SaO₂ ≥ 88% (FiO₂ 100%)'], ru:['2V или 1,5V гемодинамика','Цель ПП 12–14 мм рт. ст., SaO₂ ≥ 88%'],
+      infoEn:'Adjustable ASD closed slowly off CPB targeting RA 12–14 mmHg & SaO2 ≥ 88% on 100% FiO2; closes permanently later to prevent paradoxical embolism.',
+      infoRu:'Кисет ДМПП затягивают до ПП 12–14 мм рт. ст. и SaO2 ≥ 88% при FiO2 100%; закрывают окончательно при переносимости (профилактика парадоксальных эмболий).'},
+    n_end_1v: {x:535,y:346,w:270,h:44, en:['Fontan Completion (≤ 16 mmHg, SaO₂ 80–85%)','SVP 12–15 mmHg, Qp:Qs 1.5:1; extubate <24h, IJV <12h'], ru:['Завершение Фонтена (≤ 16 мм рт. ст., SaO₂ 80–85%)','ЦВД 12–15, Qp:Qs 1,5:1; экстуб. <24ч, ЯВ <12ч'],
+      infoEn:'Maintain Fontan ≤ 16 mmHg, SaO2 80–85% (FiO2 50%), SVP 12–15 mmHg (up to 1/3 shunted across fenestration). Direct NTG+PGE1 into circuit or ventilator iNO for high PVR. Remove IJV <12h.',
+      infoRu:'Давление Фонтена ≤ 16 мм рт. ст., SaO2 80–85% (FiO2 50%), ЦВД 12–15 мм рт. ст. Для снижения ЛСС — NTG+PGE1 в контур или iNO в ИВЛ; удаление яремного катетера <12ч.'},
+    n_isc: {x:535,y:410,w:270,h:42, en:['RVDCC Ischemia Rescue Options','Aortic-to-RV shunt (bidirectional) or IMA CABG'], ru:['Спасение при ишемии ПЖЗКЦ','Аорто-правожелудочковый шунт / МКШ / ОШТ'],
+      infoEn:'If preop/intraop ischemia occurs in RVDCC: experimental aortic-to-RV shunt raises RV diastolic/systolic perfusion (bidirectional/biphasic flow), or IMA CABG if inadvertent decompression occurred.',
+      infoRu:'При ишемии на фоне ПЖЗКЦ описаны аорто-ПЖ шунт (двухфазный кровоток) и экстренное МКШ при непреднамеренной декомпрессии.'}
+  };
+
+  function effectiveTier() {
+    if (st.eb === 'yes') return 'ebstein';
+    if (st.cor === 'rvdcc') return 'rvdcc';
+    if (st.rv === 'sev' || st.z < -4.0) return 'sev';
+    if (st.rv === 'mod1' || st.rv === 'mod2' || (st.z <= -2.0 && st.z >= -4.0)) return st.rv === 'mod1' ? 'mod1' : 'mod2';
+    return 'mild';
+  }
+
+  function renderAlg() {
+    document.getElementById('v-z').textContent = st.z.toFixed(1);
+    const tier = effectiveTier();
+    const nodes = new Set(['n_stab']);
+    const edges = new Set();
+
+    if (tier === 'ebstein') {
+      nodes.add('n_ebs'); nodes.add('n_end_oht');
+      edges.add('e_st_eb'); edges.add('e_eb_oht');
+    } else if (tier === 'rvdcc') {
+      nodes.add('n_rvd'); nodes.add('n_cath'); nodes.add('n_d_sev'); nodes.add('n_end_1v'); nodes.add('n_isc');
+      edges.add('e_st_rvd'); edges.add('e_rvd_c'); edges.add('e_c_ds'); edges.add('e_ds_1v'); edges.add('e_1v_isc');
+    } else if (tier === 'mild') {
+      nodes.add('n_n_mild'); nodes.add('n_cath'); nodes.add('n_d_mild'); nodes.add('n_end_2v');
+      edges.add('e_st_nm'); edges.add('e_nm_c'); edges.add('e_c_dm'); edges.add('e_dm_2v');
+    } else if (tier === 'mod2') {
+      nodes.add('n_n_mod'); nodes.add('n_cath'); nodes.add('n_d_mod2'); nodes.add('n_end_2v');
+      edges.add('e_st_nmd'); edges.add('e_nmd_c'); edges.add('e_c_dm2'); edges.add('e_dm2_2v');
+    } else if (tier === 'mod1') {
+      nodes.add('n_n_mod'); nodes.add('n_cath'); nodes.add('n_d_mod1'); nodes.add('n_end_2v');
+      edges.add('e_st_nmd'); edges.add('e_nmd_c'); edges.add('e_c_dm1'); edges.add('e_dm1_2v');
+    } else {
+      nodes.add('n_n_sev'); nodes.add('n_cath'); nodes.add('n_d_sev'); nodes.add('n_end_1v');
+      edges.add('e_st_ns'); edges.add('e_ns_c'); edges.add('e_c_ds'); edges.add('e_ds_1v');
+    }
+
+    const EDGES = [
+      {id:'e_st_eb', d:'M260,25 L102,25 L102,58', cls:'on-bad'},
+      {id:'e_st_rvd', d:'M560,25 L717,25 L717,58', cls:'on-bad'},
+      {id:'e_st_nm', d:'M330,42 L330,85 L272,85 L272,120', cls:'on-ok'},
+      {id:'e_st_nmd', d:'M410,42 L410,120', cls:'on'},
+      {id:'e_st_ns', d:'M490,42 L490,85 L562,85 L562,120', cls:'on-warn'},
+      {id:'e_nm_c', d:'M272,168 L272,180 L360,180 L360,192', cls:'on-ok'},
+      {id:'e_nmd_c', d:'M417,168 L417,192', cls:'on'},
+      {id:'e_ns_c', d:'M562,168 L562,180 L470,180 L470,192', cls:'on-warn'},
+      {id:'e_rvd_c', d:'M717,104 L717,209 L560,209', cls:'on-bad'},
+      {id:'e_c_dm', d:'M310,226 L310,238 L130,238 L130,252', cls:'on-ok'},
+      {id:'e_c_dm2', d:'M380,226 L380,238 L310,238 L310,252', cls:'on'},
+      {id:'e_c_dm1', d:'M450,226 L450,238 L497,238 L497,252', cls:'on-warn'},
+      {id:'e_c_ds', d:'M520,226 L520,238 L702,238 L702,252', cls:'on-bad'},
+      {id:'e_eb_oht', d:'M102,104 L102,346', cls:'on-bad'},
+      {id:'e_dm_2v', d:'M130,304 L130,324 L385,324 L385,346', cls:'on-ok'},
+      {id:'e_dm2_2v', d:'M310,304 L310,324 L385,324 L385,346', cls:'on'},
+      {id:'e_dm1_2v', d:'M497,304 L497,324 L385,324 L385,346', cls:'on-warn'},
+      {id:'e_ds_1v', d:'M702,304 L702,346', cls:'on-bad'},
+      {id:'e_1v_isc', d:'M670,390 L670,410', cls:'on-bad'}
+    ];
+
+    document.getElementById('svg-edges').innerHTML = EDGES.map(e => {
+      const cls = 'edge' + (edges.has(e.id) ? ' ' + e.cls : '');
+      return `<path class="${cls}" d="${e.d}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    document.getElementById('svg-nodes').innerHTML = Object.entries(NODES).map(([id, n]) => {
+      const on = nodes.has(id);
+      const sel = st.selNode === id ? ' sel' : '';
+      let aCls = ' dim';
+      if (on) {
+        if (id === 'n_ebs' || id === 'n_rvd' || id === 'n_end_oht' || id === 'n_isc' || id === 'n_d_sev') aCls = ' active-bad';
+        else if (id.includes('mod1') || id.includes('sev') || id === 'n_n_mod') aCls = ' active-warn';
+        else if (id.includes('mild') || id === 'n_end_2v') aCls = ' active-ok';
+        else aCls = ' active';
+      }
+      const lines = lang === 'ru' ? n.ru : n.en;
+      return `<g class="node-g${aCls}${sel}" data-id="${id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 15}">${lines[0]}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + (lines.length>1?29:15)}">${lines[1]||''}</text>
+      </g>`;
+    }).join('');
+
+    document.querySelectorAll('#svg-nodes .node-g').forEach(g => {
+      g.onclick = () => { st.selNode = g.dataset.id; renderAlg(); };
+    });
+
+    const sn = NODES[st.selNode] || NODES.n_stab;
+    document.getElementById('insp-title').textContent = (lang === 'ru' ? sn.ru : sn.en)[0];
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.infoRu : sn.infoEn;
+
+    const kpiData = lang === 'ru' ? [
+      {l:'Z-score ТК / ПЖ', v:`Z ${st.z.toFixed(1)}`, c: st.z >= -2 ? 'ok' : st.z >= -4 ? 'warn' : 'bad'},
+      {l:'Коронарный статус', v: st.cor==='rvdcc'?'ПЖЗКЦ (Запрет декомпр.)':st.cor==='narrow'?'Узкие синусоиды':'Интактны', c: st.cor==='rvdcc'?'bad':st.cor==='narrow'?'warn':'ok'},
+      {l:'Неонатальный этап', v: tier==='ebstein'?'Трансплант./шунт':tier==='rvdcc'?'Только шунт (БЕЗ дек.)':tier==='mild'?'Вальвулот.+шунт':tier.startsWith('mod')?'Вальв.+ТЗ+шунт':'БАС+стент/шунт', c: tier==='mild'?'ok':tier==='ebstein'||tier==='rvdcc'?'bad':'warn'},
+      {l:'Целевой финал', v: tier==='ebstein'?'ОШТ (>50% летал.)':tier==='mild'||tier==='mod2'?'2V-коррекция':tier==='mod1'?'1,5V (Гленн+ПЖ–ЛА)':'Этапный Фонтен', c: tier==='mild'||tier==='mod2'?'ok':tier==='mod1'?'warn':'bad'}
+    ] : [
+      {l:'TV Z-Score', v:`Z ${st.z.toFixed(1)}`, c: st.z >= -2 ? 'ok' : st.z >= -4 ? 'warn' : 'bad'},
+      {l:'Coronary Status', v: st.cor==='rvdcc'?'RVDCC (No RV Decomp!)':st.cor==='narrow'?'Narrow Sinusoids':'No Fistulas', c: st.cor==='rvdcc'?'bad':st.cor==='narrow'?'warn':'ok'},
+      {l:'Neonatal Op (Tbl 70-1)', v: tier==='ebstein'?'Consider OHT':tier==='rvdcc'?'Shunt Only (No Decomp)':tier==='mild'?'Valvotomy + Shunt':tier.startsWith('mod')?'Valvotomy + TAP + Shunt':'BAS + Stent/Shunt', c: tier==='mild'?'ok':tier==='ebstein'||tier==='rvdcc'?'bad':'warn'},
+      {l:'Definitive Track (Tbl 70-2)', v: tier==='ebstein'?'Orthotopic Transplant':tier==='mild'||tier==='mod2'?'2-Ventricle Repair':tier==='mod1'?'1.5V Glenn + Conduit':'Staged Fontan', c: tier==='mild'||tier==='mod2'?'ok':tier==='mod1'?'warn':'bad'}
+    ];
+    document.getElementById('alg-kpis').innerHTML = kpiData.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rec = document.getElementById('alg-rec');
+    rec.className = 'rec ' + (tier==='mild'||tier==='mod2'?'ok':tier==='mod1'?'warn':'bad');
+    if (lang === 'ru') {
+      rec.innerHTML = tier==='ebstein'
+        ? `<h3>⛔ АЛА/ИМЖП + аномалия Эбштейна (10%): риск обычной хирургии > 50%</h3>Выраженная дилатация ПП и ПЖ смещает МЖП в ЛЖ и компрометирует системный выброс. Стандартные операции дают > 50% летальности; первичным методом выбора должна рассматриваться ортотопическая трансплантация сердца.`
+        : tier==='rvdcc'
+        ? `<h3>⛔ Выявлена ПЖ-зависимая коронарная циркуляция (RVDCC, 10–15%): ДЕКОМПРЕССИЯ ПЖ ЗАПРЕЩЕНА!</h3>Попытка пластики ВОПЖ, лёгочной или трикуспидальной вальвулотомии вызовет острый инфаркт миокарда. Стратегия — одножелудочковая паллиация (системно-лёгочный шунт → Гленн в 3–6 мес БЕЗ декомпрессии ПЖ → Фонтен в 2–4 года с иссечением МПП и фенестрацией венечного синуса).`
+        : tier==='mild'
+        ? `<h3>✅ Лёгкая гипоплазия ПЖ (Z 0 до -2, ПЖ > 2/3): двухжелудочковая коррекция</h3>У новорождённого: вальвулотомия ЛА + небольшой шунт + перевязка ОАП. В старшем возрасте (Таблица 70-2): регулируемый ДМПП (Рис. 70-3), расширение ПЖ/ВОПЖ и моностворчатая заплата/гомографт/Contegra® с перевязкой шунта.`
+        : tier==='mod2'
+        ? `<h3>✅ Умеренная гипоплазия (Z -2 до -4, ТК вырос до 1/2–2/3): двухжелудочковая коррекция</h3>Неонатально: вальвулотомия + трансаннулярная заплата (возможна off-pump Рис. 70-2) + шунт. При росте ТК до 1/2–2/3 нормы: регулируемый ДМПП + резекция трабекул ПЖ + клапанный кондуит ПЖ–ЛА (или биопротез Рис. 70-4).`
+        : tier==='mod1'
+        ? `<h3>⚠️ Умеренная гипоплазия (Z -2 до -4, ТК 1/3–1/2): 1,5-желудочковая коррекция</h3>Двунаправленный шунт Гленна (Рис. 70-5) переводит ~1/3 венозного возврата (ВПВ) в ЛА, оставляя 2/3 (НПВ) через ПЖ и кондуит ПЖ–ЛА. Градиент на регулируемом ДМПП стимулирует дальнейший рост ПЖ (перспектива снятия шунта Гленна к 2V или переход на Фонтен).`
+        : `<h3>🚨 Тяжёлая гипоплазия ПЖ (Z -4 до -6, ПЖ < 1/3): этапная паллиация Фонтена</h3>Неонатально: БАС + стентирование ОАП или шунт mBT (при узких извитых синусоидах без ПЖЗКЦ возможна вальвулотомия ТК). Повторное зондирование в 2–3 мес → Гленн в 3–6 мес → Фонтен с регулируемой фенестрацией (Рис. 70-6, 70-7) в 3–4 года.`;
+    } else {
+      rec.innerHTML = tier==='ebstein'
+        ? `<h3>⛔ PA/IVS + Ebstein Malformation (10%): > 50% Conventional Surgical Mortality</h3>Massive RA/RV enlargement shifts the septum and compresses the LV cavity. Because aorta-to-PA shunting often fails to rescue LV output (> 50% mortality), consider upfront orthotopic heart transplantation.`
+        : tier==='rvdcc'
+        ? `<h3>⛔ RVDCC Confirmed (10–15%): NEVER Decompress the Right Ventricle!</h3>RVOT patching or pulmonary/tricuspid valvotomy drops RV perfusion pressure and triggers fatal acute MI. Maintain systemic RV pressure -> systemic shunt -> bidirectional Glenn at 3–6 mo (no RV decompression) -> Fontan at 2–4 yr with atrial septectomy & coronary sinus unroofing.`
+        : tier==='mild'
+        ? `<h3>✅ Mild RV Hypoplasia (Z 0 to -2, RV > 2/3): Biventricular Repair Track</h3>Neonate: PV valvotomy + small aorta-to-PA shunt + PDA ligation (Table 70-1 also lists TAP + shunt or valvotomy only). Definitive stage: adjustable ASD snare (Fig. 70-3), RV/RVOT enlargement, monocusp/homograft/Contegra®, and shunt takedown.`
+        : tier==='mod2'
+        ? `<h3>✅ Moderate Hypoplasia (Z -2 to -4, TV Grew to 1/2–2/3): 2-Ventricle Repair</h3>Neonate: PV valvotomy + transannular patch (off-pump pericardial option Fig. 70-2) + shunt. Once TV reaches 1/2–2/3 normal: adjustable ASD closure, RV trabecular resection, and valved RV–PA conduit (or oversized porcine valve Fig. 70-4).`
+        : tier==='mod1'
+        ? `<h3>⚠️ Moderate Hypoplasia (Z -2 to -4, TV 1/3–1/2): 1.5-Ventricle Repair</h3>Combine bidirectional Glenn (Fig. 70-5, offloading 1/3 SVC return directly to PAs) with RV enlargement, valved RV–PA conduit (2/3 IVC return), and adjustable ASD gradient to stimulate RV/TV growth toward future Glenn takedown (2V) or Fontan.`
+        : `<h3>🚨 Severe RV Hypoplasia (Z -4 to -6, RV < 1/3): Staged Fontan Track</h3>Neonate: Balloon atrial septostomy + PDA stent or Ao-PA/mBT shunt (TV valvotomy only if narrow tortuous sinusoids WITHOUT RVDCC). Recath early at 2–3 mo -> Glenn at 3–6 mo -> adjustable-fenestration Fontan (Figs. 70-6 & 70-7) at 3–4 yr.`;
+    }
+  }
+
+  function renderHem() {
+    const grad = st.grad, svc = st.svc, ra = st.ra, sao2 = st.sao2, age = st.age;
+    document.getElementById('v-grad').textContent = `${grad} mmHg`;
+    document.getElementById('v-svc').textContent = `${svc} mmHg`;
+    document.getElementById('v-ra').textContent = `${ra} mmHg`;
+    document.getElementById('v-sao2').textContent = `${sao2}%`;
+    document.getElementById('v-age').textContent = `${age} ${lang==='ru'?'г.':'yr'}`;
+
+    const psInd = grad >= 50;
+    const svcShunt = svc >= 30;
+    const raOk = ra >= 12 && ra <= 15;
+    const fontanOk = ra <= 16;
+    const fenMm = age >= 6 ? 8 : age >= 4 ? 6 : 4;
+
+    const kpis = lang === 'ru' ? [
+      {l:'Порог СЛА (≥ 50)', v:`${grad} мм рт. ст.`, c:psInd?'warn':'ok'},
+      {l:'Пережатие ВПВ (Гленн)', v:`${svc} мм рт. ст.`, c:svcShunt?'warn':'ok'},
+      {l:'ПП / Фонтен (≤ 16)', v:`${ra} мм рт. ст.`, c:!fontanOk?'bad':raOk?'ok':'ac'},
+      {l:'Фенестрация (возр.)', v:`${fenMm} мм`, c:'pur'}
+    ] : [
+      {l:'PS Intervention (≥ 50)', v:`${grad} mmHg`, c:psInd?'warn':'ok'},
+      {l:'Clamped SVC (Glenn)', v:`${svc} mmHg`, c:svcShunt?'warn':'ok'},
+      {l:'RA / Fontan (≤ 16)', v:`${ra} mmHg`, c:!fontanOk?'bad':raOk?'ok':'ac'},
+      {l:'Age Fenestration Size', v:`${fenMm} mm`, c:'pur'}
+    ];
+    document.getElementById('hem-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rec = document.getElementById('hem-rec');
+    rec.className = 'rec ' + (!fontanOk || svcShunt ? 'warn' : 'ok');
+    if (lang === 'ru') {
+      rec.innerHTML = `<h3>Интеграция гемодинамических ориентиров</h3>` +
+        `• <b>Изолированный СЛА (${grad} мм рт. ст.):</b> ${psInd ? '≥ 50 мм рт. ст. — показано вмешательство (баллонная дилатация Kan, при неудаче — открытая вальвулотомия до края кольца). Повторный порог после коррекции ≥ 30 мм рт. ст.' : grad >= 30 ? '< 50 мм рт. ст. первично, но ≥ 30 мм рт. ст. после неонатальной вальвулотомии является критерием реинтервенции в исследовании Hanley (26% за 2 г.).' : '< 30 мм рт. ст. — наблюдение.'}<br>` +
+        `• <b>Гленн при давлении ВПВ ${svc} мм рт. ст.:</b> ${svcShunt ? '≥ 30 мм рт. ст. — показан временный Y-шунт ВПВ–ПП или ИК!' : '< 30 мм рт. ст. — вероятна добавочная левая ВПВ; Y-шунт или ИК обычно не требуются.'}<br>` +
+        `• <b>Настройка регулируемого ДМПП (${age} лет → ${fenMm} мм):</b> ПП 12–14 мм рт. ст. и SaO₂ ≥ 88% (FiO₂ 100%) при 2V/1,5V; при Фонтене ≤ 16 мм рт. ст. и SaO₂ 80–85% (FiO₂ 50%), ЦВД ОРИТ 12–15 мм рт. ст. (Qp:Qs 1,5:1).`;
+    } else {
+      rec.innerHTML = `<h3>Integrated Hemodynamic Targets</h3>` +
+        `• <b>Isolated PS (${grad} mmHg):</b> ${psInd ? '≥ 50 mmHg threshold met — perform balloon valvotomy (Kan) or open surgical valvotomy to annulus edge (Fig. 70-1).' : grad >= 30 ? 'Below 50 mmHg primary cutoff, but ≥ 30 mmHg post-valvotomy defines reintervention in Hanley critical neonatal PS (26% within 2 yr).' : 'Mild residual gradient (< 30 mmHg) frequently regresses with growth.'}<br>` +
+        `• <b>Glenn Clamped SVC (${svc} mmHg):</b> ${svcShunt ? '≥ 30 mmHg — use temporary SVC-to-RA Y-shunt (Fig. 70-5) or CPB!' : '< 30 mmHg — suspect a left SVC; temporary shunt/CPB may not be needed.'}<br>` +
+        `• <b>Adjustable ASD & Fontan (Age ${age} yr → ${fenMm} mm):</b> Target RA 12–14 mmHg & SaO₂ ≥ 88% (FiO₂ 100%) in 2V/1.5V; Fontan ≤ 16 mmHg & SaO₂ 80–85% (FiO₂ 50%), ICU SVP 12–15 mmHg (Qp:Qs 1.5:1 → ~85% SaO₂).`;
+    }
+
+    const cards = lang === 'ru' ? [
+      {t:'Регулируемый ДМПП (Рис. 70-3)', tag:'Цель 12–14 мм рт. ст.', cls:raOk?'ok':'warn',
+        b:`Пролен № 1 + 8F полиэтиленовая трубка к белой линии живота. При 2V/1,5V цель ЦВД ПП 12–14 мм рт. ст. и SaO₂ ≥ 88% (100% O₂). Обязательно закрыть позже из-за риска парадоксальной эмболии.`},
+      {t:'Латеральный туннель Фонтена', tag:`${fenMm} мм окно`, cls:fontanOk?'ok':'bad',
+        b:`Заплата Gore-Tex 0,8 мм, 32°C. Правило размера окна: 4 мм (2 г), 6 мм (4 г), 8 мм (≥ 6 л). Настройка после ИК: давление Фонтена ≤ 16 мм рт. ст., SaO₂ 80–85% при FiO₂ 50%.`},
+      {t:'Экстракардиальный Фонтен и ОРИТ', tag:'Варфарин ≤ 1 года', cls:sao2>=80?'ok':'warn',
+        b:`Кондуит Gore-Tex 16–20 мм (прямая или 8-мм мостиковая фенестрация). После операции: варфарин до 1 года → аспирин; экстубация < 24ч; удаление яремного катетера < 12ч.`}
+    ] : [
+      {t:'Adjustable ASD Snare (Fig. 70-3)', tag:'Target 12–14 mmHg', cls:raOk?'ok':'warn',
+        b:`No. 1 polypropylene + 8F polyethylene tube to linea alba. For 2V/1.5V target RA 12–14 mmHg and SaO2 ≥ 88% (100% O2). Close completely once tolerated to prevent paradoxical embolism.`},
+      {t:'Lateral Tunnel Fontan (Fig. 70-6)', tag:`${fenMm} mm Rule`, cls:fontanOk?'ok':'bad',
+        b:`0.8-mm Gore-Tex patch at 32°C. Fenestration sizing: 4 mm (2 yr), 6 mm (4 yr), 8 mm (≥ 6 yr). Post-CPB target: Fontan pressure ≤ 16 mmHg, SaO2 80–85% on FiO2 50%.`},
+      {t:'Extracardiac Fontan & ICU Guardrails', tag:'Warfarin ≤ 1 yr', cls:sao2>=80?'ok':'warn',
+        b:`16–20 mm Gore-Tex conduit (direct or 8-mm bridge fenestration). Post-op anticoagulation: warfarin ≤ 1 yr -> aspirin; aim extubation < 24h; remove IJV line < 12h.`}
+    ];
+    document.getElementById('hem-cards').innerHTML = cards.map(c =>
+      `<div class="scard ${c.cls}"><h4><span>${c.t}</span><span class="tag">${c.tag}</span></h4><p>${c.b}</p></div>`
+    ).join('');
+  }
+
+  function renderOut() {
+    const sk = {
+      chss: lang === 'ru' ? [
+        {l:'Когорта CHSS (33 центра)', v:'408 новорожд.', c:'ac'},
+        {l:'Выжив. 1 м / 6 м / 5 л / 15 л', v:'77/70/60/58%', c:'warn'},
+        {l:'15-л: 2V / Фонтен / 1,5V / ОШТ', v:'33 / 20 / 5 / 2%', c:'ok'},
+        {l:'Прогноз эры (2V + Фонтен = 85%)', v:'50% + 35%', c:'pur'}
+      ] : [
+        {l:'CHSS Cohort (33 centers)', v:'408 neonates', c:'ac'},
+        {l:'Surv. 1m / 6m / 5y / 15y', v:'77/70/60/58%', c:'warn'},
+        {l:'15y: 2V / Fontan / 1.5V / OHT', v:'33 / 20 / 5 / 2%', c:'ok'},
+        {l:'Current Era (85% Reach Final)', v:'50% 2V / 35% Fontan', c:'pur'}
+      ],
+      ps: lang === 'ru' ? [
+        {l:'Критический СЛА (Hanley)', v:'89% (30д) / 81% (4г)', c:'ok'},
+        {l:'Реинтерв. СЛА ≤ 2 лет (≥30 мм)', v:'26%', c:'warn'},
+        {l:'Нормализация ПЖ (СЛА)', v:'> 90%', c:'ok'},
+        {l:'Баллонный СЛА (Rao, 80 б.)', v:'88% (5л) / 84% (10л)', c:'ac'}
+      ] : [
+        {l:'Critical PS (Hanley)', v:'89% (30d) / 81% (4y)', c:'ok'},
+        {l:'PS Reinterv. ≤ 2y (≥ 30 mmHg)', v:'26%', c:'warn'},
+        {l:'RV Size Normalized (PS)', v:'> 90%', c:'ok'},
+        {l:'Balloon PS Free (Rao, 80 pts)', v:'88% (5y) / 84% (10y)', c:'ac'}
+      ]
+    };
+    document.getElementById('out-kpis').innerHTML = sk[st.series].map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const bars = st.series === 'chss'
+      ? (lang === 'ru' ? [
+        {l:'Выживаемость 1 мес / 6 мес / 5 лет / 15 лет (CHSS N=408)', p:58, c:'var(--ac)', lbl:'77% -> 70% -> 60% -> 58%'},
+        {l:'15 лет: Двухжелудочковая коррекция (2V)', p:33, c:'var(--grn)'},
+        {l:'15 лет: Паллиация Фонтена', p:20, c:'var(--pur)'},
+        {l:'15 лет: 1,5-желудочковая (5%) / ОШТ (2%) / без корр. (2%)', p:9, c:'var(--ac)'},
+        {l:'15 лет: Смерть до окончательного этапа', p:38, c:'var(--red)'},
+        {l:'Прогноз текущей эры: достижение финала (50% 2V + 35% Фонтен)', p:85, c:'var(--grn)'}
+      ] : [
+        {l:'CHSS Overall Survival (1 mo -> 6 mo -> 5 yr -> 15 yr)', p:58, c:'var(--ac)', lbl:'77% -> 70% -> 60% -> 58%'},
+        {l:'15-Yr State: Two-Ventricle Repair', p:33, c:'var(--grn)'},
+        {l:'15-Yr State: Fontan Palliation', p:20, c:'var(--pur)'},
+        {l:'15-Yr State: 1.5V (5%) / OHT (2%) / Alive Unrep (2%)', p:9, c:'var(--ac)'},
+        {l:'15-Yr State: Death Before Definitive Repair', p:38, c:'var(--red)'},
+        {l:'Current-Era Reach Definitive Stage (50% 2V + 35% Fontan)', p:85, c:'var(--grn)'}
+      ])
+      : (lang === 'ru' ? [
+        {l:'30-дневная выживаемость (критический СЛА, Hanley)', p:89, c:'var(--grn)'},
+        {l:'4-летняя выживаемость (критический СЛА, Hanley)', p:81, c:'var(--ac)'},
+        {l:'Нормализация размеров ПЖ после успешной вальвулотомии', p:90, c:'var(--grn)', lbl:'> 90%'},
+        {l:'Реинтервенции в первые 2 года (градиент ≥ 30 мм рт. ст.)', p:26, c:'var(--amb)'},
+        {l:'Свобода от реинтервенции к 5 / 10 годам (Rao, N=80)', p:84, c:'var(--pur)', lbl:'88% (5л) / 84% (10л)'}
+      ] : [
+        {l:'30-Day Survival (Critical Neonatal PS, Hanley)', p:89, c:'var(--grn)'},
+        {l:'4-Year Survival (Critical Neonatal PS, Hanley)', p:81, c:'var(--ac)'},
+        {l:'RV Size Approaching Normal Post-Valvotomy', p:90, c:'var(--grn)', lbl:'> 90%'},
+        {l:'2-Year Reintervention (Residual Gradient ≥ 30 mmHg)', p:26, c:'var(--amb)'},
+        {l:'Freedom from Repeat Balloon/Surgery at 5 / 10 yr (Rao, N=80)', p:84, c:'var(--pur)', lbl:'88% (5y) / 84% (10y)'}
+      ]);
+
+    document.getElementById('out-bars').innerHTML = bars.map(b =>
+      `<div class="bar-row"><div class="bar-hd"><span>${b.l}</span><span style="font-family:var(--mono);font-weight:700">${b.lbl||b.p+'%'}</span></div><div class="bar-track"><div class="bar-fill" style="width:${b.p}%;background:${b.c}"></div></div></div>`
+    ).join('');
+
+    const rows = lang === 'ru' ? [
+      ['Открытая вальвулотомия СЛА','Срединная стернотомия, ИК, перевязка ОАП; рассечение сросшихся комиссур до края кольца (скальпель № 11 / ножницы, Рис. 70-1).'],
+      ['Без-ИК заплата ВОПЖ (Рис. 70-2)','Зажим под бифуркацией ЛА при открытом ОАП; иссечение 2–3 мм миокарда, ризотом при остаточном давлении ПЖ.'],
+      ['Гленн и прежний шунт','Пересечение непарной вены; Y-шунт при давл. ВПВ ≥ 30 мм рт. ст.; пролен 6-0/7-0; шунт ушить до Qp:Qs ≤ 1,3:1.'],
+      ['Латеральный vs Экстракардиальный Фонтен','Латеральный (0,8 мм Gore-Tex, 32°C, 4/6/8 мм окно) vs Экстракардиальный (16–20 мм, 8-мм окно или прямое, варфарин ≤ 1 года).'],
+      ['ОРИТ Гленна / Фонтена','Снижение ЛСС — NTG+PGE1 в контур или iNO в ИВЛ; экстубация < 24ч; удаление яремной линии < 12ч; закрыть рег. ДМПП позже (эмболия).']
+    ] : [
+      ['Open PS Valvotomy (Fig. 70-1)','Sternotomy, CPB, snare/ligate PDA; incise fused commissures sharply to annulus edge with No. 11 blade or fine scissors.'],
+      ['Off-Pump Neonat. TAP (Fig. 70-2)','Cross-clamp beneath PA bifurcation with patent PDA; 2–3 mm partial myectomy trough; rhizotomy knife option via patch purse-string.'],
+      ['Glenn + Shunt Reduction','Divide azygos safely (lymphatics/chylothorax); Y-shunt if clamped SVC ≥ 30 mmHg; 6-0/7-0 polypropylene; size down shunt to Qp:Qs ≤ 1.3:1.'],
+      ['Lateral vs Extracardiac Fontan','Lateral (0.8-mm Gore-Tex, 32°C, 4/6/8 mm fenestration) vs Extracardiac (16–20 mm Gore-Tex, direct or 8-mm bridge snare, warfarin ≤ 1 yr).'],
+      ['Fontan ICU Guardrails','Direct circuit NTG+PGE1 or ventilator iNO for high PVR; target SVP 12–15 mmHg; extubate < 24h; pull IJV line < 12h (thrombosis risk).']
+    ];
+    document.getElementById('tech-tbl').innerHTML = `<thead><tr><th>${lang==='ru'?'Раздел':'Topic'}</th><th>${lang==='ru'?'Стандарт гл. 70':'Ch. 70 Standard'}</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td style="font-weight:700;white-space:nowrap">${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody>';
+  }
+
+  function renderControls() {
+    const D = T[lang];
+    document.getElementById('preset-row').innerHTML = D.presets.map((p,i) =>
+      `<button type="button" data-i="${i}">${p.l}</button>`
+    ).join('');
+    document.querySelectorAll('#preset-row button').forEach(b => {
+      b.onclick = () => { Object.assign(st, D.presets[+b.dataset.i].s); document.getElementById('in-z').value = st.z; renderControls(); renderAlg(); };
+    });
+
+    const mkSeg = (id, key, opts) => {
+      const el = document.getElementById(id);
+      el.innerHTML = opts.map(o => `<button type="button" class="${o.cls||''} ${st[key]===o.id?'on':''}" data-v="${o.id}">${o.l}</button>`).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          st[key] = btn.dataset.v;
+          if (key === 'rv') {
+            if (st.rv === 'mild') st.z = -1.2;
+            else if (st.rv === 'mod2') st.z = -2.8;
+            else if (st.rv === 'mod1') st.z = -3.6;
+            else st.z = -5.0;
+            document.getElementById('in-z').value = st.z;
+          }
+          renderControls();
+          renderAlg();
+        };
+      });
+    };
+    mkSeg('seg-rv', 'rv', D.rvOpts);
+    mkSeg('seg-cor', 'cor', D.corOpts);
+    mkSeg('seg-eb', 'eb', D.ebOpts);
+
+    const ss = document.getElementById('seg-series');
+    ss.innerHTML = D.seriesOpts.map(o => `<button type="button" class="${st.series===o.id?'on':''}" data-v="${o.id}">${o.l}</button>`).join('');
+    ss.querySelectorAll('button').forEach(btn => {
+      btn.onclick = () => { st.series = btn.dataset.v; renderControls(); renderOut(); };
+    });
+  }
+
+  function applyLang() {
+    const D = T[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('nav-back').textContent = D.back;
+    document.getElementById('nav-title').textContent = D.navT;
+    document.getElementById('hdr-title').textContent = D.hdrT;
+    document.getElementById('hdr-sub').textContent = D.hdrS;
+    document.getElementById('tab-alg-btn').textContent = D.t1;
+    document.getElementById('tab-hem-btn').textContent = D.t2;
+    document.getElementById('tab-out-btn').textContent = D.t3;
+    document.getElementById('h-inputs').textContent = D.hIn;
+    document.getElementById('h-tree').textContent = D.hTree;
+    document.getElementById('l-z').textContent = D.lZ;
+    document.getElementById('l-rv').textContent = D.lRv;
+    document.getElementById('l-cor').textContent = D.lCor;
+    document.getElementById('l-eb').textContent = D.lEb;
+    document.getElementById('h-hem-in').textContent = D.hHemIn;
+    document.getElementById('h-hem-out').textContent = D.hHemOut;
+    document.getElementById('l-grad').textContent = D.lGrad;
+    document.getElementById('l-svc').textContent = D.lSvc;
+    document.getElementById('l-ra').textContent = D.lRa;
+    document.getElementById('l-sao2').textContent = D.lSao2;
+    document.getElementById('l-age').textContent = D.lAge;
+    document.getElementById('l-series').textContent = D.lSeries;
+    document.getElementById('h-bars').textContent = D.hBars;
+    document.getElementById('h-tech').textContent = D.hTech;
+    document.getElementById('ft-text').textContent = D.ft;
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('btn-lang').textContent = lt;
+    document.getElementById('btn-lang-hdr').textContent = lt;
+    renderControls();
+    renderAlg();
+    renderHem();
+    renderOut();
+    postHeight();
+  }
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'pa-ivs-ps-management-algorithm' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','hem','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-hem-btn').onclick = () => activateTab('hem');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  document.getElementById('in-z').addEventListener('input', e => {
+    st.z = parseFloat(e.target.value);
+    if (st.z > -2.0) st.rv = 'mild';
+    else if (st.z >= -3.2) st.rv = 'mod2';
+    else if (st.z >= -4.0) st.rv = 'mod1';
+    else st.rv = 'sev';
+    renderControls();
+    renderAlg();
+    postHeight();
+  });
+  [['in-grad','grad'],['in-svc','svc'],['in-ra','ra'],['in-sao2','sao2'],['in-age','age']].forEach(([id,k]) => {
+    document.getElementById(id).addEventListener('input', e => { st[k] = parseInt(e.target.value,10); renderHem(); postHeight(); });
+  });
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','hem','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

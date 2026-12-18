@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tetralogy of Fallot: SickKids Algorithm, Valve Preservation &amp; PVR Criteria (Ch. 68)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:350px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:90px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:650px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.42}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10.4px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.9px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.kpi .k-lbl{font-size:10.5px;color:var(--tx2);font-weight:600}
+.kpi .k-val{font-size:13.5px;font-weight:700;font-family:var(--mono);color:var(--tx)}
+.kpi .k-sub{font-size:10.5px;color:var(--tx3)}
+.kpi.ok{border-color:rgba(74,222,128,.45)}.kpi.ok .k-val{color:var(--grn)}
+.kpi.warn{border-color:rgba(251,191,36,.45)}.kpi.warn .k-val{color:var(--amb)}
+.kpi.bad{border-color:rgba(248,113,113,.5)}.kpi.bad .k-val{color:var(--red)}
+
+.alert{border-radius:9px;padding:10px 12px;font-size:12.5px;border:1px solid var(--bd);background:var(--bg2);line-height:1.55}
+.alert.ok{border-color:rgba(74,222,128,.4);background:rgba(74,222,128,.07)}
+.alert.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.alert.bad{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.09)}
+
+.matrix-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:860px){.matrix-grid{grid-template-columns:1fr}}
+.card-box{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:12.5px;line-height:1.55}
+.card-box h3{font-size:13px;font-weight:700;color:var(--ac);margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:rgba(56,189,248,.14);color:var(--ac);border:1px solid rgba(56,189,248,.3)}
+.tag.warn{background:rgba(251,191,36,.14);color:var(--amb);border-color:rgba(251,191,36,.35)}
+.tag.ok{background:rgba(74,222,128,.14);color:var(--grn);border-color:rgba(74,222,128,.35)}
+.tag.bad{background:rgba(248,113,113,.14);color:var(--red);border-color:rgba(248,113,113,.35)}
+ul.clean{padding-left:18px;margin-top:4px;display:flex;flex-direction:column;gap:4px}
+
+.slider-box{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+.slider-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;flex-wrap:wrap}
+.slider-row label{color:var(--tx2);font-weight:600;min-width:210px}
+.slider-row input[type=range]{flex:1;min-width:140px;accent-color:var(--ac)}
+.badge-val{font-family:var(--mono);font-weight:700;font-size:12.5px;color:var(--ac);min-width:78px;text-align:right}
+.chk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(max-width:700px){.chk-grid{grid-template-columns:1fr}}
+.chk{display:flex;align-items:center;gap:7px;font-size:12px;background:var(--card);border:1px solid var(--bd);padding:6px 9px;border-radius:7px;cursor:pointer}
+
+table.ref{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+table.ref th,table.ref td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+table.ref th{background:var(--card);color:var(--tx2);font-weight:700}
+
+.ft{text-align:center;font-size:11px;color:var(--tx3);margin-top:12px}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html#/book/cardiac-surgery/johns-hopkins/chapter-68">← Ch. 68</a>
+    <span class="nm-t" id="nav-t">Tetralogy of Fallot Algorithm &amp; PVR Criteria (Ch. 68)</span>
+  </div>
+  <div class="ctls">
+    <button type="button" class="bt" id="btn-lang">RU</button>
+    <button type="button" class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title"></h1>
+      <p id="hdr-sub"></p>
+    </div>
+    <div class="embed-ctls">
+      <button type="button" class="bt" id="btn-lang-hdr">RU</button>
+      <button type="button" class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn on" id="tab-alg-btn"></button>
+    <button type="button" class="tab-btn" id="tab-pv-btn"></button>
+    <button type="button" class="tab-btn" id="tab-pvr-btn"></button>
+  </div>
+
+  <!-- TAB 1: FIG 68-6 SICKKIDS FLOWCHART -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets-bar"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-inputs"></h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-duct"></div>
+          <div class="seg" id="seg-duct"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-sao2"></div>
+          <div class="seg" id="seg-sao2"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-wt"></div>
+          <div class="seg" id="seg-wt"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-contra"></div>
+          <div class="seg" id="seg-contra"></div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-cath"></div>
+          <div class="seg" id="seg-cath"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-tree"></h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 780 435" id="alg-svg" aria-label="Fig 68-6 SickKids Tetralogy of Fallot Treatment Algorithm">
+            <!-- Edges -->
+            <path id="e-root-ind" class="edge" d="M 320 48 L 320 62 L 170 62 L 170 76"/>
+            <path id="e-root-dep" class="edge" d="M 320 48 L 320 62 L 545 62 L 545 76"/>
+
+            <!-- Duct independent -->
+            <path id="e-ind-gt80" class="edge" d="M 170 116 L 170 130 L 90 130 L 90 144"/>
+            <path id="e-ind-lt80" class="edge" d="M 170 116 L 170 130 L 245 130 L 245 144"/>
+            <path id="e-gt80-rep" class="edge" d="M 90 184 L 90 206"/>
+            <path id="e-lt80-rep" class="edge" d="M 245 184 L 245 206"/>
+
+            <!-- Duct dependent -->
+            <path id="e-dep-gtw" class="edge" d="M 545 118 L 545 132 L 450 132 L 450 144"/>
+            <path id="e-dep-ltw" class="edge" d="M 545 118 L 545 132 L 665 132 L 665 144"/>
+
+            <path id="e-gtw-cneg" class="edge" d="M 450 182 L 450 196 L 385 196 L 385 208"/>
+            <path id="e-gtw-cpos" class="edge" d="M 450 182 L 450 196 L 520 196 L 520 208"/>
+            <path id="e-cneg-neo" class="edge" d="M 380 250 L 380 268"/>
+
+            <path id="e-cpos-ncath" class="edge" d="M 520 250 L 520 264 L 490 264 L 490 278"/>
+            <path id="e-cpos-cath" class="edge" d="M 520 250 L 520 264 L 680 264 L 680 278"/>
+            <path id="e-ltw-ncath" class="edge" d="M 665 182 L 665 264 L 535 264 L 535 278"/>
+            <path id="e-ltw-cath" class="edge" d="M 665 182 L 665 264 L 680 264 L 680 278"/>
+
+            <path id="e-ncath-pge" class="edge" d="M 519 320 L 519 336"/>
+            <path id="e-pge-rep" class="edge" d="M 519 376 L 519 390"/>
+            <path id="e-cath-stent" class="edge" d="M 680 320 L 680 336"/>
+            <path id="e-stent-rep" class="edge" d="M 680 376 L 680 390"/>
+
+            <!-- Nodes -->
+            <g class="node-g" id="n-root" data-node="root">
+              <rect class="node-rect" x="215" y="10" width="210" height="38" rx="9"/>
+              <text class="ntxt" id="t-root-1" x="320" y="33"></text>
+            </g>
+
+            <g class="node-g" id="n-ind" data-node="ind">
+              <rect class="node-rect" x="85" y="76" width="170" height="40" rx="9"/>
+              <text class="ntxt" id="t-ind-1" x="170" y="100"></text>
+            </g>
+
+            <g class="node-g" id="n-dep" data-node="dep">
+              <rect class="node-rect" x="440" y="76" width="210" height="42" rx="9"/>
+              <text class="ntxt" id="t-dep-1" x="545" y="95"></text>
+              <text class="nsub" id="t-dep-2" x="545" y="110"></text>
+            </g>
+
+            <g class="node-g" id="n-gt80" data-node="gt80">
+              <rect class="node-rect" x="25" y="144" width="130" height="40" rx="9"/>
+              <text class="ntxt" id="t-gt80-1" x="90" y="168"></text>
+            </g>
+
+            <g class="node-g" id="n-lt80" data-node="lt80">
+              <rect class="node-rect" x="175" y="144" width="140" height="40" rx="9"/>
+              <text class="ntxt" id="t-lt80-1" x="245" y="162"></text>
+              <text class="nsub" id="t-lt80-2" x="245" y="176"></text>
+            </g>
+
+            <g class="node-g" id="n-elec" data-node="elec">
+              <rect class="node-rect" x="20" y="206" width="140" height="42" rx="9"/>
+              <text class="ntxt" id="t-elec-1" x="90" y="224"></text>
+              <text class="nsub" id="t-elec-2" x="90" y="239"></text>
+            </g>
+
+            <g class="node-g" id="n-eearly" data-node="eearly">
+              <rect class="node-rect" x="175" y="206" width="140" height="42" rx="9"/>
+              <text class="ntxt" id="t-ee-1" x="245" y="224"></text>
+              <text class="nsub" id="t-ee-2" x="245" y="239"></text>
+            </g>
+
+            <g class="node-g" id="n-gtw" data-node="gtw">
+              <rect class="node-rect" x="380" y="144" width="140" height="38" rx="9"/>
+              <text class="ntxt" id="t-gtw-1" x="450" y="167"></text>
+            </g>
+
+            <g class="node-g" id="n-ltw" data-node="ltw">
+              <rect class="node-rect" x="595" y="144" width="140" height="38" rx="9"/>
+              <text class="ntxt" id="t-ltw-1" x="665" y="167"></text>
+            </g>
+
+            <g class="node-g" id="n-cneg" data-node="cneg">
+              <rect class="node-rect" x="320" y="208" width="130" height="42" rx="9"/>
+              <text class="ntxt" id="t-cneg-1" x="385" y="226"></text>
+              <text class="nsub" id="t-cneg-2" x="385" y="241"></text>
+            </g>
+
+            <g class="node-g" id="n-cpos" data-node="cpos">
+              <rect class="node-rect" x="458" y="208" width="135" height="42" rx="9"/>
+              <text class="ntxt" id="t-cpos-1" x="525" y="226"></text>
+              <text class="nsub" id="t-cpos-2" x="525" y="241"></text>
+            </g>
+
+            <g class="node-g" id="n-neo" data-node="neo">
+              <rect class="node-rect" x="320" y="268" width="120" height="42" rx="9"/>
+              <text class="ntxt" id="t-neo-1" x="380" y="286"></text>
+              <text class="nsub" id="t-neo-2" x="380" y="301"></text>
+            </g>
+
+            <g class="node-g" id="n-ncath" data-node="ncath">
+              <rect class="node-rect" x="448" y="278" width="142" height="42" rx="9"/>
+              <text class="ntxt" id="t-ncath-1" x="519" y="296"></text>
+              <text class="nsub" id="t-ncath-2" x="519" y="311"></text>
+            </g>
+
+            <g class="node-g" id="n-cath" data-node="cath">
+              <rect class="node-rect" x="605" y="278" width="150" height="42" rx="9"/>
+              <text class="ntxt" id="t-cath-1" x="680" y="296"></text>
+              <text class="nsub" id="t-cath-2" x="680" y="311"></text>
+            </g>
+
+            <g class="node-g" id="n-pge" data-node="pge">
+              <rect class="node-rect" x="448" y="336" width="142" height="40" rx="9"/>
+              <text class="ntxt" id="t-pge-1" x="519" y="354"></text>
+              <text class="nsub" id="t-pge-2" x="519" y="368"></text>
+            </g>
+
+            <g class="node-g" id="n-repwt" data-node="repwt">
+              <rect class="node-rect" x="448" y="390" width="142" height="38" rx="9"/>
+              <text class="ntxt" id="t-rwt-1" x="519" y="413"></text>
+            </g>
+
+            <g class="node-g" id="n-stent" data-node="stent">
+              <rect class="node-rect" x="605" y="336" width="150" height="40" rx="9"/>
+              <text class="ntxt" id="t-stent-1" x="680" y="354"></text>
+              <text class="nsub" id="t-stent-2" x="680" y="368"></text>
+            </g>
+
+            <g class="node-g" id="n-repst" data-node="repst">
+              <rect class="node-rect" x="605" y="390" width="150" height="38" rx="9"/>
+              <text class="ntxt" id="t-rst-1" x="680" y="407"></text>
+              <text class="nsub" id="t-rst-2" x="680" y="421"></text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="insp" id="node-inspector">
+          <div class="insp-t" id="insp-title"></div>
+          <div id="insp-body"></div>
+        </div>
+
+        <div class="kpis" id="kpi-row"></div>
+        <div class="alert" id="rec-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: STEPWISE PV PRESERVATION, RESTRICTIVE RV & SPECIAL VARIANTS -->
+  <div class="tab-pane" id="pane-pv">
+    <div class="pnl">
+      <h2 id="h-pv"></h2>
+      <div class="slider-box">
+        <div class="slider-row">
+          <label for="in-ann" id="l-ann"></label>
+          <input type="range" id="in-ann" min="45" max="105" step="1" value="82">
+          <span class="badge-val" id="ann-val">82%</span>
+        </div>
+        <div class="slider-row">
+          <label for="in-rvsys" id="l-rvsys"></label>
+          <input type="range" id="in-rvsys" min="35" max="105" step="1" value="65">
+          <span class="badge-val" id="rvsys-val">65%</span>
+        </div>
+        <div class="alert" id="pv-verdict"></div>
+      </div>
+      <div class="matrix-grid" id="pv-cards"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: TABLE 68-1 REOPERATION & PVR CRITERIA -->
+  <div class="tab-pane" id="pane-pvr">
+    <div class="pnl">
+      <h2 id="h-pvr-eval"></h2>
+      <div class="slider-box">
+        <div class="slider-row">
+          <label for="in-rvedvi" id="l-rvedvi"></label>
+          <input type="range" id="in-rvedvi" min="100" max="240" step="5" value="175">
+          <span class="badge-val" id="rvedvi-val">175 mL/m²</span>
+        </div>
+        <div class="slider-row">
+          <label for="in-qrs" id="l-qrs"></label>
+          <input type="range" id="in-qrs" min="110" max="220" step="5" value="160">
+          <span class="badge-val" id="qrs-val">160 ms</span>
+        </div>
+        <div class="slider-row">
+          <label for="in-qpqs" id="l-qpqs"></label>
+          <input type="range" id="in-qpqs" min="1.0" max="2.5" step="0.1" value="1.2">
+          <span class="badge-val" id="qpqs-val">1.2 : 1</span>
+        </div>
+        <div class="slider-row">
+          <label for="in-aoroot" id="l-aoroot"></label>
+          <input type="range" id="in-aoroot" min="30" max="65" step="1" value="40">
+          <span class="badge-val" id="aoroot-val">40 mm</span>
+        </div>
+        <div class="slider-row">
+          <label for="in-pvann" id="l-pvann"></label>
+          <input type="range" id="in-pvann" min="16" max="30" step="1" value="21">
+          <span class="badge-val" id="pvann-val">21 mm</span>
+        </div>
+        <div class="chk-grid" id="pvr-chks"></div>
+        <div class="alert" id="pvr-verdict"></div>
+      </div>
+
+      <h2 id="h-tbl68" style="margin-top:6px"></h2>
+      <div class="matrix-grid" id="tbl68-cards"></div>
+    </div>
+  </div>
+
+  <div class="ft" id="ft-text"></div>
+</div>
+
+<script>
+(function(){
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+
+  const st = {
+    duct: 'indep',
+    sao2: 'gt80',
+    wt: 'ge25',
+    contra: 'none',
+    cath: 'yes',
+    selectedNode: 'elec',
+    annPct: 82,
+    rvSysPct: 65,
+    rvedvi: 175,
+    qrs: 160,
+    qpqs: 1.2,
+    aoroot: 40,
+    pvann: 21,
+    cDys: false,
+    cTr: false,
+    cRvSys: false,
+    cArr: false,
+    cEx: false,
+    cAneu: false
+  };
+
+  const D = {
+    navT: { en: 'TOF Algorithm & PVR Criteria (Ch. 68)', ru: 'Алгоритм ТФ и критерии ПЛА (Гл. 68)' },
+    hdrT: {
+      en: 'Tetralogy of Fallot: SickKids Treatment Algorithm (Fig. 68-6), PV Preservation & PVR Thresholds (Table 68-1)',
+      ru: 'Тетрада Фалло: алгоритм SickKids (Рис. 68-6), сохранение КЛА и критерии реоперации (Табл. 68-1)'
+    },
+    hdrS: {
+      en: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Chapter 68 — Honjo & Van Arsdell',
+      ru: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.), глава 68 — O. Honjo, G. S. Van Arsdell'
+    },
+    tabAlg: { en: '1. SickKids Algorithm (Fig. 68-6)', ru: '1. Алгоритм SickKids (Рис. 68-6)' },
+    tabPv: { en: '2. PV Preservation, Restrictive RV & Variants', ru: '2. Сохранение КЛА, рестрикция ПЖ и варианты' },
+    tabPvr: { en: '3. Table 68-1 Reoperation & PVR Evaluator', ru: '3. Критерии ПЛА и Таблица 68-1' },
+
+    hInputs: { en: 'Patient Status & Risk Assessment', ru: 'Статус пациента и факторы риска' },
+    hTree: { en: 'Interactive Flowchart (Fig. 68-6) — Click Any Node', ru: 'Интерактивная схема (Рис. 68-6) — выберите узел' },
+    lDuct: { en: 'Pulmonary Circulation / Ductal Dependence', ru: 'Лёгочный кровоток и зависимость от ОАП' },
+    lSao2: { en: 'Arterial Saturation (SaO₂) / Cyanotic Spells', ru: 'Сатурация (SaO₂) и цианотические приступы' },
+    lWt: { en: 'Neonatal Body Weight', ru: 'Масса тела новорождённого' },
+    lContra: { en: 'Contraindications to Neonatal Repair*', ru: 'Противопоказания к неонатальной пластике*' },
+    lCath: { en: 'Catheter RVOT Intervention Feasibility', ru: 'Возможность катетерного вмешательства (ВОПЖ)' },
+
+    hPv: { en: 'Stepwise Pulmonary Valve Preservation (Fig. 68-8) & Intraop Needle Pressure', ru: 'Поэтапное сохранение КЛА (Рис. 68-8) и интраоперационное давление ПЖ' },
+    lAnn: { en: 'Pulmonary Valve Annulus Size (% of normal):', ru: 'Размер фиброзного кольца КЛА (% от нормы):' },
+    lRvsys: { en: 'Post-CPB RV Systolic / Systemic Pressure (%):', ru: 'Систолическое давление ПЖ / системное после ИК (%):' },
+
+    hPvrEval: { en: 'Interactive Reoperation & PVR Criteria Evaluator (Ch. 68 / Table 68-1)', ru: 'Калькулятор показаний к ПЛА и реоперации (Гл. 68 / Табл. 68-1)' },
+    lRvedvi: { en: 'RV End-Diastolic Volume Index (RVEDVi):', ru: 'Индекс КДО правого желудочка (КДОи ПЖ):' },
+    lQrs: { en: 'QRS Duration:', ru: 'Длительность комплекса QRS:' },
+    lQpqs: { en: 'Residual VSD Shunt (Qp/Qs):', ru: 'Остаточный ДМЖП (Qp/Qs):' },
+    lAoroot: { en: 'Aortic Root Diameter:', ru: 'Диаметр корня аорты:' },
+    lPvann: { en: 'PV Annulus Diameter (for Percutaneous PVR):', ru: 'Диаметр кольца КЛА (для чрескожного ПЛА):' },
+    hTbl68: { en: 'Table 68-1 (CCS Consensus) & Long-Term Benchmarks', ru: 'Таблица 68-1 и отдалённые показатели (30 лет)' },
+    ft: {
+      en: 'Based strictly on Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed., Ch. 68). Educational reference.',
+      ru: 'Строго по Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд., гл. 68). Справочный симулятор.'
+    }
+  };
+
+  const t = o => o ? (o[lang] || o.en) : '';
+
+  const PRESETS = [
+    {
+      id: 'pink_tof',
+      en: 'Acyanotic / SaO₂ > 80% (Elective 5–6 mo)',
+      ru: 'Без цианоза / SaO₂ > 80% (планово 5–6 мес)',
+      v: { duct: 'indep', sao2: 'gt80', wt: 'ge25', contra: 'none', cath: 'yes' }
+    },
+    {
+      id: 'spells',
+      en: 'Duct-Independent + Spells or SaO₂ < 80%',
+      ru: 'Независимый от ОАП + приступы / SaO₂ < 80%',
+      v: { duct: 'indep', sao2: 'lt80', wt: 'ge25', contra: 'none', cath: 'yes' }
+    },
+    {
+      id: 'neo_ok',
+      en: 'Cyanotic Neonate > 2.3–2.5 kg (No Contraind.)',
+      ru: 'Цианотический новорожд. > 2,3–2,5 кг (без противопок.)',
+      v: { duct: 'dep', sao2: 'lt80', wt: 'ge25', contra: 'none', cath: 'yes' }
+    },
+    {
+      id: 'stent',
+      en: 'Cyanotic Neonate (< 2.3 kg or Contraind.) → RVOT Stent',
+      ru: 'Противопоказания / < 2,3 кг → стент ВОПЖ',
+      v: { duct: 'dep', sao2: 'lt80', wt: 'lt23', contra: 'yes', cath: 'yes' }
+    },
+    {
+      id: 'pge_grow',
+      en: 'Unsuitable for Surgery/Cath → Feed & Grow on PGE₁',
+      ru: 'Непригоден для ИК и катетера → PGE₁ до > 2,5 кг',
+      v: { duct: 'dep', sao2: 'lt80', wt: 'lt23', contra: 'yes', cath: 'no' }
+    }
+  ];
+
+  const SVG_TXT = {
+    't-root-1': { en: 'Fetal / Neonatal Diagnosis', ru: 'Пренатальный / неонатальный диагноз' },
+    't-ind-1': { en: 'Duct independent', ru: 'Независимый от ОАП' },
+    't-dep-1': { en: 'Duct dependent', ru: 'Дуктус-зависимый' },
+    't-dep-2': { en: 'or SaO₂ < 80%', ru: 'или SaO₂ < 80%' },
+    't-gt80-1': { en: 'SaO₂ > 80%', ru: 'SaO₂ > 80%' },
+    't-lt80-1': { en: 'SaO₂ < 80%', ru: 'SaO₂ < 80%' },
+    't-lt80-2': { en: 'or spells', ru: 'или приступы' },
+    't-elec-1': { en: 'Elective repair at', ru: 'Плановая коррекция' },
+    't-elec-2': { en: '5–6 months old', ru: 'в 5–6 месяцев' },
+    't-ee-1': { en: 'Early elective', ru: 'Ранняя плановая' },
+    't-ee-2': { en: 'repair', ru: 'коррекция' },
+    't-gtw-1': { en: '> 2.3–2.5 kg', ru: '> 2,3–2,5 кг' },
+    't-ltw-1': { en: '< 2.3–2.5 kg', ru: '< 2,3–2,5 кг' },
+    't-cneg-1': { en: 'Contraindication', ru: 'Противопоказания' },
+    't-cneg-2': { en: 'for repair (–)*', ru: 'к пластике (–)*' },
+    't-cpos-1': { en: 'Contraindication', ru: 'Противопоказания' },
+    't-cpos-2': { en: 'for repair (+)*', ru: 'к пластике (+)*' },
+    't-neo-1': { en: 'Neonatal', ru: 'Неонатальная' },
+    't-neo-2': { en: 'repair', ru: 'коррекция' },
+    't-ncath-1': { en: 'Not amenable to', ru: 'Непригоден к катет.' },
+    't-ncath-2': { en: 'Cath intervention', ru: 'вмешательству' },
+    't-cath-1': { en: 'Amenable to', ru: 'Пригоден к катет.' },
+    't-cath-2': { en: 'Cath intervention', ru: 'вмешательству' },
+    't-pge-1': { en: 'Feed and grow', ru: 'Питание и рост' },
+    't-pge-2': { en: 'on PGE₁', ru: 'на PGE₁' },
+    't-rwt-1': { en: 'Repair when > 2.5 kg', ru: 'Пластика при > 2,5 кг' },
+    't-stent-1': { en: 'Valve dilatation /', ru: 'Баллон. дилатация /' },
+    't-stent-2': { en: 'RVOT stent', ru: 'стент ВОПЖ' },
+    't-rst-1': { en: 'Repair at 3–6 mo', ru: 'Пластика в 3–6 мес' },
+    't-rst-2': { en: 'or when SaO₂ < 80%', ru: 'или при SaO₂ < 80%' }
+  };
+
+  const NODES_INFO = {
+    root: {
+      enT: 'Fetal / Neonatal Diagnosis of Tetralogy of Fallot',
+      ruT: 'Пренатальный / неонатальный диагноз тетрады Фалло',
+      enB: 'Prevalence 0.21–0.36/1,000 live births (7–10% of CHD). Diagnosis itself is an indication for surgical repair.',
+      ruB: 'Частота 0,21–0,36 на 1000 живорождённых (7–10% всех ВПС). Сам факт диагноза является показанием к операции.'
+    },
+    ind: {
+      enT: 'Duct-Independent Pulmonary Circulation',
+      ruT: 'Независимое от ОАП лёгочное кровообращение',
+      enB: 'Acyanotic or mildly/moderately cyanotic infants whose pulmonary perfusion does not depend on PDA patency.',
+      ruB: 'Ацианотические или умеренно цианотичные младенцы, чей лёгочный кровоток не зависит от открытого артериального протока.'
+    },
+    dep: {
+      enT: 'Duct-Dependent Pulmonary Circulation or SaO₂ < 80%',
+      ruT: 'Дуктус-зависимый кровоток или SaO₂ < 80%',
+      enB: 'Critically cyanotic neonates requiring stabilization (PGE₁ infusion and/or mechanical ventilation) and urgent surgical/catheter triage.',
+      ruB: 'Критически цианотичные новорождённые, нуждающиеся в стабилизации (PGE₁ и/или ИВЛ) и определении срочной тактики.'
+    },
+    gt80: {
+      enT: 'Stable Oxygenation (SaO₂ > 80%)',
+      ruT: 'Стабильная сатурация (SaO₂ > 80%)',
+      enB: 'Acyanotic/asymptomatic infants do not require routine medical therapy unless minimal RVOTO produces CHF overcirculation (diuretics).',
+      ruB: 'Бессимптомные пациенты не требуют медикаментов до операции (лишь при выраженном Л→П сбросе назначают диуретики).'
+    },
+    lt80: {
+      enT: 'SaO₂ < 80% or Cyanotic Spells',
+      ruT: 'SaO₂ < 80% или цианотические приступы',
+      enB: 'Cyanotic spells (15–60 min, typically > 6 mo) require sedation, systemic vasoconstriction, volume repletion, and β-blockers; persistent SaO₂ < 80% or β-blocker need mandates earlier repair.',
+      ruB: 'Приступы (15–60 мин) купируются седацией, вазоконстрикцией, объёмом и β-блокаторами; стойкая SaO₂ < 80% или потребность в β-блокаторах требует ранней операции.'
+    },
+    elec: {
+      enT: 'Elective Primary Repair at 5–6 Months (4–6 mo Key Concepts)',
+      ruT: 'Плановая первичная коррекция в 5–6 месяцев',
+      enB: 'Good physiologic tolerance, simultaneous ASD closure, and lower fluid/inotrope demands than repair at < 3 months. Operative mortality for acyanotic TOF < 1%.',
+      ruB: 'Хорошая физиологическая переносимость, одновременное закрытие ДМПП и меньшая потребность в инотропах/инфузии, чем до 3 месяцев (летальность < 1%).'
+    },
+    eearly: {
+      enT: 'Early Elective Repair',
+      ruT: 'Ранняя плановая коррекция',
+      enB: 'Performed promptly once progressive cyanosis drops SaO₂ below 80%, β-blockers are required, or cyanotic spells develop.',
+      ruB: 'Выполняется без отсрочки до 5–6 мес при снижении SaO₂ < 80%, приступах или необходимости в β-блокаторах.'
+    },
+    gtw: { enT: 'Weight > 2.3–2.5 kg', ruT: 'Масса > 2,3–2,5 кг', enB: 'Text specifies > 2.3 kg as the threshold permitting primary neonatal repair unless contraindications coexist.', ruB: 'Порог массы (> 2,3 кг в тексте), позволяющий выполнить первичную неонатальную пластику при отсутствии противопоказаний.' },
+    ltw: { enT: 'Weight < 2.3–2.5 kg', ruT: 'Масса < 2,3–2,5 кг', enB: 'Precludes primary neonatal repair; assess for catheter palliation vs PGE₁ growth.', ruB: 'Исключает первичную неонатальную пластику; оценка возможности катетерной паллиации или рост на PGE₁.' },
+    cneg: { enT: 'No Contraindications (–)*', ruT: 'Противопоказания отсутствуют (–)*', enB: 'Clear for neonatal primary repair (< 1% overall SickKids primary repair mortality over 15 years).', ruB: 'Противопоказаний нет — показана первичная неонатальная коррекция.' },
+    cpos: {
+      enT: 'Contraindications Present (+)*',
+      ruT: 'Есть противопоказания (+)*',
+      enB: '*Body weight < 2.3 kg (or < 2.3–2.5 kg), prematurity < 36 weeks, pathologic biventricular hypertrophy, intracranial hemorrhage, sepsis/infection, significant end-organ dysfunction.',
+      ruB: '*Масса < 2,3–2,5 кг, недоношенность < 36 нед, патологическая бивентрикулярная гипертрофия, ВЖК, сепсис/инфекция, выраженная полиорганная недостаточность.'
+    },
+    neo: { enT: 'Neonatal Primary Repair', ruT: 'Первичная неонатальная коррекция', enB: 'Avoids neonatal BT shunts (overcirculation, PA distortion, thrombosis, seromas); contemporary symptomatic neonate mortality 1–3% (SickKids < 1%).', ruB: 'Позволяет избежать шунта БТ; летальность у симптомных новорождённых 1–3% (в серии SickKids за 15 лет < 1%).' },
+    ncath: { enT: 'Not Amenable to Cath Intervention', ruT: 'Катетерное вмешательство невозможно', enB: 'Medical bridge with enteral nutrition and PGE₁ until somatic growth reaches threshold.', ruB: 'Консервативный мост: питание и рост на фоне инфузии PGE₁ до набора массы.' },
+    cath: { enT: 'Amenable to Cath Intervention', ruT: 'Возможно катетерное вмешательство', enB: 'Alternative bridge avoiding neonatal Blalock-Taussig shunt.', ruB: 'Альтернатива неонатальному шунту Блелока–Тауссига.' },
+    pge: { enT: 'Feed and Grow on PGE₁', ruT: 'Питание и рост на фоне PGE₁', enB: 'Keep duct patent with PGE₁ while optimizing nutrition until weight approaches 2.5 kg or contraindications resolve.', ruB: 'Поддержание проходимости ОАП инфузией PGE₁ до приближения массы к 2,5 кг или устранения противопоказаний.' },
+    repwt: { enT: 'Definitive Repair when > 2.5 kg', ruT: 'Коррекция при массе > 2,5 кг', enB: 'Proceed to primary intracardiac repair once > 2.5 kg and contraindications have resolved.', ruB: 'Радикальная пластика после достижения > 2,5 кг и регресса противопоказаний.' },
+    stent: { enT: 'Balloon Valve Dilatation / RVOT Stent (Fig. 68-9)', ruT: 'Баллонная дилатация / стентирование ВОПЖ (Рис. 68-9)', enB: 'Balloon dilatation and/or RVOT stent placement across the stenotic RVOT and PV annulus restores antegrade pulmonary blood flow.', ruB: 'Восстановление антеградного кровотока баллонной дилатацией и/или стентом ВОПЖ (Рис. 68-9).' },
+    repst: { enT: 'Definitive Repair at 3–6 mo (or SaO₂ < 80%)', ruT: 'Коррекция в 3–6 мес (или при SaO₂ < 80%)', enB: 'Palliated infants undergo elective intracardiac repair at 3–6 months of age, or earlier if SaO₂ falls below 80%.', ruB: 'Плановая радикальная операция в 3–6 месяцев или раньше при снижении SaO₂ < 80%.' }
+  };
+
+  function makeSeg(id, items, key, cb){
+    const el = document.getElementById(id);
+    el.innerHTML = '';
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = t(it);
+      if (it.cls) b.classList.add(it.cls);
+      if (st[key] === it.v) b.classList.add('on');
+      b.onclick = () => { st[key] = it.v; if (cb) cb(); else renderAlg(); };
+      el.appendChild(b);
+    });
+  }
+
+  function renderControls(){
+    const pb = document.getElementById('presets-bar');
+    pb.innerHTML = '';
+    PRESETS.forEach(p => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = lang === 'ru' ? p.ru : p.en;
+      if (Object.keys(p.v).every(k => st[k] === p.v[k])) b.classList.add('on');
+      b.onclick = () => { Object.assign(st, p.v); renderControls(); renderAlg(); };
+      pb.appendChild(b);
+    });
+
+    makeSeg('seg-duct', [
+      { v: 'indep', en: 'Duct Independent', ru: 'Независим от ОАП', cls: 'ok' },
+      { v: 'dep', en: 'Duct Dependent / Critical', ru: 'Дуктус-зависимый / крит.', cls: 'bad' }
+    ], 'duct', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-sao2', [
+      { v: 'gt80', en: 'SaO₂ > 80% (No spells)', ru: 'SaO₂ > 80% (без прист.)', cls: 'ok' },
+      { v: 'lt80', en: 'SaO₂ < 80% or Spells', ru: 'SaO₂ < 80% / приступы', cls: 'warn' }
+    ], 'sao2', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-wt', [
+      { v: 'ge25', en: '> 2.3–2.5 kg', ru: '> 2,3–2,5 кг', cls: 'ok' },
+      { v: 'lt23', en: '< 2.3–2.5 kg', ru: '< 2,3–2,5 кг', cls: 'warn' }
+    ], 'wt', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-contra', [
+      { v: 'none', en: 'None (–)*', ru: 'Нет (–)*', cls: 'ok' },
+      { v: 'yes', en: 'Present (+)* (< 36 wk / Sepsis / ICH)', ru: 'Есть (+)* (< 36 нед / сепсис / ВЖК)', cls: 'bad' }
+    ], 'contra', () => { renderControls(); renderAlg(); });
+
+    makeSeg('seg-cath', [
+      { v: 'yes', en: 'Amenable to Cath', ru: 'Возможен катетер' },
+      { v: 'no', en: 'Not Amenable', ru: 'Невозможен', cls: 'warn' }
+    ], 'cath', () => { renderControls(); renderAlg(); });
+  }
+
+  function renderAlg(){
+    Object.keys(SVG_TXT).forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = t(SVG_TXT[id]);
+    });
+    document.querySelectorAll('.node-g').forEach(g => g.classList.remove('active','active-ok','active-warn','active-bad','dim','sel'));
+    document.querySelectorAll('.edge').forEach(e => e.classList.remove('on','on-ok','on-warn','on-bad'));
+
+    const act = (nid, cls) => { const g = document.getElementById(nid); if (g) g.classList.add(cls); };
+    const edge = (eid, cls) => { const e = document.getElementById(eid); if (e) e.classList.add(cls); };
+
+    act('n-root', 'active');
+    let pathNodes = ['n-root'];
+    let strat, timing, mort, caveat, recCls, recHtml;
+
+    if (st.duct === 'indep') {
+      act('n-ind', 'active'); edge('e-root-ind', 'on'); pathNodes.push('n-ind');
+      if (st.sao2 === 'gt80') {
+        act('n-gt80', 'active-ok'); act('n-elec', 'active-ok');
+        edge('e-ind-gt80', 'on-ok'); edge('e-gt80-rep', 'on-ok');
+        pathNodes.push('n-gt80','n-elec');
+        st.selectedNode = 'elec';
+        strat = lang === 'ru' ? 'Плановая первичная коррекция' : 'Elective Primary Repair';
+        timing = lang === 'ru' ? '5–6 мес (4–6 мес Key Concepts)' : '5–6 months (4–6 mo Key Concepts)';
+        mort = lang === 'ru' ? '< 1% (ацианотическая ТФ)' : '< 1% (acyanotic TOF)';
+        caveat = lang === 'ru' ? 'Сохранение КЛА (~80%); ИТ < 48 ч' : 'PV preservation (~80%); ICU stay < 48 h';
+        recCls = 'ok';
+        recHtml = lang === 'ru'
+          ? '<b>Дуктус-независимая ТФ при SaO₂ > 80%:</b> плановая чрезпредсердно-чрезлёгочная пластика в <b>5–6 месяцев</b> (лучшая переносимость и меньшая потребность в инотропах/инфузии, чем до 3 мес; при минимальном стенозе и гиперволемии — диуретики).'
+          : '<b>Duct-Independent TOF with SaO₂ &gt; 80%:</b> Proceed with elective transatrial-transpulmonary primary repair at <b>5–6 months</b> (4–6 months in Key Concepts); acyanotic mortality is <b>&lt; 1%</b>.';
+      } else {
+        act('n-lt80', 'active-warn'); act('n-eearly', 'active-warn');
+        edge('e-ind-lt80', 'on-warn'); edge('e-lt80-rep', 'on-warn');
+        pathNodes.push('n-lt80','n-eearly');
+        st.selectedNode = 'eearly';
+        strat = lang === 'ru' ? 'Ранняя плановая коррекция (+ β-блокаторы)' : 'Early Elective Repair (+ β-Blockade)';
+        timing = lang === 'ru' ? 'Безотлагательно при SaO₂ < 80% / приступах' : 'Promptly (do not wait for 5–6 mo)';
+        mort = lang === 'ru' ? '1–3% (симптомные младенцы; SickKids < 1%)' : '1–3% (symptomatic infants; SickKids < 1%)';
+        caveat = lang === 'ru' ? 'Купирование приступа: седация, вазоконстр., ОЦК, β-блокатор' : 'Spells: sedation, vasoconstriction, volume, β-blocker';
+        recCls = 'warn';
+        recHtml = lang === 'ru'
+          ? '<b>SaO₂ < 80% или одышечно-цианотические приступы:</b> назначьте <b>β-блокатор</b> для профилактики рецидивов и выполните <b>раннюю коррекцию</b>. Острый приступ требует седации, системных вазоконстрикторов, восполнения объёма, β-блокады и срочной операции.'
+          : '<b>SaO₂ &lt; 80% or Cyanotic Spells:</b> Initiate <b>β-blocker</b> prophylaxis and schedule <b>early elective repair</b>. Acute spells require sedation, systemic vasoconstriction, volume repletion, β-blockade, and urgent surgery.';
+      }
+    } else {
+      act('n-dep', 'active-warn'); edge('e-root-dep', 'on-warn'); pathNodes.push('n-dep');
+      if (st.wt === 'ge25' && st.contra === 'none') {
+        act('n-gtw', 'active-ok'); act('n-cneg', 'active-ok'); act('n-neo', 'active-ok');
+        edge('e-dep-gtw', 'on-ok'); edge('e-gtw-cneg', 'on-ok'); edge('e-cneg-neo', 'on-ok');
+        pathNodes.push('n-gtw','n-cneg','n-neo');
+        st.selectedNode = 'neo';
+        strat = lang === 'ru' ? 'Первичная неонатальная коррекция' : 'Primary Neonatal Repair';
+        timing = lang === 'ru' ? 'Срочно в периоде новорождённости' : 'Neonatal period (promptly)';
+        mort = lang === 'ru' ? '< 1% (SickKids 15 лет); 1–3% в сериях' : '< 1% (SickKids 15-yr); 1–3% overall';
+        caveat = lang === 'ru' ? 'Без неонатального шунта Блелока–Тауссига!' : 'Avoids neonatal Blalock-Taussig shunt risks';
+        recCls = 'ok';
+        recHtml = lang === 'ru'
+          ? '<b>Критически цианотичный новорождённый (> 2,3–2,5 кг, без противопоказаний):</b> показана <b>первичная неонатальная коррекция</b> на фоне стабилизации PGE₁ и/или ИВЛ без предварительного шунта Блелока–Тауссига.'
+          : '<b>Critically Cyanotic Neonate (&gt; 2.3–2.5 kg, No Contraindications):</b> Stabilize with PGE₁ and/or ventilation, then perform <b>primary neonatal repair</b> (avoiding neonatal BT shunt overcirculation, PA distortion, and thrombosis).';
+      } else {
+        if (st.wt === 'lt23') {
+          act('n-ltw', 'active-warn'); edge('e-dep-ltw', 'on-warn'); pathNodes.push('n-ltw');
+        } else {
+          act('n-gtw', 'active-warn'); act('n-cpos', 'active-bad');
+          edge('e-dep-gtw', 'on-warn'); edge('e-gtw-cpos', 'on-bad');
+          pathNodes.push('n-gtw','n-cpos');
+        }
+        if (st.cath === 'yes') {
+          act('n-cath', 'active-warn'); act('n-stent', 'active-warn'); act('n-repst', 'active');
+          if (st.wt === 'lt23') edge('e-ltw-cath', 'on-warn'); else edge('e-cpos-cath', 'on-warn');
+          edge('e-cath-stent', 'on-warn'); edge('e-stent-rep', 'on');
+          pathNodes.push('n-cath','n-stent','n-repst');
+          st.selectedNode = 'stent';
+          strat = lang === 'ru' ? 'Баллон / стентирование ВОПЖ (Рис. 68-9)' : 'Cath Valve Dilatation / RVOT Stent (Fig. 68-9)';
+          timing = lang === 'ru' ? 'Паллиация → коррекция в 3–6 мес (SaO₂ < 80%)' : 'Cath now → Repair at 3–6 mo (or SaO₂ < 80%)';
+          mort = lang === 'ru' ? 'Эквивалентная выживаемость с шунтом' : 'Equivalent survival vs shunt palliation';
+          caveat = lang === 'ru' ? 'Избегает тромбоза/деформации ЛА от шунта БТ' : 'Bridges growth while avoiding BT shunt morbidity';
+          recCls = 'warn';
+          recHtml = lang === 'ru'
+            ? '<b>Противопоказания / масса < 2,3–2,5 кг, пригоден к эндоваскулярной паллиации:</b> выполните баллонную дилатацию и/или <b>стентирование ВОПЖ</b> (Рис. 68-9), затем плановую радикальную операцию в <b>3–6 месяцев</b> (или раньше при SaO₂ < 80%).'
+            : '<b>Contraindicated / &lt; 2.3–2.5 kg, Amenable to Cath:</b> Perform balloon pulmonary valve dilatation and/or <b>RVOT stent placement</b> (Fig. 68-9), followed by elective repair at <b>3–6 months</b> (or earlier if SaO₂ &lt; 80%).';
+        } else {
+          act('n-ncath', 'active-bad'); act('n-pge', 'active-bad'); act('n-repwt', 'active');
+          if (st.wt === 'lt23') edge('e-ltw-ncath', 'on-bad'); else edge('e-cpos-ncath', 'on-bad');
+          edge('e-ncath-pge', 'on-bad'); edge('e-pge-rep', 'on');
+          pathNodes.push('n-ncath','n-pge','n-repwt');
+          st.selectedNode = 'pge';
+          strat = lang === 'ru' ? 'Вскармливание и рост на фоне PGE₁' : 'Feed and Grow on PGE₁';
+          timing = lang === 'ru' ? 'Коррекция при весе > 2,5 кг и снятии противопок.' : 'Repair when > 2.5 kg & contraindications clear';
+          mort = lang === 'ru' ? 'Зависит от сепсиса/недонош./органной дисф.' : 'Driven by prematurity/sepsis/organ recovery';
+          caveat = lang === 'ru' ? 'Поддержание ОАП инфузией PGE₁; контроль регресса ВЖК/сепсиса' : 'Maintain PDA patency with PGE₁ until ~2.5 kg';
+          recCls = 'bad';
+          recHtml = lang === 'ru'
+            ? '<b>Непригоден ни к первичной операции, ни к катетерной паллиации:</b> продолжайте инфузию <b>PGE₁</b> и нутритивную поддержку до достижения массы <b>> 2,5 кг</b> и купирования противопоказаний (недоношенность < 36 нед, сепсис, ВЖК и т. п.).'
+            : '<b>Not Amenable to Surgery or Cath:</b> Maintain ductal flow via <b>PGE₁</b> (feed and grow) until body weight reaches <b>&gt; 2.5 kg</b> and contraindications resolve.';
+        }
+      }
+    }
+
+    document.querySelectorAll('.node-g').forEach(g => { if (!pathNodes.includes(g.id)) g.classList.add('dim'); });
+    showInspector(st.selectedNode);
+
+    document.getElementById('kpi-row').innerHTML = `
+      <div class="kpi ${recCls}">
+        <div class="k-lbl">${lang==='ru'?'Выбранная тактика':'Strategy'}</div>
+        <div class="k-val">${strat}</div>
+        <div class="k-sub">${lang==='ru'?'Алгоритм Fig. 68-6':'SickKids Fig. 68-6'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'Сроки вмешательства':'Target Timing'}</div>
+        <div class="k-val">${timing}</div>
+        <div class="k-sub">${lang==='ru'?'Без операции: 75% (1 г.), 30% (10 л.)':'Untreated surv.: 75% (1y), 30% (10y)'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'Ожидаемая летальность':'Mortality Benchmark'}</div>
+        <div class="k-val">${mort}</div>
+        <div class="k-sub">${lang==='ru'?'Общая < 3% в современных сериях':'< 3% overall contemporary'}</div>
+      </div>
+      <div class="kpi">
+        <div class="k-lbl">${lang==='ru'?'Ключевой ориентир':'Clinical Pearl'}</div>
+        <div class="k-val" style="font-size:12px;font-family:var(--sans)">${caveat}</div>
+        <div class="k-sub">${lang==='ru'?'Фокус на сохранении КЛА':'Focus on PV preservation'}</div>
+      </div>
+    `;
+
+    const rb = document.getElementById('rec-box');
+    rb.className = 'alert ' + recCls;
+    rb.innerHTML = recHtml;
+  }
+
+  function showInspector(nodeKey){
+    const info = NODES_INFO[nodeKey] || NODES_INFO.root;
+    document.querySelectorAll('.node-g').forEach(g => g.classList.remove('sel'));
+    const ng = document.querySelector(`[data-node="${nodeKey}"]`);
+    if (ng) ng.classList.add('sel');
+    document.getElementById('insp-title').textContent = lang === 'ru' ? info.ruT : info.enT;
+    document.getElementById('insp-body').innerHTML = lang === 'ru' ? info.ruB : info.enB;
+  }
+
+  document.querySelectorAll('.node-g').forEach(g => {
+    g.onclick = () => { st.selectedNode = g.dataset.node; showInspector(g.dataset.node); };
+  });
+
+  // TAB 2: PV PRESERVATION, RESTRICTIVE RV & SPECIAL VARIANTS
+  function renderPv(){
+    document.getElementById('ann-val').textContent = st.annPct + '%';
+    document.getElementById('rvsys-val').textContent = st.rvSysPct + '%';
+
+    const pv = document.getElementById('pv-verdict');
+    if (st.annPct >= 70 && st.rvSysPct < 75) {
+      pv.className = st.annPct >= 80 ? 'alert ok' : 'alert warn';
+      const bz = st.annPct < 80
+        ? (lang === 'ru' ? ' <i>(Пограничный диаметр кольца 70–80%: возможно сохранение КЛА при адекватной гемодинамике.)</i>' : ' <i>(Borderline 70–80% annulus zone: preservation feasible if gradient remains acceptable.)</i>')
+        : '';
+      pv.innerHTML = (lang === 'ru'
+        ? `<b>КЛАПАНОСОХРАНЯЮЩАЯ ПЛАСТИКА (${st.annPct}% ≥ 70%, давление ПЖ ${st.rvSysPct}% &lt; 75%):</b> после вальвулотомии/комиссуротомии и пластики ствола ЛА с двумя синусами (Рис. 68-8A, B) систолическое давление ПЖ <b>&lt; 75% системного</b> (~50–55 мм рт. ст. в 5–6 мес) приемлемо и позволяет сохранить кольцо КЛА (~80% больных).${bz}`
+        : `<b>PV ANNULUS PRESERVATION (${st.annPct}% ≥ 70%, RV Pressure ${st.rvSysPct}% &lt; 75%):</b> Following valvotomy/commissurotomy and MPA + 2-sinus patch (Fig. 68-8A, B), an intraoperative needle RV systolic pressure <b>&lt; 75% of systemic</b> (~50–55 mmHg at 5–6 mo) is accepted—preserving the PV annulus (achieved in ~80% of patients).${bz}`);
+    } else if (st.annPct >= 70 && st.rvSysPct >= 75) {
+      pv.className = 'alert warn';
+      pv.innerHTML = lang === 'ru'
+        ? `<b>ДАВЛЕНИЕ ПЖ ≥ 75% СИСТЕМНОГО (${st.rvSysPct}%) ПРИ АДЕКВАТНОМ КОЛЬЦЕ (${st.annPct}%):</b> показана поэтапная эскалация по Рис. 68-8: сначала добавить <b>инфундибулярную заплату из ПТФЭ ниже кольца</b> (Рис. 68-8C, D). Только если после двух заплат сохраняется значимая обструкция на уровне кольца, выполняется ограниченная <b>трансаннулярная заплата</b> (Рис. 68-8E, F).`
+        : `<b>RV SYSTOLIC ≥ 75% SYSTEMIC (${st.rvSysPct}%) WITH ADEQUATE ANNULUS (${st.annPct}%):</b> Follow stepwise reconstruction (Fig. 68-8): first add a <b>PTFE infundibular patch below the annulus</b> (Fig. 68-8C, D); advance to a limited <b>transannular patch</b> (Fig. 68-8E, F) only if significant annular obstruction remains.`;
+    } else {
+      pv.className = 'alert bad';
+      pv.innerHTML = lang === 'ru'
+        ? `<b>ГИПОПЛАЗИЯ КОЛЬЦА КЛА (${st.annPct}% &lt; 70%):</b> при диффузной гипоплазии кольца ниже порога сохранения (70–80% нормы, ПЖ ${st.rvSysPct}%) обычно требуется <b>ограниченная трансаннулярная заплата</b> (Рис. 68-8E, F); альтернативно применяется интраоперационная баллонная аннулопластика КЛА.`
+        : `<b>HYPOPLASTIC PV ANNULUS (${st.annPct}% &lt; 70%):</b> Diffuse annular hypoplasia below the 70–80% preservation threshold (RV ${st.rvSysPct}%) typically requires a <b>limited transannular patch</b> (Fig. 68-8E, F) after two-patch steps; intraoperative balloon pulmonary annuloplasty is an adjunct strategy.`;
+    }
+
+    document.getElementById('pv-cards').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Рестриктивная физиология ПЖ (до 1/3 больных, Рис. 68-10)':'Restrictive RV Physiology (Up to 1/3, Fig. 68-10)'}</span><span class="tag warn">${lang==='ru'?'ОРИТ-протокол':'ICU Protocol'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Механизм и ЭхоКГ:</b> ригидный ПЖ в диастолу работает как пассивный кондуит при сохранной систолической функции; на допплере — <b>антеградный позднедиастолический кровоток в ЛА</b> (сокращение ПП передаётся в ЛА).</li>
+            <li><b>Вентиляция:</b> самостоятельное дыхание или ИВЛ с <b>минимальным давлением в дыхательных путях</b>.</li>
+            <li><b>Преднагрузка и дренаж:</b> высокий ОЦК (<b>ЦВД ≥ 15 мм рт. ст.</b>), полное дренирование плевральных полостей и брюшной полости (при тяжёлом синдроме — открытие грудины).</li>
+            <li><b>Инотропы и прогноз:</b> <b>минимизировать инотропную поддержку</b>. Парадоксально ассоциирована с меньшим удлинением QRS и лучшей выносливостью в отдалённом периоде.</li>
+          ` : `
+            <li><b>Mechanism &amp; Echo:</b> Poor RV diastolic relaxation turns RV into a passive conduit while systolic function stays preserved; pulse Doppler reveals <b>antegrade late diastolic PA flow</b>.</li>
+            <li><b>Ventilation:</b> Spontaneous ventilation or mechanical ventilation with <b>minimal airway pressure</b>.</li>
+            <li><b>Preload &amp; Drainage:</b> Maintain high preload (<b>CVP ≥ 15 mmHg</b>), drain both pleural spaces and abdominal cavity (chest reopening in severe cases).</li>
+            <li><b>Inotropes &amp; Paradox:</b> <b>Minimize inotropic support</b>. Associated with early low CO, yet predicts less late QRS prolongation and better exercise tolerance.</li>
+          `}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Особые варианты ТФ (Глава 68)':'Special Subgroups in Chapter 68'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>Синдром отсутствия КЛА (3% ТФ):</b> рудиментарные створки, гигантские ЛА, <b>обычно нет ОАП при рождении</b>; у 2/3 — сдавление бронхов (40% требуют экстренной операции в младенчестве). Лечение: резекция ЛА от корня до корня (пересечение аорты), подвешивание / Lecompte, гомографт или кондуит из бычьей яремной вены (5-лет. выж. 93%, 10-лет. 87%; летальность 5%; реопер. кондуита до 40% к 10 годам).</li>
+            <li><b>ТФ + АВСД (до 2% ТФ):</b> единое АВ-соединение, трисомия 21 у ~80%. Первичная пластика предпочтительно после 3–4 мес (оптимально 6–8 мес): двухзаплатная пластика АВСД + трансаннулярная заплата до 70% случаев / кондуит или моностворка ПТФЭ (ранняя летальность 6%).</li>
+          ` : `
+            <li><b>TOF with Absent Pulmonary Valve (3% of TOF):</b> Absent/rudimentary PV, massive PA dilatation, typically <b>absent PDA at birth</b>; 2/3 have bronchial compression (40% urgent infancy surgery). Repair: hilum-to-hilum PA reduction + aortic transection exposure + suspension/Lecompte + valved homograft/bovine jugular conduit (5% mort; 93% 5-yr / 87% 10-yr survival; 40% 10-yr conduit reoperation).</li>
+            <li><b>TOF + AVSD (up to 2% of TOF):</b> Common AV junction, ~80% trisomy 21. Primary repair preferred &gt; 3–4 mo (ideal 6–8 mo): 2-patch AVSD repair + TAP (up to 70%) / conduit or PTFE monocusp (6% early mortality).</li>
+          `}
+        </ul>
+      </div>
+    `;
+  }
+
+  // TAB 3: TABLE 68-1 & PVR EVALUATOR
+  function renderPvr(){
+    document.getElementById('rvedvi-val').textContent = st.rvedvi + ' mL/m²';
+    document.getElementById('qrs-val').textContent = st.qrs + ' ms';
+    document.getElementById('qpqs-val').textContent = st.qpqs.toFixed(1) + ' : 1';
+    document.getElementById('aoroot-val').textContent = st.aoroot + ' mm';
+    document.getElementById('pvann-val').textContent = st.pvann + ' mm';
+
+    const chkWrap = document.getElementById('pvr-chks');
+    const chkList = [
+      { k: 'cDys', en: 'Moderate-to-severe RV dysfunction (Table 68-1 #1)', ru: 'Умеренная / тяжёлая дисфункция ПЖ (Табл. 68-1 №1)' },
+      { k: 'cTr', en: 'Important tricuspid regurgitation (Table 68-1 #1)', ru: 'Значимая ТР (Табл. 68-1 №1)' },
+      { k: 'cRvSys', en: 'Residual PS: RV systolic > 2/3 systemic (Table 68-1 #3)', ru: 'Остаточный стеноз: давление ПЖ > 2/3 систем. (Табл. 68-1 №3)' },
+      { k: 'cArr', en: 'Sustained atrial/ventricular arrhythmia (Table 68-1 #1,7)', ru: 'Устойчивые предсердные / ЖТ-аритмии (Табл. 68-1 №1,7)' },
+      { k: 'cEx', en: 'Deteriorating exercise tolerance / symptoms (Table 68-1 #1)', ru: 'Снижение толерантности к нагрузкам (Табл. 68-1 №1)' },
+      { k: 'cAneu', en: 'Large RVOT aneurysm / infection / false aneurysm (Table 68-1 #6)', ru: 'Крупная аневризма ВОПЖ / инфекция (Табл. 68-1 №6)' }
+    ];
+    chkWrap.innerHTML = '';
+    chkList.forEach(c => {
+      const lbl = document.createElement('label');
+      lbl.className = 'chk';
+      const inp = document.createElement('input');
+      inp.type = 'checkbox';
+      inp.checked = st[c.k];
+      inp.onchange = () => { st[c.k] = inp.checked; renderPvr(); };
+      lbl.appendChild(inp);
+      const sp = document.createElement('span');
+      sp.textContent = lang === 'ru' ? c.ru : c.en;
+      lbl.appendChild(sp);
+      chkWrap.appendChild(lbl);
+    });
+
+    const pvrHits = [];
+    if (st.rvedvi > 170) pvrHits.push(lang === 'ru' ? `КДОи ПЖ ${st.rvedvi} > 170 мл/м²` : `RVEDVi ${st.rvedvi} > 170 mL/m²`);
+    if (st.cDys) pvrHits.push(lang === 'ru' ? 'Дисфункция ПЖ' : 'Mod-severe RV dysfunction');
+    if (st.qrs > 180) pvrHits.push(lang === 'ru' ? `QRS ${st.qrs} > 180 мс` : `QRS ${st.qrs} > 180 ms`);
+    if (st.cEx) pvrHits.push(lang === 'ru' ? 'Снижение толерантности' : 'Exercise decline');
+    if (st.cTr) pvrHits.push(lang === 'ru' ? 'Значимая ТР' : 'Important TR');
+    if (st.cArr) pvrHits.push(lang === 'ru' ? 'Аритмии' : 'Sustained arrhythmias');
+
+    const otherHits = [];
+    if (st.qpqs > 1.5) otherHits.push(lang === 'ru' ? `Остаточный ДМЖП Qp/Qs ${st.qpqs.toFixed(1)} > 1,5:1` : `Residual VSD Qp/Qs ${st.qpqs.toFixed(1)} > 1.5:1`);
+    if (st.cRvSys) otherHits.push(lang === 'ru' ? 'Стеноз ВОПЖ: ПЖ > 2/3 систем.' : 'Residual RVOTO: RV > 2/3 systemic');
+    if (st.aoroot > 55) otherHits.push(lang === 'ru' ? `Корень аорты ${st.aoroot} > 55 мм` : `Aortic root ${st.aoroot} > 55 mm`);
+    if (st.cAneu) otherHits.push(lang === 'ru' ? 'Аневризма / инфекция ВОПЖ' : 'RVOT aneurysm / infection');
+
+    const percOk = st.pvann <= 22;
+    const percTxt = percOk
+      ? (lang === 'ru' ? `Кольцо ${st.pvann} мм ≤ 22 мм → технически возможна <b>чрескожная имплантация КЛА</b>.` : `Annulus ${st.pvann} mm ≤ 22 mm → eligible for <b>percutaneous PV insertion</b>.`)
+      : (lang === 'ru' ? `Кольцо ${st.pvann} мм &gt; 22 мм → превышает предел чрескожного КЛА (показано <b>хирургическое ПЛА</b>).` : `Annulus ${st.pvann} mm &gt; 22 mm → exceeds percutaneous PV limit (<b>surgical PVR</b>).`);
+
+    const v = document.getElementById('pvr-verdict');
+    if (st.rvedvi > 180 || pvrHits.length >= 2 || otherHits.length > 0) {
+      v.className = st.rvedvi > 180 ? 'alert bad' : 'alert warn';
+      const remWarn = st.rvedvi > 180
+        ? (lang === 'ru'
+          ? ` <b>ВНИМАНИЕ (порог необратимости!):</b> в серии SickKids ни один ПЖ с КДОи <b>&gt; 180 мл/м²</b> не ремоделировался до нормы после ПЛА (при среднем 227 мл/м² функция не восстанавливалась).`
+          : ` <b>IRREVERSIBILITY WARNING:</b> No RV with RVEDVi <b>&gt; 180 mL/m²</b> remodeled to normal size post-PVR (mean 227 mL/m² failed reversal).`)
+        : '';
+      v.innerHTML = (lang === 'ru'
+        ? `<b>ПОКАЗАНА РЕОПЕРАЦИЯ / ПЛА (${pvrHits.concat(otherHits).join('; ')}):</b> авторы предпочитают наличие ≥ 2 критериев в пограничных случаях.${remWarn} ${percTxt}`
+        : `<b>REOPERATION / PVR INDICATED (${pvrHits.concat(otherHits).join('; ')}):</b> SickKids prefers at least 2 criteria in borderline cases.${remWarn} ${percTxt}`);
+    } else if (pvrHits.length === 1) {
+      v.className = 'alert warn';
+      v.innerHTML = lang === 'ru'
+        ? `<b>ПОГРАНИЧНАЯ СИТУАЦИЯ (1 критерий: ${pvrHits[0]}):</b> авторы предпочитают наличие не менее <b>двух критериев</b> перед направлением на ПЛА, не допуская расширения ПЖ &gt; 180 мл/м². ${percTxt}`
+        : `<b>BORDERLINE (1 criterion: ${pvrHits[0]}):</b> Subjective zone — SickKids prefers at least <b>two criteria</b> met while intervening before RVEDVi exceeds 180 mL/m². ${percTxt}`;
+    } else {
+      v.className = 'alert ok';
+      v.innerHTML = lang === 'ru'
+        ? `<b>ДИНАМИЧЕСКОЕ НАБЛЮДЕНИЕ (критерии Табл. 68-1 не достигнуты):</b> ежегодный риск потребности в ПЛА ~0,8%/год. ${percTxt}`
+        : `<b>SURVEILLANCE (No Table 68-1 threshold reached):</b> Constant PVR hazard ~0.8%/yr over 30 years. ${percTxt}`;
+    }
+
+    document.getElementById('tbl68-cards').innerHTML = `
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Таблица 68-1: Все 8 показаний (CCS 2009)':'Table 68-1: All 8 CCS Reoperation Indications'}</span></h3>
+        <ul class="clean">
+          ${lang==='ru' ? `
+            <li><b>1. Свободная лёгочная регургитация + ≥ 1 из:</b> КДОи ПЖ &gt; 170 мл/м², умеренная/тяжёлая дисфункция ПЖ, значимая ТР, аритмии или ухудшение переносимости нагрузки (QRS &gt; 180 мс по тексту).</li>
+            <li><b>2. Остаточный ДМЖП с Qp/Qs &gt; 1,5:1</b> (или &lt; 1,5:1 со значимым стенозом/ЛН).</li>
+            <li><b>3. Остаточный стеноз ЛА</b> с систолическим давлением ПЖ &gt; 2/3 системного.</li>
+            <li><b>4. Значимая АН</b> с симптомами и/или прогрессирующей дисфункцией ЛЖ.</li>
+            <li><b>5. Расширение корня аорты &gt; 55 мм.</b></li>
+            <li><b>6. Крупная аневризма ВОПЖ</b>, признаки инфекции или ложная аневризма.</li>
+            <li><b>7. Устойчивое трепетание/ФП</b> или устойчивая ЖТ.</li>
+            <li><b>8. Сочетание</b> остаточного ДМЖП и/или стеноза/регургитации КЛА.</li>
+          ` : `
+            <li><b>1. Free pulmonary regurgitation +:</b> Progressive/mod-severe RV enlargement (RVEDVi &gt; 170 mL/m²), mod-severe RV dysfunction, important TR, arrhythmias, or deteriorating exercise (text adds QRS &gt; 180 ms).</li>
+            <li><b>2. Residual VSD with Qp/Qs &gt; 1.5:1</b> (or &lt; 1.5:1 with significant PS/PR).</li>
+            <li><b>3. Residual pulmonary stenosis</b> with RV systolic pressure &gt; 2/3 systemic.</li>
+            <li><b>4. Significant AI</b> with symptoms and/or progressive LV dysfunction.</li>
+            <li><b>5. Aortic root enlargement &gt; 55 mm.</b></li>
+            <li><b>6. Large RVOT aneurysm</b> or evidence of infection / false aneurysm.</li>
+            <li><b>7. Sustained atrial flutter/fibrillation</b> or sustained VT.</li>
+            <li><b>8. Combination</b> of residual VSD and/or residual PS &amp; PR.</li>
+          `}
+        </ul>
+      </div>
+      <div class="card-box">
+        <h3><span>${lang==='ru'?'Отдалённые исходы, аритмии и выживаемость':'Long-Term Survival, Arrhythmias & PVR Outcomes'}</span></h3>
+        <table class="ref">
+          <tbody>
+            <tr><td>${lang==='ru'?'30-летняя выживаемость (40-лет. прогноз)':'30-year survival (projected 40-yr)'}</td><td><b>85–87%</b> (~90% at 40y; hazard 0.3%/yr)</td></tr>
+            <tr><td>${lang==='ru'?'Функциональный класс (30 лет)':'Functional status (30 yr)'}</td><td><b>~80% NYHA I</b> (&lt; 10% III; VO₂ ~2/3 pred.)</td></tr>
+            <tr><td>${lang==='ru'?'Устойчивые аритмии к 30 годам':'Sustained arrhythmias at 30 yr'}</td><td><b>43%</b> (Atrial 20%, VT 15%, ICD ~10%, SCD &lt; 0.2%)</td></tr>
+            <tr><td>${lang==='ru'?'Постоянный ЭКС (2–3%)':'Permanent pacemaker (2–3%)'}</td><td>AV block <b>66%</b> · SND <b>18%</b> · Tachy-brady <b>16%</b></td></tr>
+            <tr><td>${lang==='ru'?'Выживаемость после ПЛА':'Survival after PVR'}</td><td><b>92–95%</b> (5 yr) · <b>76–86%</b> (10 yr)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function applyLang(){
+    document.documentElement.lang = lang;
+    document.getElementById('nav-t').textContent = t(D.navT);
+    document.getElementById('hdr-title').textContent = t(D.hdrT);
+    document.getElementById('hdr-sub').textContent = t(D.hdrS);
+    document.getElementById('tab-alg-btn').textContent = t(D.tabAlg);
+    document.getElementById('tab-pv-btn').textContent = t(D.tabPv);
+    document.getElementById('tab-pvr-btn').textContent = t(D.tabPvr);
+
+    document.getElementById('h-inputs').textContent = t(D.hInputs);
+    document.getElementById('h-tree').textContent = t(D.hTree);
+    document.getElementById('l-duct').textContent = t(D.lDuct);
+    document.getElementById('l-sao2').textContent = t(D.lSao2);
+    document.getElementById('l-wt').textContent = t(D.lWt);
+    document.getElementById('l-contra').textContent = t(D.lContra);
+    document.getElementById('l-cath').textContent = t(D.lCath);
+
+    document.getElementById('h-pv').textContent = t(D.hPv);
+    document.getElementById('l-ann').textContent = t(D.lAnn);
+    document.getElementById('l-rvsys').textContent = t(D.lRvsys);
+
+    document.getElementById('h-pvr-eval').textContent = t(D.hPvrEval);
+    document.getElementById('l-rvedvi').textContent = t(D.lRvedvi);
+    document.getElementById('l-qrs').textContent = t(D.lQrs);
+    document.getElementById('l-qpqs').textContent = t(D.lQpqs);
+    document.getElementById('l-aoroot').textContent = t(D.lAoroot);
+    document.getElementById('l-pvann').textContent = t(D.lPvann);
+    document.getElementById('h-tbl68').textContent = t(D.hTbl68);
+    document.getElementById('ft-text').textContent = t(D.ft);
+
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('btn-lang').textContent = lt;
+    document.getElementById('btn-lang-hdr').textContent = lt;
+    updateThemeBtn();
+    renderControls();
+    renderAlg();
+    renderPv();
+    renderPvr();
+  }
+
+  function setTheme(theme){
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    updateThemeBtn();
+  }
+  function currentTheme(){
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function updateThemeBtn(){
+    const c = currentTheme();
+    const label = c === 'light' ? '☀️ Light' : c === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function cycleTheme(){
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent(){
+    try {
+      const pCls = window.parent?.document?.documentElement?.className || '';
+      if (pCls.includes('light')) setTheme('light');
+      else if (pCls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight(){
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'tof-management-algorithm' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab){
+    ['alg','pv','pvr'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-pv-btn').onclick = () => activateTab('pv');
+  document.getElementById('tab-pvr-btn').onclick = () => activateTab('pvr');
+
+  document.getElementById('in-ann').addEventListener('input', e => { st.annPct = parseInt(e.target.value,10); renderPv(); });
+  document.getElementById('in-rvsys').addEventListener('input', e => { st.rvSysPct = parseInt(e.target.value,10); renderPv(); });
+
+  document.getElementById('in-rvedvi').addEventListener('input', e => { st.rvedvi = parseInt(e.target.value,10); renderPvr(); });
+  document.getElementById('in-qrs').addEventListener('input', e => { st.qrs = parseInt(e.target.value,10); renderPvr(); });
+  document.getElementById('in-qpqs').addEventListener('input', e => { st.qpqs = parseFloat(e.target.value); renderPvr(); });
+  document.getElementById('in-aoroot').addEventListener('input', e => { st.aoroot = parseInt(e.target.value,10); renderPvr(); });
+  document.getElementById('in-pvann').addEventListener('input', e => { st.pvann = parseInt(e.target.value,10); renderPvr(); });
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','pv','pvr'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

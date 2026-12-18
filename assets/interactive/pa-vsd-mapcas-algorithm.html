@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PA-VSD with MAPCAs: Decision Algorithm, Flow Study &amp; Outcomes (Ch. 69)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:350px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:90px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:680px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect,.node-g:hover polygon{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.4}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10.1px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.8px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+.elbl{font-family:var(--sans);font-size:8.6px;font-weight:700;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:14.5px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:9px;padding:11px 13px;font-size:12.5px;line-height:1.55;border:1px solid var(--bd);background:var(--bg2)}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.ac{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.07)}
+.rec h3{font-size:13px;margin-bottom:4px}
+
+.sl-row{display:flex;flex-direction:column;gap:4px}
+.sl-top{display:flex;justify-content:space-between;font-size:12px;font-weight:600}
+.sl-top span.val{font-family:var(--mono);color:var(--ac);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+
+.bar-row{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
+.bar-hd{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600}
+.bar-track{height:9px;border-radius:99px;background:var(--bg2);border:1px solid var(--bd);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .25s ease}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.scard{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px;transition:all .18s}
+.scard.hi{border-color:var(--ac);background:rgba(56,189,248,.08)}
+.scard.ok{border-color:var(--grn);background:rgba(74,222,128,.08)}
+.scard.warn{border-color:var(--amb);background:rgba(251,191,36,.08)}
+.scard h4{font-size:12.5px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center}
+.tag{font-size:10px;padding:2px 6px;border-radius:99px;font-weight:700;background:var(--card);border:1px solid var(--bd);color:var(--tx2)}
+.scard p{font-size:11.5px;color:var(--tx2);line-height:1.45}
+
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{font-size:11px;text-transform:uppercase;color:var(--tx2);background:var(--bg2)}
+
+.ft{margin-top:12px;font-size:11px;color:var(--tx3);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" id="nav-back" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-69">← Back to Ch. 69</a>
+    <span class="nm-t" id="nav-title">PA-VSD with MAPCAs: Decision Algorithm, Flow Study &amp; Outcomes</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">PA-VSD with MAPCAs: Fig. 69-1 Algorithm, Intraoperative Flow Study &amp; Outcomes</h1>
+      <p id="hdr-sub">MacDonald &amp; Hanley Protocol (Ch. 69): 11% / 77% / 12% Pathways, Calibrated Flow Study (mean PA &lt; 25 mmHg), &amp; 462-Patient Benchmark</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. Fig. 69-1 Decision Algorithm</button>
+    <button class="tab-btn" id="tab-flow-btn">2. Intraop Flow Study &amp; VSD Closure</button>
+    <button class="tab-btn" id="tab-out-btn">3. Hanley 462-Pt Outcomes &amp; Unifocalization</button>
+  </div>
+
+  <!-- TAB 1: DECISION ALGORITHM (FIG. 69-1) -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="preset-row"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-inputs">Patient &amp; Cath Parameters</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-spo2">Baseline Pulse Oximetry (Clinical Clues)</div>
+          <div class="seg" id="seg-spo2"></div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-path">Catheterization Anatomy (Fig. 69-1 Share)</div>
+          <div class="seg" id="seg-path"></div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="l-bed">Pulmonary Vascular Bed / Intra-op Flow Study</div>
+          <div class="seg" id="seg-bed"></div>
+        </div>
+        <div class="ctl-grp" id="grp-recath">
+          <div class="ctl-lbl" id="l-recath">3–6 Month Repeat Cath / Surgical Revision</div>
+          <div class="seg" id="seg-recath"></div>
+        </div>
+        <div class="insp" id="node-insp">
+          <div class="insp-t" id="insp-title">Click any node in Fig. 69-1</div>
+          <div id="insp-body"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-tree">Interactive Fig. 69-1 Flowchart (MacDonald &amp; Hanley)</h2>
+        <div class="kpis" id="alg-kpis"></div>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 565" id="alg-svg" aria-label="Fig. 69-1 PA-VSD and MAPCAs Algorithm">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+        <div class="rec" id="alg-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: INTRAOP FLOW STUDY & VSD CLOSURE -->
+  <div class="tab-pane" id="pane-flow">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="h-flow-in">Hemodynamic &amp; Perfusion Inputs</h2>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-mpap">Flow Study Mean PA Pressure (@ ≥1 CO)</span><span class="val" id="v-mpap">21 mmHg</span></div>
+          <input type="range" id="in-mpap" min="10" max="42" step="1" value="21">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-dist">Preop Distal MAPCA Mean Pressure</span><span class="val" id="v-dist">17 mmHg</span></div>
+          <input type="range" id="in-dist" min="10" max="40" step="1" value="17">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-rvs">RV Systolic (% Systemic on Test/Cath)</span><span class="val" id="v-rvs">46%</span></div>
+          <input type="range" id="in-rvs" min="25" max="95" step="1" value="46">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-qpqs">Post-Shunt 3-Mo Cath Qp:Qs Ratio</span><span class="val" id="v-qpqs">2.3 : 1</span></div>
+          <input type="range" id="in-qpqs" min="0.8" max="3.5" step="0.1" value="2.3">
+        </div>
+        <div class="sl-row">
+          <div class="sl-top"><span id="l-cpb">CPB Mean Perfusion Pressure</span><span class="val" id="v-cpb">46 mmHg</span></div>
+          <input type="range" id="in-cpb" min="25" max="65" step="1" value="46">
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="h-flow-out">Real-Time VSD Closure, Shunt &amp; Splanchnic Guardrails</h2>
+        <div class="kpis" id="flow-kpis"></div>
+        <div class="rec" id="flow-rec"></div>
+        <div class="cards" id="flow-cards"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: HANLEY 462-PT OUTCOMES & UNIFOCALIZATION -->
+  <div class="tab-pane" id="pane-out">
+    <div class="pnl">
+      <div class="ctl-grp">
+        <div class="ctl-lbl" id="l-series">Select Published Series Benchmark (Ch. 69)</div>
+        <div class="seg" id="seg-series"></div>
+      </div>
+      <div class="kpis" id="out-kpis"></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="pnl" style="padding:12px">
+          <h2 id="h-bars">Hanley / Malhotra Protocol Milestones (N = 462)</h2>
+          <div id="out-bars"></div>
+        </div>
+        <div class="pnl" style="padding:12px">
+          <h2 id="h-tech">Midline Unifocalization &amp; Operative Essentials (Figs. 69-3, 69-5)</h2>
+          <table class="tbl" id="tech-tbl"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft">
+    <span id="ft-text">Source: MacDonald MJ, Hanley FL. Pulmonary Atresia with VSD and MAPCAs. Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 69.</span>
+    <span>Starley Medical Library • PA-VSD / MAPCAs Module</span>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(window.location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+
+  const state = {
+    spo2: 'bal',       // high (>85-90), bal (80-85), low (<75-80)
+    path: 'mid77',     // mid77, apw12, thor11
+    bed: 'adq',        // adq, inadq
+    recath: 'ok',      // ok, fail
+    selNode: 'n_vsd',
+    mpap: 21,
+    dist: 17,
+    rvs: 46,
+    qpqs: 2.3,
+    cpb: 46,
+    series: 'hanley'   // hanley, reddy, rodefeld
+  };
+
+  const T = {
+    en: {
+      back: '← Back to Ch. 69',
+      navT: 'PA-VSD with MAPCAs: Decision Algorithm, Flow Study & Outcomes',
+      hdrT: 'PA-VSD with MAPCAs: Fig. 69-1 Algorithm, Intraoperative Flow Study & Outcomes',
+      hdrS: 'MacDonald & Hanley Protocol (Ch. 69): 11% / 77% / 12% Pathways, Calibrated Flow Study (mean PA < 25 mmHg), & 462-Patient Benchmark',
+      t1: '1. Fig. 69-1 Decision Algorithm',
+      t2: '2. Intraop Flow Study & VSD Closure',
+      t3: '3. Hanley 462-Pt Outcomes & Unifocalization',
+      hIn: 'Patient & Cath Parameters',
+      hTree: 'Interactive Fig. 69-1 Flowchart (MacDonald & Hanley)',
+      lSpo2: 'Baseline Pulse Oximetry (Clinical Clues)',
+      lPath: 'Catheterization Anatomy (Fig. 69-1 Share)',
+      lBed: 'Pulmonary Vascular Bed / Intra-op Flow Study',
+      lRecath: '3–6 Month Repeat Cath / Surgical Revision',
+      hFlowIn: 'Hemodynamic & Perfusion Inputs',
+      hFlowOut: 'Real-Time VSD Closure, Shunt & Splanchnic Guardrails',
+      lMpap: 'Flow Study Mean PA Pressure (@ ≥1 CO)',
+      lDist: 'Preop Distal MAPCA Mean Pressure',
+      lRvs: 'RV Systolic (% Systemic on Test/Cath)',
+      lQpqs: 'Post-Shunt 3-Mo Cath Qp:Qs Ratio',
+      lCpb: 'CPB Mean Perfusion Pressure',
+      lSeries: 'Select Published Series Benchmark (Ch. 69)',
+      hBars: 'Hanley / Malhotra Protocol Milestones (N = 462)',
+      hTech: 'Midline Unifocalization & Operative Essentials (Figs. 69-3, 69-5)',
+      ft: 'Source: MacDonald MJ, Hanley FL. Pulmonary Atresia with VSD and MAPCAs. Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 69.',
+      spo2Opts: [
+        {id:'high', l:'> 85–90% (CHF risk)', cls:'warn'},
+        {id:'bal', l:'80–85% (Balanced)', cls:'ok'},
+        {id:'low', l:'< 75–80% (Poor bed)', cls:'bad'}
+      ],
+      pathOpts: [
+        {id:'mid77', l:'77% Single-Stage Sternotomy', cls:'ok'},
+        {id:'apw12', l:'12% Diminutive PAs -> AP Window', cls:'ac'},
+        {id:'thor11', l:'11% Peripheral Stenoses -> Thoracotomy', cls:'warn'}
+      ],
+      bedOpts: [
+        {id:'adq', l:'Adequate (Mean PA < 25 mmHg)', cls:'ok'},
+        {id:'inadq', l:'Inadequate (> 25 mmHg / Hypoplastic)', cls:'bad'}
+      ],
+      recathOpts: [
+        {id:'ok', l:'Growth Adequate -> Close VSD', cls:'ok'},
+        {id:'fail', l:'Still Inadequate -> Shunt / Revise', cls:'warn'}
+      ],
+      seriesOpts: [
+        {id:'hanley', l:'Hanley / Malhotra (462 pts)'},
+        {id:'reddy', l:'Reddy et al. (85 pts)'},
+        {id:'rodefeld', l:'Rodefeld et al. (18 AP Window)'}
+      ],
+      presets: [
+        {l:'77% Primary 1-Stage Complete Repair', s:{spo2:'bal',path:'mid77',bed:'adq',recath:'ok'}},
+        {l:'77% Central Shunt -> 3–6 mo VSD Closure', s:{spo2:'low',path:'mid77',bed:'inadq',recath:'ok'}},
+        {l:'12% Surgical AP Window (Fig. 69-4)', s:{spo2:'low',path:'apw12',bed:'adq',recath:'ok'}},
+        {l:'11% Staged Thoracotomies -> Sternotomy', s:{spo2:'low',path:'thor11',bed:'inadq',recath:'fail'}}
+      ]
+    },
+    ru: {
+      back: '← Назад к гл. 69',
+      navT: 'АЛА с ДМЖП и БАЛКА: алгоритм, проба кровотока и результаты',
+      hdrT: 'АЛА с ДМЖП и БАЛКА: алгоритм Рис. 69-1, проба кровотока и результаты Hanley',
+      hdrS: 'Протокол MacDonald и Hanley (гл. 69): ветви 11% / 77% / 12%, проба кровотока (ср. ЛА < 25 мм рт. ст.) и серия 462 больных',
+      t1: '1. Алгоритм Рис. 69-1',
+      t2: '2. Проба кровотока и закрытие ДМЖП',
+      t3: '3. Результаты Hanley (462) и унифокализация',
+      hIn: 'Параметры пациента и зондирования',
+      hTree: 'Интерактивная схема Рис. 69-1 (MacDonald & Hanley)',
+      lSpo2: 'Исходная пульсоксиметрия (клинические ориентиры)',
+      lPath: 'Анатомия при катетеризации (доли в Рис. 69-1)',
+      lBed: 'Ёмкость лёгочного русла / проба кровотока',
+      lRecath: 'Повторное зондирование в 3–6 мес / ревизия',
+      hFlowIn: 'Гемодинамика и перфузия',
+      hFlowOut: 'Критерии закрытия ДМЖП, шунтирования и защиты внутренних органов',
+      lMpap: 'Ср. давление ЛА при пробе (≥ 1 МВ)',
+      lDist: 'Дооперационное дистальное ср. давление БАЛКА',
+      lRvs: 'Систолическое давление ПЖ (% системного)',
+      lQpqs: 'Соотношение Qp:Qs через ~ 3 мес после шунта',
+      lCpb: 'Среднее перфузионное давление на ИК',
+      lSeries: 'Выберите опубликованную клиническую серию (гл. 69)',
+      hBars: 'Этапы протокола Hanley / Malhotra (N = 462)',
+      hTech: 'Срединная унифокализация и ключевые приёмы (Рис. 69-3, 69-5)',
+      ft: 'Источник: MacDonald MJ, Hanley FL. Атрезия ЛА с ДМЖП и БАЛКА. Johns Hopkins Textbook of Cardiothoracic Surgery, 2-е изд., гл. 69.',
+      spo2Opts: [
+        {id:'high', l:'> 85–90% (риск ЗСН)', cls:'warn'},
+        {id:'bal', l:'80–85% (баланс)', cls:'ok'},
+        {id:'low', l:'< 75–80% (бедное русло)', cls:'bad'}
+      ],
+      pathOpts: [
+        {id:'mid77', l:'77% Одноэтапная стернотомия', cls:'ok'},
+        {id:'apw12', l:'12% Крошечные ЛА -> АЛ-окно', cls:'ac'},
+        {id:'thor11', l:'11% Стенозы -> Торакотомия', cls:'warn'}
+      ],
+      bedOpts: [
+        {id:'adq', l:'Достаточно (ср. ЛА < 25 мм рт. ст.)', cls:'ok'},
+        {id:'inadq', l:'Недостаточно (> 25 мм рт. ст.)', cls:'bad'}
+      ],
+      recathOpts: [
+        {id:'ok', l:'Рост достаточен -> закрыть ДМЖП', cls:'ok'},
+        {id:'fail', l:'Недостаточно -> шунт / ревизия', cls:'warn'}
+      ],
+      seriesOpts: [
+        {id:'hanley', l:'Hanley / Malhotra (462 больн.)'},
+        {id:'reddy', l:'Reddy et al. (85 больн.)'},
+        {id:'rodefeld', l:'Rodefeld et al. (18 АЛ-окон)'}
+      ],
+      presets: [
+        {l:'77% Первичная одноэтапная коррекция', s:{spo2:'bal',path:'mid77',bed:'adq',recath:'ok'}},
+        {l:'77% Центральный шунт -> закрытие в 3–6 мес', s:{spo2:'low',path:'mid77',bed:'inadq',recath:'ok'}},
+        {l:'12% Неонатальное АЛ-окно (Рис. 69-4)', s:{spo2:'low',path:'apw12',bed:'adq',recath:'ok'}},
+        {l:'11% Этапные торакотомии -> стернотомия', s:{spo2:'low',path:'thor11',bed:'inadq',recath:'fail'}}
+      ]
+    }
+  };
+
+  const NODES = {
+    n_pres: {x:300,y:6,w:220,h:34, en:['Cyanosis, Murmur, or CHF','80% minimally symptomatic initially'], ru:['Цианоз, шум или ЗСН','~80% исходно малосимптомны'],
+      infoEn:'Initial presentation is highly unpredictable. Baseline SpO2 > 85–90% predicts abundant collaterals & CHF risk; SpO2 < 75–80% warns of sparse collaterals/stenosis. Cyanotic spells result from drops in SVR, NOT infundibular spasm.',
+      infoRu:'Дебют крайне вариабелен: SpO2 > 85–90% указывает на избыточный коллатеральный кровоток и риск ЗСН; SpO2 < 75–80% — на дефицит русла. Приступы вызваны снижением ОПСС, а не инфундибулярным спазмом.'},
+    n_echo: {x:315,y:54,w:190,h:32, en:['Echocardiography','Delineates intracardiac anatomy'], ru:['Эхокардиография','Внутрисердечная анатомия'],
+      infoEn:'Reliable for primary diagnosis (VSD, ASD/PFO, multiple VSDs, coronaries) and detects MAPCAs, yet inadequate for complete peripheral MAPCA delineation required by the surgeon.',
+      infoRu:'Надёжно выявляет ДМЖП, ДМПП/ООО, множественные ДМЖП и коронарные артерии, но недостаточна для полной карты периферических БАЛКА.'},
+    n_cath: {x:295,y:100,w:230,h:38, en:['Cardiac Catheterization','True PAs ("seagull") + MAPCAs + pressures'], ru:['Катетеризация сердца','Истинные ЛА («чайка») + БАЛКА + давления'],
+      infoEn:'Indispensable: retrograde pulmonary venous wedge angiography reveals disconnected true PAs ("seagull" on LAO/left lateral view; mean 1.5 mm). Distal MAPCA mean pressure > 20–25 mmHg signals PVOD. Supplement with 3D CTA/MRI when needed.',
+      infoRu:'Обязательна: при отсутствии ОАП/соустий выполняют ретроградную венозную клиновую ангиографию («чайка» центральных ЛА, в среднем 1,5 мм). Ср. дистальное давление БАЛКА > 20–25 мм рт. ст. указывает на ЛСОБ.'},
+    n_t_box: {x:20,y:162,w:190,h:54, en:['11%: Multiple Peripheral Stenoses','Poor/absent true PAs'], ru:['11%: Множественные стенозы','Плохие/отсутствующие ЛА'],
+      infoEn:'Small minority (~11%) where nearly all MAPCAs contain multiple segmental/subsegmental stenoses and true PAs are poor or absent.',
+      infoRu:'Около 11% больных: большинство БАЛКА имеют множественные сегментарные и субсегментарные стенозы при недоразвитых или отсутствующих истинных ЛА.'},
+    n_t_seq: {x:20,y:230,w:190,h:38, en:['Sequential Unilateral','Unifocalization via Thoracotomy'], ru:['Последовательные унилатеральные','Унифокализации (торакотомии)'],
+      infoEn:'Thoracotomies provoke dense chest-wall collaterals that severely complicate any future lung/heart-lung transplant, so this path is strictly reserved for unavoidable anatomy.',
+      infoRu:'Торакотомии формируют массивные коллатерали грудной стенки, осложняющие возможную трансплантацию лёгких, поэтому применяются только при невозможности срединного доступа.'},
+    n_t_cath: {x:20,y:282,w:190,h:30, en:['Interval Catheterization','Assess unified hemilungs'], ru:['Контрольное зондирование','Оценка объединенных лёгких'],
+      infoEn:'Evaluates patency, stenoses, and collateral recruitment after staged thoracotomy unifocalizations before central connection.',
+      infoRu:'Контроль проходимости анастомозов и готовности русла перед централизацией из стернотомии.'},
+    n_t_cen: {x:20,y:326,w:190,h:42, en:['Central Unifocalization','Sternotomy + Intra-op Flow Study'], ru:['Центральная унифокализация','Стернотомия + проба кровотока'],
+      infoEn:'Connects reconstructed hemilungs centrally via median sternotomy and tests full cardiac output flow (< 25 mmHg threshold).',
+      infoRu:'Объединение лёгких из срединной стернотомии и проведение интраоперационной пробы кровотока (порог < 25 мм рт. ст.).'},
+    n_m_box: {x:295,y:162,w:230,h:42, en:['77%: PA, VSD & MAPCAs','Standard Sternotomy Cohort'], ru:['77%: АЛА, ДМЖП и БАЛКА','Стандартная группа'],
+      infoEn:'Majority pathway (77%): balanced infants typically operated at 3–6 months (median 7.7–8 mo in Hanley series) via wide median sternotomy.',
+      infoRu:'Основная ветвь (77%): плановое вмешательство предпочтительно в 3–6 мес (медиана 7,7–8 мес) через срединную стернотомию.'},
+    n_m_uni: {x:295,y:218,w:230,h:40, en:['Single-Stage Unifocalization','Native tissue-to-tissue PA/MAPCAs'], ru:['Одноэтапная унифокализация','Сшивание ткань-в-ткань ЛА/БАЛКА'],
+      infoEn:'Subcarinal dissection through the transverse sinus pericardial reflection; reroute posterior to phrenic nerves; ligate & unifocalize off-CPB as much as possible, then beating heart (Ca²⁺ blood prime). Avoid peripheral synthetic grafts (>1,500 collaterals).',
+      infoRu:'Вскрытие дна поперечного синуса перикарда к субкаринальным БАЛКА; проведение позади диафрагмальных нервов; максимум без ИК, далее на бьющемся сердце без периферических синтетических кондуитов.'},
+    n_m_adq: {x:310,y:272,w:200,h:38, en:['Adequate for VSD Closure?','Intra-op flow study (< 25 mmHg)'], ru:['Готово к закрытию ДМЖП?','Проба кровотока (< 25 мм рт. ст.)'],
+      infoEn:'Calibrated CPB pump head perfuses reconstructed MPA at ≥ 1 full cardiac output (LA vented). Mean PA < 25 mmHg permits VSD closure (plus unidirectional PFO pop-off).',
+      infoRu:'При перфузии реконструированного ствола ЛА на ≥ 1 сердечном выбросе (дренаж ЛП) ср. давление < 25 мм рт. ст. позволяет закрыть ДМЖП (оставив разгрузочное ООО).'},
+    n_m_shunt: {x:240,y:328,w:170,h:34, en:['Central Shunt','Ao-to-PA or restrictive conduit'], ru:['Центральный шунт','Аорто-лёгочный / рестрикт. кондуит'],
+      infoEn:'When mean PA > 25 mmHg or bed hypoplastic, leave VSD open and create ascending aorta-to-neocentral PA shunt (or restrictive RV–PA conduit).',
+      infoRu:'При ср. давлении ЛА > 25 мм рт. ст. ДМЖП оставляют открытым и накладывают центральный шунт от восходящей аорты (или рестриктивный кондуит ПЖ–ЛА).'},
+    n_m_c36: {x:240,y:376,w:170,h:32, en:['Cath at 3–6 Months','Qp:Qs > 2:1 check'], ru:['Зондирование в 3–6 мес','Проверка Qp:Qs > 2:1'],
+      infoEn:'Echo + nuclear lung scans every 3 months; cardiac cath ~ 3 months post-shunt: if Qp:Qs > 2:1 -> close VSD; if < 2:1 -> check for stenoses.',
+      infoRu:'ЭхоКГ и сцинтиграфия минимум каждые 3 мес; зондирование в ~ 3 мес: при Qp:Qs > 2:1 закрывают ДМЖП, при < 2:1 ищут стенозы.'},
+    n_m_adq2: {x:240,y:422,w:170,h:36, en:['PA Bed Adequate?','Ready for VSD closure'], ru:['Русло достаточно?','Готово к закрытию ДМЖП'],
+      infoEn:'Wait-and-grow interval assessment: check Qp:Qs (> 2:1) and RV systolic pressure (< 50–75% systemic if RV–PA conduit placed).',
+      infoRu:'Оценка роста ЛА и Qp:Qs (> 2:1) либо систолического давления ПЖ (< 50–75% системного).'},
+    n_m_rev: {x:240,y:474,w:170,h:38, en:['Revise Unifocalization','+ Intra-operative Flow Study'], ru:['Ревизия унифокализации','+ Интраоперационная проба'],
+      infoEn:'Surgical PA revision / balloon/stent angioplasty with repeat intraoperative flow study (< 25 mmHg goal) or return to central shunt if still inadequate.',
+      infoRu:'Повторная хирургическая реконструкция ЛА с интраоперационной пробой (< 25 мм рт. ст.); при неудаче — сохранение центрального шунта.'},
+    n_a_box: {x:600,y:162,w:200,h:52, en:['12%: Small Well-Arborized PAs','Dual-supply MAPCAs'], ru:['12%: Малые арборизированные ЛА','Двойное питание от БАЛКА'],
+      infoEn:'Minute, centrally confluent true PAs with relatively complete arborization to nearly all segments, perfused via communicating MAPCAs (12% of patients).',
+      infoRu:'Крошечные конфлюэнтные истинные ЛА с хорошей периферической арборизацией, кровоснабжаемые сообщающимися БАЛКА (12% пациентов).'},
+    n_a_win: {x:600,y:230,w:200,h:38, en:['Surgical AP Window (Fig. 69-4)','Ligate important MAPCAs'], ru:['Хирургическое АЛ-окно (Рис. 69-4)','Перевязка крупных БАЛКА'],
+      infoEn:'Rodefeld technique: transect minute MPA near infundibulum and anastomose directly to left posterolateral ascending aorta (above STJ) or arch undersurface to promote PA growth (100% early survival in 18-pt series).',
+      infoRu:'Техника Rodefeld: отсечение крошечного ствола ЛА у инфундибулума и анастомоз с заднебоковой восходящей аортой или нижней стенкой дуги + перевязка крупных БАЛКА (100% ранняя выживаемость в серии 18 больных).'},
+    n_a_c34: {x:600,y:284,w:200,h:32, en:['Cath at 3–4 Months','Quantify true PA growth'], ru:['Зондирование в 3–4 мес','Оценка роста истинных ЛА'],
+      infoEn:'Re-evaluate true PA arborization, growth, and resistance 3–4 months after neonatal AP window (3–6 months intracardiac assessment in text).',
+      infoRu:'Контрольная ангиография через 3–4 месяца для подтверждения роста центральных и сегментарных ЛА.'},
+    n_a_adq: {x:600,y:332,w:200,h:36, en:['PA System Adequate?','For complete repair'], ru:['Система ЛА достаточна?','Для радикальной пластики'],
+      infoEn:'If true PAs grew sufficiently -> proceed directly to VSD closure & RVOT conduit. Otherwise recath in 3–6 months or reconstruct PAs.',
+      infoRu:'При достаточном росте — закрытие ДМЖП и реконструкция ВОПЖ; иначе повторное зондирование через 3–6 мес или пластика ЛА.'},
+    n_a_rec: {x:600,y:388,w:200,h:40, en:['Recath in 3–6 Months','or PA reconstruction & recath'], ru:['Зонд через 3–6 мес','или пластика ЛА + зонд'],
+      infoEn:'Bridging option allowing further native PA maturation or targeted PA reconstruction before final VSD closure.',
+      infoRu:'Этапное доращивание либо хирургическая реконструкция ЛА с последующим контрольным зондированием.'},
+    n_vsd: {x:440,y:518,w:250,h:40, en:['VSD Closure & RVOT Reconstruction','0.6% Pericardium / Dacron + Homograft/Contegra®'], ru:['Закрытие ДМЖП и пластика ВОПЖ','Перикард/Dacron + гомографт/Contegra®'],
+      infoEn:'Close VSD + leave unidirectional PFO "pop-off" (or Spray adjustable VSD ≤ 50% systemic RV). Homograft or Contegra® conduit (6-0/7-0 distal + proximal hood); elective recath ~ 1 yr post-repair.',
+      infoRu:'Пластика ДМЖП с однонаправленным ООО ("pop-off") либо регулируемый ДМЖП (ПЖ ≤ 50% системного); гомографт или Contegra® (нить 6-0/7-0 + проксимальный «капюшон»); плановое зондирование через ~ 1 год.'}
+  };
+
+  function getActiveGraph() {
+    const nodes = new Set(['n_pres','n_echo','n_cath']);
+    const edges = new Set(['e_p_e','e_e_c']);
+    let tone = 'ok';
+
+    if (state.path === 'thor11') {
+      ['n_t_box','n_t_seq','n_t_cath','n_t_cen','n_m_adq'].forEach(n => nodes.add(n));
+      ['e_c_tb','e_tb_ts','e_ts_tc','e_tc_tn','e_tn_madq'].forEach(e => edges.add(e));
+    } else if (state.path === 'apw12') {
+      ['n_a_box','n_a_win','n_a_c34','n_a_adq'].forEach(n => nodes.add(n));
+      ['e_c_ab','e_ab_aw','e_aw_ac','e_ac_aa'].forEach(e => edges.add(e));
+      if (state.bed === 'adq') {
+        nodes.add('n_vsd');
+        edges.add('e_aa_vsd');
+      } else {
+        nodes.add('n_a_rec');
+        edges.add('e_aa_ar');
+        if (state.recath === 'ok') {
+          nodes.add('n_vsd'); edges.add('e_aa_vsd'); tone = 'warn';
+        } else {
+          tone = 'warn';
+        }
+      }
+      return { nodes, edges, tone };
+    } else {
+      ['n_m_box','n_m_uni','n_m_adq'].forEach(n => nodes.add(n));
+      ['e_c_mb','e_mb_mu','e_mu_madq'].forEach(e => edges.add(e));
+    }
+
+    if (state.bed === 'adq') {
+      nodes.add('n_vsd');
+      edges.add('e_madq_vsd');
+    } else {
+      tone = 'warn';
+      ['n_m_shunt','n_m_c36','n_m_adq2'].forEach(n => nodes.add(n));
+      ['e_madq_sh','e_sh_c36','e_c36_a2'].forEach(e => edges.add(e));
+      if (state.recath === 'ok') {
+        nodes.add('n_vsd');
+        edges.add('e_a2_vsd');
+      } else {
+        nodes.add('n_m_rev');
+        edges.add('e_a2_rev');
+        tone = 'bad';
+      }
+    }
+    return { nodes, edges, tone };
+  }
+
+  function renderAlg() {
+    const gr = getActiveGraph();
+    const eg = document.getElementById('svg-edges');
+    const ng = document.getElementById('svg-nodes');
+
+    const EDGES = [
+      {id:'e_p_e', d:'M410,40 L410,54', cls:'on'},
+      {id:'e_e_c', d:'M410,86 L410,100', cls:'on'},
+      {id:'e_c_tb', d:'M330,138 L330,148 L115,148 L115,162', cls:'on-warn'},
+      {id:'e_c_mb', d:'M410,138 L410,162', cls:'on-ok'},
+      {id:'e_c_ab', d:'M490,138 L490,148 L700,148 L700,162', cls:'on-pur'},
+      {id:'e_tb_ts', d:'M115,216 L115,230', cls:'on-warn'},
+      {id:'e_ts_tc', d:'M115,268 L115,282', cls:'on-warn'},
+      {id:'e_tc_tn', d:'M115,312 L115,326', cls:'on-warn'},
+      {id:'e_tn_madq', d:'M210,347 L225,347 L225,291 L310,291', cls:'on-warn'},
+      {id:'e_mb_mu', d:'M410,204 L410,218', cls:'on-ok'},
+      {id:'e_mu_madq', d:'M410,258 L410,272', cls:'on-ok'},
+      {id:'e_madq_vsd', d:'M510,291 L565,291 L565,518', cls:'on-ok', lblEn:'Yes', lblRu:'Да', lx:540, ly:284},
+      {id:'e_madq_sh', d:'M360,310 L360,319 L325,319 L325,328', cls:'on-bad', lblEn:'No', lblRu:'Нет', lx:344, ly:315},
+      {id:'e_sh_c36', d:'M325,362 L325,376', cls:'on-warn'},
+      {id:'e_c36_a2', d:'M325,408 L325,422', cls:'on-warn'},
+      {id:'e_a2_vsd', d:'M410,440 L565,440 L565,518', cls:'on-ok', lblEn:'Yes', lblRu:'Да', lx:470, ly:433},
+      {id:'e_a2_rev', d:'M325,458 L325,474', cls:'on-bad', lblEn:'No', lblRu:'Нет', lx:311, ly:468},
+      {id:'e_ab_aw', d:'M700,214 L700,230', cls:'on-pur'},
+      {id:'e_aw_ac', d:'M700,268 L700,284', cls:'on-pur'},
+      {id:'e_ac_aa', d:'M700,316 L700,332', cls:'on-pur'},
+      {id:'e_aa_vsd', d:'M600,350 L585,350 L585,518', cls:'on-ok', lblEn:'Yes', lblRu:'Да', lx:588, ly:343},
+      {id:'e_aa_ar', d:'M700,368 L700,388', cls:'on-warn', lblEn:'No', lblRu:'Нет', lx:714, ly:381}
+    ];
+
+    eg.innerHTML = EDGES.map(e => {
+      const active = gr.edges.has(e.id);
+      const cls = 'edge' + (active ? ' ' + e.cls : '');
+      const lbl = e.lblEn ? `<text class="elbl" x="${e.lx}" y="${e.ly}">${lang==='ru'?e.lblRu:e.lblEn}</text>` : '';
+      return `<path class="${cls}" d="${e.d}" marker-end="url(#arw)"/>${lbl}`;
+    }).join('');
+
+    ng.innerHTML = Object.entries(NODES).map(([id, n]) => {
+      const on = gr.nodes.has(id);
+      const sel = state.selNode === id ? ' sel' : '';
+      let aCls = '';
+      if (on) {
+        if (id.startsWith('n_t_')) aCls = ' active-warn';
+        else if (id.startsWith('n_a_')) aCls = ' active-pur';
+        else if (id === 'n_m_rev') aCls = ' active-bad';
+        else if (id === 'n_m_shunt' || id === 'n_m_c36' || id === 'n_m_adq2') aCls = ' active-warn';
+        else if (id === 'n_vsd' || id.startsWith('n_m_')) aCls = ' active-ok';
+        else aCls = ' active';
+      } else {
+        aCls = ' dim';
+      }
+      const lines = lang === 'ru' ? n.ru : n.en;
+      return `<g class="node-g${aCls}${sel}" data-id="${id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 15}">${lines[0]}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + (lines.length>1?28:15)}">${lines[1] || ''}</text>
+      </g>`;
+    }).join('');
+
+    ng.querySelectorAll('.node-g').forEach(g => {
+      g.onclick = () => { state.selNode = g.dataset.id; renderAlg(); };
+    });
+
+    // Inspector
+    const sn = NODES[state.selNode] || NODES.n_vsd;
+    const slines = lang === 'ru' ? sn.ru : sn.en;
+    document.getElementById('insp-title').textContent = slines[0];
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.infoRu : sn.infoEn;
+
+    // Show/hide 3-6 mo control when primary adequate
+    document.getElementById('grp-recath').style.display = state.bed === 'adq' ? 'none' : 'flex';
+
+    // KPIs
+    const kpiData = lang === 'ru' ? [
+      {l:'Ветвь алгоритма', v: state.path==='mid77'?'77% Стернотомия':state.path==='apw12'?'12% АЛ-окно':'11% Торакотомии', c: state.path==='mid77'?'ok':state.path==='apw12'?'pur':'warn'},
+      {l:'Клинический риск SpO₂', v: state.spo2==='high'?'> 85–90% (ЗСН)':state.spo2==='low'?'< 75–80% (Гипоксия)':'80–85% (Баланс)', c: state.spo2==='bal'?'ok':state.spo2==='high'?'warn':'bad'},
+      {l:'Этап ДМЖП', v: state.bed==='adq'?'Закрыть сразу':state.recath==='ok'?'Закрыть в 3–6 мес':'Шунт / Ревизия ЛА', c: state.bed==='adq'?'ok':state.recath==='ok'?'ac':'bad'},
+      {l:'Срок операции', v: state.path==='apw12'?'Неонатально + 3–6 мес':'3–6 мес (мед. 7,7–8)', c:'ac'}
+    ] : [
+      {l:'Pathway Share', v: state.path==='mid77'?'77% Sternotomy':state.path==='apw12'?'12% AP Window':'11% Thoracotomy', c: state.path==='mid77'?'ok':state.path==='apw12'?'pur':'warn'},
+      {l:'Baseline Oximetry', v: state.spo2==='high'?'> 85–90% (CHF)':state.spo2==='low'?'< 75–80% (Hypoxia)':'80–85% (Balanced)', c: state.spo2==='bal'?'ok':state.spo2==='high'?'warn':'bad'},
+      {l:'VSD Strategy', v: state.bed==='adq'?'Immediate Closure':state.recath==='ok'?'Close at 3–6 mo':'Shunt / Revision', c: state.bed==='adq'?'ok':state.recath==='ok'?'ac':'bad'},
+      {l:'Target Timing', v: state.path==='apw12'?'Neonate -> 3–6 mo':'3–6 mo (med 7.7–8)', c:'ac'}
+    ];
+    document.getElementById('alg-kpis').innerHTML = kpiData.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    // Bottom recommendation
+    const recEl = document.getElementById('alg-rec');
+    recEl.className = 'rec ' + (state.bed==='adq'?'ok':state.recath==='ok'?'warn':'bad');
+    if (lang === 'ru') {
+      recEl.innerHTML = state.path === 'apw12'
+        ? `<h3>Неонатальное хирургическое аортолёгочное окно (12%, Рис. 69-4)</h3>При крошечных конфлюэнтных ЛА (1,5 мм) с полной арборизацией и питанием через БАЛКА ствол ЛА отсекают у инфундибулума и вшивают в левую заднебоковую восходящую аорту (или дугу) + перевязывают крупные БАЛКА. Повторное зондирование в <b>3–4 месяца</b>: ${state.bed==='adq'?'русло выросло достаточно -> закрытие ДМЖП и кондуит ПЖ–ЛА.':'при нехватке роста — доращивание и зонд через 3–6 мес либо реконструкция ЛА.'}`
+        : state.path === 'thor11'
+        ? `<h3>Последовательные торакотомии -> стернотомия (11%)</h3>Исключительная тактика при множественных сегментарных/субсегментарных стенозах почти всех БАЛКА и неразвитых истинных ЛА. Поэтапная унилатеральная унифокализация + зондирование -> центральная унифокализация из стернотомии с пробой кровотока. ${state.bed==='adq'?'При ср. давлении ЛА < 25 мм рт. ст. — закрытие ДМЖП.':'При > 25 мм рт. ст. — центральный шунт и повторное зондирование через 3–6 мес.'}`
+        : `<h3>Одноэтапная унифокализация из стернотомии (77%)</h3>Золотой стандарт Hanley в <b>3–6 месяцев</b>: контроль всех БАЛКА до ИК, проведение позади диафрагмальных нервов и через поперечный синус (Рис. 69-5), анастомозы ткань-в-ткань. ${state.bed==='adq'?'При пробое < 25 мм рт. ст. (56% больных) — сразу закрытие ДМЖП, ООО ("pop-off") и кондуит ПЖ–ЛА.':'При > 25 мм рт. ст. ДМЖП оставляют открытым на центральном шунте; при Qp:Qs > 2:1 в 3–6 мес выполняют закрытие (83% к 2 годам).'}`;
+    } else {
+      recEl.innerHTML = state.path === 'apw12'
+        ? `<h3>Neonatal Surgical Aortopulmonary Window (12%, Fig. 69-4)</h3>When minute centrally confluent true PAs (~1.5 mm) arborize to nearly all segments via communicating MAPCAs, transect MPA near the infundibulum, anastomose to left posterolateral ascending aorta (or arch undersurface), and ligate major MAPCAs. Recath at <b>3–4 months</b>: ${state.bed==='adq'?'true PA growth sufficient -> VSD closure & RVOT conduit.':'if still insufficient, recath in 3–6 mo or perform PA reconstruction.'}`
+        : state.path === 'thor11'
+        ? `<h3>Sequential Staged Thoracotomies -> Sternotomy (11%)</h3>Reserved solely when nearly all MAPCAs harbor multiple peripheral stenoses with poor/absent true PAs (avoided otherwise to prevent dense chest-wall transplant collaterals). Sequential unilateral thoracotomy unifocalizations -> cath -> midline sternotomy with intra-op flow study. ${state.bed==='adq'?'Flow study < 25 mmHg -> VSD closure.':'If > 25 mmHg -> central shunt & 3–6 mo cath.'}`
+        : `<h3>Single-Stage Midline Sternotomy Unifocalization (77%)</h3>Favored Stanford protocol at <b>3–6 months</b>: pre-CPB snare/clip control, reroute posterior to phrenic nerves and via transverse sinus (Fig. 69-5), native tissue-to-tissue continuity. ${state.bed==='adq'?'Mean PA < 25 mmHg (achieved in 56% initially) -> close VSD + unidirectional PFO "pop-off" + homograft/Contegra® RV–PA conduit.':'If > 25 mmHg -> central shunt & leave VSD open; recath ~3–6 mo (close VSD if Qp:Qs > 2:1; 83% closed within 2 yrs).'}`;
+    }
+  }
+
+  function renderFlow() {
+    const mpap = state.mpap, dist = state.dist, rvs = state.rvs, qpqs = state.qpqs, cpb = state.cpb;
+    document.getElementById('v-mpap').textContent = `${mpap} mmHg`;
+    document.getElementById('v-dist').textContent = `${dist} mmHg`;
+    document.getElementById('v-rvs').textContent = `${rvs}%`;
+    document.getElementById('v-qpqs').textContent = `${qpqs.toFixed(1)} : 1`;
+    document.getElementById('v-cpb').textContent = `${cpb} mmHg`;
+
+    const flowOk = mpap < 25;
+    const distPvod = dist > 25;
+    const distWarn = dist > 20 && dist <= 25;
+    const sprayOk = rvs <= 50;
+    const prior75 = rvs <= 75;
+    const qpqsOk = qpqs > 2.0;
+    const cpbOk = cpb > 40;
+
+    const fk = lang === 'ru' ? [
+      {l:'Проба на ИК (порог < 25)', v:`${mpap} мм рт. ст.`, c:flowOk?'ok':'bad'},
+      {l:'Ср. давл. БАЛКА (ЛСОБ > 20–25)', v:`${dist} мм рт. ст.`, c:distPvod?'bad':distWarn?'warn':'ok'},
+      {l:'ПЖ/Систем. (Spray ≤ 50%)', v:`${rvs}%`, c:sprayOk?'ok':prior75?'warn':'bad'},
+      {l:'Перфузия ИК (> 40)', v:`${cpb} мм рт. ст.`, c:cpbOk?'ok':'bad'}
+    ] : [
+      {l:'Flow Study Mean PA (< 25)', v:`${mpap} mmHg`, c:flowOk?'ok':'bad'},
+      {l:'Distal MAPCA (PVOD > 20–25)', v:`${dist} mmHg`, c:distPvod?'bad':distWarn?'warn':'ok'},
+      {l:'RV/Systemic (Spray ≤ 50%)', v:`${rvs}%`, c:sprayOk?'ok':prior75?'warn':'bad'},
+      {l:'CPB Perfusion (> 40)', v:`${cpb} mmHg`, c:cpbOk?'ok':'bad'}
+    ];
+    document.getElementById('flow-kpis').innerHTML = fk.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rec = document.getElementById('flow-rec');
+    rec.className = 'rec ' + (flowOk && !distPvod && cpbOk ? 'ok' : !flowOk ? 'bad' : 'warn');
+    if (lang === 'ru') {
+      rec.innerHTML = flowOk
+        ? `<h3>✅ Проба кровотока пройдена (ср. ЛА ${mpap} &lt; 25 мм рт. ст.): закрытие ДМЖП показано</h3>Полная унифокализация вмещает ≥ 1 минутный выброс сердца. Закройте ДМЖП заплатой из аутоперикарда (0,6% глутаральдегид) или Dacron, оставьте однонаправленное ООО ("pop-off") и имплантируйте гомографт или кондуит Contegra® (нить 6-0/7-0 дистально + проксимальный «капюшон»). ${!cpbOk?'<br><b>⚠️ Внимание (ИК '+cpb+' мм рт. ст.):</b> поднимите перфузионное давление > 40 мм рт. ст. для профилактики печёночной дисфункции и некроза кишечника!':''}`
+        : `<h3>⛔ Проба кровотока не пройдена (ср. ЛА ${mpap} ≥ 25 мм рт. ст.): НЕ закрывайте ДМЖП</h3>Сосудистое русло не способно принять полный выброс без тяжёлой гипертензии ПЖ. Оставьте ДМЖП открытым и сформируйте центральный шунт от восходящей аорты или рестриктивный кондуит ПЖ–ЛА. Повторное зондирование в ~ 3 месяца (текущий Qp:Qs = ${qpqs.toFixed(1)}:1 — ${qpqsOk?'достаточно для отсроченного закрытия (> 2:1)':'менее 2:1 -> обследовать ЛА на стенозы'}).`;
+    } else {
+      rec.innerHTML = flowOk
+        ? `<h3>✅ Intraoperative Flow Study Passed (Mean PA ${mpap} &lt; 25 mmHg): Close VSD</h3>Reconstructed pulmonary bed accommodates ≥ 1 full cardiac output. Close VSD with 0.6% glutaraldehyde pericardium or Dacron, leave unidirectional PFO "pop-off" valve, and place homograft or Contegra® RV–PA conduit (6-0/7-0 distal + proximal hood). ${!cpbOk?'<br><b>⚠️ Alert (CPB '+cpb+' mmHg):</b> Raise perfusion pressure > 40 mmHg to prevent splanchnic ischemia (acute hepatic dysfunction / intestinal necrosis)!':''}`
+        : `<h3>⛔ Flow Study Exceeds Threshold (Mean PA ${mpap} ≥ 25 mmHg): Leave VSD Open</h3>Pulmonary vascular bed cannot accept full cardiac output. Do NOT close VSD cleanly; construct a central ascending aorta-to-PA shunt or restrictive RV–PA conduit. Recath at ~3 months (simulated Qp:Qs = ${qpqs.toFixed(1)}:1 -> ${qpqsOk?'meets > 2:1 criterion for delayed VSD closure':'< 2:1 -> interrogate PA tree for balloon/stent or surgical stenoses'}).`;
+    }
+
+    const cards = lang === 'ru' ? [
+      {t:'Дистальное давление БАЛКА', tag:dist>25?'Высокий риск ЛСОБ':dist>20?'Погранично':'Низкий риск', cls:dist>25?'warn':dist>20?'warn':'ok',
+        b:`Значение ${dist} мм рт. ст. Порог > 20–25 мм рт. ст. в дистальной коллатерали при дооперационном зондировании указывает на значимую ЛСОБ в поражённых сегментах (неприкрытый системный кровоток).`},
+      {t:'Тест-окклюзия / дозакрытие ДМЖП', tag:rvs<=50?'Оптимально ≤ 50%':rvs<=75?'Допустимо < 75%':'Высокий риск', cls:rvs<=50?'ok':rvs<=75?'warn':'bad',
+        b:`Систолическое давление ПЖ ${rvs}% от системного. Для «регулируемого ДМЖП» по Spray порог окончательного затягивания кисетного турникета ≤ 50%; после кондуита ПЖ–ЛА без закрытия ДМЖП закрытие возможно при < 50% (оптимально) до 75% (или при лево-правом сбросе).`},
+      {t:'Зонд через ~ 3 мес (Qp:Qs)', tag:qpqsOk?'> 2:1 Закрыть ДМЖП':'< 2:1 Поиск стеноза', cls:qpqsOk?'ok':'warn',
+        b:`При Qp:Qs = ${qpqs.toFixed(1)}:1 (> 2:1) выполняют радикальное закрытие ДМЖП. При < 2:1 ищут стенозы ЛА для баллонной дилатации/стентирования или хирургической пластики.`}
+    ] : [
+      {t:'Preop Distal MAPCA Pressure', tag:dist>25?'PVOD Present':dist>20?'Borderline >20':'Low PVOD Risk', cls:dist>25?'warn':dist>20?'warn':'ok',
+        b:`Value ${dist} mmHg. Mean distal MAPCA pressure > 20–25 mmHg on preop cath indicates significant segmental PVOD from prolonged systemic-pressure flow.`},
+      {t:'RV % Systemic / Spray Adjustable VSD', tag:rvs<=50?'Spray Pass ≤ 50%':rvs<=75?'Max Cath 75%':'Prohibitive', cls:rvs<=50?'ok':rvs<=75?'warn':'bad',
+        b:`RV systolic ${rvs}% of systemic. Spray adjustable VSD patch fenestration is occluded completely only if RV ≤ 50% systemic. Prior unifoc RV–PA conduit patients qualify for VSD closure at < 50% (optimal) up to 75% systemic (or L→R shunt).`},
+      {t:'3-Month Open-VSD Recath (Qp:Qs)', tag:qpqsOk?'> 2:1 Close VSD':'< 2:1 Stenosis Check', cls:qpqsOk?'ok':'warn',
+        b:`Current Qp:Qs = ${qpqs.toFixed(1)}:1. If Qp:Qs > 2:1 -> close VSD. If < 2:1 -> evaluate PAs for discrete stenoses amenable to catheter or surgical intervention.`}
+    ];
+    document.getElementById('flow-cards').innerHTML = cards.map(c =>
+      `<div class="scard ${c.cls}"><h4><span>${c.t}</span><span class="tag">${c.tag}</span></h4><p>${c.b}</p></div>`
+    ).join('');
+  }
+
+  function renderOutcomes() {
+    const sk = {
+      hanley: lang === 'ru' ? [
+        {l:'Когорта (Hanley / Malhotra)', v:'462 пациент.', c:'ac'},
+        {l:'1-этапная унифок. / ДМЖП', v:'76% / 56%', c:'ok'},
+        {l:'Летальность 9 лет / общая', v:'2,3% / 5,9%', c:'ok'},
+        {l:'5-летн. выжив. / реинт. ЛА', v:'85,5% / 22,6%', c:'pur'}
+      ] : [
+        {l:'Cohort (Hanley / Malhotra)', v:'462 patients', c:'ac'},
+        {l:'Init Unifoc / VSD Closure', v:'76% / 56%', c:'ok'},
+        {l:'Recent 9-yr / Overall Mort.', v:'2.3% / 5.9%', c:'ok'},
+        {l:'5-yr Survival / PA Reinterv.', v:'85.5% / 22.6%', c:'pur'}
+      ],
+      reddy: lang === 'ru' ? [
+        {l:'Когорта (Reddy et al., 2000)', v:'85 пациентов', c:'ac'},
+        {l:'Полная коррекция / открыт ДМЖП', v:'56 / 23', c:'ok'},
+        {l:'Ранние / поздние смерти', v:'6 / 7', c:'warn'},
+        {l:'3-летняя выживаемость', v:'80%', c:'ok'}
+      ] : [
+        {l:'Cohort (Reddy et al., 2000)', v:'85 patients', c:'ac'},
+        {l:'Complete 1-Stage / Open VSD', v:'56 / 23', c:'ok'},
+        {l:'Early / Late Deaths', v:'6 / 7', c:'warn'},
+        {l:'3-Year Actuarial Survival', v:'80%', c:'ok'}
+      ],
+      rodefeld: lang === 'ru' ? [
+        {l:'Когорта (Rodefeld et al., 2002)', v:'18 пациентов', c:'ac'},
+        {l:'Процедура', v:'АЛ-окно (Рис. 69-4)', c:'pur'},
+        {l:'Ранняя выживаемость', v:'100%', c:'ok'},
+        {l:'Поздние смерти (несвяз.)', v:'2 (отл. рост ЛА)', c:'ok'}
+      ] : [
+        {l:'Cohort (Rodefeld et al., 2002)', v:'18 patients', c:'ac'},
+        {l:'Procedure', v:'Surgical AP Window', c:'pur'},
+        {l:'Early Survival', v:'100%', c:'ok'},
+        {l:'Late Unrelated Deaths', v:'2 (strong PA growth)', c:'ok'}
+      ]
+    };
+    document.getElementById('out-kpis').innerHTML = sk[state.series].map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const bars = lang === 'ru' ? [
+      {l:'Полная унифокализация из стернотомии на 1-й опер. (текст техники: 85%)', p:76, c:'var(--ac)'},
+      {l:'Закрытие ДМЖП на первой операции', p:56, c:'var(--grn)'},
+      {l:'Закрытие ДМЖП в течение 2 лет', p:83, c:'var(--grn)'},
+      {l:'Полная коррекция к 5 годам (Ключевые положения: 95%)', p:90, c:'var(--pur)'},
+      {l:'5-летняя актуарная выживаемость', p:85.5, c:'var(--ac)'},
+      {l:'Хирургические реинтервенции на ЛА', p:22.6, c:'var(--amb)'}
+    ] : [
+      {l:'Complete midline unifocalization at 1st op (85% in Surgical Therapy)', p:76, c:'var(--ac)'},
+      {l:'Intracardiac VSD closure at 1st operation', p:56, c:'var(--grn)'},
+      {l:'Intracardiac VSD closure achieved within 2 years', p:83, c:'var(--grn)'},
+      {l:'Completely repaired by 5 years (95% cited in Key Concepts)', p:90, c:'var(--pur)'},
+      {l:'5-year actuarial survival', p:85.5, c:'var(--ac)'},
+      {l:'Surgical PA reconstruction reintervention rate', p:22.6, c:'var(--amb)'}
+    ];
+    document.getElementById('out-bars').innerHTML = bars.map(b =>
+      `<div class="bar-row"><div class="bar-hd"><span>${b.l}</span><span style="font-family:var(--mono);font-weight:700">${b.p}%</span></div><div class="bar-track"><div class="bar-fill" style="width:${b.p}%;background:${b.c}"></div></div></div>`
+    ).join('');
+
+    const rows = lang === 'ru' ? [
+      ['Поперечный синус (Рис. 69-5)','Вскрытие дна перикардиального заворота между ВПВ и аортой открывает субкаринальное пространство для прямого анастомозирования.'],
+      ['Диафрагмальные нервы','Плевра вскрывается кпереди (для выделения лёгкого) и кзади от диафрагмальных нервов — БАЛКА проводятся строго кзади от нервов.'],
+      ['Контроль до ИК / ИК','Все БАЛКА берутся на турникеты/клипсы до ИК; максимум сшивается без ИК, далее — на бьющемся сердце (прайм кровью с Ca²⁺), ИК-давление > 40 мм рт. ст.'],
+      ['Анастомозы ткань-в-ткань (Рис. 69-3)','Бок-в-бок, конец-в-бок, «пуговка» аорты; избегать синтетических кондуитов на периферии (> 1500 БАЛКА, ePTFE лишь единично); заплаты аллографта — нециркулярные.'],
+      ['Кондуит ПЖ–ЛА и ДМЖП','Аутоперикард в 0,6% глутаральдегиде или Dacron; однонаправленное ООО ("pop-off"); гомографт или Contegra® (нить 6-0/7-0, проксимальный «капюшон»); отсроченное закрытие Silastic® на 2–3-и сут.']
+    ] : [
+      ['Transverse Sinus (Fig. 69-5)','Open pericardial reflection floor between RSVC and aorta to expose subcarinal MAPCAs and create the shortest direct routing corridor.'],
+      ['Phrenic Nerve Routing','Open both pleurae anterior to phrenic nerves to inspect lungs, then posterior to phrenic nerves to route all collaterals safely behind them.'],
+      ['Pre-CPB & Beating-Heart CPB','Snare/clip ALL collaterals prior to CPB; unifocalize maximally off-CPB, then mild–moderate hypothermia beating heart (Ca²⁺ blood prime; CPB pressure > 40 mmHg).'],
+      ['Native Tissue Continuity (Fig. 69-3)','Side-to-side onlays, end-to-side anastomoses, aortic buttons; avoid peripheral synthetic conduits (>1,500 collaterals, rare ePTFE); noncircumferential allograft patches.'],
+      ['VSD Patch & RV–PA Conduit','0.6% glutaraldehyde pericardium or Dacron; unidirectional PFO "pop-off"; homograft or Contegra® (6-0/7-0 distal + proximal hood); optional Silastic® POD 2–3 sternal closure.']
+    ];
+    document.getElementById('tech-tbl').innerHTML = `<thead><tr><th>${lang==='ru'?'Элемент':'Element'}</th><th>${lang==='ru'?'Стандарт гл. 69':'Ch. 69 Standard'}</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td style="font-weight:700;white-space:nowrap">${r[0]}</td><td>${r[1]}</td></tr>`).join('') + '</tbody>';
+  }
+
+  function renderControls() {
+    const D = T[lang];
+    document.getElementById('preset-row').innerHTML = D.presets.map((p,i) =>
+      `<button type="button" data-i="${i}">${p.l}</button>`
+    ).join('');
+    document.querySelectorAll('#preset-row button').forEach(b => {
+      b.onclick = () => { Object.assign(state, D.presets[+b.dataset.i].s); renderControls(); renderAlg(); };
+    });
+
+    const mkSeg = (elId, key, opts) => {
+      const el = document.getElementById(elId);
+      el.innerHTML = opts.map(o => `<button type="button" class="${o.cls||''} ${state[key]===o.id?'on':''}" data-v="${o.id}">${o.l}</button>`).join('');
+      el.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => {
+          state[key] = btn.dataset.v;
+          if (key === 'path' && state.path === 'apw12') state.selNode = 'n_a_win';
+          if (key === 'path' && state.path === 'thor11') state.selNode = 'n_t_seq';
+          if (key === 'path' && state.path === 'mid77') state.selNode = 'n_m_uni';
+          renderControls();
+          renderAlg();
+        };
+      });
+    };
+    mkSeg('seg-spo2', 'spo2', D.spo2Opts);
+    mkSeg('seg-path', 'path', D.pathOpts);
+    mkSeg('seg-bed', 'bed', D.bedOpts);
+    mkSeg('seg-recath', 'recath', D.recathOpts);
+
+    const ss = document.getElementById('seg-series');
+    ss.innerHTML = D.seriesOpts.map(o => `<button type="button" class="${state.series===o.id?'on':''}" data-v="${o.id}">${o.l}</button>`).join('');
+    ss.querySelectorAll('button').forEach(btn => {
+      btn.onclick = () => { state.series = btn.dataset.v; renderControls(); renderOutcomes(); };
+    });
+  }
+
+  function applyLang() {
+    const D = T[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('nav-back').textContent = D.back;
+    document.getElementById('nav-title').textContent = D.navT;
+    document.getElementById('hdr-title').textContent = D.hdrT;
+    document.getElementById('hdr-sub').textContent = D.hdrS;
+    document.getElementById('tab-alg-btn').textContent = D.t1;
+    document.getElementById('tab-flow-btn').textContent = D.t2;
+    document.getElementById('tab-out-btn').textContent = D.t3;
+    document.getElementById('h-inputs').textContent = D.hIn;
+    document.getElementById('h-tree').textContent = D.hTree;
+    document.getElementById('l-spo2').textContent = D.lSpo2;
+    document.getElementById('l-path').textContent = D.lPath;
+    document.getElementById('l-bed').textContent = D.lBed;
+    document.getElementById('l-recath').textContent = D.lRecath;
+    document.getElementById('h-flow-in').textContent = D.hFlowIn;
+    document.getElementById('h-flow-out').textContent = D.hFlowOut;
+    document.getElementById('l-mpap').textContent = D.lMpap;
+    document.getElementById('l-dist').textContent = D.lDist;
+    document.getElementById('l-rvs').textContent = D.lRvs;
+    document.getElementById('l-qpqs').textContent = D.lQpqs;
+    document.getElementById('l-cpb').textContent = D.lCpb;
+    document.getElementById('l-series').textContent = D.lSeries;
+    document.getElementById('h-bars').textContent = D.hBars;
+    document.getElementById('h-tech').textContent = D.hTech;
+    document.getElementById('ft-text').textContent = D.ft;
+    const lt = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('btn-lang').textContent = lt;
+    document.getElementById('btn-lang-hdr').textContent = lt;
+    renderControls();
+    renderAlg();
+    renderFlow();
+    renderOutcomes();
+    postHeight();
+  }
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'pa-vsd-mapcas-algorithm' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','flow','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-flow-btn').onclick = () => activateTab('flow');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  [['in-mpap','mpap',parseInt],['in-dist','dist',parseInt],['in-rvs','rvs',parseInt],['in-qpqs','qpqs',parseFloat],['in-cpb','cpb',parseInt]].forEach(([id,k,fn]) => {
+    document.getElementById(id).addEventListener('input', e => { state[k] = fn(e.target.value, 10); renderFlow(); postHeight(); });
+  });
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','flow','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

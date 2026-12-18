@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>D-TGA: Fig. 74-9 Flowchart, Leiden Coronaries &amp; ASO / Rastelli / Nikaidoh (Ch. 74)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active .node-rect{fill:rgba(56,189,248,.16);stroke:var(--ac);stroke-width:2.2}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on{stroke:var(--ac);stroke-width:2.4}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13.5px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.bar-row{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}
+.bar-row:hover,.bar-row.hl{background:rgba(56,189,248,.12)}
+.bar-lbl{width:185px;flex-shrink:0;color:var(--tx2);font-weight:600}
+.bar-trk{flex:1;height:14px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fil{height:100%;border-radius:999px;transition:width .25s}
+.bar-num{width:80px;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.note{font-size:12px;color:var(--tx2);line-height:1.5}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-74" id="lnk-back">← Ch. 74 Reader</a>
+    <span class="nm-t" id="nav-title">D-TGA Clinical Flowchart, Leiden Coronaries &amp; Surgical Strategy</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">D-Transposition of the Great Arteries: Fig. 74-9 Flowchart, Leiden Coronaries &amp; Repair</h1>
+      <p id="hdr-sub">Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 74 — Ohye, Si, Hirsch-Romano, Qamar &amp; Bove</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. Clinical Flowchart (Fig. 74-9)</button>
+    <button class="tab-btn" id="tab-cor-btn">2. Leiden Coronaries (Figs. 74-3–74-5 &amp; 74-12)</button>
+    <button class="tab-btn" id="tab-out-btn">3. LV Retraining, PVOD &amp; Outcomes</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p-hdr">Anatomy, Mixing &amp; Operative Choice</h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-anat">1. Ventricular Septum &amp; Outflow</div>
+          <div class="seg" id="seg-anat">
+            <button data-v="ivs" class="on">D-TGA / IVS<br><span style="font-weight:500">55–60% (No PS)</span></button>
+            <button data-v="vsd" class="warn">D-TGA / VSD<br><span style="font-weight:500">40–45% (PVOD Risk)</span></button>
+            <button data-v="vsdps" class="bad">D-TGA / VSD / PS<br><span style="font-weight:500">~10% of VSD</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-mix">2. Cyanosis, Mixing &amp; LV Conditioning</div>
+          <div class="seg" id="seg-mix">
+            <button data-v="inad" class="on bad">Sig. Cyanosis / Poor Mix<br><span style="font-weight:500">PGE₁ + BAS</span></button>
+            <button data-v="adq" class="ok">Adequate Mixing<br><span style="font-weight:500">Mild Cyanosis</span></button>
+            <button data-v="late" class="warn">Late (&gt;4–6 wk) / Fail Baffle<br><span style="font-weight:500">Deconditioned LV</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-op">3. Surgical Technique (When VSD/PS Present)</div>
+          <div class="seg" id="seg-op">
+            <button data-v="aso" class="on ok">ASO / Neoaorta-First<br><span style="font-weight:500">Lecompte (74-7)</span></button>
+            <button data-v="rast" class="warn">Rastelli<br><span style="font-weight:500">LV→Ao + Conduit</span></button>
+            <button data-v="nika" class="pur">Nikaidoh<br><span style="font-weight:500">Ao Transloc. (74-10)</span></button>
+          </div>
+        </div>
+
+        <div class="insp">
+          <div class="insp-t" id="insp-title">Node Inspector</div>
+          <div id="insp-body">Click any step in the Fig. 74-9 pathway to view Ch. 74 details.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">Fig. 74-9 Decision-Making Flowchart &amp; Surgical Pathway</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 400" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+        <div class="kpis" id="alg-kpis"></div>
+        <div class="rec" id="alg-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-cor">
+    <div class="cards2" style="margin-bottom:12px">
+      <div class="pnl">
+        <h2 id="cor-hdr">Wernovsky Coronary Distribution (Fig. 74-5, Click Row)</h2>
+        <div id="cor-bars"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="leid-hdr">Leiden Convention (Fig. 74-3) &amp; Selected Pattern Inspector</h2>
+        <div class="svg-wrap" style="margin-bottom:8px">
+          <svg viewBox="0 0 440 210" xmlns="http://www.w3.org/2000/svg" style="min-width:340px">
+            <circle cx="220" cy="60" r="36" fill="rgba(56,189,248,.12)" stroke="var(--ac)" stroke-width="2"/>
+            <text class="ntxt" id="svg-pa" x="220" y="56">PA Root</text>
+            <text class="nsub" id="svg-pa-sub" x="220" y="70">(Posterior)</text>
+            <circle cx="220" cy="148" r="46" fill="rgba(248,113,113,.1)" stroke="var(--red)" stroke-width="2"/>
+            <text class="ntxt" id="svg-s2" x="184" y="138" style="fill:var(--grn)">Sinus 2</text>
+            <text class="nsub" id="svg-s2-sub" x="184" y="151">Left-hand</text>
+            <text class="ntxt" id="svg-s1" x="256" y="138" style="fill:var(--amb)">Sinus 1</text>
+            <text class="nsub" id="svg-s1-sub" x="256" y="151">Right-hand</text>
+            <text class="nsub" id="svg-obs" x="220" y="182">Non-facing sinus (Observer)</text>
+          </svg>
+        </div>
+        <div id="cor-detail" class="rec"></div>
+      </div>
+    </div>
+    <div class="pnl">
+      <h2 id="intra-hdr">Brown Neoaorta-First Neutralization &amp; Intramural Coronaries (Figs. 74-11, 74-12)</h2>
+      <div id="intra-box" class="cards2"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2" style="margin-bottom:12px">
+      <div class="pnl">
+        <h2 id="retrain-hdr">LV Retraining &amp; Accelerated PVOD Benchmarks</h2>
+        <div id="retrain-box" class="cards2" style="grid-template-columns:1fr"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="res-hdr">ASO, Michigan, Rastelli (25-Yr), Nikaidoh &amp; Conversion Outcomes</h2>
+        <div id="res-bars"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+  const st = { anat:'ivs', mix:'inad', op:'aso', selNode:'n_aso', corIdx:0 };
+
+  const PRESETS = [
+    { id:'ivs', en:'D-TGA/IVS + BAS → ASO', ru:'D-ТМА/ИМЖП + БАС → ASO', s:{anat:'ivs', mix:'inad', op:'aso', selNode:'n_bas'} },
+    { id:'vsd', en:'D-TGA/VSD → ASO + VSD Closure', ru:'D-ТМА/ДМЖП → ASO + ДМЖП', s:{anat:'vsd', mix:'adq', op:'aso', selNode:'n_vsd'} },
+    { id:'rast', en:'D-TGA/VSD/PS → Rastelli', ru:'D-ТМА/ДМЖП/СЛА → Растелли', s:{anat:'vsdps', mix:'adq', op:'rast', selNode:'n_rast'} },
+    { id:'nika', en:'D-TGA/VSD/PS → Nikaidoh', ru:'D-ТМА/ДМЖП/СЛА → Никайдо', s:{anat:'vsdps', mix:'inad', op:'nika', selNode:'n_rast'} },
+    { id:'late', en:'Late (>4–6 wk) → PAB LV Retrain', ru:'Поздний (>4–6 нед) → Суживание ЛА', s:{anat:'ivs', mix:'late', op:'aso', selNode:'n_pab'} }
+  ];
+
+  const NODES = {
+    n_neo:  { x:275, y:12, w:270, h:42, en:['CYANOTIC NEONATE','Normal ECG at birth; CXR "Egg on a String"'], ru:['ЦИАНОТИЧНЫЙ НОВОРОЖДЁННЫЙ','На ЭКГ в рождении норма; «яйцо на верёвочке»'],
+      infoEn:'D-TGA is the most common cause of neonatal cyanosis (~10% of CHD). Cyanosis is recognized in 56% within 1 hour and 92% by 1 day in D-TGA/IVS; "egg on a string" appears on 1/2–2/3 of CXRs (Fig. 74-6).',
+      infoRu:'D-ТМА — самая частая причина неонатального цианоза (~10% ВПС). Цианоз выявляется у 56% в 1-й час и 92% к 1-м суткам при ИМЖП; «яйцо на верёвочке» на 1/2–2/3 рентгенограмм (Рис. 74-6).' },
+    n_pge:  { x:35, y:92, w:215, h:44, en:['A) PGE₁ Infusion','Maintain PDA Upon Compromise'], ru:['A) Инфузия PGE₁','Поддержание проходимости ОАП'],
+      infoEn:'PGE1 preserves ductal patency in significant cyanosis or D-TGA/VSD/PS needing pulmonary blood flow. Once a nonrestrictive ASD is created, PGE1 can often be weaned in IVS or large-VSD cases.',
+      infoRu:'PGE1 сохраняет проходимость ОАП при выраженном цианозе и СЛА. После создания нерестриктивного ДМПП при ИМЖП или большом ДМЖП инфузию нередко можно отменить.' },
+    n_echo: { x:295, y:92, w:230, h:44, en:['B) 2D & Doppler Echocardiography','Parallel Vessels; "Double-Barreled Shotgun"'], ru:['B) 2D и допплер-ЭхоКГ','Параллельные сосуды; «двустволка»'],
+      infoEn:'Diagnostic modality of choice: parallel great arteries (long axis), "double-barreled shotgun" semilunar valves (short axis), ASD/VSD/PDA, LVOTO, and coronary patterns. Cath rarely needed.',
+      infoRu:'Метод выбора: параллельные артерии (длинная ось), «двустволка» (короткая ось), оценка ДМПП/ДМЖП/ОАП, ВОЛЖ и КА. Катетеризация нужна редко.' },
+    n_bas:  { x:565, y:92, w:220, h:44, en:['C) Rashkind BAS (1966)','Systolic + Diastolic Atrial Mixing'], ru:['C) БАС по Рашкинду (1966)','Смешивание в систолу и диастолу'],
+      infoEn:'Atrial mixing occurs in BOTH systole and diastole (more effective than VSD mixing, which is primarily systolic). Restrictive ASD requires balloon atrial septostomy (blade/static balloon if thick septum).',
+      infoRu:'Предсердное смешивание идёт и в систолу, и в диастолу (эффективнее ДМЖП). При рестриктивном ДМПП выполняют баллонную атриосептостомию (лезвийную при толстой МПП).' },
+    n_aso:  { x:35, y:214, w:215, h:52, en:['D) ASO — D-TGA/IVS (55–60%)','Lecompte + Neoaorta-First (74-7)'], ru:['D) ASO — D-ТМА/ИМЖП (55–60%)','Lecompte + первичная неоаорта'],
+      infoEn:'Median sternotomy, bicaval moderate hypothermia (no DHCA), mobilize PAs past 1st-order branches, Lecompte maneuver, reconstruct neoaorta BEFORE coronary transfer (temporary cross-clamp removal lets root fill), autologous pericardial pantaloon patch. IVS hospital mortality 3.5–7.6%.',
+      infoRu:'Срединная стернотомия, бикавальное ИК с умеренной гипотермией (без ГГЦА), манёвр Lecompte, первичная реконструкция неоаорты ДО переноса КА (временное снятие зажима), панталонообразная заплата из аутоперикарда. Летальность ИМЖП 3,5–7,6%.' },
+    n_vsd:  { x:285, y:214, w:245, h:52, en:['E) ASO + VSD Closure (40–45%)','Prevent Accelerated PVOD (20% @ 2 mo)'], ru:['E) ASO + пластика ДМЖП (40–45%)','Профилактика ЛСОБ (20% к 2 мес)'],
+      infoEn:'Nonrestrictive D-TGA/VSD accelerates PVOD: 20% Heath–Edwards >= grade 3 by 2 months and up to 89% grade 4 by 12 months. Transatrial VSD closure + ASO yields 9.4–13.1% mortality in multi-center series (1.8% total in Michigan).',
+      infoRu:'Нерестриктивный ДМЖП при D-ТМА ускоряет ЛСОБ: 20% Heath–Edwards ≥ 3 ст. к 2 мес, до 89% 4 ст. к 12 мес. Одномоментная пластика ДМЖП через ПП + ASO (летальность 9,4–13,1%; в Мичигане общая 1,8%).' },
+    n_rast: { x:565, y:214, w:220, h:52, en:['F) Rastelli / Nikaidoh (VSD+PS)','± Initial mBT Shunt; 10% of VSD'], ru:['F) Растелли / Никайдо (ДМЖП+СЛА)','± Шунт mBT; ~10% случаев ДМЖП'],
+      infoEn:'Balanced VSD+PS can delay repair; severe cyanosis gets mBT shunt. Rastelli (Fig. 74-8): LV->Ao VSD baffle + RV–PA conduit (Kreutzer 25-yr: 7% mort, 52% @ 20y). Nikaidoh (Fig. 74-10): full/partial Ao root translocation into PV annulus (Yeh 11.4y f/u: 0 LVOT/AoV reop).',
+      infoRu:'При сбалансированном ДМЖП+СЛА операцию можно отсрочить; при тяжёлом цианозе — шунт mBT. Растелли (Рис. 74-8): туннель ЛЖ→Ао + кондуит ПЖ–ЛА (52% к 20 г.). Никайдо (Рис. 74-10): транслокация корня аорты (0 реопераций на ВОЛЖ к 11,4 г.).' },
+    n_pab:  { x:245, y:322, w:330, h:52, en:['LV Retraining (>4–6 wk) & Outcomes','PAB (± mBT) Target LV/RV > 0.7 | 86–88% @ 15y'], ru:['Тренировка ЛЖ (>4–6 нед) и исходы','Суживание ЛА (± mBT) LV/RV > 0,7 | 86–88% к 15 л.'],
+      infoEn:'Deconditioned LV (> 4–6 wk) or failed Mustard/Senning: PAB (± mBT) targeting LV/RV pressure ratio > 0.7 + normal LV wall thickness/mass (few weeks in infants; weeks–months post-atrial switch, Mavroudis 40% conversion / 64% survival). ASO 5–10y survival 87.9–93%, 15y 86–88%.',
+      infoRu:'Детренированный ЛЖ (> 4–6 нед) или отказ Мастарда/Сеннинга: суживание ЛА (± mBT) до LV/RV > 0,7 и нормальной массы (недели у младенцев; недели–месяцы после предсердного переключения, Mavroudis 40% конверсии / 64% выживаемости). Выживаемость ASO 86–88% к 15 годам.' }
+  };
+
+  const COR_DATA = [
+    { nameEn:'"Normal" (1LCx2R)', nameRu:'Обычный (1LCx2R)', pct:67, txt:'67%', col:'var(--grn)',
+      noteEn:'Most common pattern (67% Wernovsky; 66% / 75 of 114 pts Michigan). LAD and Cx arise from Sinus 1 (right-hand facing sinus); RCA from Sinus 2 (left-hand facing sinus).',
+      noteRu:'Самый частый вариант (67% по Wernovsky; 66% / 75 из 114 в Мичигане). ПНА и ОВ отходят от синуса 1 (справа от наблюдателя), ПКА — от синуса 2 (слева).' },
+    { nameEn:'Cx from RCA (1L2RCx)', nameRu:'ОВ от ПКА (1L2RCx)', pct:16, txt:'16%', col:'var(--ac)',
+      noteEn:'Second most common pattern (16% Wernovsky; 18% / 20 pts Michigan). Circumflex runs retropulmonary from Sinus 2 with RCA. Older series flagged mortality risk, now neutralized by Brown neoaorta-first reconstruction.',
+      noteRu:'Второй по частоте вариант (16% Wernovsky; 18% / 20 б-х Мичиган): ОВ проходит позади ЛА от синуса 2 вместе с ПКА. При методе первичности неоаорты (Brown) фактор риска нивелирован.' },
+    { nameEn:'Inverted R/Cx (1LR2Cx / 1R2Cx)', nameRu:'Инверсия ПКА/ОВ (1LR2Cx)', pct:4.2, txt:'4.20%', col:'var(--amb)',
+      noteEn:'Inverted RCA and circumflex (4.20% in Wernovsky distribution, Fig. 74-5; illustrated as [1R; 2Cx] in Fig. 74-4).',
+      noteRu:'Инверсия ПКА и огибающей артерии (4,20% по графику Wernovsky Рис. 74-5; схема [1R; 2Cx] на Рис. 74-4).' },
+    { nameEn:'Single RCA (2LCx2R)', nameRu:'Единая ПКА (2LCx2R)', pct:3.9, txt:'3.90%', col:'var(--amb)',
+      noteEn:'Single coronary ostium from Sinus 2 supplying LAD, Cx, and RCA (3.90% Wernovsky; Fig. 74-4). Requires tension-free, non-kinked translocation.',
+      noteRu:'Единственное устье из синуса 2 для ПНА, ОВ и ПКА (3,90% по Wernovsky; Рис. 74-4).' },
+    { nameEn:'Inverted (1R2LCx)', nameRu:'Инвертированный (1R2LCx)', pct:2.4, txt:'2.40%', col:'var(--pur)',
+      noteEn:'Complete mirror-image inversion: RCA from Sinus 1, LAD + Cx from Sinus 2 (2.40% Wernovsky; Fig. 74-4).',
+      noteRu:'Зеркально инвертированный паттерн: ПКА от синуса 1, ПНА и ОВ от синуса 2 (2,40% по Wernovsky).' },
+    { nameEn:'Intramural LCA', nameRu:'Интрамуральная ЛКА', pct:2.1, txt:'2.10%', col:'var(--red)',
+      noteEn:'2.10% Wernovsky (Michigan had 8 total intramural coronaries). Identify entrance/exit points, split aortic wall & elevate commissure, unroof orifice or transfer single unit (Figs. 74-11, 74-12).',
+      noteRu:'2,10% (в Мичигане всего 8 интрамуральных случаев). Обязательно определить вход/выход, расщепить стенку аорты с поднятием комиссуры, рассечь устье или перенести единым блоком (Рис. 74-11, 74-12).' },
+    { nameEn:'Single LCA (1LCx1R)', nameRu:'Единая ЛКА (1LCx1R)', pct:1.7, txt:'1.70%', col:'var(--pur)',
+      noteEn:'All coronary supply arising from a single ostium in Sinus 1 (1.70% Wernovsky; Fig. 74-4).',
+      noteRu:'Единственное устье из синуса 1 (1,70% по Wernovsky; Рис. 74-4).' },
+    { nameEn:'Other Patterns', nameRu:'Прочие варианты', pct:1.6, txt:'1.60%', col:'var(--tx2)',
+      noteEn:'Rare miscellaneous coronary configurations (1.60% Wernovsky).',
+      noteRu:'Редкие прочие варианты коронарного отхождения (1,60%).' },
+    { nameEn:'Intramural RCA', nameRu:'Интрамуральная ПКА', pct:1.0, txt:'1.00%', col:'var(--red)',
+      noteEn:'1.00% Wernovsky; courses within aortic media near commissure—elevate commissure & unroof before transfer (Fig. 74-4, 74-12).',
+      noteRu:'1,00%; проходит интрамурально в стенке аорты вблизи комиссуры — требует отслоения комиссуры и рассечения устья.' },
+    { nameEn:'Intramural LAD', nameRu:'Интрамуральная ПНА', pct:0.1, txt:'0.10%', col:'var(--red)',
+      noteEn:'0.10% Wernovsky; high surgical vigilance to prevent transection during button harvesting (Fig. 74-4).',
+      noteRu:'0,10%; требует предельной осторожности при выкраивании коронарных кнопок.' }
+  ];
+
+  function resolveFlow() {
+    const nodes = new Set(['n_neo', 'n_echo']);
+    const edges = new Set();
+    let tone = 'ok';
+
+    if (st.mix === 'inad') {
+      nodes.add('n_pge'); nodes.add('n_bas');
+      edges.add('e_neo_pge'); edges.add('e_pge_echo'); edges.add('e_echo_bas');
+      tone = 'warn';
+    } else if (st.mix === 'adq') {
+      edges.add('e_neo_mild'); edges.add('e_mild_echo'); edges.add('e_echo_adq');
+    } else {
+      nodes.add('n_pab');
+      edges.add('e_neo_mild'); edges.add('e_mild_echo'); edges.add('e_echo_adq');
+      tone = 'warn';
+    }
+
+    if (st.anat === 'ivs') {
+      nodes.add('n_aso');
+      edges.add(st.mix === 'inad' ? 'e_bas_aso' : 'e_adq_aso');
+    } else if (st.anat === 'vsd') {
+      nodes.add('n_vsd');
+      edges.add(st.mix === 'inad' ? 'e_bas_vsd' : 'e_adq_vsd');
+    } else {
+      nodes.add('n_rast');
+      edges.add(st.mix === 'inad' ? 'e_bas_rast' : 'e_adq_rast');
+      if (st.op === 'nika') tone = 'pur';
+      else tone = 'warn';
+    }
+
+    if (st.mix === 'late') {
+      nodes.add('n_pab');
+      edges.add(st.anat === 'ivs' ? 'e_aso_pab' : st.anat === 'vsd' ? 'e_vsd_pab' : 'e_rast_pab');
+    }
+    return { nodes, edges, tone };
+  }
+
+  function renderAlg() {
+    const fl = resolveFlow();
+    const EDGES = [
+      { id:'e_neo_pge',  d:'M275,33 L142,33 L142,88', cls:'on-bad' },
+      { id:'e_neo_mild', d:'M410,54 L410,88', cls:'on' },
+      { id:'e_pge_echo', d:'M250,114 L291,114', cls:'on-warn' },
+      { id:'e_mild_echo',d:'M410,54 L410,88', cls:'on' },
+      { id:'e_echo_bas', d:'M525,114 L561,114', cls:'on-bad' },
+      { id:'e_echo_adq', d:'M410,136 L410,174', cls:'on-ok' },
+      { id:'e_bas_aso',  d:'M675,136 L675,174 L142,174 L142,210', cls:'on-ok' },
+      { id:'e_bas_vsd',  d:'M675,136 L675,174 L407,174 L407,210', cls:'on-warn' },
+      { id:'e_bas_rast', d:'M675,136 L675,210', cls:'on-bad' },
+      { id:'e_adq_aso',  d:'M410,174 L142,174 L142,210', cls:'on-ok' },
+      { id:'e_adq_vsd',  d:'M410,174 L407,210', cls:'on-warn' },
+      { id:'e_adq_rast', d:'M410,174 L675,174 L675,210', cls:'on-bad' },
+      { id:'e_aso_pab',  d:'M142,266 L142,348 L241,348', cls:'on-warn' },
+      { id:'e_vsd_pab',  d:'M410,266 L410,318', cls:'on-warn' },
+      { id:'e_rast_pab', d:'M675,266 L675,348 L579,348', cls:'on-warn' }
+    ];
+
+    document.getElementById('svg-edges').innerHTML = EDGES.map(e => {
+      const cls = 'edge' + (fl.edges.has(e.id) ? ' ' + e.cls : '');
+      return `<path class="${cls}" d="${e.d}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    document.getElementById('svg-nodes').innerHTML = Object.entries(NODES).map(([id, n]) => {
+      const on = fl.nodes.has(id);
+      const sel = st.selNode === id ? ' sel' : '';
+      let aCls = ' dim';
+      if (on) {
+        if (id === 'n_pge' || id === 'n_bas') aCls = ' active-bad';
+        else if (id === 'n_vsd' || id === 'n_pab') aCls = ' active-warn';
+        else if (id === 'n_rast') aCls = st.op === 'nika' ? ' active-pur' : ' active-warn';
+        else if (id === 'n_aso') aCls = ' active-ok';
+        else aCls = ' active';
+      }
+      const lines = lang === 'ru' ? n.ru : n.en;
+      return `<g class="node-g${aCls}${sel}" data-id="${id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="7"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 17}">${lines[0]}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 33}">${lines[1]}</text>
+      </g>`;
+    }).join('');
+
+    document.querySelectorAll('#svg-nodes .node-g').forEach(g => {
+      g.onclick = () => { st.selNode = g.dataset.id; renderAlg(); };
+    });
+
+    const sn = NODES[st.selNode] || NODES.n_aso;
+    document.getElementById('insp-title').textContent = (lang === 'ru' ? sn.ru : sn.en)[0];
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.infoRu : sn.infoEn;
+
+    const ru = lang === 'ru';
+    const kpis = ru ? [
+      { l:'Сегментарно (Van Praagh)', v:'(S, D, D) | ИМЖП 55–60%', c:'ac' },
+      { l:'Состояние ЛЖ', v:st.mix==='late'?'Детренирован (>4–6 нед)':st.anat==='ivs'?'Готов < 4 нед':'Нагружен ДМЖП / СЛА', c:st.mix==='late'?'warn':'ok' },
+      { l:'Срочное смешивание', v:st.mix==='inad'?'PGE₁ + БАС Рашкинда':'Достаточно / контроль', c:st.mix==='inad'?'bad':'ok' },
+      { l:'Госп. летальность', v:st.anat==='ivs'?'3,5–7,6% (ASO)':st.anat==='vsd'?'9,4–13,1% (Мичиган 1,8%)':st.op==='rast'?'7% (Растелли)':'1/19 (Никайдо)', c:st.anat==='ivs'?'ok':'warn' }
+    ] : [
+      { l:'Van Praagh Segmental', v:'(S, D, D) | IVS 55–60%', c:'ac' },
+      { l:'LV Readiness', v:st.mix==='late'?'Deconditioned (>4–6 wk)':st.anat==='ivs'?'Prepared < 4 wk':'Conditioned by VSD/PS', c:st.mix==='late'?'warn':'ok' },
+      { l:'Mixing Intervention', v:st.mix==='inad'?'PGE₁ + BAS (Rashkind)':'Adequate / Monitor', c:st.mix==='inad'?'bad':'ok' },
+      { l:'Hospital Mortality', v:st.anat==='ivs'?'3.5–7.6% (ASO)':st.anat==='vsd'?'9.4–13.1% (Mich. 1.8%)':st.op==='rast'?'7% (Rastelli)':'1/19 (Nikaidoh)', c:st.anat==='ivs'?'ok':'warn' }
+    ];
+    document.getElementById('alg-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rec = document.getElementById('alg-rec');
+    rec.className = 'rec ' + fl.tone;
+    if (ru) {
+      if (st.mix === 'late') {
+        rec.innerHTML = '<h3>⚖️ Позднее обращение (&gt; 4–6 недель при ИМЖП) или несостоятельный Senning/Mustard</h3>Необходима <strong>тренировка ЛЖ суживанием ЛА (PAB ± mBT шунт)</strong> до целевого отношения <strong>LV/RV &gt; 0,7</strong> (смещение МЖП вправо на ЭхоКГ) и возрастной нормы толщины стенки (несколько недель у грудных детей; недели–месяцы после предсердных операций; альтернатива — ортотопическая трансплантация).';
+      } else if (st.anat === 'vsdps') {
+        rec.innerHTML = st.op === 'nika'
+          ? '<h3>🧬 D-ТМА + ДМЖП + СЛА → Транслокация корня аорты по Никайдо (Рис. 74-10)</h3>При тяжёлом цианозе на старте возможен <strong>модифицированный шунт mBT</strong> (сбалансированных детей можно наблюдать). Радикально: полная (предпочтительнее) или частичная мобилизация корня аорты, рассечение кольца КЛА в ДМЖП и перенос корня кзади (при частичной ротации — реимплантация ПКА); по Yeh к 11,4 года 0 реопераций на ВОЛЖ/АК.'
+          : '<h3>🛠️ D-ТМА + ДМЖП + СЛА → Операция Растелли (Рис. 74-8)</h3>При тяжёлом цианозе — предварительный шунт <strong>mBT</strong>. Растелли: правая инфундибулотомия, туннель заплатой <strong>ЛЖ→ДМЖП→Ао</strong>, ушивание проксимальной ЛА, кондуит <strong>ПЖ–ЛА</strong> (Kreutzer: 7% летальность, 20-летняя выживаемость 52%).';
+      } else {
+        const vsdAdd = st.anat === 'vsd' ? ' <strong>Ускоренная ЛСОБ при ДМЖП:</strong> 20% Heath–Edwards ≥ 3 ст. к 2 мес и до 89% 4 ст. к 12 мес — показана ранняя коррекция (ASO + чреспредсердное закрытие ДМЖП).' : '';
+        const basAdd = st.mix === 'inad' ? ' <strong>Срочно PGE₁ + БАС Рашкинда</strong> (смешивание в систолу и диастолу; после расширения ДМПП PGE₁ часто можно отменить).' : '';
+        rec.innerHTML = `<h3>✅ Неонатальная операция артериального переключения — ASO (Рис. 74-7)</h3>Бикавальное ИК с умеренной гипотермией (без ГГЦА), мобилизация ветвей ЛА за долевые бифуркации, <strong>манёвр Lecompte</strong>, <strong>реконструкция неоаорты ДО переноса КА</strong> (временное снятие зажима наполняет корень), панталонообразная заплата из глутарового аутоперикарда.${vsdAdd}${basAdd}`;
+      }
+    } else {
+      if (st.mix === 'late') {
+        rec.innerHTML = '<h3>⚖️ Late Presentation (&gt; 4–6 Weeks D-TGA/IVS) or Failed Senning/Mustard</h3>Deconditioned LV requires <strong>two-stage LV retraining via PA banding (± modified BT shunt)</strong> targeting <strong>LV/RV pressure ratio &gt; 0.7</strong> (rightward septal shift on echo) and age-normal LV wall thickness/mass (few weeks in infants; weeks–months after failed atrial switch, where transplant is an important alternative).';
+      } else if (st.anat === 'vsdps') {
+        rec.innerHTML = st.op === 'nika'
+          ? '<h3>🧬 D-TGA / VSD / PS → Nikaidoh Aortic Translocation (Fig. 74-10)</h3>Balanced patients may defer repair; severe cyanosis gets an initial <strong>mBT shunt</strong>. Nikaidoh: full (preferred) or partial aortic root mobilization around LMCA pedicle, divide stenotic PV annulus into VSD, posterior translocation (+ RCA reimplantation if rotated under tension). Yeh series (11.4 yr f/u): 0 LVOT/aortic reinterventions.'
+          : '<h3>🛠️ D-TGA / VSD / PS → Rastelli Procedure (Fig. 74-8)</h3>Severe cyanosis palliated initially with <strong>mBT shunt</strong>. Rastelli: right infundibulotomy, oversew proximal PA, construct <strong>LV→VSD→Ao tunnel patch</strong>, and place <strong>RV-to-PA conduit</strong> (Kreutzer 25-yr: 7% mortality; 52% 20-yr survival).';
+      } else {
+        const vsdAdd = st.anat === 'vsd' ? ' <strong>Accelerated PVOD:</strong> 20% Heath–Edwards &gt;= grade 3 by 2 months and up to 89% grade 4 by 12 months warrant timely neonatal ASO + transatrial VSD closure.' : '';
+        const basAdd = st.mix === 'inad' ? ' <strong>Immediate PGE₁ + Rashkind BAS</strong> (atrial mixing occurs in both systole &amp; diastole; once nonrestrictive ASD established, PGE₁ can often be weaned).' : '';
+        rec.innerHTML = `<h3>✅ Neonatal Arterial Switch Operation — ASO (Fig. 74-7)</h3>Bicaval moderate hypothermia (no DHCA), mobilize PAs past 1st-order lobar branches, <strong>Lecompte maneuver</strong>, <strong>reconstruct neoaorta BEFORE coronary transfer</strong> (temporary cross-clamp release lets root fill for tension-free transfer), and glutaraldehyde-treated autologous pericardial pantaloon patch.${vsdAdd}${basAdd}`;
+      }
+    }
+    postHeight();
+  }
+
+  function renderCor() {
+    const ru = lang === 'ru';
+    document.getElementById('cor-bars').innerHTML = COR_DATA.map((c, idx) =>
+      `<div class="bar-row ${st.corIdx===idx?'hl':''}" data-i="${idx}">
+        <div class="bar-lbl">${ru?c.nameRu:c.nameEn}</div>
+        <div class="bar-trk"><div class="bar-fil" style="width:${Math.max(3, c.pct)}%;background:${c.col}"></div></div>
+        <div class="bar-num">${c.txt}</div>
+      </div>`
+    ).join('');
+    document.querySelectorAll('#cor-bars .bar-row').forEach(r => {
+      r.onclick = () => { st.corIdx = parseInt(r.dataset.i, 10); renderCor(); };
+    });
+
+    const c = COR_DATA[st.corIdx] || COR_DATA[0];
+    const d = document.getElementById('cor-detail');
+    d.className = 'rec';
+    d.innerHTML = `<h3>${ru?c.nameRu:c.nameEn} (${c.txt})</h3>${ru?c.noteRu:c.noteEn}`;
+
+    document.getElementById('intra-box').innerHTML = ru
+      ? `<div class="rec ok"><h3>🔬 Метод Brown (первичная реконструкция неоаорты)</h3>Раньше ретропульмональная ОВ и единая ЛКА от синуса 2 (1L2RCx, 2RLCx) считались факторами риска летальности. <strong>Brown и соавт.</strong> показали, что выполнение анастомоза неоаорты <strong>ДО переноса коронарных кнопок</strong> (с временным снятием зажима для естественного наполнения корня) нивелирует коронарный фактор риска.</div>
+         <div class="rec warn"><h3>⚠️ Интрамуральные коронарные артерии (Рис. 74-11, 74-12)</h3>Обязательна точная предоперационная (ЭхоКГ) и интраоперационная оценка <strong>точек входа и выхода</strong> во избежание пересечения. Единую кнопку выделяют с расщеплением стенки аорты и поднятием комиссуры, устья рассекают (<strong>unroofing</strong>) либо переносят единым блоком; корень закрывают аутоперикардом с ресуспензией комиссуры.</div>`
+      : `<div class="rec ok"><h3>🔬 Brown Neoaorta-First Neutralization</h3>Retropulmonary Cx and single LCA from Sinus 2 (1L2RCx, 2RLCx) historically carried higher early mortality, but <strong>Brown and associates</strong> showed reconstructing the neoaorta <strong>BEFORE transferring coronary buttons</strong> (temporarily unclamping to let the root fill) neutralizes coronary pattern risk.</div>
+         <div class="rec warn"><h3>⚠️ Intramural Coronary Arteries (Figs. 74-11, 74-12)</h3>Identify exact <strong>entrance and exit points</strong> prior to harvesting to avoid transection. Split the aortic wall to elevate valve commissures/cusps, <strong>unroof coronary orifices</strong> for wide patency (or transfer both as a single unit), and resuspend commissures using autologous pericardium.</div>`;
+  }
+
+  function renderOut() {
+    const ru = lang === 'ru';
+    document.getElementById('retrain-box').innerHTML = ru
+      ? `<div class="rec warn"><h3>🏋️ Детренированность ЛЖ и критерии тренировки (PAB)</h3>После <strong>4–6 недель</strong> при ИМЖП ЛЖ теряет массу. Готовность ЛЖ: возрастная норма толщины стенки/массы или давление в ЛЖ <strong>≥ 70% системного</strong>. При тренировке (PAB ± mBT) цель: <strong>LV/RV &gt; 0,7</strong> + смещение МЖП вправо на ЭхоКГ (занимает несколько недель у грудных детей). После несостоятельной операции Сеннинга/Мастарда суживание длится недели–месяцы с высоким риском бивентрикулярной недостаточности (Mavroudis: 11 б-х, 4 трансплантации, 6 ASO, 40% конверсий, 64% выживаемость).</div>
+         <div class="rec bad"><h3>🫁 Ускоренная ЛСОБ при D-ТМА с нерестриктивным ДМЖП</h3>Уже к <strong>2 месяцам</strong> у <strong>20%</strong> больных формируются изменения <strong>Heath–Edwards ≥ 3 степени</strong>, а к <strong>12 месяцам — до 89% имеют 4 степень</strong>, что может исключить радикальную коррекцию даже при тренированном ЛЖ.</div>`
+      : `<div class="rec warn"><h3>🏋️ LV Deconditioning &amp; Retraining Criteria (PAB)</h3>After <strong>4–6 weeks</strong> in D-TGA/IVS, the LV deconditions. Preparedness criteria: normal posterior wall thickness/mass for age or LV pressure <strong>≥ 70% systemic</strong>. Two-stage PAB (± mBT) targets <strong>LV/RV pressure ratio &gt; 0.7</strong> with rightward septal shift on echo (weeks in infants). After failed Senning/Mustard, retraining takes weeks–months with risk of biventricular failure (Mavroudis: 11 pts, 4 Tx, 6 ASO, 40% conversion, 64% survival).</div>
+         <div class="rec bad"><h3>🫁 Accelerated PVOD in Nonrestrictive D-TGA/VSD</h3>As early as <strong>2 months of age</strong>, <strong>20%</strong> develop <strong>Heath–Edwards grade ≥ 3</strong> histologic vascular changes, and by <strong>12 months up to 89% develop grade 4</strong>, potentially precluding anatomic repair despite a conditioned LV.</div>`;
+
+    const bars = ru ? [
+      ['Выживаемость ASO (госпит.)', 95, '90–95%', 'var(--grn)'],
+      ['Выживаемость ASO (5–10 лет)', 93, '87,9–93%', 'var(--grn)'],
+      ['Выживаемость ASO (15 лет)', 88, '86–88%', 'var(--ac)'],
+      ['Летальность Мичиган (n=114)', 1.8, '1,8%', 'var(--grn)'],
+      ['Летальность ASO ИМЖП vs ДМЖП', 13.1, '3,5–7,6% vs 9,4–13,1%', 'var(--amb)'],
+      ['Надклап. СЛА после ASO (реинт.)', 16, '3,9–16%', 'var(--amb)'],
+      ['Rastelli Kreutzer 5/10/15/20 лет', 52, '82→80→68→52%', 'var(--pur)'],
+      ['Nikaidoh Yeh (ВОЛЖ/АК реопер.)', 0, '0% (0/19 @ 11,4 л.)', 'var(--grn)']
+    ] : [
+      ['ASO Hospital Survival', 95, '90–95%', 'var(--grn)'],
+      ['ASO Survival (5–10 yr)', 93, '87.9–93%', 'var(--grn)'],
+      ['ASO Survival (15 yr)', 88, '86–88%', 'var(--ac)'],
+      ['Michigan Mortality (n=114)', 1.8, '1.8%', 'var(--grn)'],
+      ['ASO Mortality IVS vs VSD', 13.1, '3.5–7.6% vs 9.4–13.1%', 'var(--amb)'],
+      ['Supravalvar PS (ASO Reinterv.)', 16, '3.9–16%', 'var(--amb)'],
+      ['Kreutzer Rastelli 5/10/15/20 yr', 52, '82→80→68→52%', 'var(--pur)'],
+      ['Yeh Nikaidoh (LVOT/AoV Reop)', 0, '0% (0/19 @ 11.4 y)', 'var(--grn)']
+    ];
+    document.getElementById('res-bars').innerHTML = bars.map(([l,pct,txt,col]) =>
+      `<div class="bar-row" style="cursor:default"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${pct}%;background:${col}"></div></div><div class="bar-num" style="width:120px">${txt}</div></div>`
+    ).join('');
+  }
+
+  function setSeg(id, val) {
+    document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === val));
+  }
+
+  function renderPresets() {
+    document.getElementById('presets').innerHTML = PRESETS.map(p =>
+      `<button data-id="${p.id}">${lang==='ru'?p.ru:p.en}</button>`
+    ).join('');
+    document.querySelectorAll('#presets button').forEach(b => {
+      b.onclick = () => {
+        const p = PRESETS.find(x => x.id === b.dataset.id);
+        Object.assign(st, p.s);
+        setSeg('seg-anat', st.anat); setSeg('seg-mix', st.mix); setSeg('seg-op', st.op);
+        document.querySelectorAll('#presets button').forEach(x => x.classList.toggle('on', x === b));
+        renderAlg();
+      };
+    });
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    const ru = lang === 'ru';
+    document.getElementById('lnk-back').textContent = ru ? '← К главе 74' : '← Ch. 74 Reader';
+    document.getElementById('nav-title').textContent = ru ? 'D-ТМА: алгоритм, лейденские КА и ASO / Растелли / Никайдо' : 'D-TGA Clinical Flowchart, Leiden Coronaries & Surgical Strategy';
+    document.getElementById('hdr-title').textContent = ru ? 'Транспозиция магистральных артерий (D-ТМА): блок-схема Рис. 74-9 и тактика' : 'D-Transposition of the Great Arteries: Fig. 74-9 Flowchart, Leiden Coronaries & Repair';
+    document.getElementById('hdr-sub').textContent = ru ? 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Глава 74 — Ohye, Si, Hirsch-Romano, Qamar & Bove' : 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 74 — Ohye, Si, Hirsch-Romano, Qamar & Bove';
+    document.getElementById('tab-alg-btn').textContent = ru ? '1. Алгоритм (Рис. 74-9)' : '1. Clinical Flowchart (Fig. 74-9)';
+    document.getElementById('tab-cor-btn').textContent = ru ? '2. Лейденские КА (Рис. 74-3–74-5, 74-12)' : '2. Leiden Coronaries (Figs. 74-3–74-5 & 74-12)';
+    document.getElementById('tab-out-btn').textContent = ru ? '3. Тренировка ЛЖ, ЛСОБ и исходы' : '3. LV Retraining, PVOD & Outcomes';
+    document.getElementById('p-hdr').textContent = ru ? 'Анатомия, смешивание и выбор операции' : 'Anatomy, Mixing & Operative Choice';
+    document.getElementById('lbl-anat').textContent = ru ? '1. МЖП и выводной тракт ЛЖ' : '1. Ventricular Septum & Outflow';
+    document.getElementById('lbl-mix').textContent = ru ? '2. Цианоз, смешивание и готовность ЛЖ' : '2. Cyanosis, Mixing & LV Conditioning';
+    document.getElementById('lbl-op').textContent = ru ? '3. Методика операции (при ДМЖП+СЛА)' : '3. Surgical Technique (When VSD/PS Present)';
+    document.getElementById('f-hdr').textContent = ru ? 'Блок-схема клинических решений (Рис. 74-9)' : 'Fig. 74-9 Decision-Making Flowchart & Surgical Pathway';
+    document.getElementById('cor-hdr').textContent = ru ? 'Распространённость коронарных вариантов (Рис. 74-5, выберите строку)' : 'Wernovsky Coronary Distribution (Fig. 74-5, Click Row)';
+    document.getElementById('leid-hdr').textContent = ru ? 'Лейденская конвенция (Рис. 74-3) и описание' : 'Leiden Convention (Fig. 74-3) & Selected Pattern Inspector';
+    document.getElementById('intra-hdr').textContent = ru ? 'Метод Brown (первичность неоаорты) и интрамуральные КА (Рис. 74-11, 74-12)' : 'Brown Neoaorta-First Neutralization & Intramural Coronaries (Figs. 74-11, 74-12)';
+    document.getElementById('retrain-hdr').textContent = ru ? 'Тренировка ЛЖ и ускоренная ЛСОБ' : 'LV Retraining & Accelerated PVOD Benchmarks';
+    document.getElementById('res-hdr').textContent = ru ? 'Результаты ASO, Мичигана, Растелли (25 л), Никайдо и конверсий' : 'ASO, Michigan, Rastelli (25-Yr), Nikaidoh & Conversion Outcomes';
+    document.getElementById('svg-pa').textContent = ru ? 'Корень ЛА' : 'PA Root';
+    document.getElementById('svg-pa-sub').textContent = ru ? '(Кзади)' : '(Posterior)';
+    document.getElementById('svg-s1').textContent = ru ? 'Синус 1' : 'Sinus 1';
+    document.getElementById('svg-s1-sub').textContent = ru ? 'Справа от вас' : 'Right-hand';
+    document.getElementById('svg-s2').textContent = ru ? 'Синус 2' : 'Sinus 2';
+    document.getElementById('svg-s2-sub').textContent = ru ? 'Слева от вас' : 'Left-hand';
+    document.getElementById('svg-obs').textContent = ru ? 'Нелицевой синус (наблюдатель)' : 'Non-facing sinus (Observer)';
+
+    const aL = ru ? {ivs:'D-ТМА / ИМЖП<br><span style="font-weight:500">55–60% (без СЛА)</span>', vsd:'D-ТМА / ДМЖП<br><span style="font-weight:500">40–45% (риск ЛСОБ)</span>', vsdps:'D-ТМА/ДМЖП/СЛА<br><span style="font-weight:500">~10% от ДМЖП</span>'} : {ivs:'D-TGA / IVS<br><span style="font-weight:500">55–60% (No PS)</span>', vsd:'D-TGA / VSD<br><span style="font-weight:500">40–45% (PVOD Risk)</span>', vsdps:'D-TGA / VSD / PS<br><span style="font-weight:500">~10% of VSD</span>'};
+    document.querySelectorAll('#seg-anat button').forEach(b => b.innerHTML = aL[b.dataset.v]);
+
+    const mL = ru ? {inad:'Выраж. цианоз<br><span style="font-weight:500">PGE₁ + БАС</span>', adq:'Адекватное смеш.<br><span style="font-weight:500">Умер. цианоз</span>', late:'Поздно (&gt;4–6 нед)<br><span style="font-weight:500">Детренирован ЛЖ</span>'} : {inad:'Sig. Cyanosis / Poor Mix<br><span style="font-weight:500">PGE₁ + BAS</span>', adq:'Adequate Mixing<br><span style="font-weight:500">Mild Cyanosis</span>', late:'Late (&gt;4–6 wk) / Fail Baffle<br><span style="font-weight:500">Deconditioned LV</span>'};
+    document.querySelectorAll('#seg-mix button').forEach(b => b.innerHTML = mL[b.dataset.v]);
+
+    const oL = ru ? {aso:'ASO / Неоаорта первой<br><span style="font-weight:500">Lecompte (74-7)</span>', rast:'Растелли<br><span style="font-weight:500">ЛЖ→Ао + Кондуит</span>', nika:'Никайдо<br><span style="font-weight:500">Транслокация (74-10)</span>'} : {aso:'ASO / Neoaorta-First<br><span style="font-weight:500">Lecompte (74-7)</span>', rast:'Rastelli<br><span style="font-weight:500">LV→Ao + Conduit</span>', nika:'Nikaidoh<br><span style="font-weight:500">Ao Transloc. (74-10)</span>'};
+    document.querySelectorAll('#seg-op button').forEach(b => b.innerHTML = oL[b.dataset.v]);
+
+    renderPresets(); renderAlg(); renderCor(); renderOut();
+  }
+
+  document.querySelectorAll('#seg-anat button').forEach(b => b.onclick = () => { st.anat = b.dataset.v; setSeg('seg-anat', st.anat); st.selNode = st.anat==='ivs'?'n_aso':st.anat==='vsd'?'n_vsd':'n_rast'; renderAlg(); });
+  document.querySelectorAll('#seg-mix button').forEach(b => b.onclick = () => { st.mix = b.dataset.v; setSeg('seg-mix', st.mix); if(st.mix==='inad') st.selNode='n_bas'; else if(st.mix==='late') st.selNode='n_pab'; renderAlg(); });
+  document.querySelectorAll('#seg-op button').forEach(b => b.onclick = () => { st.op = b.dataset.v; setSeg('seg-op', st.op); renderAlg(); });
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'dtga-management-simulator' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','cor','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-cor-btn').onclick = () => activateTab('cor');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','cor','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

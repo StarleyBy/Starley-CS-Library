@@ -36,9 +36,17 @@
       "chapter-64",
       "chapter-65",
       "chapter-66",
-      "chapter-67"
+      "chapter-67",
+      "chapter-68",
+      "chapter-69",
+      "chapter-70",
+      "chapter-71",
+      "chapter-72",
+      "chapter-73",
+      "chapter-74",
+      "chapter-75"
     ],
-    "totalQuestions": 170
+    "totalQuestions": 209
   },
   "questions": [
     {
@@ -5601,6 +5609,1282 @@
       "tags": [
         "aortopulmonary_window",
         "interrupted_aortic_arch"
+      ]
+    },
+    {
+      "id": 171,
+      "questionEn": "What is the essential underlying anatomic feature of tetralogy of Fallot?",
+      "questionRu": "Что является основным первичным анатомическим признаком тетрады Фалло?",
+      "optionsEn": {
+        "A": "Anterior deviation of the infundibular septum",
+        "B": "VSD",
+        "C": "RV hypertrophy",
+        "D": "Aortic override",
+        "E": "Pulmonary stenosis"
+      },
+      "optionsRu": {
+        "A": "Переднее смещение инфундибулярной перегородки",
+        "B": "Дефект межжелудочковой перегородки (ДМЖП)",
+        "C": "Гипертрофия правого желудочка (ПЖ)",
+        "D": "Декстрапозиция («верхом сидящая» аорта)",
+        "E": "Стеноз лёгочной артерии"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The official printed textbook answer key is <b>D: Aortic override.</b> <i>(Important editorial/clinical note: although the textbook key prints the letter \"D,\" the very first sentence of the book's explanation explicitly states that TOF anatomy is essentially determined by <b>anterior deviation of the infundibular septum [Option A]</b>, which generates the VSD, aortic override, and RVOT obstruction.)</i></p><h3>🔬 Why It Is Keyed / Core Anatomy</h3><p>Both <span style=\"color:#3498db\"><b>aortic override (15–95%)</b></span> and <span style=\"color:#3498db\"><b>anterior deviation of the infundibular septum</b></span> characterize TOF; embryologically, anterocephalad deviation of the muscular outlet septum is the unifying defect producing biventricular aortic connection, malaligned subaortic VSD, RVOTO, and secondary RV hypertrophy.</p><h3>❌ Why the Other Options Are Listed</h3><ul><li><b>A:</b> Anterior deviation of the infundibular septum is the primary embryologic determinant described in the text of the answer explanation itself.</li><li><b>B, C, E:</b> VSD, RV hypertrophy, and pulmonary stenosis are component consequences of infundibular septal displacement.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Printed key = D (Aortic override); clinically and per text explanation = A (Anterior deviation of the infundibular septum → VSD + override + RVOTO).</span></p><h3>✅ Take-home Message</h3><p>Per the literal printed key, answer is D (aortic override), though anatomically anterocephalad deviation of the infundibular septum (A) is the underlying primary lesion.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>По печатному ключу учебника верным указан вариант <b>D: Декстрапозиция («верхом сидящая» аорта).</b> <i>(Важное клиническое примечание: сразу за буквой «D» текст пояснения в самом учебнике прямо подчёркивает, что анатомия ТФ определяется <b>передним смещением инфундибулярной перегородки [вариант A]</b>, которое порождает ДМЖП, декстрапозицию аорты и обструкцию ВОПЖ.)</i></p><h3>🔬 Разбор анатомии</h3><p>Ключевой признак — <span style=\"color:#3498db\"><b>передне-верхнее смещение инфундибулярной (отточной) перегородки</b></span>, вследствие которого возникает <span style=\"color:#3498db\"><b>декстрапозиция аорты (15–95%)</b></span>, подаортальный ДМЖП, стеноз ВОПЖ и вторичная гипертрофия ПЖ.</p><h3>❌ Остальные варианты</h3><ul><li><b>A:</b> Именно переднее смещение инфундибулярной перегородки указано как первопричина в самом пояснении учебника (вероятная опечатка буквы ключа «D» вместо «A»).</li><li><b>B, C, E:</b> ДМЖП, гипертрофия ПЖ и стеноз ЛА являются компонентами тетрады, возникающими вторично.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">По печатному ключу = D (декстрапозиция аорты); по смыслу текста учебника = A (смещение инфундибулярной перегородки).</span></p><h3>✅ Итог</h3><p>Буквально в ключе учебника отмечен вариант D, однако первичной анатомической основой порока является смещение инфундибулярной перегородки (A).</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "tetralogy_of_fallot"
+      ]
+    },
+    {
+      "id": 172,
+      "questionEn": "Which is not a correct treatment strategy for a critically cyanotic neonate with tetralogy of Fallot?",
+      "questionRu": "Какая из перечисленных тактик НЕ является правильной у критически цианотичного новорождённого с тетрадой Фалло?",
+      "optionsEn": {
+        "A": "Administration of PGE1",
+        "B": "Intubation and mechanical ventilation",
+        "C": "Prompt surgical intervention",
+        "D": "Balloon atrial septostomy",
+        "E": "Ductal stenting"
+      },
+      "optionsRu": {
+        "A": "Назначение простагландина E₁ (PGE₁)",
+        "B": "Интубация и искусственная вентиляция лёгких",
+        "C": "Срочное хирургическое вмешательство",
+        "D": "Баллонная атриосептостомия (процедура Рашкинда)",
+        "E": "Стентирование открытого артериального протока"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The official printed textbook answer key is <b>E: Ductal stenting.</b> <i>(Important editorial note: the textbook key selects E and states that \"ductal stenting will increase the amount of intracardiac mixing, which does not alleviate the cyanosis\"—physiologically describing atrial-level mixing by <b>balloon atrial septostomy [Option D]</b>, whereas maintaining ductal patency or RVOT stenting actually augments pulmonary perfusion in duct-dependent TOF.)</i></p><h3>🔬 Reasoning &amp; Clinical Context</h3><p>Per the literal printed textbook answer key, <span style=\"color:#3498db\"><b>E (ductal stenting)</b></span> is marked as the intended exception. Clinically, neonates with critical cyanosis depend on a patent arterial duct (first-line <span style=\"color:#3498db\"><b>PGE₁</b></span>), intubation/ventilation, or urgent surgical/catheter-based RVOT intervention; balloon atrial septostomy (D) does not relieve RVOTO-driven cyanosis because a large unrestrictive VSD is already present.</p><h3>❌ Why the Other Options Are Keyed</h3><ul><li><b>A &amp; B:</b> PGE₁ infusion (first-line for duct-dependent pulmonary blood flow) and intubation/mechanical ventilation stabilize critically cyanotic neonates.</li><li><b>C:</b> Urgent surgical repair or catheter intervention is required if medical therapy does not suffice.</li><li><b>D:</b> Balloon atrial septostomy increases atrial mixing without improving pulmonary blood flow (and matches the physiological mechanism cited in the textbook's written explanation).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Printed key = E (Ductal stenting); physiologically BAS (D) is what increases atrial mixing without relieving RVOTO cyanosis.</span></p><h3>✅ Take-home Message</h3><p>Literally keyed as E in the textbook answer section; clinically remember that PGE₁, ventilation, and urgent surgical or RVOT/ductal flow restoration treat duct-dependent TOF cyanosis.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>По печатному ключу учебника указан вариант <b>E: Стентирование открытого артериального протока.</b> <i>(Важное клиническое примечание: обоснование в учебнике — «усиливает внутрисердечное смешивание, не уменьшая цианоз» — физиологически относится к <b>баллонной атриосептостомии [вариант D]</b>, тогда как поддержание ОАП и стентирование ВОПЖ улучшают лёгочный кровоток.)</i></p><h3>🔬 Разбор тактики</h3><p>Буквально в разделе ответов учебника исключён вариант <span style=\"color:#3498db\"><b>E (стентирование протока)</b></span>. В реальной клинике при критическом цианозе первой линией служит <span style=\"color:#3498db\"><b>PGE₁</b></span> и ИВЛ с последующей срочной операцией или катетерным вмешательством на ВОПЖ/ОАП, тогда как баллонная атриосептостомия (D) при наличии крупного ДМЖП не увеличивает лёгочный кровоток.</p><h3>❌ Остальные варианты</h3><ul><li><b>A и B:</b> Назначение PGE₁ и интубация с ИВЛ — первая линия стабилизации при дуктус-зависимом кровотоке.</li><li><b>C:</b> При недостаточности или неэффективности медикаментозной поддержки требуется срочная операция.</li><li><b>D:</b> Баллонная атриосептостомия лишь усиливает предсердное смешивание (механизм, описанный в текстовом комментарии ключа).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ключ учебника = E; клинически неэффективна именно баллонная атриосептостомия (D), не повышающая лёгочный кровоток.</span></p><h3>✅ Итог</h3><p>Ответ приведён в точном соответствии с печатным ключом учебника (E) с сохранением физиологического комментария по поводу D.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot",
+        "chd_perioperative_icu"
+      ],
+      "tags": [
+        "tetralogy_of_fallot"
+      ]
+    },
+    {
+      "id": 173,
+      "questionEn": "What is the best treatment strategy for a 1-month-old infant with TOF without cyanosis?",
+      "questionRu": "Какова оптимальная тактика ведения 1-месячного младенца с тетрадой Фалло без цианоза?",
+      "optionsEn": {
+        "A": "Immediate definitive surgical repair",
+        "B": "Immediate stent placement in the RV outflow tract",
+        "C": "Observe and electively operate at 5 to 6 months of age",
+        "D": "Administration of β-blocker",
+        "E": "Creation of a systemic to PA shunt"
+      },
+      "optionsRu": {
+        "A": "Немедленная радикальная хирургическая коррекция",
+        "B": "Немедленное стентирование выводного тракта ПЖ",
+        "C": "Наблюдение и плановая операция в возрасте 5–6 месяцев",
+        "D": "Назначение β-блокатора",
+        "E": "Наложение системно-лёгочного анастомоза"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Observe and electively operate at 5 to 6 months of age.</b></p><h3>🔬 Why It Is Correct</h3><p>Acyanotic (\"pink\") infants with TOF tolerate observation well and undergo <span style=\"color:#3498db\"><b>elective primary intracardiac repair at 5 to 6 months of age</b></span> (4–6 months in Key Concepts), unless progressive cyanosis (SaO₂ &lt; 80%) or cyanotic spells intervene earlier. Repair around 5–6 months yields faster recovery and lower fluid/inotropic needs than surgery at &lt; 3 months.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, E:</b> Asymptomatic acyanotic infants need neither immediate neonatal surgery, RVOT stenting, nor a systemic-to-PA shunt.</li><li><b>D:</b> β-blockers are reserved for infants with progressive cyanosis or hypercyanotic spells.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Acyanotic / asymptomatic TOF → observe &amp; elective repair at 5–6 mo (4–6 mo); operate earlier if SaO₂ &lt; 80% or spells occur.</span></p><h3>✅ Take-home Message</h3><p>A 1-month-old acyanotic infant with TOF should be observed until elective primary repair at 4–6 (5–6) months unless cyanosis or spells develop earlier.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Наблюдение и плановая операция в возрасте 5–6 месяцев.</b></p><h3>🔬 Почему это верно</h3><p>Младенцы с ацианотической («бледной») ТФ без показаний к экстренному вмешательству наблюдаются до <span style=\"color:#3498db\"><b>плановой первичной коррекции в возрасте 5–6 месяцев</b></span> (4–6 мес в ключевых положениях; раньше — при падении SaO₂ ниже 80% или появлении приступов). Пластика в 5–6 мес сопровождается меньшей потребностью в инфузии и инотропах по сравнению с возрастом &lt; 3 мес.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, E:</b> Немедленная операция, стент ВОПЖ и системно-лёгочный шунт бессимптомному ацианотичному ребёнку не показаны.</li><li><b>D:</b> β-блокаторы назначаются при прогрессирующем цианозе или одышечно-цианотических приступах.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">«Бледная» ТФ без приступов → наблюдение и плановая пластика в 5–6 мес (раньше при SaO₂ &lt; 80% или приступах).</span></p><h3>✅ Итог</h3><p>Бессимптомного 1-месячного младенца с ТФ без цианоза наблюдают и оперируют в плановом порядке в возрасте 5–6 (4–6) месяцев.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "tetralogy_of_fallot"
+      ]
+    },
+    {
+      "id": 174,
+      "questionEn": "What are the treatment strategies for restrictive physiology of the RV following TOF repair?",
+      "questionRu": "Каковы принципы интенсивной терапии рестриктивной физиологии ПЖ после радикальной коррекции тетрады Фалло?",
+      "optionsEn": {
+        "A": "Spontaneous ventilation with minimal airway pressure",
+        "B": "Volume infusion to maintain high preload",
+        "C": "Adequate drainage from pleural and peritoneal spaces",
+        "D": "Avoid inotropes",
+        "E": "All of the above"
+      },
+      "optionsRu": {
+        "A": "Спонтанное дыхание или ИВЛ с минимальным давлением в дыхательных путях",
+        "B": "Инфузионная терапия для поддержания высокой преднагрузки",
+        "C": "Адекватное дренирование плевральных полостей и брюшной полости",
+        "D": "Избегать (минимизировать) инотропную поддержку",
+        "E": "Всё перечисленное"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: All of the above.</b></p><h3>🔬 Why It Is Correct</h3><p>In restrictive RV physiology (up to 1/3 of postrepair patients; antegrade late diastolic PA flow on Doppler), impaired diastolic compliance turns the RV into a passive conduit. Management maximizes passive pulmonary forward flow by <span style=\"color:#3498db\"><b>minimizing airway/intrathoracic pressure</b></span> (spontaneous or minimal-pressure ventilation), maintaining <span style=\"color:#3498db\"><b>high preload (CVP ≥ 15 mmHg)</b></span>, <span style=\"color:#3498db\"><b>draining pleural and peritoneal effusions/ascites</b></span> (or reopening the chest if severe), and <span style=\"color:#3498db\"><b>minimizing inotropes</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A–D individually:</b> Each measure independently facilitates passive diastolic RV transit and is part of the unified ICU protocol.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Restrictive RV (antegrade diastolic PA flow): high preload (CVP ≥ 15 mmHg) + minimal airway pressure + drain pleura/abdomen + minimize inotropes.</span></p><h3>✅ Take-home Message</h3><p>Treating post-TOF restrictive RV physiology requires high preload, minimal intrathoracic pressure, full pleural/peritoneal drainage, and minimal inotropes.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Всё перечисленное.</b></p><h3>🔬 Почему это верно</h3><p>При рестриктивной физиологии ПЖ (до 1/3 оперированных; антеградный позднедиастолический кровоток в ЛА на допплере) ригидный ПЖ функционирует как пассивный кондуит. Терапия направлена на облегчение пассивного лёгочного кровотока: <span style=\"color:#3498db\"><b>минимальное давление в дыхательных путях</b></span>, <span style=\"color:#3498db\"><b>высокая преднагрузка (ЦВД ≥ 15 мм рт. ст.)</b></span>, <span style=\"color:#3498db\"><b>полный дренаж плевральных и брюшной полостей</b></span> (вплоть до открытия грудины) и <span style=\"color:#3498db\"><b>минимизация инотропов</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A–D по отдельности:</b> Все четыре пункта являются обязательными составляющими единого протокола ведения рестриктивного ПЖ в ОРИТ.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Рестриктивный ПЖ = антеградный диастолический поток в ЛА; лечение = высокий ЦВД (≥ 15) + минимум давления ИВЛ + дренажи + минимум инотропов.</span></p><h3>✅ Итог</h3><p>При рестриктивной физиологии ПЖ после коррекции ТФ применяют весь комплекс: низкое давление ИВЛ, объёмную нагрузку, дренирование полостей и отказ от лишних инотропов.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot",
+        "chd_perioperative_icu"
+      ],
+      "tags": [
+        "tetralogy_of_fallot"
+      ]
+    },
+    {
+      "id": 175,
+      "questionEn": "What is not a late problem among the long-term survivors following surgery for tetralogy of Fallot?",
+      "questionRu": "Что НЕ относится к типичным отдалённым осложнениям у пациентов после радикальной коррекции тетрады Фалло?",
+      "optionsEn": {
+        "A": "Mitral insufficiency",
+        "B": "RV dysfunction",
+        "C": "Arrhythmias",
+        "D": "Sudden death",
+        "E": "Pulmonary stenosis"
+      },
+      "optionsRu": {
+        "A": "Недостаточность митрального клапана",
+        "B": "Дисфункция правого желудочка (ПЖ)",
+        "C": "Аритмии",
+        "D": "Внезапная сердечная смерть",
+        "E": "Стеноз лёгочной артерии (остаточная обструкция ВОПЖ / ветвей ЛА)"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Mitral insufficiency.</b></p><h3>🔬 Why It Is Correct</h3><p>Long-term post-TOF morbidity centers on the right heart—especially chronic pulmonary insufficiency causing progressive RV dilation and <span style=\"color:#3498db\"><b>tricuspid</b></span> (not <span style=\"color:#3498db\"><b>mitral</b></span>) insufficiency, alongside RV dysfunction, residual RVOTO/PA stenosis, arrhythmias, and sudden death.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B–E:</b> Chronic pulmonary regurgitation leads to RV dilatation/dysfunction (<i>B</i>); sustained arrhythmias affect 43% at 30 years (<i>C</i>); cardiac sudden death is the leading cause of late mortality (<i>D</i>); and residual RVOTO/pulmonary stenosis or branch PA stenosis (&gt; 2/3 systemic RV pressure) is a standard indication for reoperation (<i>E</i>).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Late TOF complications = chronic PI → RV dilatation/dysfunction + TR + residual PS/RVOTO + arrhythmias (43% at 30y) + SCD — NOT mitral insufficiency.</span></p><h3>✅ Take-home Message</h3><p>Tricuspid—not mitral—insufficiency accompanies late RV dilatation after TOF repair alongside RV dysfunction, arrhythmias, residual pulmonary stenosis, and sudden death.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Недостаточность митрального клапана.</b></p><h3>🔬 Почему это верно</h3><p>Отдалённые осложнения после пластики ТФ касаются правых отделов сердца: хроническая недостаточность КЛА вызывает дилатацию ПЖ и <span style=\"color:#3498db\"><b>трикуспидальную</b></span>, но не <span style=\"color:#3498db\"><b>митральную</b></span> недостаточность.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B–E:</b> Дисфункция/дилатация ПЖ (<i>B</i>), устойчивые аритмии у 43% пациентов к 30 годам (<i>C</i>), внезапная сердечная смерть как ведущая причина поздней летальности (<i>D</i>) и остаточный стеноз ВОПЖ/ЛА (<i>E</i>) — классические отдалённые проблемы после ТФ.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Поздние проблемы ТФ: ЛН → дилатация ПЖ и ТР + остаточный стеноз ЛА + аритмии (43% к 30 г.) + ВСС, но НЕ митральная недостаточность.</span></p><h3>✅ Итог</h3><p>В отдалённом периоде после ТФ развивается трикуспидальная (а не митральная) регургитация наряду с дисфункцией ПЖ, аритмиями, стенозом ЛА и риском внезапной смерти.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "tetralogy_of_fallot"
+      ]
+    },
+    {
+      "id": 176,
+      "questionEn": "Which is correct regarding anatomy of pulmonary atresia with ventricular septal defect and major aortopulmonary collaterals (PA-VSD with MAPCAs)?",
+      "questionRu": "Какое утверждение верно в отношении анатомии атрезии лёгочной артерии с ДМЖП и крупными аортолёгочными коллатералями (АЛА-ДМЖП с БАЛКА)?",
+      "optionsEn": {
+        "A": "A large central confluence of the main PAs is usually present.",
+        "B": "The MAPCAs probably originate from the splanchnic vessels.",
+        "C": "Most MAPCAs originate from the distal descending thoracic aorta.",
+        "D": "The VSD is typically posteriorly malaligned.",
+        "E": "The defect is not associated with the VATER syndrome."
+      },
+      "optionsRu": {
+        "A": "Обычно присутствует крупная центральная конфлюэнция главных ветвей ЛА.",
+        "B": "БАЛКА, вероятно, происходят из спланхнических сосудов.",
+        "C": "Большинство БАЛКА отходят от дистальной части нисходящей грудной аорты.",
+        "D": "ДМЖП типично смещён кзади.",
+        "E": "Порок не ассоциируется с синдромом VATER."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: The MAPCAs probably originate from the splanchnic vessels.</b></p><h3>🔬 Why It Is Correct</h3><p>Embryologically, persistent systemic-to-pulmonary connections (<span style=\"color:#3498db\"><b>MAPCAs</b></span>) probably arise from splanchnic vessels accompanying the foregut lung buds (mean 3.8 ± 1.4 collaterals per patient).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> True central PAs are usually diminutive (mean diameter <b>1.5 mm</b>) with only a <i>small</i> central confluence, if present.</li><li><b>C:</b> Most MAPCAs originate from the <b>proximal</b> (not distal) descending thoracic aorta.</li><li><b>D:</b> Like tetralogy of Fallot, the VSD is typically <b>anteriorly</b> malaligned.</li><li><b>E:</b> PA-VSD with MAPCAs is associated with <b>VATER, Alagille, DiGeorge (velocraniofacial), and trisomy 21</b> syndromes, plus tracheobronchial anomalies (right upper lobe bronchus arising from the trachea).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">MAPCAs: splanchnic origin (mean 3.8 ± 1.4), proximal descending aorta, small central PAs (1.5 mm), anteriorly malaligned VSD, VATER/DiGeorge/Alagille/T21.</span></p><h3>✅ Take-home Message</h3><p>MAPCAs likely derive from embryologic splanchnic vessels and predominantly arise from the proximal descending thoracic aorta alongside an anteriorly malaligned VSD and diminutive central PAs.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: БАЛКА, вероятно, происходят из спланхнических сосудов.</b></p><h3>🔬 Почему это верно</h3><p>Эмбриологически персистирующие аортолёгочные коллатерали (<span style=\"color:#3498db\"><b>БАЛКА / MAPCAs</b></span>), по-видимому, формируются из спланхнических сосудов, сопровождающих зачатки лёгких из передней кишки (в среднем 3,8 ± 1,4 коллатерали).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Обычно имеется лишь <i>малая</i> центральная конфлюэнция гипопластичных истинных ЛА (средний диаметр <b>1,5 мм</b>).</li><li><b>C:</b> Большинство БАЛКА отходят от <b>проксимальной</b> (а не дистальной) части нисходящей грудной аорты.</li><li><b>D:</b> Как при тетраде Фалло, ДМЖП характеризуется <b>передним</b> смещением конусной перегородки.</li><li><b>E:</b> Порок часто сочетается с синдромами <b>VATER, Alagille, DiGeorge и трисомией 21</b> (а также с отхождением правого верхнедолевого бронха от трахеи).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">БАЛКА: спланхническое происхождение, проксимальная нисходящая аорта, малые центральные ЛА (1,5 мм), переднее смещение ДМЖП, VATER/DiGeorge/Alagille/Т21.</span></p><h3>✅ Итог</h3><p>БАЛКА происходят из спланхнических сосудов и чаще всего отходят от проксимальной нисходящей аорты в сочетании с передне-смещённым ДМЖП и гипоплазией истинных ЛА.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "pulmonary_atresia_with_vsd_and_mapcas",
+        "major_aortopulmonary_collaterals_mapcas",
+        "tetralogy_of_fallot_with_pulmonary_atresia"
+      ]
+    },
+    {
+      "id": 177,
+      "questionEn": "Which is a correct clinical presentation of PA-VSD with MAPCAs?",
+      "questionRu": "Какое утверждение о клинических проявлениях АЛА-ДМЖП с БАЛКА верно?",
+      "optionsEn": {
+        "A": "Over 80 percent are symptomatic at birth",
+        "B": "The VSD is usually restrictive",
+        "C": "Patients with extensive collaterals may have minimal symptoms",
+        "D": "Cyanosis is caused solely by pulmonary microvascular obstructive disease",
+        "E": "Cyanotic spells are due to RV infundibular spasm"
+      },
+      "optionsRu": {
+        "A": "Более 80% пациентов имеют выраженные симптомы сразу после рождения",
+        "B": "ДМЖП обычно является рестриктивным",
+        "C": "Пациенты с развитыми коллатералями могут иметь минимальные симптомы",
+        "D": "Цианоз вызывается исключительно лёгочной микрососудистой обструктивной болезнью",
+        "E": "Одышечно-цианотические приступы вызваны спазмом инфундибулума ПЖ"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Patients with extensive collaterals may have minimal symptoms.</b></p><h3>🔬 Why It Is Correct</h3><p>Clinical presentation is highly unpredictable; roughly <span style=\"color:#3498db\"><b>80%</b></span> of infants have balanced or extensive collateral flow with minimal symptoms and only mild cyanosis (often becoming plethoric or eventually developing CHF if overcirculated).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Approximately 80% are <b>minimally symptomatic</b> initially, not severely symptomatic at birth.</li><li><b>B:</b> The anteriorly malaligned VSD is typically <b>unrestrictive</b>.</li><li><b>D:</b> Cyanosis results from sparse collaterals, focal collateral stenosis, <i>or</i> pulmonary vascular obstructive disease (PVOD)—not solely PVOD.</li><li><b>E:</b> Unlike tetralogy without atresia, cyanotic spells in PA-VSD stem from <b>decreases in systemic vascular resistance (SVR)</b> reducing pulmonary perfusion, rather than RV infundibular spasm.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">~80% minimally symptomatic at baseline; SpO2 > 85–90% -> CHF risk vs < 75–80% -> poor vascular bed; spells in PA-VSD = drop in SVR (not infundibular spasm!).</span></p><h3>✅ Take-home Message</h3><p>Well-developed collaterals often leave neonates with PA-VSD and MAPCAs minimally symptomatic, whereas hypercyanotic spells reflect abrupt SVR drops rather than infundibular spasm.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Пациенты с развитыми коллатералями могут иметь минимальные симптомы.</b></p><h3>🔬 Почему это верно</h3><p>Клиническая картина крайне вариабельна: около <span style=\"color:#3498db\"><b>80%</b></span> новорождённых благодаря развитой сети БАЛКА имеют минимальную симптоматику и лёгкий цианоз (иногда с развитием плеторы или поздней ЗСН при гиперволемии).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Напротив, около 80% детей первоначально <b>малосимптомны</b>.</li><li><b>B:</b> ДМЖП обычно <b>нерестриктивный</b>.</li><li><b>D:</b> Цианоз может быть обусловлен как ЛСОБ, так и дефицитом или стенозом коллатералей.</li><li><b>E:</b> В отличие от ТФ со стенозом, при АЛА одышечно-цианотические приступы вызываются <b>падением ОПСС (SVR)</b>, а не спазмом инфундибулума ПЖ.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">~80% малосимптомны; SpO2 > 85–90% → риск ЗСН, < 75–80% → бедное русло; цианотические приступы при АЛА = падение ОПСС (НЕ инфундибулярный спазм!).</span></p><h3>✅ Итог</h3><p>Богатая сеть БАЛКА часто обеспечивает минимальную симптоматику на старте, а цианотические кризы при АЛА провоцируются снижением системного сосудистого сопротивления.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "pulmonary_atresia_with_vsd_and_mapcas",
+        "major_aortopulmonary_collaterals_mapcas"
+      ]
+    },
+    {
+      "id": 178,
+      "questionEn": "Which is not required during cardiac catheterization for preoperative evaluation of PA-VSD with MAPCAs?",
+      "questionRu": "Какой этап НЕ является обязательным при предоперационной катетеризации сердца у пациента с АЛА-ДМЖП и БАЛКА?",
+      "optionsEn": {
+        "A": "Delineation of true PA anatomy",
+        "B": "RV pressures",
+        "C": "Assessment of collateral distribution",
+        "D": "Venous wedge angiography",
+        "E": "Selective coronary angiography"
+      },
+      "optionsRu": {
+        "A": "Визуализация анатомии истинных ЛА",
+        "B": "Измерение давления в ПЖ",
+        "C": "Оценка распределения коллатералей",
+        "D": "Венозная клиновая ангиография",
+        "E": "Селективная коронарография"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Selective coronary angiography.</b></p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#3498db\"><b>Selective coronary angiography</b></span> is not routinely required during preoperative catheter evaluation of PA-VSD with MAPCAs (coronary anatomy is screened by echocardiography and inspected surgically).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; D:</b> Complete delineation of the true central PAs (&quot;seagull&quot; on LAO/left lateral view) is critical, utilizing <b>retrograde pulmonary venous wedge angiography</b> whenever no PDA or collateral connection fills them.</li><li><b>B:</b> RV pressure and distal MAPCA pressure (&gt; 20–25 mm Hg suggests PVOD) are essential to assess pulmonary bed resistance and VSD closure readiness (RV &lt; 50–75% systemic after prior unifoc conduit).</li><li><b>C:</b> Mapping every MAPCA origin, stenosis, and segmental distribution is mandatory because echocardiography alone cannot delineate distal collaterals.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Preop PA-VSD cath must map true PAs (+ retrograde venous wedge angio), all MAPCAs, distal pressures (PVOD &gt; 20–25 mm Hg), and RV pressures — selective coronary angiography is NOT required.</span></p><h3>✅ Take-home Message</h3><p>Preoperative catheterization targets true PA/MAPCA mapping (with venous wedge angiography when disconnected) and RV/collateral hemodynamics, not routine selective coronary angiography.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Селективная коронарография.</b></p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Селективная коронарография</b></span> не входит в обязательный протокол предоперационной катетеризации при АЛА-ДМЖП с БАЛКА (коронарные аномалии оцениваются ЭхоКГ и визуально интраоперационно).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и D:</b> Критически важно картировать истинные центральные ЛА («чайка» в LAO/левой боковой проекции); при отсутствии протока и соустий применяют <b>ретроградную венозную клиновую ангиографию</b>.</li><li><b>B:</b> Оценка давления в ПЖ (допустимость закрытия ДМЖП при &lt; 50–75% системного после кондуита) и дистального давления в БАЛКА (&gt; 20–25 мм рт. ст. = ЛСОБ) обязательна.</li><li><b>C:</b> Точная карта всех БАЛКА необходима хирургу, поскольку ЭхоКГ не даёт полной периферической картины.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Обязательно при зондировании АЛА-ДМЖП: истинные ЛА (+ венозная клиновая ангиография), карта всех БАЛКА, давление ПЖ и БАЛКА (&gt; 20–25 мм рт. ст. = ЛСОБ); селективная коронарография НЕ нужна.</span></p><h3>✅ Итог</h3><p>При дооперационном зондировании определяют истинные ЛА (включая венозную клиновую ангиографию), БАЛКА и гемодинамику ПЖ, а селективная коронарография рутинно не требуется.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "pulmonary_atresia_with_vsd_and_mapcas",
+        "major_aortopulmonary_collaterals_mapcas"
+      ]
+    },
+    {
+      "id": 179,
+      "questionEn": "Which is correct regarding surgical technique for repair of PA-VSD with MAPCAs?",
+      "questionRu": "Какое утверждение верно в отношении хирургической техники коррекции АЛА-ДМЖП с БАЛКА?",
+      "optionsEn": {
+        "A": "Collaterals are rerouted by opening the pleurae anterior to the phrenic nerves.",
+        "B": "The native PAs should not be mobilized.",
+        "C": "Opening the floor of the pericardial reflection in the transverse sinus provides the most direct avenue for collateral rerouting.",
+        "D": "Collaterals should be controlled after instituting cardiopulmonary bypass.",
+        "E": "The majority of the collaterals are unifocalized after cross-clamping."
+      },
+      "optionsRu": {
+        "A": "Коллатерали проводят через плевру, вскрытую кпереди от диафрагмальных нервов.",
+        "B": "Нативные ЛА не следует мобилизовать.",
+        "C": "Вскрытие дна перикардиального заворота в поперечном синусе обеспечивает самый прямой путь для проведения коллатералей.",
+        "D": "Коллатерали следует брать под контроль после подключения искусственного кровообращения.",
+        "E": "Большинство коллатералей унифокализируют после пережатия аорты."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Opening the floor of the pericardial reflection in the transverse sinus provides the most direct avenue for collateral rerouting.</b></p><h3>🔬 Why It Is Correct</h3><p>Approaching between the RSVC and ascending aorta and <span style=\"color:#3498db\"><b>opening the floor of the pericardial reflection in the transverse sinus</b></span> exposes descending aortic collaterals in the subcarinal space and provides the shortest, most direct avenue for tension-free native tissue-to-tissue unifocalization (Fig. 69-5).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Collaterals are rerouted by opening both pleurae <b>posterior</b> to the phrenic nerves (anterior pleural opening is used initially to lift out the lungs and inspect vessels).</li><li><b>B:</b> Native true PAs must be <b>completely mobilized from hilum to hilum</b>.</li><li><b>D:</b> All collaterals must be controlled with snares or neurovascular clips <b>before</b> initiating CPB.</li><li><b>E:</b> As many collaterals as possible are ligated and unifocalized <b>off-CPB</b>, with the remainder completed predominantly on a <b>beating heart</b> at mild-to-moderate hypothermia (aortic cross-clamping is reserved only for particularly difficult steps and VSD repair).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Transverse sinus floor = direct subcarinal corridor; route POSTERIOR to phrenic nerves; mobilize native PAs hilum-to-hilum; snare ALL collaterals pre-CPB; unifocalize off-CPB / beating heart.</span></p><h3>✅ Take-home Message</h3><p>Opening the transverse sinus pericardial reflection gives direct subcarinal access for native tissue-to-tissue unifocalization after pre-CPB collateral control and posterior-phrenic rerouting.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Вскрытие дна перикардиального заворота в поперечном синусе обеспечивает самый прямой путь для проведения коллатералей.</b></p><h3>🔬 Почему это верно</h3><p>Доступ между правой ВПВ и восходящей аортой с <span style=\"color:#3498db\"><b>рассечением дна перикардиального заворота в поперечном синусе</b></span> обнажает субкаринальные БАЛКА от нисходящей аорты и открывает кратчайший путь для сшивания ткань-в-ткань без натяжения (Рис. 69-5).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Для безопасного проведения коллатералей плевру вскрывают <b>кзади</b> от диафрагмальных нервов.</li><li><b>B:</b> Нативные ЛА полностью мобилизуют <b>от корня до корня</b>.</li><li><b>D:</b> Все БАЛКА берут на турникеты или клипсы <b>до подключения ИК</b>.</li><li><b>E:</b> Максимум БАЛКА унифокализируют <b>без ИК</b>, остальные — преимущественно на <b>бьющемся сердце</b> в мягкой/умеренной гипотермии, а не после пережатия аорты.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Поперечный синус → субкаринальные БАЛКА; трасса кзади от диафрагмальных нервов; мобилизация ЛА от корня до корня; контроль всех БАЛКА до ИК; сшивание без ИК / на бьющемся сердце.</span></p><h3>✅ Итог</h3><p>Рассечение дна поперечного синуса — ключевой манёвр прямого доступа к субкаринальным БАЛКА при сшивании ткань-в-ткань после предварительного контроля всех коллатералей до ИК.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "pulmonary_atresia_with_vsd_and_mapcas",
+        "unifocalization_of_mapcas",
+        "major_aortopulmonary_collaterals_mapcas"
+      ]
+    },
+    {
+      "id": 180,
+      "questionEn": "Which of the following is true for outcomes after surgical repair of PA-VSD with MAPCAs?",
+      "questionRu": "Какое утверждение об исходах хирургического лечения АЛА-ДМЖП с БАЛКА верно?",
+      "optionsEn": {
+        "A": "Early mortality is 50 percent in patients requiring creation of an aortopulmonary window.",
+        "B": "About 75 percent of patients can undergo complete unifocalization at the initial operation.",
+        "C": "Intracardiac repair is achieved in less than 30 percent.",
+        "D": "Overall operative mortality is 10 to 15 percent.",
+        "E": "Surgical reintervention for PA reconstruction is required in less than 10 percent."
+      },
+      "optionsRu": {
+        "A": "Ранняя летальность при создании аортолёгочного окна составляет 50%.",
+        "B": "Примерно 75% пациентов удаётся выполнить полную унифокализацию на первой операции.",
+        "C": "Внутрисердечная коррекция достигается менее чем у 30% больных.",
+        "D": "Общая операционная летальность составляет 10–15%.",
+        "E": "Повторные хирургические вмешательства для реконструкции ЛА требуются менее чем у 10%."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: About 75 percent of patients can undergo complete unifocalization at the initial operation.</b></p><h3>🔬 Why It Is Correct</h3><p>In the Stanford/Hanley experience of <span style=\"color:#3498db\"><b>462 patients</b></span>, complete midline unifocalization via median sternotomy was achieved at the initial operation in <span style=\"color:#3498db\"><b>76%</b></span> (~75%; cumulative complete bilateral unifocalization cited at 85%).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Rodefeld et al. (18 patients with diminutive confluent PAs undergoing surgical AP window) achieved <b>100% early survival</b> (0% early mortality).</li><li><b>C:</b> Intracardiac VSD closure was achieved in <b>56%</b> at first operation, <b>83%</b> within 2 years, and <b>90–95%</b> by 5 years.</li><li><b>D:</b> Overall mortality was <b>5.9%</b> (~5%), falling to <b>2.3%</b> over the most recent 9 years (5-year survival 85.5%).</li><li><b>E:</b> Surgical PA reconstruction reintervention was required in <b>22.6%</b> (~20%), not under 10%.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Hanley 462-pt benchmarks: 76% initial complete unifoc; 56% initial VSD closure (83% @ 2y, 90–95% @ 5y); 2.3% recent / 5.9% overall mortality; 85.5% 5y survival; 22.6% PA reintervention; 100% AP-window early survival.</span></p><h3>✅ Take-home Message</h3><p>Roughly 75% (76%) of patients undergo complete midline unifocalization at first operation, with 56% initial VSD closure, 2.3% recent mortality, and ~22.6% surgical PA reintervention.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Примерно 75% пациентов удаётся выполнить полную унифокализацию на первой операции.</b></p><h3>🔬 Почему это верно</h3><p>В серии Стэнфорда / Hanley (<span style=\"color:#3498db\"><b>462 пациента</b></span>) полная унифокализация из срединной стернотомии на первой операции выполнена у <span style=\"color:#3498db\"><b>76%</b></span> больных (~75%; совокупно в тексте также приводится 85%).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> В серии Rodefeld (18 пациентов с АЛ-окном) ранняя выживаемость составила <b>100%</b> (летальность 0%).</li><li><b>C:</b> Закрытие ДМЖП достигнуто у <b>56%</b> на первой операции, у <b>83%</b> к 2 годам и у <b>90–95%</b> к 5 годам.</li><li><b>D:</b> Общая летальность серии — <b>5,9%</b> (~5%), за последние 9 лет снизилась до <b>2,3%</b> (5-летняя выживаемость 85,5%).</li><li><b>E:</b> Хирургические реинтервенции на ЛА потребовались у <b>22,6%</b> (~20%), а не менее 10%.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Результаты Hanley (462): 76% первичная полная унифокализация; 56% ДМЖП сразу (83% за 2 г., 90–95% к 5 г.); летальность 2,3% / 5,9%; 5-л. выжив. 85,5%; реинт. ЛА 22,6%; АЛ-окно 100% ранняя выжив.</span></p><h3>✅ Итог</h3><p>Около 75% (76%) больных переносят полную унифокализацию уже на первом вмешательстве при современной летальности 2,3% и 5-летней выживаемости 85,5%.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot"
+      ],
+      "tags": [
+        "pulmonary_atresia_with_vsd_and_mapcas",
+        "unifocalization_of_mapcas",
+        "rv_pa_conduit"
+      ]
+    },
+    {
+      "id": 181,
+      "questionEn": "Which is correct regarding pulmonary stenosis?",
+      "questionRu": "Какое утверждение верно в отношении стеноза лёгочной артерии (СЛА)?",
+      "optionsEn": {
+        "A": "The valve is typically flat with central leaflet fusion.",
+        "B": "The RV is usually smaller than normal.",
+        "C": "The pulmonary annulus is either normal or smaller than expected.",
+        "D": "If the RV is enlarged, this portends a better prognosis.",
+        "E": "Intervention is indicated with a mean gradient above 30 mm Hg."
+      },
+      "optionsRu": {
+        "A": "Клапан типично плоский с центральным сращением створок.",
+        "B": "Правый желудочек обычно меньше нормы.",
+        "C": "Фиброзное кольцо лёгочной артерии либо нормальное, либо меньше расчётного.",
+        "D": "Увеличение ПЖ предвещает лучший прогноз.",
+        "E": "Вмешательство показано при среднем градиенте выше 30 мм рт. ст."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: The pulmonary annulus is either normal or smaller than expected.</b></p><h3>🔬 Why It Is Correct</h3><p>In isolated valvar <span style=\"color:#3498db\"><b>pulmonary stenosis with intact ventricular septum</b></span>, the pulmonary annulus is either normal in size or smaller than predicted for body weight.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The pulmonary valve is typically <b>dome-shaped</b> with peripheral commissural fusion and a small central orifice (not flat).</li><li><b>B &amp; D:</b> The RV is usually <b>normal in size</b> with early secondary RV hypertrophy; rarely, neonates present with an <b>enlarged RV and cardiomyopathy</b>, which portends a <b>very poor prognosis</b> despite early intervention.</li><li><b>E:</b> Primary intervention is indicated when the documented mean RVOT gradient exceeds <b>50 mm Hg</b> (≥ 30 mm Hg defines <i>post-intervention</i> residual stenosis needing reintervention).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Isolated PS: 8–10% of CHD; dome-shaped fused valve; annulus normal or small; normal RV size (+ secondary RVH); enlarged RV = cardiomyopathy/poor prognosis; intervene at mean gradient ≥ 50 mm Hg.</span></p><h3>✅ Take-home Message</h3><p>Valvar PS typically shows a dome-shaped fused valve with a normal or small pulmonary annulus and normal RV size, with intervention indicated at a mean gradient &gt; 50 mm Hg.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Фиброзное кольцо лёгочной артерии либо нормальное, либо меньше расчётного.</b></p><h3>🔬 Почему это верно</h3><p>При изолированном клапанном <span style=\"color:#3498db\"><b>стенозе ЛА с интактной МЖП</b></span> диаметр фиброзного кольца соответствует возрастной норме или меньше расчётного по массе тела.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Клапан типично <b>куполообразный</b> со сращением комиссур и узким центральным отверстием.</li><li><b>B и D:</b> Полость ПЖ обычно <b>нормальных размеров</b> с вторичной гипертрофией; редкая выраженная дилатация ПЖ с кардиомиопатией у новорождённого сопровождается <b>крайне неблагоприятным прогнозом</b>.</li><li><b>E:</b> Первичная коррекция показана при среднем градиенте на ВОПЖ <b>более 50 мм рт. ст.</b> (градиент ≥ 30 мм рт. ст. используется как критерий повторного вмешательства после вальвулотомии).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">СЛА: 8–10% ВПС; куполообразный клапан; кольцо нормальное/малое; ПЖ нормальный (если расширен + кардиомиопатия → плохой прогноз); порог вмешательства — ср. градиент &gt; 50 мм рт. ст.</span></p><h3>✅ Итог</h3><p>При изолированном СЛА фиброзное кольцо клапана нормальное или уменьшено, а показанием к первичному лечению служит средний градиент более 50 мм рт. ст.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "pulmonary_valve_stenosis"
+      ]
+    },
+    {
+      "id": 182,
+      "questionEn": "Which is true regarding treatment of pulmonary stenosis?",
+      "questionRu": "Какое утверждение верно в отношении лечения стеноза лёгочной артерии?",
+      "optionsEn": {
+        "A": "Permissive systemic hypotension is useful to reduce ductal flow.",
+        "B": "Inotropic agents will increase flow across the RVOT.",
+        "C": "Open valvotomy should extend to the edge of the annulus.",
+        "D": "A partial valvectomy should be avoided.",
+        "E": "Dilators can rupture the infundibulum."
+      },
+      "optionsRu": {
+        "A": "Допустимая системная гипотензия полезна для уменьшения протокового кровотока.",
+        "B": "Инотропные препараты увеличивают кровоток через ВОПЖ.",
+        "C": "Открытая вальвулотомия должна доходить до края фиброзного кольца.",
+        "D": "Следует избегать частичной вальвэктомии.",
+        "E": "Дилататоры способны разорвать инфундибулум."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Open valvotomy should extend to the edge of the annulus.</b></p><h3>🔬 Why It Is Correct</h3><p>During open surgical pulmonary valvotomy via vertical pulmonary arteriotomy, the fused commissures must be sharply incised with a No. 11 blade or fine scissors <span style=\"color:#3498db\"><b>all the way to the edge of the annulus</b></span> (Fig. 70-1) alongside division of leaflet-to-wall adhesions.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Systemic hypotension must be <b>strictly avoided</b> because it reduces ductal perfusion pressure and worsens hypoxemia.</li><li><b>B:</b> Because of secondary infundibular hypertrophy, <b>inotropic agents must be used with caution</b>—excess contractility exacerbates <i>dynamic subvalvar RVOT obstruction</i> and compromises flow.</li><li><b>D:</b> <b>Partial valvectomy</b> may be necessary to excise thickened or densely fibrotic dysplastic leaflet tissue.</li><li><b>E:</b> Graded metal <b>dilators</b> are routinely used both to calibrate annular size and dilate annular/valvar tissue cleanly.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Open PS valvotomy: incise fused commissures to annulus edge (+ partial valvectomy if dysplastic); avoid hypotension (cuts PDA flow) and excess inotropes (worsens dynamic infundibular spasm).</span></p><h3>✅ Take-home Message</h3><p>Open pulmonary valvotomy extends commissural incisions cleanly to the annular edge while avoiding systemic hypotension and excessive inotrope-induced dynamic RVOT obstruction.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Открытая вальвулотомия должна доходить до края фиброзного кольца.</b></p><h3>🔬 Почему это верно</h3><p>При открытой лёгочной вальвулотомии через вертикальную артериотомию ствола ЛА сросшиеся комиссуры необходимо остро рассечь скальпелем № 11 или тонкими ножницами <span style=\"color:#3498db\"><b>до самого края фиброзного кольца</b></span> (Рис. 70-1), освободив спайки со стенкой ЛА.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Системную гипотензию необходимо <b>строго избегать</b>, так как она уменьшает кровоток через ОАП и усугубляет гипоксемию.</li><li><b>B:</b> Инотропы усиливают сократимость гипертрофированного инфундибулума, что способно <b>усилить динамическую обструкцию ВОПЖ</b> и снизить кровоток.</li><li><b>D:</b> <b>Частичная вальвэктомия</b> часто необходима для удаления утолщённых фиброзно-изменённых участков диспластичных створок.</li><li><b>E:</b> Градуированные металлические дилататоры применяются для измерения и расширения кольца КЛА.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Открытая вальвулотомия СЛА: рассечь комиссуры до края кольца (+ частичная вальвэктомия при дисплазии); избегать гипотензии и агрессивных инотропов (спазм ВОПЖ).</span></p><h3>✅ Итог</h3><p>Рассечение сросшихся комиссур при открытой вальвулотомии доводится до края фиброзного кольца при строгой профилактике системной гипотензии и спазма ВОПЖ.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "pulmonary_valve_stenosis"
+      ]
+    },
+    {
+      "id": 183,
+      "questionEn": "Which is correct regarding PA with IVS (PA-IVS)?",
+      "questionRu": "Какое утверждение верно в отношении атрезии лёгочной артерии с интактной МЖП (АЛА/ИМЖП)?",
+      "optionsEn": {
+        "A": "Surgical approach is primarily based on the degree of RV hypertrophy.",
+        "B": "Untreated patients have a mortality approaching 85 percent at 6 months.",
+        "C": "RV-to-coronary artery fistulas are more common in patients with a severely enlarged RV and an incompetent tricuspid valve.",
+        "D": "Pulmonary blood flow is almost entirely dependent on an ASD.",
+        "E": "Ebstein's malformation is not seen in PA-IVS."
+      },
+      "optionsRu": {
+        "A": "Хирургическая тактика в основном определяется выраженностью гипертрофии ПЖ.",
+        "B": "У нелеченых пациентов летальность к 6 месяцам приближается к 85%.",
+        "C": "Фистулы между ПЖ и коронарными артериями чаще встречаются при резко расширенном ПЖ и недостаточности трикуспидального клапана.",
+        "D": "Лёгочный кровоток почти полностью зависит от ДМПП.",
+        "E": "Аномалия Эбштейна при АЛА/ИМЖП не встречается."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Untreated patients have a mortality approaching 85 percent at 6 months.</b></p><h3>🔬 Why It Is Correct</h3><p>Without early surgery, natural history mortality in PA/IVS is <span style=\"color:#3498db\"><b>50% at 2 weeks</b></span> and approximately <span style=\"color:#3498db\"><b>85% at 6 months</b></span> due to ductal closure, profound hypoxemia, and metabolic acidosis.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Surgical strategy hinges primarily on the degree of <b>RV and tricuspid valve hypoplasia</b> (mild, moderate, severe; TV Z-score 0 to -2, -2 to -4, -4 to -6) and coronary anatomy—not RV hypertrophy.</li><li><b>C:</b> RV-to-coronary fistulas (<b>45%</b>) occur predominantly with a <b>severely hypoplastic RV and a small <i>competent</i> tricuspid valve</b> (generating suprasystemic fetal RV pressure).</li><li><b>D:</b> Because antegrade RVOT flow is absent and MAPCAs are rare, pulmonary blood flow depends almost entirely on a <b>PDA</b> (maintained with PGE₁), whereas an ASD allows systemic venous decompression.</li><li><b>E:</b> <b>Ebstein malformation</b> of the tricuspid valve coexists in approximately <b>10%</b> of PA/IVS patients (conferring &gt; 50% surgical mortality).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Untreated PA/IVS: 50% mort. @ 2 wk, ~85% @ 6 mo; PDA-dependent PBF; 45% RV-coronary fistulas (small hypoplastic RV + competent TV); 10% Ebstein; 10–15% RVDCC.</span></p><h3>✅ Take-home Message</h3><p>Without neonatal intervention, PA/IVS causes ~ 85% mortality by 6 months; management depends on RV/TV hypoplasia and excluding RVDCC.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: У нелеченых пациентов летальность к 6 месяцам приближается к 85%.</b></p><h3>🔬 Почему это верно</h3><p>При естественном течении АЛА/ИМЖП без ранней операции летальность составляет <span style=\"color:#3498db\"><b>50% к 2 неделям</b></span> и около <span style=\"color:#3498db\"><b>85% к 6 месяцам</b></span> жизни вследствие закрытия ОАП и ацидоза.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Хирургическая тактика базируется на степени <b>гипоплазии ПЖ и трикуспидального клапана</b> (Z-score ТК) и коронарной анатомии, а не гипертрофии.</li><li><b>C:</b> Коронарные фистулы (<b>45%</b>) типичны для <b>резко гипоплазированного ПЖ и малого <i>компетентного</i> ТК</b> (высокое давление в полости ПЖ).</li><li><b>D:</b> Лёгочный кровоток зависит практически полностью от <b>открытого артериального протока (ОАП)</b> на фоне инфузии PGE₁.</li><li><b>E:</b> Аномалия Эбштейна ТК сопутствует примерно <b>10%</b> случаев АЛА/ИМЖП (с хирургической летальностью &gt; 50%).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Естественное течение АЛА/ИМЖП: 50% летальность к 2 нед, ~85% к 6 мес; ОАП-зависимость; 45% фистул (малый ПЖ + компетентный ТК); 10% Эбштейн; 10–15% ПЖЗКЦ.</span></p><h3>✅ Итог</h3><p>Без операции летальность АЛА/ИМЖП достигает ~ 85% к 6 месяцам; тактика определяется выраженностью гипоплазии ПЖ/ТК и исключением ПЖЗКЦ.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot",
+        "single_ventricle"
+      ],
+      "tags": [
+        "pulmonary_atresia_with_intact_ventricular_septum",
+        "ventriculocoronary_arterial_connections",
+        "ebstein_anomaly"
+      ]
+    },
+    {
+      "id": 184,
+      "questionEn": "Which is correct regarding PA-IVS and RV hypoplasia?",
+      "questionRu": "Какое утверждение верно в отношении АЛА/ИМЖП и гипоплазии правого желудочка?",
+      "optionsEn": {
+        "A": "Neonates with mild RV hypoplasia are best treated with pulmonary valvotomy and patch augmentation of the RVOT.",
+        "B": "Neonates with moderate RV hypoplasia are best treated with pulmonary valvotomy and a systemic-pulmonary shunt.",
+        "C": "Pulmonary valvotomy is usually sufficient in relieving RV hypertension in patients with severe RV hypoplasia.",
+        "D": "Decompression of the RV does not result in regression of narrow sinusoids.",
+        "E": "Broad fistulas to the RV can be directly ligated on the surface of the heart."
+      },
+      "optionsRu": {
+        "A": "Новорождённым с лёгкой гипоплазией ПЖ оптимально выполнять вальвулотомию и пластику ВОПЖ заплатой.",
+        "B": "Новорождённым с умеренной гипоплазией ПЖ оптимально выполнять вальвулотомию ЛА и системно-лёгочный шунт.",
+        "C": "У больных с тяжёлой гипоплазией ПЖ одной вальвулотомии обычно достаточно для снижения давления в ПЖ.",
+        "D": "Декомпрессия ПЖ не приводит к регрессу узких синусоидов.",
+        "E": "Широкие фистулы к ПЖ могут быть напрямую перевязаны на поверхности сердца."
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Broad fistulas to the RV can be directly ligated on the surface of the heart.</b></p><h3>🔬 Why It Is Correct</h3><p>In neonates with severe RV hypoplasia undergoing systemic-to-PA shunting, broad epicardial <span style=\"color:#3498db\"><b>RV-to-coronary fistulas</b></span> visible on the surface of the heart can be directly suture-ligated at the time of shunting (once RVDCC/proximal coronary obstruction rules are respected).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; B:</b> Neonates with <b>mild RV hypoplasia</b> (Z 0 to -2) are best treated with pulmonary valvotomy + systemic-to-PA shunt (no RVOT patch needed per narrative text), whereas <b>moderate RV hypoplasia</b> (Z -2 to -4) specifically requires <b>pulmonary valvotomy + transannular RVOT patch augmentation + systemic-to-PA shunt</b>.</li><li><b>C:</b> Pulmonary valvotomy alone is <b>ineffective</b> in severe RV hypoplasia (severely hypoplastic/absent RVOT, Z -4 to -6).</li><li><b>D:</b> In the absence of proximal coronary obstruction (no RVDCC), RV decompression generally <b>induces regression</b> of narrow tortuous sinusoids without ischemia.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Mild RV = valvotomy + shunt (text); Moderate RV = valvotomy + transannular RVOT patch + shunt; Severe = BAS + PDA stent/shunt (± TV valvotomy if no RVDCC); narrow sinusoids regress after decompression; broad epicardial fistulas can be directly ligated.</span></p><h3>✅ Take-home Message</h3><p>Broad epicardial RV-coronary fistulas can be ligated directly on the cardiac surface during shunting, while moderate hypoplasia adds a transannular RVOT patch to valvotomy and shunting.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Широкие фистулы к ПЖ могут быть напрямую перевязаны на поверхности сердца.</b></p><h3>🔬 Почему это верно</h3><p>Если на эпикардиальной поверхности сердца видны крупные широкие <span style=\"color:#3498db\"><b>коронарно-правожелудочковые фистулы</b></span> (с учётом оценки проксимального коронарного русла при наложении шунта/Гленна), их можно непосредственно прошить и перевязать на поверхности миокарда.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и B:</b> Согласно тексту главы и экзаменационному разбору, при <b>лёгкой</b> гипоплазии (Z 0 до -2) выполняют вальвулотомию и шунт, а при <b>умеренной</b> (Z -2 до -4) — обязательно добавляют <b>трансаннулярную заплату ВОПЖ</b> к вальвулотомии и шунту.</li><li><b>C:</b> При тяжёлой гипоплазии ПЖ (Z -4 до -6) лёгочная вальвулотомия неэффективна из-за отсутствия/резкой гипоплазии ВОПЖ.</li><li><b>D:</b> При отсутствии ПЖЗКЦ декомпрессия ПЖ обычно вызывает <b>обратное развитие (регресс)</b> узких извитых синусоидов.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Лёгкая ПЖ = вальвулотомия + шунт; Умеренная = вальвулотомия + заплата ВОПЖ + шунт; Тяжёлая = БАС + стент/шунт; узкие синусоиды регрессируют после декомпрессии; широкие фистулы можно перевязать на поверхности.</span></p><h3>✅ Итог</h3><p>Широкие фистулы можно перевязать эпикардиально во время шунтирования, тогда как узкие синусоиды без ПЖЗКЦ регрессируют после декомпрессии ПЖ.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot",
+        "single_ventricle"
+      ],
+      "tags": [
+        "pulmonary_atresia_with_intact_ventricular_septum",
+        "rv_dependent_coronary_circulation",
+        "ventriculocoronary_arterial_connections"
+      ]
+    },
+    {
+      "id": 185,
+      "questionEn": "Which is true regarding outcomes for PS and PA-IVS?",
+      "questionRu": "Какое утверждение об исходах лечения СЛА и АЛА/ИМЖП верно?",
+      "optionsEn": {
+        "A": "Following surgical correction of PS, there is often a residual gradient.",
+        "B": "Ten percent of PS patients will require reintervention within 2 years for residual stenosis.",
+        "C": "Overall survival after surgery for PA-IVS is 90 percent at 5 years.",
+        "D": "Most patients with PA-IVS will die before reaching definitive repair.",
+        "E": "Fontan repair is the most common pathway in the current era."
+      },
+      "optionsRu": {
+        "A": "После хирургической коррекции СЛА часто сохраняется остаточный градиент.",
+        "B": "У 10% больных со СЛА в течение 2 лет требуется повторное вмешательство из-за остаточного стеноза.",
+        "C": "Общая 5-летняя выживаемость после операций по поводу АЛА/ИМЖП составляет 90%.",
+        "D": "Большинство пациентов с АЛА/ИМЖП погибают до достижения окончательной коррекции.",
+        "E": "В современную эпоху наиболее частым исходом является операция Фонтена."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Following surgical correction of PS, there is often a residual gradient.</b></p><h3>🔬 Why It Is Correct</h3><p>Following surgical correction of pulmonary stenosis, a <span style=\"color:#3498db\"><b>residual RVOT gradient</b></span> is frequently present; inotropes should be restrained so dynamic infundibular obstruction is not aggravated, and mild-to-moderate gradients often regress with patient growth.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> In Hanley's multi-institutional study of critical neonatal PS, <b>26%</b> (about 25%, not 10%) required reintervention within 2 years for residual stenosis ≥ 30 mm Hg (30-day survival 89%, 4-yr survival 81%).</li><li><b>C &amp; D:</b> In the CHSS multi-institutional study (408 neonates across 33 centers), overall 5-year survival was <b>60%</b> (15-yr 58%), and <b>38%</b> (about 40%, not a majority) died before reaching definitive repair.</li><li><b>E:</b> In the current era, 85% reach definitive surgery, with <b>two-ventricle repair (~ 50%)</b> exceeding Fontan palliation (~ 35%) as the most common pathway.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">PS post-op: residual gradient common (grows out); 26% 2y reintervention (Hanley). CHSS PA/IVS (408 pts): 5y surv 60% (15y 58%); 38% die before repair; current era 85% reach repair (50% 2V vs 35% Fontan).</span></p><h3>✅ Take-home Message</h3><p>Mild residual RVOT gradients frequently persist immediately after PS repair and diminish with growth, while in contemporary PA/IVS management ~ 50% achieve biventricular repair and ~ 35% Fontan completion.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: После хирургической коррекции СЛА часто сохраняется остаточный градиент.</b></p><h3>🔬 Почему это верно</h3><p>После хирургической вальвулотомии СЛА нередко сохраняется <span style=\"color:#3498db\"><b>остаточный градиент на ВОПЖ</b></span>; поэтому инотропы назначают осторожно (из-за динамической обструкции), а лёгкий/умеренный градиент часто уменьшается с ростом ребёнка.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> По данным многоцентрового исследования Hanley при критическом СЛА новорождённых, повторное вмешательство за 2 года (градиент ≥ 30 мм рт. ст.) потребовалось у <b>26%</b> (~ 25%, а не 10%) пациентов.</li><li><b>C и D:</b> В когорте CHSS (408 новорождённых) 5-летняя выживаемость составила <b>60%</b> (15-летняя — 58%), а до окончательной коррекции погибли <b>38%</b> (~ 40%, не большинство).</li><li><b>E:</b> В современную эпоху окончательного этапа достигают 85% больных: <b>двухжелудочковая коррекция (~ 50%)</b> встречается чаще, чем Фонтен (~ 35%).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">После СЛА: остаточный градиент частый (уходит с ростом), реинтерв. 26% за 2 г.; CHSS АЛА/ИМЖП (408): 5-л. выжив. 60%, 38% смерть до этапа, сейчас 50% 2V против 35% Фонтен.</span></p><h3>✅ Итог</h3><p>Небольшой остаточный градиент на ВОПЖ — частая находка сразу после пластики СЛА, обычно регрессирующая по мере роста ребёнка.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive",
+        "single_ventricle"
+      ],
+      "tags": [
+        "pulmonary_valve_stenosis",
+        "pulmonary_atresia_with_intact_ventricular_septum"
+      ]
+    },
+    {
+      "id": 186,
+      "questionEn": "Which is not a recognized type of DORV?",
+      "questionRu": "Какой из перечисленных вариантов НЕ относится к признанной классификации типов ДОС от ПЖ (DORV)?",
+      "optionsEn": {
+        "A": "VSD type",
+        "B": "Fallot type",
+        "C": "Mitral atresia type",
+        "D": "TGA type",
+        "E": "Noncommitted VSD type"
+      },
+      "optionsRu": {
+        "A": "Тип ДМЖП",
+        "B": "Тип Фалло",
+        "C": "Тип митральной атрезии",
+        "D": "Тип транспозиции магистральных артерий (ТМА)",
+        "E": "Тип с некоммиттированным ДМЖП"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Mitral atresia type.</b></p><h3>🔬 Why It Is Correct</h3><p>There is no &quot;mitral atresia type&quot; in the <span style=\"color:#3498db\"><b>STS–EACTS International Nomenclature</b></span> for DORV (though mitral atresia may coexist as an associated left AV anomaly complicating biventricular repair).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, D, E:</b> Based on clinical presentation and operative management, the STS–EACTS recognizes exactly four types of DORV: <b>(1) VSD-type</b> (subaortic/doubly-committed without RVOTO), <b>(2) Fallot-type</b> (with RVOTO), <b>(3) TGA-type</b> (subpulmonary/Taussig–Bing), and <b>(4) DORV with noncommitted VSD</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">STS–EACTS 4 surgical DORV types: VSD-type, Fallot-type, TGA-type, and Noncommitted VSD — NOT mitral atresia type.</span></p><h3>✅ Take-home Message</h3><p>STS–EACTS classifies DORV into four clinical-surgical types (VSD, Fallot, TGA, and noncommitted VSD), excluding a &quot;mitral atresia type.&quot;</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Тип митральной атрезии.</b></p><h3>🔬 Почему это верно</h3><p>В международной номенклатуре <span style=\"color:#3498db\"><b>STS–EACTS</b></span> «типа митральной атрезии» для ДОС от ПЖ не существует (хотя сама митральная атрезия может сопутствовать пороку как аномалия левого АВ-клапана).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, D, E:</b> Клинико-хирургическая классификация STS–EACTS выделяет ровно 4 типа ДОС от ПЖ: <b>(1) тип ДМЖП</b>, <b>(2) тип Фалло</b> (с обструкцией ВОПЖ), <b>(3) тип ТМА</b> (субпульмональный / Taussig–Bing) и <b>(4) ДОС от ПЖ с некоммиттированным ДМЖП</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">4 хирургических типа ДОС от ПЖ по STS–EACTS: тип ДМЖП, тип Фалло, тип ТМА и некоммиттированный ДМЖП (НЕ митральной атрезии).</span></p><h3>✅ Итог</h3><p>Номенклатура STS–EACTS включает типы ДМЖП, Фалло, ТМА и некоммиттированный ДМЖП, но не тип митральной атрезии.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "double_outlet_right_ventricle_dorv"
+      ]
+    },
+    {
+      "id": 187,
+      "questionEn": "Which is correct regarding the VSD in DORV?",
+      "questionRu": "Какое утверждение верно в отношении ДМЖП при ДОС от ПЖ?",
+      "optionsEn": {
+        "A": "Subaortic VSD is the least common type.",
+        "B": "Bilateral coni are present in over 75 percent of patients with a subaortic VSD.",
+        "C": "A doubly committed VSD is associated with the Taussig-Bing heart.",
+        "D": "A subpulmonic VSD is associated with pulmonary stenosis and is restrictive.",
+        "E": "Noncommitted VSDs are associated with DORV and partial AV canal defects."
+      },
+      "optionsRu": {
+        "A": "Субаортальный ДМЖП — самый редкий вариант.",
+        "B": "Двусторонний конус присутствует более чем у 75% пациентов с субаортальным ДМЖП.",
+        "C": "Двойной коммиттированный ДМЖП характерен для аномалии Taussig–Bing.",
+        "D": "Субпульмональный ДМЖП сочетается со стенозом ЛА и является рестриктивным.",
+        "E": "Некоммиттированный ДМЖП ассоциируется с ДОС от ПЖ и неполным АВ-каналом."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Bilateral coni are present in over 75 percent of patients with a subaortic VSD.</b></p><h3>🔬 Why It Is Correct</h3><p>According to Kirklin and Barratt-Boyes (Table 71-1), <span style=\"color:#3498db\"><b>bilateral coni occur in 77%</b></span> (&gt; 75%) of hearts with DORV and a subaortic VSD (the remaining 23% having a solitary subpulmonary conus).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Subaortic VSD is the <b>most common</b> type (<b>50–55%</b> of surgical DORV), not the least common.</li><li><b>C:</b> The Taussig–Bing anomaly features a <b>subpulmonic VSD</b> (~ 30%), not a doubly committed VSD (3–10%).</li><li><b>D:</b> A subpulmonic VSD is typically <b>unrestrictive</b> and pulmonary stenosis is usually <b>absent</b>.</li><li><b>E:</b> Noncommitted VSDs (3–20%) are most frequently associated with DORV and <b>complete</b> (not partial) AV septal defects.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Subaortic VSD = most common (50–55%), 77% bilateral coni / 23% subpulmonary; Taussig–Bing = subpulmonic (~30%, unrestrictive, no PS); Noncommitted = complete AVSD + straddling AV valve.</span></p><h3>✅ Take-home Message</h3><p>Over 75% (77%) of subaortic VSD DORV hearts exhibit bilateral coni, and subaortic VSD is the most frequent DORV phenotype overall.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Двусторонний конус присутствует более чем у 75% пациентов с субаортальным ДМЖП.</b></p><h3>🔬 Почему это верно</h3><p>По данным Таблицы 71-1 (Kirklin и Barratt-Boyes), при субаортальном ДМЖП <span style=\"color:#3498db\"><b>двусторонний конус выявляется в 77%</b></span> (&gt; 75%) наблюдений, а у оставшихся 23% имеется только подлёгочный конус.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Субаортальный ДМЖП — <b>наиболее частый</b> вариант (<b>50–55%</b>).</li><li><b>C:</b> Аномалия Taussig–Bing характеризуется <b>субпульмональным</b> ДМЖП (~ 30%).</li><li><b>D:</b> Субпульмональный ДМЖП обычно <b>нерестриктивный</b>, а стеноз ЛА отсутствует.</li><li><b>E:</b> Некоммиттированный ДМЖП сочетается преимущественно с <b>полным</b>, а не частичным АВ-каналом.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Субаортальный ДМЖП = самый частый (50–55%), 77% двусторонний конус; Taussig–Bing = субпульмональный (~30%, нерестриктивный, без СЛА); некоммиттированный = полный АВСД.</span></p><h3>✅ Итог</h3><p>При наиболее частом субаортальном типе ДОС от ПЖ двусторонний конус присутствует у 77% (&gt; 75%) больных.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_shunts"
+      ],
+      "tags": [
+        "double_outlet_right_ventricle_dorv",
+        "taussig_bing_anomaly"
+      ]
+    },
+    {
+      "id": 188,
+      "questionEn": "Which is true regarding clinical features of DORV?",
+      "questionRu": "Какое утверждение верно в отношении клинической картины ДОС от ПЖ?",
+      "optionsEn": {
+        "A": "Anterior deviation of the infundibular septum and a subaortic VSD presents with cyanosis.",
+        "B": "Clinical presentation of a subpulmonary VSD is usually congestive heart failure.",
+        "C": "Subpulmonary VSDs are associated with arch hypoplasia in less than 10 percent of patients.",
+        "D": "A doubly committed VSD almost always presents with cyanosis.",
+        "E": "A remote VSD presents with cyanosis due to the distance from the PA."
+      },
+      "optionsRu": {
+        "A": "Переднее смещение инфундибулярной перегородки и субаортальный ДМЖП проявляются цианозом.",
+        "B": "Субпульмональный ДМЖП клинически обычно дебютирует застойной сердечной недостаточностью.",
+        "C": "Субпульмональный ДМЖП сочетается с гипоплазией дуги аорты менее чем у 10% пациентов.",
+        "D": "Двойной коммиттированный ДМЖП почти всегда проявляется цианозом.",
+        "E": "Удалённый ДМЖП всегда проявляется цианозом из-за дистанции до лёгочной артерии."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Anterior deviation of the infundibular septum and a subaortic VSD presents with cyanosis.</b></p><h3>🔬 Why It Is Correct</h3><p>Anterior deviation of the infundibular septum narrows the subpulmonary outflow tract (<span style=\"color:#3498db\"><b>RVOTO</b></span>), restricting pulmonary blood flow and causing <span style=\"color:#3498db\"><b>cyanosis</b></span> and tetralogy-of-Fallot physiology (exercise dyspnea, squatting, polycythemia).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Clinical presentation of a subpulmonary VSD (Taussig–Bing) is typically <b>cyanosis</b> (like D-TGA, due to unfavorable streaming of RV blood to Ao and LV blood to PA), though CHF and rapid PVOD can ensue.</li><li><b>C:</b> Subpulmonary VSDs are accompanied by coarctation or aortic arch hypoplasia in <b>up to 50%</b> (not &lt; 10%) of patients, plus subaortic stenosis in up to 35%.</li><li><b>D:</b> Doubly committed VSDs show <b>variable</b> presentation governed by favorable vs unfavorable streaming and presence of PS.</li><li><b>E:</b> Remote VSDs create <b>complete intracardiac mixing</b> (single-ventricle physiology), so pulmonary blood flow may be diminished, balanced, or increased.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Subaortic + anterior septum (RVOTO) = TOF-like cyanosis; Subpulmonary (Taussig–Bing) = TGA-like cyanosis + CoA/arch hypoplasia up to 50% + subaortic stenosis up to 35%.</span></p><h3>✅ Take-home Message</h3><p>Anterior infundibular septal deviation with subaortic VSD creates RVOTO and TOF-like cyanosis, whereas Taussig–Bing physiology causes TGA-like cyanosis with ~ 50% arch anomalies.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Переднее смещение инфундибулярной перегородки и субаортальный ДМЖП проявляются цианозом.</b></p><h3>🔬 Почему это верно</h3><p>Переднее смещение инфундибулярной перегородки формирует обструкцию <span style=\"color:#3498db\"><b>ВОПЖ</b></span>, снижает лёгочный кровоток и вызывает <span style=\"color:#3498db\"><b>цианоз</b></span> по типу тетрады Фалло (одышка при нагрузке, присаживание на корточки, полицитемия).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Субпульмональный ДМЖП (Taussig–Bing) обычно также дебютирует <b>цианозом</b> (неблагоприятный поток в аорту как при D-ТМА).</li><li><b>C:</b> Коарктация или гипоплазия дуги аорты при субпульмональном ДМЖП встречается <b>до 50%</b> случаев (а субаортальный стеноз — до 35%).</li><li><b>D:</b> Клиника двойного коммиттированного ДМЖП вариабельна и зависит от потоков и стеноза ЛА.</li><li><b>E:</b> Удалённый ДМЖП даёт полное смешивание крови с разной степенью лёгочного кровотока (как при единственном желудочке).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Субаортальный + обстр. ВОПЖ = цианоз (ТФ); Taussig–Bing = цианоз (D-ТМА) + КоА/дуга до 50% + субаортальный стеноз до 35%.</span></p><h3>✅ Итог</h3><p>Переднее смещение конусной перегородки при субаортальном ДМЖП ограничивает лёгочный кровоток и клинически проявляется цианозом.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot",
+        "tga_transposition"
+      ],
+      "tags": [
+        "double_outlet_right_ventricle_dorv",
+        "taussig_bing_anomaly"
+      ]
+    },
+    {
+      "id": 189,
+      "questionEn": "Which of the following is correct regarding surgical repair of DORV?",
+      "questionRu": "Какое утверждение верно в отношении хирургической коррекции ДОС от ПЖ?",
+      "optionsEn": {
+        "A": "Complete intraventricular tunnel repair is performed after 1 year of palliation for subaortic or doubly committed VSD without RVOTO.",
+        "B": "Most centers will perform complete repair of subaortic VSD with RVOTO within the first year of life.",
+        "C": "The operation of choice for subpulmonary VSD without RVOTO is the atrial switch operation.",
+        "D": "Concomitant arch hypoplasia and Taussig-Bing heart is best treated with a two-stage repair.",
+        "E": "Noncommitted VSD is treated with simple patch closure of the VSD."
+      },
+      "optionsRu": {
+        "A": "Радикальная туннельная пластика при субаортальном или двойном ДМЖП без обструкции ВОПЖ выполняется после 1 года паллиации.",
+        "B": "Большинство центров выполняют полную коррекцию субаортального ДМЖП с обструкцией ВОПЖ на первом году жизни.",
+        "C": "Операцией выбора при субпульмональном ДМЖП без обструкции ВОПЖ является предсердное переключение.",
+        "D": "Сочетание гипоплазии дуги аорты и аномалии Taussig–Bing оптимально лечить двухэтапно.",
+        "E": "Некоммиттированный ДМЖП корригируется простым закрытием дефекта заплатой."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Most centers will perform complete repair of subaortic VSD with RVOTO within the first year of life.</b></p><h3>🔬 Why It Is Correct</h3><p>For TOF-type DORV (subaortic VSD + RVOTO), most centers perform <span style=\"color:#3498db\"><b>complete repair within the first year of life</b></span> (intraventricular VSD-to-Ao tunnel + RVOT patch/conduit, reserving a shunt only if surgery is required at 2–3 months).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> For subaortic or doubly committed VSD <i>without</i> RVOTO, complete intraventricular tunnel repair is performed <b>within the first 6 months of life</b> (not delayed past 1 year) to prevent PVOD.</li><li><b>C:</b> The operation of choice for Taussig–Bing anomaly (subpulmonary VSD without RVOTO) is the <b>arterial switch operation (ASO)</b> with VSD-to-neoaorta tunneling—not an <i>atrial</i> switch.</li><li><b>D:</b> Concomitant aortic arch hypoplasia and Taussig–Bing heart are best addressed as a <b>single-stage complete repair</b> (with careful evaluation for associated RVOT hypoplasia).</li><li><b>E:</b> Noncommitted VSD is remote (&gt; aortic annulus) and cannot be closed with a simple patch; it requires <b>staged Fontan palliation</b> or complex VSD-to-PA + ASO / multipatch tunneling.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Timing &amp; Operation: VSD-type = tunnel &lt; 6 mo; TOF-type = repair ≤ 1 yr (conduit if LAD crosses RVOT); Taussig–Bing = ASO + 1-stage arch repair (REV if LVOTO/PS); Noncommitted = Fontan or VSD->PA+ASO.</span></p><h3>✅ Take-home Message</h3><p>Subaortic DORV without RVOTO is repaired within 6 months, TOF-type DORV within the first year, and Taussig–Bing with single-stage ASO (plus arch repair when needed).</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Большинство центров выполняют полную коррекцию субаортального ДМЖП с обструкцией ВОПЖ на первом году жизни.</b></p><h3>🔬 Почему это верно</h3><p>При типе Фалло ДОС от ПЖ (субаортальный ДМЖП + обструкция ВОПЖ) современным стандартом в большинстве клиник является <span style=\"color:#3498db\"><b>первичная радикальная коррекция на 1-м году жизни</b></span> (туннель + пластика ВОПЖ или кондуит; шунт применяют лишь при необходимости операции в 2–3 мес).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Без обструкции ВОПЖ радикальный туннель выполняют <b>в первые 6 месяцев</b> жизни для предупреждения ЛСОБ.</li><li><b>C:</b> При субпульмональном ДМЖП без СЛА операцией выбора служит <b>артериальное</b> (ASO), а не предсердное переключение.</li><li><b>D:</b> Сопутствующую гипоплазию дуги при Taussig–Bing корригируют <b>одномоментно</b> в один этап (с ревизией ВОПЖ).</li><li><b>E:</b> Простое закрытие заплатой изолирует ЛЖ при ДОС от ПЖ; некоммиттированный ДМЖП требует <b>этапного Фонтена</b> или сложной 2V-пластики (туннель к ЛА + ASO).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Сроки: тип ДМЖП → туннель &lt; 6 мес; тип Фалло → коррекция ≤ 1 года; Taussig–Bing → ASO + 1-этапная дуга (или REV при СЛА); некоммиттированный → Фонтен либо туннель->ЛА+ASO.</span></p><h3>✅ Итог</h3><p>Большинство центров выполняют радикальную коррекцию ДОС от ПЖ типа Фалло на первом году жизни (а типа ДМЖП — до 6 месяцев).</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot",
+        "tga_transposition"
+      ],
+      "tags": [
+        "double_outlet_right_ventricle_dorv",
+        "arterial_switch_operation"
+      ]
+    },
+    {
+      "id": 190,
+      "questionEn": "Which is true regarding outcomes after repair of DORV?",
+      "questionRu": "Какое утверждение об исходах после коррекции ДОС от ПЖ верно?",
+      "optionsEn": {
+        "A": "Early mortality is 10 to 15 percent.",
+        "B": "The REV procedure reduces RV size over time.",
+        "C": "The incidence of neoaortic valve regurgitation after arterial switch for DORV is higher than after repair for simple transposition.",
+        "D": "AV septal defects are not a risk factor for early mortality.",
+        "E": "Subaortic obstruction occurs in less than 10 percent."
+      },
+      "optionsRu": {
+        "A": "Ранняя летальность составляет 10–15%.",
+        "B": "Операция REV приводит к уменьшению размеров ПЖ со временем.",
+        "C": "Частота недостаточности неоаортального клапана после ASO при ДОС от ПЖ выше, чем после коррекции простой транспозиции.",
+        "D": "Атриовентрикулярный септальный дефект (АВСД) не является фактором риска ранней летальности.",
+        "E": "Субаортальная обструкция развивается менее чем у 10% пациентов."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: The incidence of neoaortic valve regurgitation after arterial switch for DORV is higher than after repair for simple transposition.</b></p><h3>🔬 Why It Is Correct</h3><p>Although arterial switch (ASO) for Taussig–Bing DORV yields excellent late survival, <span style=\"color:#3498db\"><b>neoaortic valve regurgitation</b></span> occurs more frequently than after ASO for simple D-TGA and may necessitate subsequent valve repair or replacement.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Contemporary early mortality for complete DORV repair ranges from <b>2.6% to 9%</b>, not 10–15%.</li><li><b>B:</b> Direct RV-to-PA anastomosis in the <b>REV</b> procedure avoids conduit exchanges at the risk of late <b>RV dilatation and subsequent RV failure</b> (not RV reduction).</li><li><b>D:</b> <b>AV septal defects</b>, aortic arch obstruction, mitral stenosis/regurgitation, multiple VSDs, and age &lt; 1 month are recognized risk factors for early mortality.</li><li><b>E:</b> Postoperative <b>subaortic obstruction</b> ranges from <b>5% to 50%</b> depending on anatomy (treated via Belli extended septoplasty, Fig. 71-6).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">DORV outcomes: Early mort 2.6–9%; ASO = higher neoaortic AR than simple TGA; REV = RV dilatation risk; Subaortic obs 5–50% -> Belli extended septoplasty; Brown 15y surv 90–96%.</span></p><h3>✅ Take-home Message</h3><p>Late neoaortic valve regurgitation is more common after ASO for DORV than for simple D-TGA, while subaortic obstruction (5–50%) after intraventricular tunneling is treated by extended septoplasty.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Частота недостаточности неоаортального клапана после ASO при ДОС от ПЖ выше, чем после коррекции простой транспозиции.</b></p><h3>🔬 Почему это верно</h3><p>Несмотря на отличную выживаемость после операции артериального переключения при ДОС от ПЖ, <span style=\"color:#3498db\"><b>неоаортальная регургитация</b></span> развивается чаще, чем при простой ТМА, и может требовать повторного вмешательства на клапане.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Ранняя летальность в современных сериях составляет <b>2,6–9%</b>.</li><li><b>B:</b> Операция <b>REV</b> уменьшает частоту замен кондуита, но чревата поздней <b>дилатацией и недостаточностью ПЖ</b>.</li><li><b>D:</b> <b>АВСД</b>, обструкция дуги аорты, патология митрального клапана, множественные ДМЖП и возраст &lt; 1 мес — факторы риска ранней летальности.</li><li><b>E:</b> Риск субаортальной обструкции достигает <b>5–50%</b> и корригируется расширенной септопластикой Belli (Рис. 71-6).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы ДОС от ПЖ: ранняя летальн. 2,6–9%; ASO → выше неоаортальная регург.; REV → дилатация ПЖ; субаортальный стеноз 5–50% → септопластика Belli; 15-л. выжив. Brown 90–96%.</span></p><h3>✅ Итог</h3><p>После ASO при ДОС от ПЖ неоаортальная недостаточность встречается чаще, чем после коррекции простой ТМА, а субаортальный стеноз (5–50%) устраняется расширенной септопластикой.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition",
+        "chd_shunts"
+      ],
+      "tags": [
+        "double_outlet_right_ventricle_dorv",
+        "arterial_switch_operation",
+        "rev_procedure",
+        "subaortic_stenosis"
+      ]
+    },
+    {
+      "id": 191,
+      "questionEn": "Which genetic factor is NOT associated with truncus arteriosus?",
+      "questionRu": "Какой генетический фактор НЕ связан с общим артериальным стволом?",
+      "optionsEn": {
+        "A": "Transcription factor NKX2.5",
+        "B": "Chromosome 22q11 deletion",
+        "C": "Inactivation of GATA-6",
+        "D": "Microdeletion of chromosome 15q",
+        "E": "Duplication of chromosome 8p"
+      },
+      "optionsRu": {
+        "A": "Транскрипционный фактор NKX2.5",
+        "B": "Делеция хромосомы 22q11",
+        "C": "Инактивация гена GATA-6",
+        "D": "Микроделеция хромосомы 15q",
+        "E": "Дупликация хромосомы 8p"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Microdeletion of chromosome 15q.</b></p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#3498db\"><b>Microdeletion of chromosome 15q</b></span> (associated with Prader–Willi / Angelman syndromes, or Marfan region 15q21 for <i>FBN1</i>) is not linked to persistent truncus arteriosus.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Mutations in transcription factor <b>NKX2.5</b> are linked to truncus arteriosus.</li><li><b>B:</b> Chromosome <b>22q11 deletion</b> (DiGeorge / velocardiofacial syndrome) is present in <b>up to 40%</b> of truncus patients.</li><li><b>C:</b> Conditional inactivation of <b>GATA-6</b> in neural crest–derived smooth muscle cells produces truncus arteriosus, IAA, and DORV.</li><li><b>E:</b> Chromosomal duplications of <b>8p and 8q</b> (as well as <i>Pitx2</i> mutations and rare autosomal recessive inheritance) have been associated with truncus arteriosus.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Truncus genetics: 22q11 (up to 40%), GATA-6, NKX2.5, Pitx2, 8p/8q duplications — NOT 15q microdeletion.</span></p><h3>✅ Take-home Message</h3><p>Screen every infant with truncus arteriosus for chromosome 22q11 deletion (and hypocalcemia), while remembering GATA-6, NKX2.5, Pitx2, and 8p/8q duplications as additional genetic links.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Микроделеция хромосомы 15q.</b></p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Микроделеция хромосомы 15q</b></span> не связана с патогенезом персистирующего общего артериального ствола.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Мутации фактора транскрипции <b>NKX2.5</b> ассоциированы с ОАС.</li><li><b>B:</b> Делеция <b>22q11</b> (синдром Ди Джорджи / велокардиофациальный) выявляется <b>до 40%</b> больных с ОАС.</li><li><b>C:</b> Условная инактивация <b>GATA-6</b> в гладкомышечных клетках нервного гребня вызывает ОАС, ПДА и ДОС от ПЖ.</li><li><b>E:</b> Дупликации хромосом <b>8p и 8q</b> (а также мутации <i>Pitx2</i>) описаны при ОАС.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Генетика ОАС: 22q11 (до 40%), GATA-6, NKX2.5, Pitx2, дупликации 8p/8q — но НЕ 15q.</span></p><h3>✅ Итог</h3><p>Всем новорождённым с ОАС показан генетический скрининг на делецию 22q11 и контроль уровня кальция.</p>",
+      "disciplines": [
+        "congenital",
+        "genetics"
+      ],
+      "topics": [
+        "truncus_ebstein",
+        "genetic_syndromes_chd"
+      ],
+      "tags": [
+        "truncus_arteriosus",
+        "22q11_2_deletion_syndrome",
+        "digeorge_22q11_deletion"
+      ]
+    },
+    {
+      "id": 192,
+      "questionEn": "Which is correct regarding classification of truncus arteriosus according to the Collett and Edwards system?",
+      "questionRu": "Какое утверждение о классификации общего артериального ствола по Collett и Edwards верно?",
+      "optionsEn": {
+        "A": "Left- and right-branch PAs from single, short pulmonary trunk = type II",
+        "B": "Origins of left- and right PAs along posterior aspect = type III",
+        "C": "Origins of left- and right PAs more lateral and separate = type IC",
+        "D": "PAs arise from descending aorta = type IV",
+        "E": "\"Pseudotruncus\" = type III"
+      },
+      "optionsRu": {
+        "A": "Отхождение левой и правой ветвей ЛА от единого короткого ствола ЛА = тип II",
+        "B": "Близкое отхождение устьев ЛЛА и ПЛА по задней стенке = тип III",
+        "C": "Более латеральное и раздельное отхождение ЛЛА и ПЛА = тип IC",
+        "D": "Отхождение ветвей ЛА от нисходящей аорты = тип IV",
+        "E": "«Псевдотрункус» = тип III"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: PAs arise from descending aorta = type IV.</b></p><h3>🔬 Why It Is Correct</h3><p>In the Collett–Edwards (1949) system, <span style=\"color:#3498db\"><b>type IV</b></span> denotes extrapericardial PAs arising from the <b>descending thoracic aorta</b>—historically termed <b>\"pseudotruncus\"</b> (now recognized as PA with VSD and MAPCAs rather than true truncus).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Left and right PAs arising from a single short main PA trunk = <b>type I</b> (not II).</li><li><b>B:</b> Adjacent PA origins along the posterior truncus = <b>type II</b> (not III).</li><li><b>C:</b> More lateral and separate PA origins = <b>type III</b> (there is no \"type IC\").</li><li><b>E:</b> Historical \"pseudotruncus\" corresponds to <b>type IV</b> (not III).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Collett–Edwards: I = short main PA (VP A1); II = close posterior PAs (VP A2); III = lateral separate PAs (VP A2); IV = descending Ao / \"pseudotruncus\" (now PA-VSD/MAPCAs).</span></p><h3>✅ Take-home Message</h3><p>Collett–Edwards type IV describes extrapericardial pulmonary arteries arising from the descending aorta (historically \"pseudotruncus\").</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Отхождение ветвей ЛА от нисходящей аорты = тип IV.</b></p><h3>🔬 Почему это верно</h3><p>В схеме Collett–Edwards (1949) <span style=\"color:#3498db\"><b>тип IV</b></span> означает экстраперикардиальное отхождение ветвей ЛА от <b>нисходящей грудной аорты</b> (исторически — <b>«псевдотрункус»</b>, ныне классифицируемый как АЛА с ДМЖП и БАЛКА).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Отхождение ветвей от короткого общего ствола ЛА — это <b>тип I</b>.</li><li><b>B:</b> Близкое заднее отхождение обеих ЛА — это <b>тип II</b>.</li><li><b>C:</b> Латеральное раздельное отхождение — это <b>тип III</b> (типа «IC» не существует).</li><li><b>E:</b> «Псевдотрункус» исторически относился к <b>типу IV</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Collett–Edwards: I — общий ствол ЛА; II — рядом сзади; III — латерально раздельно; IV — от нисходящей аорты («псевдотрункус»).</span></p><h3>✅ Итог</h3><p>Тип IV по Collett–Edwards соответствует экстраперикардиальным ЛА от нисходящей аорты («псевдотрункус»).</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein"
+      ],
+      "tags": [
+        "truncus_arteriosus",
+        "truncus_arteriosus_common_arterial_trunk"
+      ]
+    },
+    {
+      "id": 193,
+      "questionEn": "Which is correct regarding coronary artery anatomy in truncus arteriosus?",
+      "questionRu": "Какое утверждение о коронарной анатомии при общем артериальном стволе верно?",
+      "optionsEn": {
+        "A": "In up to 50 percent of cases, a single coronary artery is present.",
+        "B": "The left coronary artery typically originates from the left portion of the truncus.",
+        "C": "The right coronary artery typically originates from the right posterior portion of the truncus.",
+        "D": "The anterior descending coronary artery can arise from the right coronary artery.",
+        "E": "Three coronary ostia are usually present."
+      },
+      "optionsRu": {
+        "A": "До 50% случаев присутствует единственное коронарное устье.",
+        "B": "Левая коронарная артерия обычно отходит от левой стенки ствола.",
+        "C": "Правая коронарная артерия обычно отходит от правой задней стенки ствола.",
+        "D": "Передняя нисходящая артерия может отходить от правой коронарной артерии.",
+        "E": "Обычно присутствуют три коронарных устья."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The textbook Board Review key designates <b>B: The left coronary artery typically originates from the left portion of the truncus.</b></p><h3>🔬 Why It Is Correct</h3><p>Two coronary ostia are typically present: the <span style=\"color:#3498db\"><b>left coronary artery (LCA)</b></span> ordinarily originates from the <b>left aspect of the truncus</b> (sometimes high in/above the sinus near the PA takeoff), while the <b>RCA</b> typically originates from the <b>right anterior</b> aspect. (<i>Note:</i> In the Morphology narrative, the authors also mention that the LAD can occasionally originate from the RCA [Option D] as a rare variant, though the Board Answer Key specifically tests standard ostial origin [B] and notes the RCA can arise from the LAD.)</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> A single coronary ostium occurs in <b>up to 18%</b> (\"nearly 20%\"), not 50%.</li><li><b>C:</b> The RCA typically arises from the right <b>anterior</b> (not posterior) portion of the truncus.</li><li><b>D:</b> While mentioned in the Morphology text as a reported anomaly, the chapter Board Review Answer Key rejects D and designates <b>B</b> as the primary correct choice.</li><li><b>E:</b> <b>Two</b> coronary ostia are generally present; three ostia are unusual.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Truncus coronaries: LCA from left truncus; RCA from right anterior truncus; single ostium in up to 18% (~20%).</span></p><h3>✅ Take-home Message</h3><p>Expect two ostia with the LCA arising from the left truncus and the RCA from the right anterior truncus, and carefully inspect for single ostia (up to 18%) or RVOT-crossing branches before ventriculotomy.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Ключ теста в учебнике указывает <b>B: Левая коронарная артерия обычно отходит от левой стенки ствола.</b></p><h3>🔬 Почему это верно</h3><p>Обычно имеются два коронарных устья: <span style=\"color:#3498db\"><b>левая коронарная артерия (ЛКА)</b></span> отходит от <b>левой части ствола</b> (иногда высоко у устья ЛА), а <b>ПКА</b> — от <b>правой передней</b> части. (<i>Примечание консилиума:</i> в тексте «Морфология» упоминается и редкий вариант отхождения ПНА от ПКА [вариант D], однако официальный ключ экзаменационного разбора выделяет нормотипичное левое устье <b>B</b> и отмечает вариант ПКА от ПНА.)</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Единое коронарное устье встречается <b>до 18%</b> («почти 20%»), а не 50%.</li><li><b>C:</b> ПКА отходит от правой <b>передней</b>, а не задней стенки ствола.</li><li><b>D:</b> Упоминается в тексте как аномалия, но в экзаменационном ключе учебника правильным выбран вариант <b>B</b>.</li><li><b>E:</b> Обычно имеются <b>два</b> коронарных устья; три — редкость.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Коронарные устья при ОАС: ЛКА — слева; ПКА — справа спереди; единое устье — до 18% (~20%).</span></p><h3>✅ Итог</h3><p>В типичных случаях имеются два устья (ЛКА слева, ПКА справа спереди), однако перед вентрикулотомией ПЖ обязательно исключают единое устье и ветви через ВОПЖ.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein",
+        "congenital_coronaries"
+      ],
+      "tags": [
+        "truncus_arteriosus",
+        "coronary_anomalies_in_truncus"
+      ]
+    },
+    {
+      "id": 194,
+      "questionEn": "Which is correct regarding surgical technique for repair of truncus arteriosus?",
+      "questionRu": "Какое утверждение о хирургической технике коррекции общего артериального ствола верно?",
+      "optionsEn": {
+        "A": "A composite bioprosthesis is the preferred conduit for discontinuous PAs.",
+        "B": "An anomalous right subclavian artery from the descending thoracic aorta can be ligated and divided in the setting of interrupted aortic arch.",
+        "C": "Compression of the left mainstem bronchus can be avoided by limiting the amount of mobilization and perform a low vascular anastomosis.",
+        "D": "The fundamental goal of repair is to correct truncal insufficiency by narrowing the common valve orifice.",
+        "E": "Postrepair stenosis is best treated by balloon valvuloplasty."
+      },
+      "optionsRu": {
+        "A": "Для разобщённых ЛА предпочтительнее композитный биопротез.",
+        "B": "При перерыве дуги аорты аномальную правую подключичную артерию от нисходящей аорты можно перевязать и пересечь.",
+        "C": "Компрессию левого главного бронха предотвращают ограничением мобилизации и низким сосудистым анастомозом.",
+        "D": "Главная цель пластики трункального клапана — устранить регургитацию путём сужения отверстия клапана.",
+        "E": "Посткоррекционный стеноз трункального клапана лучше всего лечить баллонной вальвулопластикой."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: An anomalous right subclavian artery from the descending thoracic aorta can be ligated and divided in the setting of interrupted aortic arch.</b></p><h3>🔬 Why It Is Correct</h3><p>During repair of truncus arteriosus with interrupted aortic arch (Van Praagh A4), an <span style=\"color:#3498db\"><b>anomalous right subclavian artery arising from the descending thoracic aorta</b></span> may simply be divided and ligated to allow tension-free aortic arch mobilization.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> An <b>aortic (or long pulmonary) homograft</b> is preferred for discontinuous PAs; stiff composite bioprostheses risk PA branch distortion.</li><li><b>C:</b> Left mainstem bronchus compression is prevented by <b>extensive mobilization and a HIGH anastomosis at the level of the left common carotid artery origin</b> (not limited mobilization/low anastomosis).</li><li><b>D:</b> The fundamental goal of truncal valve repair is to correct insufficiency <b>WITHOUT narrowing the valve orifice</b>.</li><li><b>E:</b> Critical or persistent postrepair truncal stenosis generally requires <b>valve/root replacement with an aortic homograft</b> (Fig. 72-5).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Truncus + IAA: divide anomalous RSA; extensive mobilization + HIGH Ao anastomosis @ LCCA (avoid LMB compression); truncal repair must NOT narrow orifice.</span></p><h3>✅ Take-home Message</h3><p>An anomalous right subclavian artery can be divided and ligated during IAA reconstruction, while extensive mobilization plus a high LCCA-level anastomosis prevents left mainstem bronchus compression.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: При перерыве дуги аорты аномальную правую подключичную артерию от нисходящей аорты можно перевязать и пересечь.</b></p><h3>🔬 Почему это верно</h3><p>При коррекции ОАС с перерывом дуги аорты (Van Praagh A4) <span style=\"color:#3498db\"><b>аберрантную правую подключичную артерию</b></span>, отходящую от нисходящей аорты, можно просто перевязать и пересечь для свободной мобилизации дуги без натяжения.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> При разобщённых ЛА предпочтителен <b>аортальный (или длинный лёгочный) гомографт</b>; жёсткие композитные протезы деформируют ветви.</li><li><b>C:</b> Сдавление левого главного бронха предотвращают <b>широкой мобилизацией и ВЫСОКИМ анастомозом на уровне устья левой общей сонной артерии</b>.</li><li><b>D:</b> Главный принцип пластики трункального клапана — устранить недостаточность, <b>НЕ сужая отверстие клапана</b>.</li><li><b>E:</b> Посткоррекционный стеноз обычно требует <b>замены корня аортальным гомографтом</b> (Рис. 72-5).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ОАС + ПДА: аберрантную ППА перевязывают; широкая мобилизация + ВЫСОКИЙ анастомоз у ЛСОН (против компрессии бронха); пластика клапана БЕЗ стеноза.</span></p><h3>✅ Итог</h3><p>При ОАС с ПДА аномальную правую подключичную артерию пересекают, дугу мобилизуют широко и анастомозируют высоко на уровне ЛСОН.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein"
+      ],
+      "tags": [
+        "truncus_arteriosus",
+        "interrupted_aortic_arch",
+        "truncal_valve_repair"
+      ]
+    },
+    {
+      "id": 195,
+      "questionEn": "Which is true regarding outcomes after surgery for truncus arteriosus?",
+      "questionRu": "Какое утверждение об отдалённых исходах после операции по поводу общего артериального ствола верно?",
+      "optionsEn": {
+        "A": "Early mortality is 10 to 15 percent.",
+        "B": "Truncal valve stenosis prior to repair is associated with increased mortality.",
+        "C": "Long-term survival is 60 percent at 20 years.",
+        "D": "Late deaths are not related to reoperation.",
+        "E": "About 50 percent of patients without truncal insufficiency at initial repair will require truncal valve replacement at 10 years."
+      },
+      "optionsRu": {
+        "A": "Ранняя летальность составляет 10–15%.",
+        "B": "Стеноз трункального клапана до операции ассоциирован с повышенной летальностью.",
+        "C": "Отдалённая выживаемость к 20 годам составляет 60%.",
+        "D": "Поздняя летальность не связана с повторными операциями.",
+        "E": "Около 50% больных без трункальной недостаточности на момент первичной операции потребуют замены клапана к 10 годам."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Long-term survival is 60 percent at 20 years.</b></p><h3>🔬 Why It Is Correct</h3><p>Published long-term outcomes show survival reaching <span style=\"color:#3498db\"><b>92% at 1 year</b>, <b>90% at 5 years</b>, <b>71–85% at 10 years</b>, <b>83% at 15 years</b>, and <b>60% at 20 years</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Contemporary 30-day early mortality in Outcomes is <b>4–7%</b> (though a recent multi-institutional neonatal cohort noted 15.4%).</li><li><b>B:</b> In the Outcomes predictors and Board Review key, <b>truncal valve INSUFFICIENCY</b> prior to repair (alongside associated anomalies and truncal valve replacement) drives increased mortality, not isolated stenosis.</li><li><b>D:</b> A <b>significant number of late deaths</b> are directly related to reoperations.</li><li><b>E:</b> Up to <b>95%</b> of patients <i>without</i> baseline truncal insufficiency remain free from truncal valve replacement at 10 years (vs ~2/3 requiring replacement within 10 years if insufficiency was present initially).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Truncus survival: 4–7% 30-d mort; 92% (1y), 90% (5y), 71–85% (10y), 83% (15y), 60% (20y); no baseline TR = up to 95% free of AVR @ 10y.</span></p><h3>✅ Take-home Message</h3><p>Contemporary 20-year survival after truncus repair is 60%, late mortality is significantly tied to reoperations, and absence of initial truncal regurgitation predicts up to 95% 10-year freedom from valve replacement.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Отдалённая выживаемость к 20 годам составляет 60%.</b></p><h3>🔬 Почему это верно</h3><p>По опубликованным данным выживаемость после коррекции ОАС достигает <span style=\"color:#3498db\"><b>92% через 1 год</b>, <b>90% через 5 лет</b>, <b>71–85% через 10 лет</b>, <b>83% через 15 лет</b> и <b>60% через 20 лет</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Современная 30-дневная летальность в разделе «Исходы» составляет <b>4–7%</b> (в мультицентровой неонатальной когорте — 15,4%).</li><li><b>B:</b> Фактором риска летальности служит исходная <b>недостаточность</b> (а не стеноз) трункального клапана, наряду с сопутствующими пороками и его протезированием.</li><li><b>D:</b> Значительная доля поздних смертей напрямую связана с <b>повторными операциями</b>.</li><li><b>E:</b> При отсутствии исходной регургитации <b>до 95%</b> пациентов не нуждаются в замене клапана к 10 годам (при наличии исходной регургитации замену требуют ~2/3 больных).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы ОАС: 30д лет. 4–7%; выжив. 92% (1г) → 90% (5л) → 83% (15л) → 60% (20л); без регург. до 95% без замены клапана к 10 г.</span></p><h3>✅ Итог</h3><p>20-летняя выживаемость составляет 60%, поздняя смертность тесно связана с реоперациями, а сохранный трункальный клапан обеспечивает до 95% свободы от протезирования за 10 лет.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein"
+      ],
+      "tags": [
+        "truncus_arteriosus",
+        "truncus_repair_with_rv_pa_conduit",
+        "truncal_valve_regurgitation"
+      ]
+    },
+    {
+      "id": 196,
+      "questionEn": "Which is true regarding anatomic classification of total anomalous pulmonary venous connection (TAPVC)?",
+      "questionRu": "Какое утверждение об анатомической классификации тотального аномального дренажа лёгочных вен (ТАДЛВ) верно?",
+      "optionsEn": {
+        "A": "Supracardiac form occurs in 10 to 15 percent.",
+        "B": "Cardiac form occurs in 40 to 50 percent.",
+        "C": "Infracardiac form occurs in 20 to 25 percent.",
+        "D": "Mixed form occurs in 10 percent.",
+        "E": "An interatrial septal defect is not necessary to sustain life."
+      },
+      "optionsRu": {
+        "A": "Супракардиальная форма встречается в 10–15% случаев.",
+        "B": "Кардиальная форма встречается в 40–50% случаев.",
+        "C": "Инфракардиальная форма встречается в 20–25% случаев.",
+        "D": "Смешанная форма встречается в 10% случаев.",
+        "E": "Дефект межпредсердной перегородки не обязателен для поддержания жизни."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Mixed form occurs in 10 percent.</b></p><h3>🔬 Why It Is Correct</h3><p>Based on anomalous venous drainage location, <span style=\"color:#3498db\"><b>miscellaneous or mixed TAPVC accounts for 10%</b></span> of cases (combining two or more drainage pathways).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> <b>Supracardiac TAPVC</b> is the most common subtype, accounting for <b>40–50%</b> (not 10–15%).</li><li><b>B:</b> <b>Cardiac TAPVC</b> accounts for <b>20–25%</b> (not 40–50%).</li><li><b>C:</b> <b>Infracardiac TAPVC</b> accounts for <b>10–15%</b> (not 20–25%).</li><li><b>E:</b> An <b>interatrial communication (ASD or PFO)</b> permitting unrestrictive R→L shunting for LV filling is <b>essential to sustain life</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">TAPVC frequencies: Supracardiac 40–50% | Cardiac 20–25% | Infracardiac 10–15% | Mixed 10%; ASD/PFO mandatory.</span></p><h3>✅ Take-home Message</h3><p>Mixed TAPVC represents 10% of cases, supracardiac predominates (40–50%), cardiac is 20–25%, infracardiac is 10–15%, and an ASD/PFO is required for survival.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Смешанная форма встречается в 10% случаев.</b></p><h3>🔬 Почему это верно</h3><p>По анатомической классификации <span style=\"color:#3498db\"><b>смешанный (miscellaneous/mixed) ТАДЛВ составляет 10%</b></span> всех наблюдений и объединяет два или более типа дренажа.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> <b>Супракардиальный тип</b> — самый частый (<b>40–50%</b>, а не 10–15%).</li><li><b>B:</b> <b>Кардиальный тип</b> составляет <b>20–25%</b> (а не 40–50%).</li><li><b>C:</b> <b>Инфракардиальный тип</b> составляет <b>10–15%</b> (а не 20–25%).</li><li><b>E:</b> Межпредсердное сообщение (<b>ДМПП или ООО</b>) для заполнения ЛЖ <b>критически необходимо для жизни</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Частота типов ТАДЛВ: супракардиальный 40–50% | кардиальный 20–25% | инфракардиальный 10–15% | смешанный 10%; ДМПП обязателен.</span></p><h3>✅ Итог</h3><p>Смешанный ТАДЛВ составляет 10%, преобладает супракардиальная форма (40–50%), а межпредсердное сообщение обязательно для выживания.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "total_anomalous_pulmonary_venous_connection"
+      ]
+    },
+    {
+      "id": 197,
+      "questionEn": "Which is correct regarding clinical presentation and diagnosis of TAPVC?",
+      "questionRu": "Какое утверждение о клинической картине и диагностике ТАДЛВ верно?",
+      "optionsEn": {
+        "A": "Severe congestive heart failure is common and is not associated with cyanosis.",
+        "B": "If the TAPVC is unobstructed, presentation may be delayed.",
+        "C": "A large coronary sinus is usually present in the supracardiac form.",
+        "D": "Subdiaphragmatic drainage is a common finding in unobstructed TAPVC.",
+        "E": "Echocardiography typically shows small right-sided structures and large left-sided structures."
+      },
+      "optionsRu": {
+        "A": "Тяжёлая застойная сердечная недостаточность встречается часто и не сопровождается цианозом.",
+        "B": "При необструктивном ТАДЛВ клиническая манифестация может быть отсрочена.",
+        "C": "При супракардиальной форме обычно выявляется резко расширенный коронарный синус.",
+        "D": "Субдиафрагмальный дренаж часто встречается при необструктивном ТАДЛВ.",
+        "E": "Эхокардиография обычно выявляет уменьшенные правые отделы и увеличенные левые отделы сердца."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: If the TAPVC is unobstructed, presentation may be delayed.</b></p><h3>🔬 Why It Is Correct</h3><p>Infants with <span style=\"color:#3498db\"><b>unobstructed TAPVC</b></span> are not critically ill at birth and typically present <b>later (within the first couple of months of life)</b> with failure to thrive, slowly progressive CHF, and a characteristic chest X-ray \"snowman heart\".</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> TAPVC is an obligate mixing lesion with identical saturation in all four chambers; CHF is typically <b>accompanied by cyanosis</b>.</li><li><b>C:</b> A <b>large coronary sinus</b> characterizes the <b>cardiac</b> form, whereas supracardiac TAPVC exhibits <b>left SVC (vertical vein) flow</b>.</li><li><b>D:</b> <b>Subdiaphragmatic (infracardiac) drainage</b> without obstruction is <b>very unusual</b>; infracardiac TAPVC almost invariably presents acutely obstructed.</li><li><b>E:</b> Postnatal echocardiography characteristically reveals <b>large right-sided and small left-sided</b> cardiac structures.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Obstructed TAPVC = neonatal emergency, normal heart + pulmonary edema; Unobstructed = delayed FTT/CHF, \"snowman heart\", large RA/RV + small LA/LV on echo.</span></p><h3>✅ Take-home Message</h3><p>Unobstructed TAPVC presents later in infancy with failure to thrive and CHF, whereas obstructed TAPVC causes immediate neonatal respiratory distress and cyanosis.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: При необструктивном ТАДЛВ клиническая манифестация может быть отсрочена.</b></p><h3>🔬 Почему это верно</h3><p>Новорождённые с <span style=\"color:#3498db\"><b>необструктивным ТАДЛВ</b></span> исходно стабильны и поступают <b>позже (в первые несколько месяцев жизни)</b> с задержкой прибавки массы тела, постепенным развитием ХСН и симптомом «сердца снеговика» на рентгенограмме.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> ТАДЛВ — порок полного смешивания крови, поэтому сердечная недостаточность <b>сочетается с цианозом</b>.</li><li><b>C:</b> Расширенный <b>коронарный синус</b> типичен для <b>кардиальной</b> формы; для супракардиальной характерен поток в <b>левой ВПВ (вертикальной вене)</b>.</li><li><b>D:</b> <b>Субдиафрагмальный (инфракардиальный) дренаж</b> при отсутствии обструкции встречается <b>крайне редко</b>.</li><li><b>E:</b> На ЭхоКГ закономерно выявляются <b>увеличенные правые и уменьшенные левые</b> отделы сердца.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Обструктивный ТАДЛВ = экстренность, нормальное сердце + отёк лёгких; Необструктивный = поздняя клиника, «сердце снеговика», большие ПП/ПЖ и малые ЛП/ЛЖ.</span></p><h3>✅ Итог</h3><p>Отсутствие обструкции обусловливает отсроченную манифестацию, тогда как обструктивный ТАДЛВ проявляется критическим состоянием сразу после рождения.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "total_anomalous_pulmonary_venous_connection",
+        "obstructed_tapvc"
+      ]
+    },
+    {
+      "id": 198,
+      "questionEn": "Which is correct regarding surgical repair of TAPVC?",
+      "questionRu": "Какое утверждение о хирургической коррекции ТАДЛВ верно?",
+      "optionsEn": {
+        "A": "The Hawkins technique involves a right atrial approach.",
+        "B": "Unroofing of the coronary sinus into the right atrium is required if the TAPVC drains into the coronary sinus.",
+        "C": "The ductus arteriosus is routinely incorporated into the repair.",
+        "D": "The vertical vein is left patent in order to decompress the heart.",
+        "E": "Hypothermic circulatory arrest is necessary for repair of the cardiac form."
+      },
+      "optionsRu": {
+        "A": "Методика Hawkins предполагает доступ через правое предсердие.",
+        "B": "При дренаже в коронарный синус необходимо его вскрытие в правое предсердие.",
+        "C": "Открытый артериальный проток рутинно включается в реконструкцию.",
+        "D": "Вертикальную вену оставляют проходимой для декомпрессии сердца.",
+        "E": "Для коррекции кардиальной формы необходим гипотермический циркуляторный арест."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: The Hawkins technique involves a right atrial approach.</b></p><h3>🔬 Why It Is Correct</h3><p>The <span style=\"color:#3498db\"><b>Hawkins technique</b></span> accesses the LA via a <b>right atrial approach</b> with excision of the interatrial septum, opens the posterior LA wall to anastomose the pulmonary venous confluence intra-atrially, and patch-closes the septum to augment LA size.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> When veins drain into the coronary sinus, it is unroofed into the <b>left atrium</b> (not RA) and patch-baffled with ASD closure while avoiding the AV node.</li><li><b>C:</b> The <b>PDA is routinely ligated</b> at initiation of CPB.</li><li><b>D:</b> The authors <b>always ligate the vertical (decompressing) vein</b> to prevent postoperative left-to-right shunting.</li><li><b>E:</b> <b>Cardiac TAPVC</b> is repaired using <b>bicaval cannulation and mild hypothermia (34°C)</b> without PHCA (unlike supracardiac/infracardiac repair at 18°C PHCA).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">TAPVC surgery: Hawkins = trans-RA intra-atrial + LA patch enlargement; CS unroofed to LA (34°C bicaval); PHCA 18°C for supra/infracardiac + ligate PDA & vertical vein.</span></p><h3>✅ Take-home Message</h3><p>The Hawkins repair uses a trans-right atrial approach to anastomose the confluence inside the LA and enlarge the LA with a septal patch, whereas vertical vein and PDA are ligated.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Методика Hawkins предполагает доступ через правое предсердие.</b></p><h3>🔬 Почему это верно</h3><p>При <span style=\"color:#3498db\"><b>операции по Hawkins</b></span> применяют <b>чресправопредсердный доступ</b> с иссечением МПП, рассекают заднюю стенку ЛП для внутрипредсердного анастомоза с коллектором и закрывают перегородку заплатой, увеличивая полость ЛП.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Коронарный синус вскрывают (unroofing) в <b>левое предсердие</b>, а не в правое, с пластикой единой заплатой и защитой АВ-узла.</li><li><b>C:</b> <b>ОАП рутинно перевязывают</b> при начале ИК.</li><li><b>D:</b> Авторы <b>всегда перевязывают вертикальную вену</b> для предупреждения послеоперационного сброса слева направо.</li><li><b>E:</b> <b>Кардиальный ТАДЛВ</b> корригируют при <b>бикавальной канюляции и лёгкой гипотермии 34°C</b> без ГГЦА.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Техника ТАДЛВ: Hawkins = чресправопредсердно; синус вскрывают в ЛП (34°C бикавально); супра-/инфракардиальный = ГГЦА 18°C + перевязка ОАП и верт. вены.</span></p><h3>✅ Итог</h3><p>Доступ Hawkins через правое предсердие позволяет выполнить анастомоз изнутри и расширить полость ЛП, а ОАП и вертикальная вена подлежат перевязке.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "total_anomalous_pulmonary_venous_connection",
+        "deep_hypothermic_circulatory_arrest"
+      ]
+    },
+    {
+      "id": 199,
+      "questionEn": "Which is correct regarding outcomes after surgery for TAPVC?",
+      "questionRu": "Какое утверждение об исходах после хирургической коррекции ТАДЛВ верно?",
+      "optionsEn": {
+        "A": "Operative mortality is less than 5 percent.",
+        "B": "Associated cardiac anomalies are not a risk factor.",
+        "C": "Recurrent pulmonary venous obstruction typically develops after the first few months after repair.",
+        "D": "Recurrent pulmonary venous obstruction is seen more frequently in the supracardiac form.",
+        "E": "The sutureless technique can be used as a primary repair in the mixed form."
+      },
+      "optionsRu": {
+        "A": "Операционная летальность составляет менее 5%.",
+        "B": "Сопутствующие врождённые пороки сердца не являются фактором риска.",
+        "C": "Рецидивирующая обструкция лёгочных вен обычно развивается спустя первые несколько месяцев после коррекции.",
+        "D": "Рецидивирующая обструкция лёгочных вен чаще наблюдается при супракардиальной форме.",
+        "E": "«Бесшовная» (sutureless) методика может применяться в качестве первичной коррекции при смешанной форме."
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: The sutureless technique can be used as a primary repair in the mixed form.</b></p><h3>🔬 Why It Is Correct</h3><p>Originally described by Lacour-Gayet and Najm for postoperative PVS using <i>in situ</i> pericardium, the <span style=\"color:#3498db\"><b>sutureless technique</b></span> is also effective as a <b>primary repair in small pulmonary veins and mixed TAPVC</b> (Fig. 73-7) where direct LA-to-vein anastomosis is difficult.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Reported operative mortality is approximately <b>10%</b> (with long-term survival approaching 85%).</li><li><b>B:</b> <b>Associated cardiac anomalies</b> and residual/recurrent pulmonary venous obstruction are major predictors of poor outcome.</li><li><b>C:</b> Recurrent pulmonary venous obstruction typically develops <b>within the first few months</b> after repair (rather than later).</li><li><b>D:</b> Recurrent PVS occurs most frequently in the <b>infracardiac and mixed</b> forms (not supracardiac).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">TAPVC Results: ~10% op mort, ~85% late survival; PVS hits in first few months (worst in infracardiac & mixed) -> In situ pericardial sutureless repair (73-7).</span></p><h3>✅ Take-home Message</h3><p>The in situ pericardial sutureless technique relieves recurrent PVS and serves as an excellent primary option for small veins and mixed TAPVC.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: «Бесшовная» (sutureless) методика может применяться в качестве первичной коррекции при смешанной форме.</b></p><h3>🔬 Почему это верно</h3><p>Предложенная Lacour-Gayet и Najm для лечения стеноза ЛВ <span style=\"color:#3498db\"><b>«бесшовная» пластика перикардом <i>in situ</i></b></span> (Рис. 73-7) с успехом применяется и как <b>первичная коррекция при узких венах и смешанном ТАДЛВ</b>, когда прямой анастомоз затруднён.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Операционная летальность составляет около <b>10%</b> (отдалённая выживаемость — около 85%).</li><li><b>B:</b> <b>Сопутствующие пороки сердца</b> и обструкция ЛВ являются главными предикторами неблагоприятного исхода.</li><li><b>C:</b> Рецидив обструкции ЛВ обычно развивается <b>в течение первых нескольких месяцев</b> после операции, а не позже.</li><li><b>D:</b> Рестеноз ЛВ чаще наблюдается при <b>инфрадиафрагмальной и смешанной</b> формах, а не при супракардиальной.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы ТАДЛВ: летальность 10%, выживаемость ~85%; стеноз ЛВ в первые месяцы (инфракардиальный и смешанный) → «бесшовная» техника (Рис. 73-7).</span></p><h3>✅ Итог</h3><p>«Бесшовная» методика перикардом in situ используется как при рецидиве стеноза ЛВ, так и первично при малых венах и смешанном ТАДЛВ.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "total_anomalous_pulmonary_venous_connection",
+        "sutureless_repair_of_tapvc",
+        "pulmonary_vein_stenosis"
+      ]
+    },
+    {
+      "id": 200,
+      "questionEn": "Which is correct regarding morphologic classification of TGA?",
+      "questionRu": "Какое утверждение о морфологической классификации транспозиции магистральных артерий (ТМА) верно?",
+      "optionsEn": {
+        "A": "There is generally situs inversus of the atria.",
+        "B": "D-TGA is invariably associated with D-looping.",
+        "C": "L-TGA is associated with dextro looping.",
+        "D": "L-TGA is also known as simple transposition.",
+        "E": "D-TGA is also known as corrected transposition."
+      },
+      "optionsRu": {
+        "A": "Как правило, имеется situs inversus предсердий.",
+        "B": "D-ТМА неизменно сочетается с D-петлёй.",
+        "C": "L-ТМА сочетается с декстропетлёй (D-петлёй).",
+        "D": "L-ТМА также известна как простая транспозиция.",
+        "E": "D-ТМА также известна как корригированная транспозиция."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: D-TGA is invariably associated with D-looping.</b></p><h3>🔬 Why It Is Correct</h3><p>In Van Praagh segmental nomenclature, <span style=\"color:#3498db\"><b>D-TGA invariably demonstrates D-looping</b></span> with atrial situs solitus, yielding <b>(S, D, D)</b> (atrioventricular concordance: RA→RV, LA→LV, plus ventriculoarterial discordance: RV→Ao, LV→PA).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> There is generally <b>situs solitus</b> of the atria (not situs inversus).</li><li><b>C:</b> <b>L-TGA</b> is associated with <b>L-looping (levo looping)</b> → (S, L, L).</li><li><b>D:</b> <b>D-TGA</b> (not L-TGA) is properly termed transposition / simple transposition of the great arteries.</li><li><b>E:</b> <b>L-TGA</b> (not D-TGA) is known as <b>congenitally corrected transposition</b> (double discordance).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Van Praagh segmental codes: Normal = (S,D,S) | D-TGA (simple) = (S,D,D) | L-TGA (corrected) = (S,L,L).</span></p><h3>✅ Take-home Message</h3><p>D-TGA is (S, D, D) with atrial situs solitus and D-looping, whereas congenitally corrected L-TGA is (S, L, L) with L-looping.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: D-ТМА неизменно сочетается с D-петлёй.</b></p><h3>🔬 Почему это верно</h3><p>По сегментарной номенклатуре Van Praagh <span style=\"color:#3498db\"><b>D-ТМА всегда сочетается с D-петлёй</b></span> и situs solitus предсердий — формула <b>(S, D, D)</b> (АВ-конкордантность ПП→ПЖ, ЛП→ЛЖ и ВА-дискордантность ПЖ→Ао, ЛЖ→ЛА).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Обычно имеется <b>situs solitus</b> предсердий, а не inversus.</li><li><b>C:</b> <b>L-ТМА</b> сочетается с <b>L-петлёй</b> (левопетлёй) → формула (S, L, L).</li><li><b>D:</b> Простой / истинной ТМА называют <b>D-ТМА</b>, а не L-ТМА.</li><li><b>E:</b> Врождённо корригированной ТМА называют <b>L-ТМА</b> (двойная дискордантность).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Сегментарная анатомия: норма = (S,D,S) | D-ТМА (простая) = (S,D,D) | L-ТМА (корригированная) = (S,L,L).</span></p><h3>✅ Итог</h3><p>D-ТМА имеет формулу (S, D, D) при situs solitus и D-петле, а врождённо корригированная L-ТМА — (S, L, L) при L-петле.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition"
+      ],
+      "tags": [
+        "transposition_of_the_great_arteries_tga"
+      ]
+    },
+    {
+      "id": 201,
+      "questionEn": "Which is correct regarding the pathophysiology of TGA?",
+      "questionRu": "Какое утверждение о патофизиологии транспозиции магистральных артерий (ТМА) верно?",
+      "optionsEn": {
+        "A": "Deoxygenated blood cycles from the LV to the PA.",
+        "B": "The effective systemic blood flow is equal to the amount of anatomic left-to-right shunting.",
+        "C": "In D-TGA with IVS, there is no need for PGE₁.",
+        "D": "If uncorrected, LV deconditioning will occur within 1 to 2 weeks in D-TGA/IVS.",
+        "E": "The LV in patients with D-TGA/VSD/PS will become deconditioned within 3 to 6 months."
+      },
+      "optionsRu": {
+        "A": "Деоксигенированная кровь циркулирует из ЛЖ в ЛА.",
+        "B": "Эффективный системный кровоток равен объёму анатомического лево-правого сброса.",
+        "C": "При D-ТМА с ИМЖП инфузия PGE₁ не требуется.",
+        "D": "Без коррекции детренированность ЛЖ при D-ТМА/ИМЖП развивается через 1–2 недели.",
+        "E": "У пациентов с D-ТМА/ДМЖП/СЛА ЛЖ детренируется в течение 3–6 месяцев."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: The effective systemic blood flow is equal to the amount of anatomic left-to-right shunting.</b></p><h3>🔬 Why It Is Correct</h3><p>Because the pulmonary and systemic circuits run in parallel in D-TGA, <span style=\"color:#3498db\"><b>effective systemic blood flow (oxygenated blood reaching the body) equals the anatomic left-to-right shunt</b></span>, while effective pulmonary blood flow (deoxygenated blood reaching the lungs) equals the anatomic right-to-left shunt (Fig. 74-1B).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> <b>Oxygenated</b> blood (returning from lungs via LA) cycles from the LV to the PA; deoxygenated blood goes RV→Ao.</li><li><b>C:</b> In <b>D-TGA/IVS</b>, adequate mixing must be maintained with <b>PGE₁</b> infusion to keep the PDA open (alongside an unrestrictive ASD).</li><li><b>D:</b> Uncorrected LV deconditioning in D-TGA/IVS progresses to risk LV failure after <b>4 to 6 weeks</b> (not 1–2 weeks).</li><li><b>E:</b> In <b>D-TGA/VSD/PS</b>, the LV remains <b>conditioned</b> by the pressure load of both the VSD and PS.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Parallel D-TGA: Effective SBF = anatomic L→R shunt; Effective PBF = anatomic R→L shunt; LV deconditions by 4–6 wk in IVS.</span></p><h3>✅ Take-home Message</h3><p>Effective systemic flow depends on anatomic left-to-right mixing, D-TGA/IVS needs PGE₁ plus an open ASD and deconditions after 4–6 weeks, while VSD+PS keeps the LV conditioned.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Эффективный системный кровоток равен объёму анатомического лево-правого сброса.</b></p><h3>🔬 Почему это верно</h3><p>Из-за параллельного соединения кругов при D-ТМА <span style=\"color:#3498db\"><b>эффективный системный кровоток равен анатомическому лево-правому сбросу</b></span>, тогда как эффективный лёгочный кровоток равен анатомическому право-левому сбросу (Рис. 74-1B).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Из ЛЖ в ЛА циркулирует <b>оксигенированная</b> кровь (венозная идёт по пути ПЖ→Ао).</li><li><b>C:</b> При <b>D-ТМА/ИМЖП</b> требуется инфузия <b>PGE₁</b> для поддержания ОАП (наряду с нерестриктивным ДМПП).</li><li><b>D:</b> Детренированность ЛЖ при D-ТМА/ИМЖП становится критической к <b>4–6 неделям</b> (а не к 1–2 нед).</li><li><b>E:</b> При <b>D-ТМА/ДМЖП/СЛА</b> ЛЖ остаётся <b>тренированным</b> благодаря давлению ДМЖП и стеноза ЛА.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Параллельные круги D-ТМА: эфф. СК = анатомич. Л→П сброс; эфф. ЛК = П→Л сброс; детренированность ЛЖ к 4–6 нед при ИМЖП.</span></p><h3>✅ Итог</h3><p>При параллельных кругах эффективный системный кровоток обеспечивается анатомическим Л→П сбросом, а к 4–6 неделям без коррекции ИМЖП ЛЖ детренируется.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition"
+      ],
+      "tags": [
+        "d_tga_with_intact_ventricular_septum",
+        "d_tga_with_vsd"
+      ]
+    },
+    {
+      "id": 202,
+      "questionEn": "Which is NOT correct regarding the clinical presentation of TGA?",
+      "questionRu": "Какое утверждение о клинической картине транспозиции магистральных артерий (ТМА) НЕВЕРНО?",
+      "optionsEn": {
+        "A": "D-TGA is the most common cause of cyanosis in infants.",
+        "B": "Cyanosis is virtually universal with patients with D-TGA/IVS.",
+        "C": "Cyanosis is recognized in over 90 percent of neonates within the first 24 h.",
+        "D": "Systolic cardiac murmurs are present in 90 percent of infants.",
+        "E": "Murmurs may increase over time."
+      },
+      "optionsRu": {
+        "A": "D-ТМА — самая частая причина цианоза у младенцев.",
+        "B": "Цианоз встречается практически у всех пациентов с D-ТМА/ИМЖП.",
+        "C": "Цианоз распознаётся более чем у 90% новорождённых в первые 24 часа жизни.",
+        "D": "Систолический шум выслушивается у 90% младенцев.",
+        "E": "Интенсивность шума может усиливаться со временем."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer (false statement) is <b>D: Systolic cardiac murmurs are present in 90 percent of infants.</b></p><h3>🔬 Why It Is Correct</h3><p>In D-TGA/IVS, physical examination is often nondiagnostic apart from cyanosis: <span style=\"color:#3498db\"><b>systolic cardiac murmurs are present in only about half (50%) of patients</b></span>, usually grade 2 or less.</p><h3>❌ Why the Other Options Are True</h3><ul><li><b>A:</b> D-TGA is the most common cause of cyanosis in infants (~10% of all CHD).</li><li><b>B:</b> Cyanosis is virtually universal in D-TGA/IVS.</li><li><b>C:</b> Cyanosis is noted in <b>56% within 1 hour</b> and <b>92% (&gt;90%) by 1 day</b>.</li><li><b>E:</b> With a large VSD, murmurs (grade III–VI pansystolic, middiastolic rumble) increase over time as PVR falls and CHF symptoms develop at 2–6 weeks.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">D-TGA presentation: 56% cyanotic @ 1 h, 92% @ 24 h; systolic murmurs in only ~50% (grade <= 2), NOT 90%.</span></p><h3>✅ Take-home Message</h3><p>Only ~50% of infants with D-TGA have a soft systolic murmur initially, whereas neonatal cyanosis is recognized in 92% within the first day.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ (неверное утверждение) — <b>D: Систолический шум выслушивается у 90% младенцев.</b></p><h3>🔬 Почему это верно</h3><p>При D-ТМА/ИМЖП аускультативная картина часто неспецифична: <span style=\"color:#3498db\"><b>систолический шум выявляется лишь примерно у половины (~50%) младенцев</b></span> и обычно не превышает II степени.</p><h3>❌ Почему остальные утверждения верны</h3><ul><li><b>A:</b> D-ТМА — ведущая причина неонатального цианоза (~10% всех ВПС).</li><li><b>B:</b> При D-ТМА/ИМЖП цианоз практически универсален.</li><li><b>C:</b> Цианоз выявляется у <b>56% в 1-й час</b> и у <b>92% (&gt;90%) в первые 24 часа</b>.</li><li><b>E:</b> При большом ДМЖП шумы (пансистолический III–VI ст., мезодиастолический) усиливаются к 2–6 нед по мере падения ЛСС и развития ХСН.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Клиника D-ТМА: цианоз 56% в 1 ч и 92% в 1-е сут; систолический шум лишь у ~50% (≤ II ст.), а НЕ у 90%.</span></p><h3>✅ Итог</h3><p>Утверждение о наличии шума у 90% младенцев неверно — в действительности шум отмечается примерно у половины больных.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition"
+      ],
+      "tags": [
+        "d_tga_with_intact_ventricular_septum"
+      ]
+    },
+    {
+      "id": 203,
+      "questionEn": "Which is NOT part of the surgical strategy for TGA without PS?",
+      "questionRu": "Что НЕ входит в хирургическую стратегию при ТМА без стеноза лёгочной артерии?",
+      "optionsEn": {
+        "A": "The PA is translocated posteriorly.",
+        "B": "The distal aorta is anastomosed to the proximal PA.",
+        "C": "The neoaorta is reconstructed prior to translocating the coronary arteries.",
+        "D": "The proximal aorta is reconstructed using autologous pericardium.",
+        "E": "The VSD is closed transatrially."
+      },
+      "optionsRu": {
+        "A": "Лёгочная артерия перемещается кзади.",
+        "B": "Дистальная аорта анастомозируется с проксимальным корнем ЛА.",
+        "C": "Неоаорта реконструируется до транслокации коронарных артерий.",
+        "D": "Проксимальная нативная аорта (неолёгочный корень) реконструируется аутоперикардом.",
+        "E": "ДМЖП закрывается чреспредсердно."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer (NOT part of the strategy) is <b>A: The PA is translocated posteriorly.</b></p><h3>🔬 Why It Is Correct</h3><p>During the arterial switch operation (ASO), the <span style=\"color:#3498db\"><b>Lecompte maneuver translocates the PA ANTERIORLY</b></span> (in front of the ascending aorta), not posteriorly (Fig. 74-7B).</p><h3>❌ Why the Other Steps Are Standard</h3><ul><li><b>B:</b> The distal ascending aorta is anastomosed to the proximal PA (neoaortic root).</li><li><b>C:</b> Reconstructing the neoaorta before coronary transfer (temporarily releasing the cross-clamp to let the neoaortic root distend) facilitates optimal tension-free, kink-free coronary placement.</li><li><b>D:</b> Coronary harvest defects in the proximal aorta (neopulmonary root) are reconstructed with a pantaloon-shaped patch of glutaraldehyde-treated autologous pericardium.</li><li><b>E:</b> Both ASD and VSD (if present) are closed transatrially (Fig. 74-7F).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ASO steps (Fig. 74-7): Lecompte = PA ANTERIOR to Ao; neoaorta first (unclamp to size) -> transfer coronaries -> pericardial pantaloon patch -> transatrial ASD/VSD.</span></p><h3>✅ Take-home Message</h3><p>The Lecompte maneuver brings the pulmonary artery bifurcation anterior to the aorta, never posteriorly.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ (НЕ входит в стратегию) — <b>A: Лёгочная артерия перемещается кзади.</b></p><h3>🔬 Почему это верно</h3><p>При операции артериального переключения (ASO) <span style=\"color:#3498db\"><b>манёвр Lecompte перемещает ЛА КПЕРЕДИ от аорты</b></span>, а не кзади (Рис. 74-7B).</p><h3>❌ Почему остальные этапы стандартны</h3><ul><li><b>B:</b> Дистальную аорту сшивают с проксимальным корнем ЛА (неоаортой).</li><li><b>C:</b> Реконструкция неоаорты <b>до</b> переноса коронарных кнопок (с временным снятием зажима для естественного наполнения корня) предупреждает натяжение и перегиб артерий.</li><li><b>D:</b> Дефекты после забора кнопок закрывают панталонообразной заплатой из аутоперикарда.</li><li><b>E:</b> ДМПП и ДМЖП закрывают через правое предсердие (Рис. 74-7F).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ASO (Рис. 74-7): манёвр Lecompte = ЛА КПЕРЕДИ от Ао; сначала неоаорта → затем перенос КА → панталонообразная заплата → чреспредсердное закрытие ДМПП/ДМЖП.</span></p><h3>✅ Итог</h3><p>При манёвре Lecompte бифуркация ЛА всегда перемещается кпереди от восходящей аорты.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition"
+      ],
+      "tags": [
+        "arterial_switch_operation",
+        "lecompte_maneuver"
+      ]
+    },
+    {
+      "id": 204,
+      "questionEn": "Which is true regarding outcomes after surgical repair of TGA?",
+      "questionRu": "Какое утверждение об исходах хирургической коррекции ТМА верно?",
+      "optionsEn": {
+        "A": "The subset of D-TGA/IVS generally has a higher mortality.",
+        "B": "The most common cause for reintervention after arterial switch is supravalvar PS.",
+        "C": "Actuarial survival at 10 years for arterial switch is 80 percent.",
+        "D": "Actuarial survival at 10 years for Rastelli procedure is 70 percent.",
+        "E": "The Nikaidoh procedure eliminates RVOT reintervention."
+      },
+      "optionsRu": {
+        "A": "Группа D-ТМА/ИМЖП обычно имеет более высокую летальность.",
+        "B": "Самая частая причина реинтервенций после артериального переключения — надклапанный стеноз ЛА.",
+        "C": "Актуарная 10-летняя выживаемость после ASO составляет 80%.",
+        "D": "Актуарная 10-летняя выживаемость после операции Растелли составляет 70%.",
+        "E": "Операция Никайдо полностью исключает повторные вмешательства на ВОПЖ."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: The most common cause for reintervention after arterial switch is supravalvar PS.</b></p><h3>🔬 Why It Is Correct</h3><p>Following the ASO, <span style=\"color:#3498db\"><b>supravalvar pulmonic stenosis</b></span> is the most frequent indication for reintervention, occurring in <b>3.9% to 16%</b> of patients (followed by neoaortic valve regurgitation/stenosis and coronary insufficiency).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> <b>D-TGA/IVS</b> has the <b>lowest</b> hospital mortality (<b>3.5–7.6%</b> vs <b>9.4–13.1%</b> for D-TGA/VSD).</li><li><b>C:</b> Long-term ASO survival at 5–10 years ranges between <b>87.9% and 93%</b> (&gt;85%), and <b>86–88%</b> at 15 years.</li><li><b>D:</b> In Kreutzer's 25-year Rastelli series (101 pts), actuarial survival was <b>82% at 5 yr, 80% at 10 yr</b>, 68% at 15 yr, and 52% at 20 yr.</li><li><b>E:</b> In Yeh's Nikaidoh series (19 pts, med f/u 11.4 yr), <b>5 patients required 7 RVOT reinterventions</b> (whereas 0 required AoV/LVOT reintervention).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">TGA Results: #1 ASO reop = supravalvar PS (3.9–16%); ASO 10y &gt;87.9%; Rastelli 10y = 80%; Nikaidoh = 0 LVOT reop (but RVOT reop still occurs).</span></p><h3>✅ Take-home Message</h3><p>Supravalvar pulmonary stenosis (3.9–16%) is the leading cause of reintervention after ASO, while 10-year survival exceeds 85% after ASO and reaches 80% after Rastelli.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Самая частая причина реинтервенций после артериального переключения — надклапанный стеноз ЛА.</b></p><h3>🔬 Почему это верно</h3><p>Наиболее частым показанием к повторным вмешательствам после ASO служит <span style=\"color:#3498db\"><b>надклапанный стеноз лёгочной артерии</b></span>, встречающийся у <b>3,9–16%</b> пациентов.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Группа <b>D-ТМА/ИМЖП</b> имеет <b>наименьшую</b> госпитальную летальность (<b>3,5–7,6%</b> против <b>9,4–13,1%</b> при ДМЖП).</li><li><b>C:</b> 5–10-летняя выживаемость после ASO составляет <b>87,9–93%</b> (&gt;85%), а 15-летняя — <b>86–88%</b>.</li><li><b>D:</b> В 25-летней серии Kreutzer (101 пациент) 10-летняя выживаемость после Растелли составила <b>80%</b> (5 лет — 82%, 15 лет — 68%, 20 лет — 52%).</li><li><b>E:</b> В серии Никайдо (Yeh, 19 б-х) у <b>5 пациентов потребовались 7 вмешательств на ВОПЖ</b> (реопераций на ВОЛЖ и АК не было).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы ТМА: №1 реинтервенция ASO = надклапанный СЛА (3,9–16%); ASO 10 л = 87,9–93%; Rastelli 10 л = 80%; Nikaidoh = 0 реопер. на ВОЛЖ, но возможны на ВОПЖ.</span></p><h3>✅ Итог</h3><p>Ведущая причина реинтервенций после ASO — надклапанный стеноз ЛА (3,9–16%), а операция Никайдо защищает ВОЛЖ, но не исключает вмешательств на ВОПЖ.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition"
+      ],
+      "tags": [
+        "arterial_switch_operation",
+        "rastelli_procedure",
+        "nikaidoh_procedure"
+      ]
+    },
+    {
+      "id": 205,
+      "questionEn": "Which of the following is not typically associated with CC-TGA?",
+      "questionRu": "Какая аномалия обычно не ассоциирована с ККТМА?",
+      "optionsEn": {
+        "A": "Ebstein anomaly",
+        "B": "VSD",
+        "C": "PS",
+        "D": "Supravalvar aortic stenosis",
+        "E": "Complete heart block"
+      },
+      "optionsRu": {
+        "A": "Аномалия Эбштейна",
+        "B": "ДМЖП",
+        "C": "Стеноз лёгочной артерии (СЛА)",
+        "D": "Надклапанный стеноз аорты",
+        "E": "Полная АВ-блокада"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Supravalvar aortic stenosis.</b></p><h3>🔬 Why It Is Correct</h3><p>Supravalvar aortic stenosis is <span style=\"color:#3498db\"><b>not a typical associated lesion</b></span> of congenitally corrected transposition of the great arteries (CC-TGA).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Systemic tricuspid valve dysplasia / <b>Ebstein malformation</b> is anatomically present in most patients and causes functional TR in roughly <b>1/3</b>.</li><li><b>B:</b> Perimembranous <b>VSD</b> is one of the hallmark associated anomalies of CC-TGA.</li><li><b>C:</b> Valvular or subvalvular <b>pulmonary stenosis (PS)</b> or pulmonary atresia on the subpulmonary morphologic LV outflow tract is classically associated.</li><li><b>E:</b> Spontaneous or postoperative <b>complete heart block</b> frequently occurs due to the abnormal anterosuperior, elongated course of the bundle of His.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CC-TGA Triad + CHB: Ebstein-like systemic TV (~1/3 functional TR) + perimembranous VSD + subpulmonary PS/atresia + complete heart block (NOT supravalvar AS).</span></p><h3>✅ Take-home Message</h3><p>Classic CC-TGA associations include systemic TV Ebstein malformation, VSD, PS, apex malposition (mesocardia), and complete heart block—not supravalvar aortic stenosis.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Надклапанный стеноз аорты.</b></p><h3>🔬 Почему это верно</h3><p>Надклапанный стеноз аорты <span style=\"color:#3498db\"><b>не относится к типичным сопутствующим порокам</b></span> при врождённо корригированной транспозиции магистральных артерий (ККТМА).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Дисплазия системного трикуспидального клапана по типу <b>аномалии Эбштейна</b> выявляется анатомически у большинства и вызывает функциональную ТР примерно у <b>1/3</b> пациентов.</li><li><b>B:</b> Перимембранозный <b>ДМЖП</b> — один из классических сопутствующих пороков при ККТМА.</li><li><b>C:</b> Клапанный или подклапанный <b>стеноз лёгочной артерии (СЛА)</b> либо её атрезия типичны для выводного тракта сублёгочного ЛЖ.</li><li><b>E:</b> Спонтанная или послеоперационная <b>полная АВ-блокада</b> развивается из-за передне-верхнего и удлинённого хода пучка Гиса.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Классика ККТМА: Эбштейноподобный системный ТК (~1/3 функциональная ТР) + ДМЖП + СЛА + полная АВ-блокада (НО НЕ надклапанный стеноз Ао).</span></p><h3>✅ Итог</h3><p>К классическим ассоциациям ККТМА относятся аномалия Эбштейна, ДМЖП, СЛА и полная АВ-блокада, тогда как надклапанный стеноз аорты не характерен.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "congenitally_corrected_transposition",
+        "ebstein_anomaly",
+        "complete_heart_block",
+        "perimembranous_vsd"
+      ]
+    },
+    {
+      "id": 206,
+      "questionEn": "Which of the following is correct regarding conduction tissue in CC-TGA?",
+      "questionRu": "Какое утверждение относительно проводящей системы при ККТМА верно?",
+      "optionsEn": {
+        "A": "The sinus node is abnormally positioned.",
+        "B": "The AV conduction tissue is grossly normal.",
+        "C": "The bundle of His is anterosuperior to the membranous septum.",
+        "D": "There is usually a much shorter course of the His bundle.",
+        "E": "In situs inversus, the bundle of His is remote from the membranous septum."
+      },
+      "optionsRu": {
+        "A": "Синусовый узел расположен аномально.",
+        "B": "АВ-проводящая ткань в целом нормальна.",
+        "C": "Пучок Гиса расположен передне-верхне по отношению к мембранозной перегородке.",
+        "D": "Обычно отмечается значительно более короткий ход пучка Гиса.",
+        "E": "При situs inversus пучок Гиса удалён от мембранозной перегородки."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: The bundle of His is anterosuperior to the membranous septum.</b></p><h3>🔬 Why It Is Correct</h3><p>In typical (S, L, L) CC-TGA, septal malalignment prevents a normal posterior penetrating bundle; instead, an anterior AV node gives rise to a <span style=\"color:#3498db\"><b>bundle of His located anterosuperiorly</b></span> that runs along the leftward (morphologic LV) rim of the VSD (Anderson 1973).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> In (S, L, L), the <b>SA node</b> is <b>normally positioned</b> at the superior atriocaval junction.</li><li><b>B:</b> The AV node and penetrating conduction system are markedly abnormal in (S, L, L), predisposing to spontaneous or surgical block.</li><li><b>D:</b> The anterosuperior His bundle follows a <b>much longer</b> (not shorter) course to reach the ventricles.</li><li><b>E:</b> In <b>(I, D, D) situs inversus</b>, the bundle of His follows a <b>normal (posteroinferior) course</b>, with lower risk of spontaneous block.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CC-TGA Conduction: Normal SA node; (S,L,L) = anterosuperior, LONG His bundle along leftward/LV rim of VSD; (I,D,D) = normal posteroinferior His course.</span></p><h3>✅ Take-home Message</h3><p>In typical (S, L, L) CC-TGA, the His bundle lies anterosuperiorly with an elongated course along the leftward (LV) margin of a VSD, whereas in (I, D, D) it follows a normal posteroinferior path.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Пучок Гиса расположен передне-верхне по отношению к мембранозной перегородке.</b></p><h3>🔬 Почему это верно</h3><p>При типичной ККТМА (S, L, L) мальалайнмент перегородки препятствует формированию заднего проникающего пучка; от переднего АВ-узла отходит <span style=\"color:#3498db\"><b>пучок Гиса, идущий передне-верхне</b></span> вдоль левого (морфологически левожелудочкового) края ДМЖП (Anderson, 1973).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> При (S, L, L) <b>синусовый узел</b> расположен <b>нормально</b> в области верхнего кавоатриального соединения.</li><li><b>B:</b> АВ-соединение грубо нарушено, что обусловливает высокую частоту полной АВ-блокады.</li><li><b>D:</b> Пучок Гиса при ККТМА имеет значительно <b>более длинный</b> (а не короткий) ход.</li><li><b>E:</b> При <b>(I, D, D) situs inversus</b> пучок Гиса идёт по <b>нормальному (задне-нижнему)</b> пути, поэтому спонтанная блокада реже.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Проводящая система ККТМА: СУ в норме; при (S,L,L) пучок Гиса передне-верхний и ДЛИННЫЙ (по левому краю ДМЖП); при (I,D,D) — обычный задне-нижний.</span></p><h3>✅ Итог</h3><p>При типичной (S, L, L) ККТМА пучок Гиса проходит передне-верхне и имеет удлинённый ход по левому краю ДМЖП, а при (I, D, D) — нормальный задне-нижний ход.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition"
+      ],
+      "tags": [
+        "congenitally_corrected_transposition",
+        "bundle_of_his",
+        "complete_heart_block"
+      ]
+    },
+    {
+      "id": 207,
+      "questionEn": "Which is not an appropriate palliative procedure for CC-TGA?",
+      "questionRu": "Какое вмешательство не является подходящей паллиативной процедурой при ККТМА?",
+      "optionsEn": {
+        "A": "Systemic-pulmonary shunt",
+        "B": "Stage I Norwood",
+        "C": "PA banding",
+        "D": "Balloon septostomy",
+        "E": "Bidirectional Glenn shunt"
+      },
+      "optionsRu": {
+        "A": "Системно-лёгочный шунт",
+        "B": "Операция Норвуда I этапа",
+        "C": "Бандажирование лёгочной артерии (PAB)",
+        "D": "Баллонная предсердная септостомия",
+        "E": "Двунаправленный шунт Гленна"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Balloon septostomy.</b></p><h3>🔬 Why It Is Correct</h3><p>Because CC-TGA has double discordance, oxygenated blood still reaches the aorta physiologically; therefore <span style=\"color:#3498db\"><b>balloon atrial septostomy (BAS)</b></span> (critical in D-TGA with poor mixing) is not an appropriate palliative procedure for CC-TGA.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> A <b>systemic-to-PA shunt</b> (target Qp/Qs ≈ 1:1) is indicated in infants <b>&lt; 4–6 months</b> with restrictive pulmonary blood flow (VSD + PS/atresia).</li><li><b>B:</b> A <b>Stage I Norwood</b> is used when unrestricted PBF coexists with severe great-artery discrepancy or systemic outflow hypoplasia.</li><li><b>C:</b> <b>PA banding (PAB)</b> controls pulmonary overcirculation (Qp/Qs &gt; 2:1, CHF/FTT) and retrains the morphologic LV for double switch.</li><li><b>E:</b> A <b>bidirectional Glenn shunt</b> is preferred at <b>≥ 4–6 months</b> for restrictive PBF because it volume-unloads the systemic RV.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Palliation: D-TGA = BAS + PGE₁ for mixing; CC-TGA = Shunt (&lt;4–6 mo) or Glenn (≥4–6 mo) for PS, PAB (or Norwood) for overcirculation — NOT BAS.</span></p><h3>✅ Take-home Message</h3><p>Palliation in CC-TGA targets pulmonary blood flow balance (target Qp/Qs ≈ 1:1 via shunt, Glenn, PAB, or Norwood) rather than atrial mixing with balloon septostomy.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Баллонная предсердная септостомия.</b></p><h3>🔬 Почему это верно</h3><p>При ККТМА двойная дискордантность сохраняет физиологически последовательный кровоток, поэтому <span style=\"color:#3498db\"><b>баллонная предсердная септостомия (BAS)</b></span>, незаменимая при D-ТМА для смешивания крови, при ККТМА не применяется.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> <b>Системно-лёгочный шунт</b> (цель Qp/Qs ≈ 1:1) показан детям <b>&lt; 4–6 месяцев</b> при ограниченном лёгочном кровотоке (ДМЖП + СЛА/атрезия).</li><li><b>B:</b> <b>Норвуд I этапа</b> применяется при гиперволемии МКК с выраженной диспропорцией магистральных сосудов.</li><li><b>C:</b> <b>Бандажирование ЛА (PAB)</b> ограничивает гиперволемию (Qp/Qs &gt; 2:1, СН/гипотрофия) или тренирует ЛЖ к Double Switch.</li><li><b>E:</b> <b>Двунаправленный шунт Гленна</b> предпочтителен в возрасте <b>≥ 4–6 месяцев</b> для объёмной разгрузки системного ПЖ.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Паллиация: D-ТМА = BAS + ПГЕ₁; ККТМА = шунт (&lt;4–6 мес) / Гленн (≥4–6 мес) при СЛА, PAB (или Norwood) при гиперволемии — НО НЕ BAS.</span></p><h3>✅ Итог</h3><p>Паллиация при ККТМА направлена на балансировку Qp/Qs ≈ 1:1 (шунт, Гленн, PAB или Norwood), тогда как баллонная септостомия не показана.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition",
+        "chd_shunts"
+      ],
+      "tags": [
+        "congenitally_corrected_transposition",
+        "balloon_atrial_septostomy",
+        "pulmonary_artery_banding",
+        "bidirectional_glenn",
+        "modified_blalock_taussig_shunt"
+      ]
+    },
+    {
+      "id": 208,
+      "questionEn": "Which is correct regarding physiologic biventricular repair?",
+      "questionRu": "Какое утверждение относительно физиологической бивентрикулярной коррекции верно?",
+      "optionsEn": {
+        "A": "A ventriculotomy in the subaortic ventricle may improve exposure of the VSD.",
+        "B": "Pulmonary valvular stenosis is managed by valvotomy in the absence of annular hypoplasia.",
+        "C": "Relief of subvalvular or annular stenosis is best addressed through direct resection of the conal septum.",
+        "D": "Patch enlargement of the pulmonary outflow tract should be routinely performed.",
+        "E": "The VSD is closed to place the great arteries and conduction system to the right of the patch."
+      },
+      "optionsRu": {
+        "A": "Вентрикулотомия субаортального желудочка улучшает экспозицию ДМЖП.",
+        "B": "Клапанный стеноз лёгочной артерии корригируется вальвулотомией при отсутствии гипоплазии кольца.",
+        "C": "Устранение подклапанного или кольцевого стеноза лучше всего выполнять прямой резекцией конусной перегородки.",
+        "D": "Следует рутинно выполнять пластику выводного тракта лёгочной артерии заплатой.",
+        "E": "ДМЖП закрывают так, чтобы магистральные артерии и проводящая система оказались справа от заплаты."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Pulmonary valvular stenosis is managed by valvotomy in the absence of annular hypoplasia.</b></p><h3>🔬 Why It Is Correct</h3><p>During physiologic repair, isolated valvular pulmonary stenosis without annular hypoplasia is safely relieved by <span style=\"color:#3498db\"><b>pulmonary valvotomy</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> When a ventriculotomy is required, it is made in the <b>subpulmonary</b> (morphologic LV) ventricle—never the systemic subaortic RV.</li><li><b>C:</b> <b>Direct resection of the conal septum is CONTRAINDICATED</b> because the anterosuperior bundle of His courses directly there.</li><li><b>D:</b> <b>Patch enlargement of the pulmonary outflow tract is CONTRAINDICATED</b> due to the overlying coronary artery (PA wedged posterior to RCA); instead, place an <b>extracardiac LV→PA valved conduit</b> and divide/oversew/ligate the proximal PA.</li><li><b>E:</b> The VSD patch is secured anteriorly and leftward so both great arteries and the conduction bundles lie to the <b>LEFT</b> (not right) of the patch.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Physiologic CC-TGA: Valvotomy if good annulus; NO conal resection (His); NO outflow patch (RCA) → LV→PA conduit; VSD patch keeps His &amp; arteries LEFT.</span></p><h3>✅ Take-home Message</h3><p>Pulmonary valvotomy suffices when the annulus is adequate; subvalvular/annular obstruction requires an extracardiac LV-to-PA conduit, avoiding conal resection and outflow patching.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Клапанный стеноз лёгочной артерии корригируется вальвулотомией при отсутствии гипоплазии кольца.</b></p><h3>🔬 Почему это верно</h3><p>При физиологической коррекции изолированный клапанный СЛА при отсутствии гипоплазии фиброзного кольца устраняют путём <span style=\"color:#3498db\"><b>лёгочной вальвулотомии</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> При необходимости вентрикулотомии её выполняют на <b>сублёгочном</b> (морфологическом ЛЖ), а не субаортальном системном ПЖ.</li><li><b>C:</b> <b>Прямая резекция конусной перегородки ПРОТИВОПОКАЗАНА</b> из-за риска повреждения передне-верхнего пучка Гиса.</li><li><b>D:</b> <b>Пластика ВОЛЖ заплатой ПРОТИВОПОКАЗАНА</b> из-за переходящей коронарной артерии (ЛА вклинена позади ПКА); вместо этого имплантируют <b>внекардиальный клапанный кондуит ЛЖ→ЛА</b> и пересекают/перевязывают проксимальную ЛА.</li><li><b>E:</b> Заплата ДМЖП фиксируется спереди и слева так, чтобы обе магистральные артерии и проводящие пучки остались <b>СЛЕВА</b> (а не справа) от заплаты.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Физиологическая коррекция: вальвулотомия при сохранном кольце; ЗАПРЕЩЕНЫ резекция конуса (Гис) и заплата ВОЛЖ (ПКА) → кондуит ЛЖ→ЛА; пучок Гиса СЛЕВА от заплаты ДМЖП.</span></p><h3>✅ Итог</h3><p>Клапанный СЛА без гипоплазии кольца устраняют вальвулотомией, тогда как резекция конуса и заплата ВОЛЖ противопоказаны в пользу кондуита ЛЖ→ЛА.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "congenitally_corrected_transposition",
+        "biventricular_repair",
+        "bundle_of_his"
+      ]
+    },
+    {
+      "id": 209,
+      "questionEn": "Which of the following is not performed during an anatomic biventricular repair?",
+      "questionRu": "Что из перечисленного не выполняется при анатомической бивентрикулярной коррекции?",
+      "optionsEn": {
+        "A": "An intraatrial switch",
+        "B": "An LV to aortic intracardiac baffle in the setting of VSD and PS",
+        "C": "A Rastelli procedure",
+        "D": "A Glenn anastomosis",
+        "E": "An extracardiac Fontan procedure"
+      },
+      "optionsRu": {
+        "A": "Внутрипредсердное переключение (Senning или Mustard)",
+        "B": "Внутрисердечный тоннель из ЛЖ к аорте при ДМЖП и СЛА",
+        "C": "Операция Растелли",
+        "D": "Анастомоз Гленна (1.5-желудочковая схема)",
+        "E": "Экстракардиальная операция Фонтена"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: An extracardiac Fontan procedure.</b></p><h3>🔬 Why It Is Correct</h3><p>An <span style=\"color:#3498db\"><b>extracardiac Fontan procedure</b></span> is a single-ventricle palliation used when severe imbalance, straddling AV valves, or an uncommitted VSD preclude biventricular repair—not part of an anatomic biventricular repair (double switch).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Every anatomic double switch includes an <b>intraatrial switch</b> (<b>Mustard</b> preferred over Senning in mesocardia / apicocaval juxtaposition).</li><li><b>B &amp; C:</b> When VSD and PS are present, atrial switch is paired with a <b>Rastelli procedure</b>—constructing an <b>LV-to-aortic intracardiac baffle</b> plus an <b>RV-to-PA conduit</b>.</li><li><b>D:</b> A <b>bidirectional Glenn</b> (1.5-ventricle / hemi-Mustard approach) is selectively added when the pulmonary RV or venous atrium is compromised, eliminating the superior baffle limb and shortening cross-clamp time.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Double Switch = Mustard/Senning + (ASO OR Rastelli [LV→Ao baffle + RV→PA conduit]) ± 1.5V Glenn; Fontan = Single-Ventricle (1V) path.</span></p><h3>✅ Take-home Message</h3><p>Anatomic biventricular repair (double switch) combines an atrial switch with ASO or Rastelli (± 1.5V Glenn), whereas an extracardiac Fontan is reserved for single-ventricle palliation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Экстракардиальная операция Фонтена.</b></p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Экстракардиальная операция Фонтена</b></span> представляет собой одножелудочковую паллиацию при выраженном дисбалансе желудочков, straddling АВ-клапане или некоммитированном ДМЖП и не выполняется в рамках анатомической бивентрикулярной коррекции.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Любой Double Switch включает <b>внутрипредсердное переключение</b> (при мезокардии / апикокавальном сближении предпочтителен <b>Mustard</b> вместо Senning).</li><li><b>B и C:</b> При сочетании ДМЖП и СЛА предсердный этап дополняется <b>операцией Растелли</b> — внутрисердечным <b>тоннелем ЛЖ→Ао</b> и кондуитом ПЖ→ЛА.</li><li><b>D:</b> <b>Анастомоз Гленна</b> (схема 1.5V / hemi-Mustard) добавляется при малом сублёгочном ПЖ или дефицитном предсердии, устраняя верхний венозный тоннель и сокращая время пережатия аорты.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Double Switch = Мастард/Сеннинг + (ASO или Растелли [тоннель ЛЖ→Ао + ПЖ→ЛА]) ± Гленн (1.5V); Фонтен = одножелудочковый путь (1V).</span></p><h3>✅ Итог</h3><p>Анатомическая коррекция объединяет предсердное переключение с ASO или операцией Растелли (и при необходимости 1.5V Гленн), тогда как операция Фонтена — это одножелудочковая стратегия.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition",
+        "single_ventricle"
+      ],
+      "tags": [
+        "congenitally_corrected_transposition",
+        "double_switch_operation",
+        "rastelli_procedure",
+        "mustard_and_senning_atrial_switch",
+        "bidirectional_glenn",
+        "single_ventricle_palliation",
+        "rv_to_pa_conduit"
       ]
     }
   ]
