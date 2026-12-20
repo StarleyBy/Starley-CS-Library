@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HLHS: 3-Stage Norwood / Sano / Hybrid Pathway &amp; SVR / Surveillance Outcomes (Ch. 76)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}
+.bar-lbl{width:190px;flex-shrink:0;color:var(--tx2);font-weight:600}
+.bar-trk{flex:1;height:13px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fil{height:100%;border-radius:999px}
+.bar-num{width:65px;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{color:var(--tx2);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.note{font-size:12px;color:var(--tx2);line-height:1.5}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-76" id="lnk-back">← Ch. 76 Reader</a>
+    <span class="nm-t" id="nav-title">HLHS: 3-Stage Norwood / Sano / Hybrid Pathway &amp; Outcomes</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Hypoplastic Left Heart Syndrome (HLHS): 3-Stage Palliation, Hybrid &amp; Outcomes</h1>
+      <p id="hdr-sub">Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 76 — Peter J. Gruber &amp; Thomas L. Spray</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. 3-Stage Pathway (Norwood / Sano / Hybrid)</button>
+    <button class="tab-btn" id="tab-mon-btn">2. Anatomy (Fig. 76-1), PGE₁ &amp; Home Surveillance</button>
+    <button class="tab-btn" id="tab-out-btn">3. SVR Trial, Fontan Reinterventions &amp; Centers</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p-hdr">Risk Profile, Stage I PBF &amp; Stage II–III Track</h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-risk">1. Neonatal Risk &amp; Atrial Septum Status</div>
+          <div class="seg" id="seg-risk">
+            <button data-v="std" class="on ok">Standard + Unrestr. ASD<br><span style="font-weight:500">Norwood Stage I</span></button>
+            <button data-v="restr" class="bad">Restrictive / Intact ASD<br><span style="font-weight:500">Urgent BAS / Septect.</span></button>
+            <button data-v="hyb" class="warn">High-Risk Neonate<br><span style="font-weight:500">Hybrid Candidate</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-shunt">2. Stage I Pulmonary Blood Flow Source</div>
+          <div class="seg" id="seg-shunt">
+            <button data-v="mbt" class="on">Modified Right BT (mBT)<br><span style="font-weight:500">~4.0 mm (&gt;3.2 kg)</span></button>
+            <button data-v="sano" class="pur">Sano RV–PA Conduit<br><span style="font-weight:500">5.0 mm Ringed Gore-Tex</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-track">3. Stage II (4–6 mo) → Stage III (2–5 yr) Track</div>
+          <div class="seg" id="seg-track">
+            <button data-v="glenn" class="on ok">Bidirectional Glenn<br><span style="font-weight:500">→ Extracardiac Fontan</span></button>
+            <button data-v="hemi" class="pur">Hemi-Fontan (DHCA)<br><span style="font-weight:500">→ Lateral Tunnel</span></button>
+          </div>
+        </div>
+
+        <div class="insp">
+          <div class="insp-t" id="insp-title">Node Inspector</div>
+          <div id="insp-body">Click any step in the 3-stage pathway to inspect Ch. 76 operative details.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">Staged Reconstruction Flowchart (Figs. 76-2–76-5)</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+
+        <div class="kpis" id="kpis"></div>
+        <div class="rec ok" id="rec-box">
+          <h3 id="rec-title">Strategy Summary</h3>
+          <div id="rec-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-mon">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="mon-hdr">Interstage Home Surveillance Checker (Ghanayem)</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-spo2">1. Daily Arterial Oxygen Saturation (Pulse Oximeter)</div>
+          <div class="seg" id="seg-spo2">
+            <button data-v="ok" class="on ok">SpO₂ ≥ 70%<br><span style="font-weight:500">Target Zone</span></button>
+            <button data-v="low" class="bad">SpO₂ &lt; 70%<br><span style="font-weight:500">Red Flag Alert</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-w24">2. Acute 24-Hour Weight Change</div>
+          <div class="seg" id="seg-w24">
+            <button data-v="ok" class="on ok">Stable / Gain<br><span style="font-weight:500">No Acute Loss</span></button>
+            <button data-v="loss" class="bad">Loss &gt; 30 g / 24 h<br><span style="font-weight:500">Red Flag Alert</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-w3d">3. 3-Day Weight Gain (Infant Scale)</div>
+          <div class="seg" id="seg-w3d">
+            <button data-v="ok" class="on ok">Gain ≥ 20 g / 3 d<br><span style="font-weight:500">Adequate Growth</span></button>
+            <button data-v="poor" class="bad">Gain &lt; 20 g / 3 d<br><span style="font-weight:500">Red Flag Alert</span></button>
+          </div>
+        </div>
+
+        <div class="rec ok" id="mon-verdict">
+          <h3 id="mon-vt">Interstage Status</h3>
+          <div id="mon-vb"></div>
+        </div>
+
+        <div class="rec warn">
+          <h3 id="pge-t">Medical Resuscitation &amp; Oxygen Trap</h3>
+          <div id="pge-b"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="sub-hdr">HLHS Valvular Subsets (Fig. 76-1) &amp; Associated Frequencies</h2>
+        <div id="sub-bars"></div>
+        <div class="svg-wrap" style="margin-top:6px">
+          <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" id="bal-svg"></svg>
+        </div>
+        <div class="note" id="sub-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="reint-hdr">Post-Fontan Reinterventions (Petko, 123 Procedures / 71 Pts)</h2>
+        <div id="reint-bars"></div>
+        <div class="rec bad" id="tx-warn">
+          <h3 id="tx-wt">Post-Fontan Transplant Risk</h3>
+          <div id="tx-wb"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="trials-hdr">Key Trial &amp; Center Data (SVR, CHOP, Milwaukee, Toronto vs Charleston)</h2>
+        <table class="tbl" id="trials-tbl"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = (Q.get('lang') === 'ru') ? 'ru' : 'en';
+  const state = { risk:'std', shunt:'mbt', track:'glenn', selNode:'n_glenn', preset:'std_mbt', spo2:'ok', w24:'ok', w3d:'ok' };
+
+  const I18N = {
+    en: {
+      back: '← Ch. 76 Reader',
+      nav: 'HLHS: 3-Stage Norwood / Sano / Hybrid Pathway & Outcomes',
+      title: 'Hypoplastic Left Heart Syndrome (HLHS): 3-Stage Palliation, Hybrid & Outcomes',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 76 — Peter J. Gruber & Thomas L. Spray',
+      t1: '1. 3-Stage Pathway (Norwood / Sano / Hybrid)',
+      t2: '2. Anatomy (Fig. 76-1), PGE₁ & Home Surveillance',
+      t3: '3. SVR Trial, Fontan Reinterventions & Centers',
+      phdr: 'Risk Profile, Stage I PBF & Stage II–III Track',
+      fhdr: 'Staged Reconstruction Flowchart (Figs. 76-2–76-5)',
+      lrisk: '1. Neonatal Risk & Atrial Septum Status',
+      lshunt: '2. Stage I Pulmonary Blood Flow Source',
+      ltrack: '3. Stage II (4–6 mo) → Stage III (2–5 yr) Track',
+      monHdr: 'Interstage Home Surveillance Checker (Ghanayem)',
+      lspo2: '1. Daily Arterial Oxygen Saturation (Pulse Oximeter)',
+      lw24: '2. Acute 24-Hour Weight Change',
+      lw3d: '3. 3-Day Weight Gain (Infant Scale)',
+      subHdr: 'HLHS Valvular Subsets (Fig. 76-1) & Associated Frequencies',
+      reintHdr: 'Post-Fontan Reinterventions (Petko, 123 Procedures / 71 Pts)',
+      trialsHdr: 'Key Trial & Center Data (SVR, CHOP, Milwaukee, Toronto vs Charleston)'
+    },
+    ru: {
+      back: '← К главе 76',
+      nav: 'СГЛОС: 3-этапная паллиация (Норвуд / Сано / Гибрид) и исходы',
+      title: 'Синдром гипоплазии левых отделов сердца (СГЛОС): 3 этапа, гибрид и исходы',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.), гл. 76 — Peter J. Gruber & Thomas L. Spray',
+      t1: '1. 3-этапная тактика (Норвуд / Сано / Гибрид)',
+      t2: '2. Анатомия (Рис. 76-1), ПГЕ₁ и домашний мониторинг',
+      t3: '3. Исследование SVR, реинтервенции Фонтена и центры',
+      phdr: 'Профиль риска, источник ЛК на I этапе и путь II–III этапов',
+      fhdr: 'Схема этапной реконструкции (Рис. 76-2–76-5)',
+      lrisk: '1. Неонатальный риск и статус МПС',
+      lshunt: '2. Источник лёгочного кровотока на I этапе',
+      ltrack: '3. Путь II этапа (4–6 мес) → III этапа (2–5 лет)',
+      monHdr: 'Калькулятор домашнего мониторинга (Ghanayem)',
+      lspo2: '1. Ежедневная сатурация (пульсоксиметр)',
+      lw24: '2. Острая динамика массы за 24 часа',
+      lw3d: '3. Прибавка массы за 3 дня (весы для новорождённых)',
+      subHdr: 'Клапанные подтипы СГЛОС (Рис. 76-1) и частоты аномалий',
+      reintHdr: 'Реинтервенции после Фонтена (Petko, 123 процедуры у 71 больного)',
+      trialsHdr: 'Ключевые исследования (SVR, CHOP, Милуоки, Торонто vs Чарлстон)'
+    }
+  };
+
+  const PRESETS = [
+    { id:'std_mbt', en:'Norwood (mBT) → Glenn → Extracardiac', ru:'Норвуд (мБТШ) → Гленн → Экстракард.', risk:'std', shunt:'mbt', track:'glenn', node:'n_glenn' },
+    { id:'std_sano', en:'Norwood (Sano) → Hemi-Fontan → Lat. Tunnel', ru:'Норвуд (Сано) → Полу-Фонтен → Лат. тоннель', risk:'std', shunt:'sano', track:'hemi', node:'n_sano' },
+    { id:'restr_asd', en:'Restrictive ASD → Urgent BAS / Septect.', ru:'Рестриктивное МПС → Экстр. БАС / септэкт.', risk:'restr', shunt:'sano', track:'glenn', node:'n_resus' },
+    { id:'hybrid', en:'High-Risk → Hybrid Stage I → Comp. Stage II', ru:'Высокий риск → Гибрид I → Расшир. II этап', risk:'hyb', shunt:'mbt', track:'glenn', node:'n_hyb' }
+  ];
+
+  const SEG_TX = {
+    risk: {
+      std:   { en:'Standard + Unrestr. ASD\nNorwood Stage I', ru:'Стандарт + свободн. МПС\nI этап Норвуда' },
+      restr: { en:'Restrictive / Intact ASD\nUrgent BAS / Septect.', ru:'Рестрикт. / интакт. МПС\nЭкстр. БАС / септэкт.' },
+      hyb:   { en:'High-Risk Neonate\nHybrid Candidate', ru:'Высокий риск\nКандидат на Гибрид' }
+    },
+    shunt: {
+      mbt:  { en:'Modified Right BT (mBT)\n~4.0 mm (>3.2 kg)', ru:'Правый мБТШ\n~4.0 мм (>3.2 кг)' },
+      sano: { en:'Sano RV–PA Conduit\n5.0 mm Ringed Gore-Tex', ru:'Кондуит Сано ПЖ–ЛА\n5.0 мм армированный' }
+    },
+    track: {
+      glenn: { en:'Bidirectional Glenn\n→ Extracardiac Fontan', ru:'Двунаправл. Гленн\n→ Экстракард. Фонтен' },
+      hemi:  { en:'Hemi-Fontan (DHCA)\n→ Lateral Tunnel', ru:'Полу-Фонтен (DHCA)\n→ Латеральный тоннель' }
+    },
+    spo2: {
+      ok:  { en:'SpO₂ ≥ 70%\nTarget Zone', ru:'SpO₂ ≥ 70%\nЦелевая зона' },
+      low: { en:'SpO₂ < 70%\nRed Flag Alert', ru:'SpO₂ < 70%\nКритический порог' }
+    },
+    w24: {
+      ok:   { en:'Stable / Gain\nNo Acute Loss', ru:'Стабильна / рост\nБез острой потери' },
+      loss: { en:'Loss > 30 g / 24 h\nRed Flag Alert', ru:'Потеря > 30 г / 24 ч\nКритический порог' }
+    },
+    w3d: {
+      ok:   { en:'Gain ≥ 20 g / 3 d\nAdequate Growth', ru:'Прибавка ≥ 20 г / 3 д\nДостаточная' },
+      poor: { en:'Gain < 20 g / 3 d\nRed Flag Alert', ru:'Прибавка < 20 г / 3 д\nКритический порог' }
+    }
+  };
+
+  const NODES = [
+    { id:'n_resus', x:245, y:12, w:330, h:46,
+      enT:'PGE₁ (0.01–0.025 µg/kg/min) + Room Air', enS:'Head US before heparin | Urgent BAS / stent if restr. ASD',
+      ruT:'ПГЕ₁ (0.01–0.025 мкг/кг/мин) + воздух', ruS:'Нейросонография до гепарина | Экстр. БАС при рестр. МПС',
+      enD:'Maintain ductal patency with PGE₁ (monitor hypotension/apnea). Avoid supplemental O₂ (decreases PVR, raises Qp:Qs, steals systemic perfusion). Intact/restrictive ASD requires delivery at center capable of immediate septectomy or BAS/stent.',
+      ruD:'Поддерживайте ОАП инфузией ПГЕ₁ (следите за гипотензией/апноэ). Избегайте O₂ (снижает PVR, повышает Qp:Qs и обкрадывает системный круг). Интактное/рестриктивное МПС требует родоразрешения в центре с экстренной септэктомией или БАС/стентированием.' },
+
+    { id:'n_mbt', x:16, y:96, w:248, h:54,
+      enT:'Stage I Norwood + mBT Shunt', enS:'DKS + Arch + ~4.0 mm RPA Shunt (>3.2 kg)',
+      ruT:'I этап Норвуда + мБТШ', ruS:'DKS + дуга + шунт ~4.0 мм (>3.2 кг)',
+      enD:'18°C DHCA or continuous antegrade cerebral perfusion. Complete atrial septectomy, excise all ductal tissue ~1 cm past PDA, DKS + pulmonary homograft arch augmentation, innominate-to-RPA Gore-Tex shunt (Fig. 76-3A). SVR 12-mo TFS 64%.',
+      ruD:'DHCA 18°C или антеградная церебральная перфузия. Полная атриосептэктомия, иссечение дуктальной ткани на ~1 см дистальнее ОАП, DKS + пластика дуги гомографтом, мБТШ от плечеголовного ствола к ПЛА (Рис. 76-3A). SVR 12 мес: 64%.' },
+
+    { id:'n_sano', x:286, y:96, w:248, h:54,
+      enT:'Stage I Norwood + Sano (RV–PA)', enS:'DKS + Arch + 5.0 mm Conduit (Arrested RV)',
+      ruT:'I этап Норвуда + Сано (ПЖ–ЛА)', ruS:'DKS + дуга + Сано 5.0 мм (остан. ПЖ)',
+      enD:'Identical septectomy and DKS/arch reconstruction, substituting a 5.0-mm ringed Gore-Tex RV-to-PA conduit (proximal RV ventriculotomy performed with the heart arrested, Fig. 76-3B). SVR 12-mo TFS 74% (P=0.01), more conduit interventions, equal >12 mo.',
+      ruD:'Идентичные септэктомия и реконструкция дуги/DKS с заменой шунта на армированный кондуит 5.0 мм ПЖ–ЛА (проксимальный анастомоз — на остановленном сердце, Рис. 76-3B). SVR 12 мес: 74% (P=0.01), больше вмешательств на кондуите, после 12 мес — равно.' },
+
+    { id:'n_hyb', x:556, y:96, w:248, h:54,
+      enT:'Hybrid Stage I (High-Risk)', enS:'Ductal Stent + BAS/Stent + Bilateral PA Bands',
+      ruT:'Гибридный I этап (высокий риск)', ruS:'Стент ОАП + БАС/стент + бандаж обеих ЛА',
+      enD:'Avoids neonatal CPB/arrest (78.5% survival in 14 high-risk neonates). Key hazard: reverse coarctation (retrograde aortic arch obstruction, RAAO) in ~25%, limiting coronary/cerebral flow in aortic atresia.',
+      ruD:'Позволяет избежать ИК/остановки у новорождённого (78.5% выживаемость у 14 детей высокого риска). Ключевой риск: реверсная коарктация (ретроградная обструкция дуги, RAAO) у ~25%.' },
+
+    { id:'n_glenn', x:45, y:205, w:320, h:52,
+      enT:'Stage II: Bidirectional Glenn (4–6 mo, avoid < 3 mo)', enS:'SVC→RPA Medial Anastomosis | Post-Hybrid: Comp. Stage II',
+      ruT:'II этап: Двунаправленный Гленн (4–6 мес, не < 3 мес)', ruS:'ВПВ→ПЛА медиально | После Гибрида: расширенный II этап',
+      enD:'Catheterization prior to surgery. Avoid <3 mo (hypoxia & upper-body venous congestion). Divide azygos & prior shunt, protect sinus node, anastomose SVC to RPA as medially as possible toward LPA (Fig. 76-4A). Sets up Extracardiac Fontan.',
+      ruD:'Предварительная катетеризация. Избегать до 3 мес (гипоксемия и венозный застой). Пересечь непарную вену и шунт, беречь синусовый узел, подшить ВПВ к ПЛА максимально медиально к ЛЛА (Рис. 76-4A). Готовит к экстракардиальному Фонтену.' },
+
+    { id:'n_hemi', x:455, y:205, w:320, h:52,
+      enT:'Stage II: Hemi-Fontan (4–6 mo under DHCA)', enS:'Folded Homograft PA Augmentation + RA–PA Dam',
+      ruT:'II этап: Полу-Фонтен (4–6 мес на DHCA)', ruS:'Сложенный гомографт: расширение ЛА + перемычка ПП–ЛА',
+      enD:'Performed under DHCA using a folded homograft patch to simultaneously augment the PAs, create superior cavopulmonary continuity, and build an RA–PA dam (Fig. 76-4B). Sets up Lateral Tunnel Fontan.',
+      ruD:'Выполняется на DHCA с помощью сложенной заплаты из гомографта для одновременного расширения ЛА, верхнего кавопульмонального анастомоза и перемычки ПП–ЛА (Рис. 76-4B). Готовит к латеральному тоннелю Фонтена.' },
+
+    { id:'n_ec', x:45, y:310, w:320, h:54,
+      enT:'Stage III: Extracardiac Conduit Fontan (2–5 yr)', enS:'18–22 mm Gore-Tex + 4-mm Fenestration | No Atrial Suture',
+      ruT:'III этап: Экстракардиальный Фонтен (2–5 лет)', ruS:'Протез Gore-Tex 18–22 мм + фенестрация 4 мм | Без швов в ПП',
+      enD:'Performed with mild-mod CPB without DHCA/cross-clamp (or DHCA). Trim 18–22 mm Gore-Tex carefully to avoid compressing the short right pulmonary vein; 4-mm medial fenestration (Fig. 76-5A).',
+      ruD:'Возможен без DHCA и пережатия аорты. Протез 18–22 мм подгоняется точно, чтобы не сдавить короткую правую лёгочную вену; медиальная фенестрация 4 мм (Рис. 76-5A).' },
+
+    { id:'n_lt', x:455, y:310, w:320, h:54,
+      enT:'Stage III: Lateral Tunnel Fontan (2–5 yr, DHCA)', enS:'Excise RA–PA Dam + Fenestrated PTFE | Reliable Fenestration',
+      ruT:'III этап: Латеральный тоннель Фонтена (2–5 лет, DHCA)', ruS:'Иссечь перемычку ПП–ЛА + фенестр. PTFE | Надёжная фенестрация',
+      enD:'Performed under DHCA: excise previously placed PA–RA homograft dam and baffle IVC to PAs using fenestrated PTFE patch (Fig. 76-5B). Faster, avoids RPV compression, more reliable fenestration patency.',
+      ruD:'На DHCA: иссекают перемычку ЛА–ПП и формируют туннель от НПВ к ЛА фенестрированной заплатой PTFE (Рис. 76-5B). Быстрее, не сдавливает ПЛВ, надёжнее проходимость фенестрации.' }
+  ];
+
+  const EDGES = [
+    ['n_resus','n_mbt'], ['n_resus','n_sano'], ['n_resus','n_hyb'],
+    ['n_mbt','n_glenn'], ['n_sano','n_glenn'], ['n_hyb','n_glenn'],
+    ['n_mbt','n_hemi'], ['n_sano','n_hemi'], ['n_hyb','n_hemi'],
+    ['n_glenn','n_ec'], ['n_hemi','n_lt']
+  ];
+
+  const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+  function renderPresets() {
+    const box = document.getElementById('presets');
+    box.innerHTML = PRESETS.map(p => `<button data-p="${p.id}" class="${state.preset === p.id ? 'on' : ''}">${lang === 'ru' ? p.ru : p.en}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const p = PRESETS.find(x => x.id === b.dataset.p);
+      state.preset = p.id; state.risk = p.risk; state.shunt = p.shunt; state.track = p.track; state.selNode = p.node;
+      syncSegs(); renderAlg();
+    });
+  }
+
+  function syncSegs() {
+    Object.keys(SEG_TX).forEach(k => {
+      const el = document.getElementById('seg-' + k);
+      if (!el) return;
+      el.querySelectorAll('button').forEach(btn => {
+        const v = btn.dataset.v;
+        btn.classList.toggle('on', state[k] === v);
+        const lines = (SEG_TX[k][v][lang]).split('\n');
+        btn.innerHTML = lines[0] + (lines[1] ? `<br><span style="font-weight:500">${lines[1]}</span>` : '');
+      });
+    });
+  }
+
+  function computeAlg() {
+    const s1 = state.risk === 'hyb' ? 'n_hyb' : (state.shunt === 'sano' ? 'n_sano' : 'n_mbt');
+    const s2 = state.track === 'hemi' ? 'n_hemi' : 'n_glenn';
+    const s3 = state.track === 'hemi' ? 'n_lt' : 'n_ec';
+    const active = ['n_resus', s1, s2, s3];
+    const cls = state.risk === 'restr' ? 'bad' : state.risk === 'hyb' ? 'warn' : (state.shunt === 'sano' ? 'pur' : 'ok');
+
+    let recT = '', recB = '';
+    if (state.risk === 'restr') {
+      recT = lang === 'ru' ? 'Критический риск: рестриктивное/интактное МПС → немедленная атриосептэктомия / БАС' : 'Critical Alert: Intact/Restrictive ASD → Immediate Postdelivery Atrial Decompression';
+      recB = lang === 'ru'
+        ? 'При выявлении рестриктивного МПС на 20-й неделе родоразрешение планируют в центре с готовностью к <b>экстренной атриосептэктомии или катетерной БАС со стентированием</b> сразу после рождения; затем I этап Норвуда (Сано 5.0 мм или мБТШ 4.0 мм).'
+        : 'Prenatally detected intact/restrictive atrial septum mandates term delivery at a center capable of <b>immediate postdelivery atrial septectomy or catheter septostomy + stenting</b>, followed by Stage I Norwood (Sano 5.0 mm or mBT ~4.0 mm).';
+    } else if (state.risk === 'hyb') {
+      recT = lang === 'ru' ? 'Гибридный I этап → Расширенный II этап (внимание: RAAO ~25%)' : 'High-Risk Hybrid Stage I → Comprehensive Stage II (Watch ~25% RAAO)';
+      recB = lang === 'ru'
+        ? 'Стентирование ОАП и МПС + двусторонний бандаж ЛА без неонатального ИК (78.5% выживаемость у 14 новорождённых высокого риска). У ~25% развивается <b>реверсная коарктация (RAAO)</b>; II этап требует удаления стентов, DKS, пластики дуги и снятия манжет.'
+        : 'Ductal stenting + atrial septostomy/stent + bilateral PA bands avoid neonatal CPB/arrest (78.5% survival in 14 high-risk neonates). <b>Reverse coarctation (RAAO) occurs in ~25%</b>; Stage II requires comprehensive stent removal, DKS/arch repair, and PA debanding.';
+    } else {
+      recT = lang === 'ru'
+        ? `Стандартная 3-этапная паллиация: Норвуд (${state.shunt==='sano'?'Сано 5.0 мм':'мБТШ ~4.0 мм'}) → ${state.track==='hemi'?'Полу-Фонтен → Лат. тоннель':'Гленн → Экстракард. кондуит'}`
+        : `Standard 3-Stage Palliation: Norwood (${state.shunt==='sano'?'Sano 5.0 mm':'mBT ~4.0 mm'}) → ${state.track==='hemi'?'Hemi-Fontan → Lat. Tunnel':'Glenn → Extracardiac Conduit'}`;
+      recB = lang === 'ru'
+        ? 'Стартовая инфузия ПГЕ₁ (0.01–0.025 мкг/кг/мин), комнатный воздух, домашний мониторинг после выписки (снижает межэтапную летальность с 15.8% до 0%). II этап выполняют в 4–6 мес (избегать < 3 мес); III этап — в 2–5 лет с фенестрацией 4 мм.'
+        : 'Start PGE₁ (0.01–0.025 µg/kg/min) on room air, discharge with home surveillance (cuts interstage death from 15.8% to 0%). Perform Stage II at 4–6 mo (avoid < 3 mo) and Stage III Fontan at 2–5 yr with a 4-mm fenestration.';
+    }
+
+    const kpis = [
+      { l: lang === 'ru' ? 'I этап' : 'Stage I', v: state.risk==='hyb' ? (lang==='ru'?'Гибрид (ОАП+ЛА)':'Hybrid (PDA+PAB)') : (state.shunt==='sano'?(lang==='ru'?'Сано 5.0 мм ПЖ-ЛА':'Sano 5.0 mm RV-PA'):(lang==='ru'?'мБТШ ~4.0 мм':'mBT ~4.0 mm')), c: cls },
+      { l: lang === 'ru' ? 'II → III этап' : 'Stage II → III', v: state.track==='hemi'?(lang==='ru'?'Полу-Фонтен→ЛТ':'Hemi-F → Lat. Tunnel'):(lang==='ru'?'Гленн → ЭК 18–22':'Glenn → EC 18–22'), c: 'ac' },
+      { l: state.risk==='hyb' ? (lang==='ru'?'Гибрид (Galantowicz)':'Hybrid Surv.') : (lang === 'ru' ? 'SVR 12 мес' : 'SVR 12-mo TFS'), v: state.risk==='hyb' ? (lang==='ru'?'78.5% госп. (n=14)':'78.5% Hosp. (n=14)') : (state.shunt==='sano' ? '74% (P=0.01)' : '64% (Equal >12m)'), c: state.risk==='hyb' ? 'warn' : (state.shunt==='sano' ? 'ok' : 'warn') },
+      { l: lang === 'ru' ? 'Межэтапно (дома)' : 'Home Monit.', v: '15.8% → 0%', c: 'ok' }
+    ];
+
+    return { active, cls, kpis, recT, recB };
+  }
+
+  function renderAlg() {
+    const res = computeAlg();
+    const edgesG = document.getElementById('svg-edges');
+    const nodesG = document.getElementById('svg-nodes');
+    const actSet = new Set(res.active);
+
+    edgesG.innerHTML = EDGES.map(([a, b]) => {
+      const na = nodeMap[a], nb = nodeMap[b];
+      const on = actSet.has(a) && actSet.has(b);
+      const x1 = na.x + na.w/2, y1 = na.y + na.h, x2 = nb.x + nb.w/2, y2 = nb.y;
+      const my = (y1 + y2) / 2;
+      const eCls = on ? ('edge on-' + res.cls) : 'edge';
+      return `<path class="${eCls}" d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    nodesG.innerHTML = NODES.map(n => {
+      const on = actSet.has(n.id);
+      const sel = state.selNode === n.id;
+      const aCls = on ? ('active-' + res.cls) : 'dim';
+      return `<g class="node-g ${aCls} ${sel ? 'sel' : ''}" data-nid="${n.id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 19}">${lang === 'ru' ? n.ruT : n.enT}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 35}">${lang === 'ru' ? n.ruS : n.enS}</text>
+      </g>`;
+    }).join('');
+
+    nodesG.querySelectorAll('.node-g').forEach(g => g.onclick = () => {
+      state.selNode = g.dataset.nid;
+      renderAlg();
+    });
+
+    const sn = nodeMap[state.selNode] || nodeMap.n_resus;
+    document.getElementById('insp-title').textContent = lang === 'ru' ? sn.ruT : sn.enT;
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.ruD : sn.enD;
+
+    document.getElementById('kpis').innerHTML = res.kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rb = document.getElementById('rec-box');
+    rb.className = 'rec ' + res.cls;
+    document.getElementById('rec-title').textContent = res.recT;
+    document.getElementById('rec-body').innerHTML = res.recB;
+    postHeight();
+  }
+
+  function renderMon() {
+    const alert = state.spo2 === 'low' || state.w24 === 'loss' || state.w3d === 'poor';
+    const box = document.getElementById('mon-verdict');
+    box.className = 'rec ' + (alert ? 'bad' : 'ok');
+    document.getElementById('mon-vt').textContent = alert
+      ? (lang === 'ru' ? 'ТРЕВОГА: Немедленно связаться с кардиохирургической командой!' : 'RED FLAG: Contact Surgical / Cardiology Team Immediately!')
+      : (lang === 'ru' ? 'Показатели в пределах нормы (продолжать дневник)' : 'Within Surveillance Thresholds (Continue Daily Log)');
+    document.getElementById('mon-vb').innerHTML = alert
+      ? (lang === 'ru' ? 'Критерии тревоги (Ghanayem): <b>SpO₂ &lt; 70%</b>, острая потеря массы <b>&gt; 30 г/24 ч</b> или прибавка <b>&lt; 20 г за 3 дня</b>. Программа домашнего мониторинга снизила межэтапную летальность с <b>15.8% до 0%</b>.' : 'Trigger criteria (Ghanayem): <b>SpO₂ &lt; 70%</b>, acute weight loss <b>&gt; 30 g/24 h</b>, or gain <b>&lt; 20 g over 3 days</b>. Home surveillance reduced interstage attrition from <b>15.8% to 0%</b>.')
+      : (lang === 'ru' ? 'Ежедневное измерение массы тела и сатурации дома позволяет выявлять угрозу шунту или перегрузку до декомпенсации (историческая межэтапная летальность <b>15.8% → 0%</b>).' : 'Daily weight & SpO₂ home logs detect shunt compromise or evolving failure early (interstage mortality reduced from <b>15.8% to 0%</b>).');
+
+    document.getElementById('pge-t').textContent = lang === 'ru' ? 'Предоперационная стабилизация и ловушка кислорода' : 'Medical Resuscitation & Oxygen Trap';
+    document.getElementById('pge-b').innerHTML = lang === 'ru'
+      ? '• <b>ПГЕ₁:</b> <b>0.01–0.025 мкг/кг/мин</b> (побочные эффекты: гипотензия и апноэ).<br>• <b>Избегайте O₂:</b> дополнительный кислород снижает PVR, повышает <b>Qp:Qs</b> и вызывает системную гипоперфузию/ацидоз.<br>• Большинство детей стабильнее на <b>естественном дыхании</b> без интубации.'
+      : '• <b>PGE₁:</b> <b>0.01–0.025 µg/kg/min</b> (dose-dependent hypotension & apnea).<br>• <b>Avoid supplemental O₂:</b> acts as pulmonary vasodilator, drops PVR, surges <b>Qp:Qs</b>, and steals systemic perfusion.<br>• Most infants maintain better hemodynamics breathing via a <b>natural airway</b>.';
+
+    const subs = lang === 'ru' ? [
+      ['Атрезия Ао + Атрезия МК', 40, 'var(--red)'],
+      ['Стеноз Ао + Стеноз МК', 30, 'var(--amb)'],
+      ['Атрезия Ао + Стеноз МК', 30, 'var(--ac)'],
+      ['Внесердечные аномалии', 25, 'var(--pur)'],
+      ['Левосторонняя ВПВ → КС', 15, 'var(--tx2)'],
+      ['Хромосомные аномалии (Тёрнер XO)', 5, 'var(--grn)']
+    ] : [
+      ['Aortic Atresia + Mitral Atresia', 40, 'var(--red)'],
+      ['Aortic Stenosis + Mitral Stenosis', 30, 'var(--amb)'],
+      ['Aortic Atresia + Mitral Stenosis', 30, 'var(--ac)'],
+      ['Noncardiac Malformations', 25, 'var(--pur)'],
+      ['Left SVC → Coronary Sinus', 15, 'var(--tx2)'],
+      ['Chromosomal Anomalies (Turner XO)', 5, 'var(--grn)']
+    ];
+    document.getElementById('sub-bars').innerHTML = subs.map(([l, v, c]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${v*2}%;background:${c}"></div></div><div class="bar-num">${v}%</div></div>`
+    ).join('');
+
+    document.getElementById('sub-note').textContent = lang === 'ru'
+      ? 'Эпидемиология: 5% всех ВПС (~1.8 на 10,000), ~25% кардиальных смертей в 1-ю неделю жизни; риск повтора 2.2% (1 сибс) и 6% (2 сибса). При сочетании с нерестриктивным ДМЖП (~5% при атрезии Ао) ЛЖ и МК развиты нормально.'
+      : 'Epidemiology: 5% of CHD (~1.8 per 10,000), ~25% of cardiac deaths in week 1; recurrence 2.2% (1 sibling) & 6% (2 siblings). When aortic atresia coexists with an unrestrictive VSD (~5%), LV and MV develop normally.';
+
+    const balSvg = document.getElementById('bal-svg');
+    balSvg.innerHTML = lang === 'ru' ? `
+      <rect x="14" y="10" width="792" height="36" rx="8" fill="var(--card)" stroke="var(--bd)"/>
+      <text class="ntxt" x="410" y="32" style="font-size:11.5px;fill:var(--ac)">Гемодинамика баланса СГЛОС (Рис. 76-1): единый ПЖ → ЛА + ОАП (цель: сбалансированное Qp:Qs)</text>
+      <rect x="30" y="64" width="230" height="160" rx="12" fill="rgba(56,189,248,.08)" stroke="var(--ac)"/>
+      <text class="ntxt" x="145" y="92">Лёгкие (PVR)</text>
+      <text class="nsub" x="145" y="114">Доп. O₂ / гипервентиляция</text>
+      <text class="nsub" x="145" y="132" style="fill:var(--red);font-weight:700">↓ PVR → гиперволемия МКК</text>
+      <text class="nsub" x="145" y="152">Обкрадывание коронарного</text>
+      <text class="nsub" x="145" y="168">и системного кровотока</text>
+      <rect x="295" y="64" width="230" height="160" rx="12" fill="rgba(167,139,250,.1)" stroke="var(--pur)" stroke-width="2"/>
+      <text class="ntxt" x="410" y="92">Единый ПЖ (Сист.+Лёг.)</text>
+      <text class="nsub" x="410" y="114">Нерестриктивное МПС</text>
+      <text class="nsub" x="410" y="132">+ открытый ОАП (ПГЕ₁)</text>
+      <text class="nsub" x="410" y="154" style="fill:var(--grn);font-weight:700">Комнатный воздух (естеств. дыхание)</text>
+      <text class="nsub" x="410" y="174">Сбалансированное Qp:Qs</text>
+      <rect x="560" y="64" width="230" height="160" rx="12" fill="rgba(248,113,113,.08)" stroke="var(--red)"/>
+      <text class="ntxt" x="675" y="92">Системный круг (SVR)</text>
+      <text class="nsub" x="675" y="114">Закрытие ОАП без ПГЕ₁</text>
+      <text class="nsub" x="675" y="132" style="fill:var(--red);font-weight:700">Шок, ацидоз, сепсисоподобная картина</text>
+      <text class="nsub" x="675" y="152">Бледность, слабый пульс на бедре</text>
+      <text class="nsub" x="675" y="168">Ишемия почек и печени</text>
+      <line x1="295" y1="144" x2="262" y2="144" stroke="var(--ac)" stroke-width="3"/>
+      <line x1="525" y1="144" x2="558" y2="144" stroke="var(--red)" stroke-width="3"/>
+    ` : `
+      <rect x="14" y="10" width="792" height="36" rx="8" fill="var(--card)" stroke="var(--bd)"/>
+      <text class="ntxt" x="410" y="32" style="font-size:11.5px;fill:var(--ac)">HLHS Balanced Physiology (Fig. 76-1): Single RV → PA + PDA (Target: Balanced Qp:Qs)</text>
+      <rect x="30" y="64" width="230" height="160" rx="12" fill="rgba(56,189,248,.08)" stroke="var(--ac)"/>
+      <text class="ntxt" x="145" y="92">Pulmonary Bed (PVR)</text>
+      <text class="nsub" x="145" y="114">Excess O₂ / Hyperventilation</text>
+      <text class="nsub" x="145" y="132" style="fill:var(--red);font-weight:700">↓ PVR → ↑ Qp:Qs Overcirculation</text>
+      <text class="nsub" x="145" y="152">Steals systemic &amp; coronary</text>
+      <text class="nsub" x="145" y="168">perfusion → acidosis</text>
+      <rect x="295" y="64" width="230" height="160" rx="12" fill="rgba(167,139,250,.1)" stroke="var(--pur)" stroke-width="2"/>
+      <text class="ntxt" x="410" y="92">Single RV (PA + PDA)</text>
+      <text class="nsub" x="410" y="114">Unrestrictive ASD</text>
+      <text class="nsub" x="410" y="132">+ Patent Ductus (PGE₁)</text>
+      <text class="nsub" x="410" y="154" style="fill:var(--grn);font-weight:700">Room Air (Natural Airway)</text>
+      <text class="nsub" x="410" y="174">Balanced Qp:Qs Output</text>
+      <rect x="560" y="64" width="230" height="160" rx="12" fill="rgba(248,113,113,.08)" stroke="var(--red)"/>
+      <text class="ntxt" x="675" y="92">Systemic Bed (SVR)</text>
+      <text class="nsub" x="675" y="114">Ductal Closure (No PGE₁)</text>
+      <text class="nsub" x="675" y="132" style="fill:var(--red);font-weight:700">Shock, Acidosis, Sepsis-Mimic</text>
+      <text class="nsub" x="675" y="152">Weak femoral pulses, pallor</text>
+      <text class="nsub" x="675" y="168">Hepatic &amp; renal injury</text>
+      <line x1="295" y1="144" x2="262" y2="144" stroke="var(--ac)" stroke-width="3"/>
+      <line x1="525" y1="144" x2="558" y2="144" stroke="var(--red)" stroke-width="3"/>
+    `;
+    postHeight();
+  }
+
+  function renderOut() {
+    const reint = lang === 'ru' ? [
+      ['Имплантация / ревизия ЭКС', 48, 'var(--ac)'],
+      ['Прочие процедуры', 14, 'var(--tx2)'],
+      ['Включение печёночных вен', 13, 'var(--pur)'],
+      ['Ревизия тоннеля / кондуита', 11, 'var(--amb)'],
+      ['Трансплантация сердца', 7, 'var(--red)'],
+      ['Создание / расшир. фенестрации', 5, 'var(--grn)'],
+      ['Изолированная коррекция АВК', 2, 'var(--tx2)']
+    ] : [
+      ['Pacemaker Insertion / Revision', 48, 'var(--ac)'],
+      ['Other Procedures', 14, 'var(--tx2)'],
+      ['Excluded Hepatic Vein Inclusion', 13, 'var(--pur)'],
+      ['Tunnel / Conduit Revision', 11, 'var(--amb)'],
+      ['Cardiac Transplantation', 7, 'var(--red)'],
+      ['Fenestration Creation / Enlarg.', 5, 'var(--grn)'],
+      ['Isolated AVV Repair / Replace', 2, 'var(--tx2)']
+    ];
+    document.getElementById('reint-bars').innerHTML = reint.map(([l, v, c]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${v*1.9}%;background:${c}"></div></div><div class="bar-num">${v}%</div></div>`
+    ).join('');
+
+    document.getElementById('tx-wt').textContent = lang === 'ru' ? 'Исходы трансплантации после Фонтена (Petko)' : 'Post-Fontan Transplant Mortality (Petko)';
+    document.getElementById('tx-wb').innerHTML = lang === 'ru'
+      ? 'Медиана до реоперации после Фонтена — <b>3.6 года</b>. Самое частая реинтервенция — <b>ЭКС (48%)</b>. Наибольшая госпитальная летальность — при <b>трансплантации сердца (44%)</b>, на долю которой пришлось <b>80% всех ранних смертей</b>.'
+      : 'Median time to reintervention post-Fontan was <b>3.6 years</b>. Pacemaker insertion/revision was #1 (<b>48%</b>), whereas heart transplantation carried <b>44% hospital mortality</b> (accounting for <b>80% of early deaths</b>).';
+
+    const rows = lang === 'ru' ? [
+      ['Серия / Исследование', 'Выборка и сравнение', 'Ключевой результат'],
+      ['CHOP Историческая (1984–1999)', '840 детей (I этап)', 'Выживаемость 1/2/5/10/15 лет = 51/43/40/39/39%; 3-лет. выросла 28%→66%'],
+      ['Милуоки (115 больных)', '1992–96 vs 1996–2001', 'Госпитальная выж.: 53% → 93%; до II этапа: 44% → 81% (SvO₂, феноксибензамин)'],
+      ['NIH SVR Trial (Ohye 2010)', 'РКИ: Сано ПЖ–ЛА vs мБТШ', '12-мес выж. без трансплантации: 74% vs 64% (P=0.01); >12 мес различий нет'],
+      ['CHOP Фонтен (332 больных)', '281 ЛТ + 51 ЭК', 'Госпитальная выж. 93.4%; хорошее/отл. здоровье у 94.6%; без ограничений 34.2%'],
+      ['Торонто vs Чарлстон (ДСУ)', 'ЭК vs Латеральный тоннель', 'Торонто: ДСУ/СВТ выше в ЛТ; Чарлстон: ДСУ 59% в ЭК vs 21% в ЛТ (3 vs 0 ЭКС)']
+    ] : [
+      ['Series / Trial', 'Cohort & Comparison', 'Key Outcome'],
+      ['CHOP Historical (1984–1999)', '840 Stage I patients', '1/2/5/10/15-yr survival = 51/43/40/39/39%; 3-yr improved 28%→66%'],
+      ['Milwaukee (115 pts)', '1992–96 vs 1996–2001', 'Hospital surv.: 53% → 93%; to Stage II: 44% → 81% (SvO₂, phenoxybenzamine)'],
+      ['NIH SVR Trial (Ohye 2010)', 'RCT: Sano RV–PA vs mBT', '12-mo transplant-free surv.: 74% vs 64% (P=0.01); no diff > 12 mo'],
+      ['CHOP Fontan (332 pts)', '281 LT + 51 EC', '93.4% hosp. survival; 94.6% good/excellent health; 34.2% no activity limit'],
+      ['Toronto vs Charleston (SND)', 'Extracardiac vs Lat. Tunnel', 'Toronto: higher SND/SVT in LT; Charleston: SND 59% EC vs 21% LT (3 vs 0 PM)']
+    ];
+    document.getElementById('trials-tbl').innerHTML = '<tr>' + rows[0].map(c => `<th>${c}</th>`).join('') + '</tr>'
+      + rows.slice(1).map(r => '<tr>' + r.map((c, i) => `<td>${i===0?'<b>'+c+'</b>':c}</td>`).join('') + '</tr>').join('');
+    postHeight();
+  }
+
+  function applyLang() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('lnk-back').textContent = t.back;
+    document.getElementById('nav-title').textContent = t.nav;
+    document.getElementById('hdr-title').textContent = t.title;
+    document.getElementById('hdr-sub').textContent = t.sub;
+    document.getElementById('tab-alg-btn').textContent = t.t1;
+    document.getElementById('tab-mon-btn').textContent = t.t2;
+    document.getElementById('tab-out-btn').textContent = t.t3;
+    document.getElementById('p-hdr').textContent = t.phdr;
+    document.getElementById('f-hdr').textContent = t.fhdr;
+    document.getElementById('lbl-risk').textContent = t.lrisk;
+    document.getElementById('lbl-shunt').textContent = t.lshunt;
+    document.getElementById('lbl-track').textContent = t.ltrack;
+    document.getElementById('mon-hdr').textContent = t.monHdr;
+    document.getElementById('lbl-spo2').textContent = t.lspo2;
+    document.getElementById('lbl-w24').textContent = t.lw24;
+    document.getElementById('lbl-w3d').textContent = t.lw3d;
+    document.getElementById('sub-hdr').textContent = t.subHdr;
+    document.getElementById('reint-hdr').textContent = t.reintHdr;
+    document.getElementById('trials-hdr').textContent = t.trialsHdr;
+    renderPresets();
+    syncSegs();
+    renderAlg();
+    renderMon();
+    renderOut();
+  }
+
+  ['risk','shunt','track','spo2','w24','w3d'].forEach(k => {
+    const el = document.getElementById('seg-' + k);
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      state[k] = b.dataset.v;
+      if (['risk','shunt','track'].includes(k)) state.preset = '';
+      renderPresets();
+      syncSegs();
+      if (['risk','shunt','track'].includes(k)) renderAlg();
+      if (['spo2','w24','w3d'].includes(k)) renderMon();
+    });
+  });
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'hlhs-management-simulator' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','mon','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-mon-btn').onclick = () => activateTab('mon');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','mon','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

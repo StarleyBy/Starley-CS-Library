@@ -641,5 +641,35 @@
         "titleEn": "Interactive CC-TGA Clinical Pathway, Conduction Safety & LV Retraining Simulator"
       }
     ]
+  },
+  {
+    "id": "hlhs-management-simulator",
+    "titleRu": "Интерактивный симулятор СГЛОС: 3-этапная паллиация (Норвуд / Сано / Гибрид), домашний мониторинг и данные SVR",
+    "titleEn": "HLHS 3-Stage Palliation (Norwood / Sano / Hybrid), Home Surveillance & SVR Outcomes Simulator",
+    "descriptionRu": "Интерактивный клинический модуль к главе 76: выбор источника ЛК на I этапе (мБТШ ~4.0 мм vs Сано 5.0 мм vs Гибрид с риском RAAO ~25%), II этап (Гленн vs полу-Фонтен в 4–6 мес, не ранее 3 мес), III этап (экстракардиальный 18–22 мм vs латеральный тоннель с фенестрацией 4 мм), калькулятор тревог домашнего мониторинга (Ghanayem: 15.8% → 0%) и сравнение SVR / Petko / CHOP / Торонто vs Чарлстон.",
+    "descriptionEn": "Interactive clinical module for Ch. 76: Stage I pathway (mBT ~4.0 mm vs Sano 5.0 mm RV-PA vs Hybrid with ~25% RAAO risk), Stage II (Glenn vs Hemi-Fontan at 4–6 mo, avoid <3 mo), Stage III (18–22 mm extracardiac vs lateral tunnel with 4-mm fenestration), Ghanayem home surveillance checker (15.8% → 0%), and SVR / Petko / CHOP / Toronto vs Charleston outcome evidence.",
+    "path": "assets/interactive/hlhs-management-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "hypoplastic_left_heart_syndrome",
+      "norwood_procedure",
+      "sano_modification",
+      "hybrid_stage_i_palliation",
+      "fontan_completion"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 76 (Hypoplastic Left Heart Syndrome, Figs. 76-1–76-5; Peter J. Gruber & Thomas L. Spray)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-76",
+        "section": "SURGICAL THERAPY",
+        "titleRu": "Интерактивный симулятор 3-этапной паллиации СГЛОС (Норвуд / Сано / Гибрид) и исходов SVR",
+        "titleEn": "Interactive HLHS 3-Stage Norwood / Sano / Hybrid Pathway & SVR Outcomes Simulator"
+      }
+    ]
   }
 ]

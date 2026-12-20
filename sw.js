@@ -94,6 +94,7 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   './assets/interactive/tapvc-management-simulator.html',
   './assets/interactive/dtga-management-simulator.html',
   './assets/interactive/cctga-management-simulator.html',
+  './assets/interactive/hlhs-management-simulator.html',
     './slides.html',
     './assets/css/slides.css',
     './assets/js/slides.js',

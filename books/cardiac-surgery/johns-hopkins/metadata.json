@@ -634,6 +634,15 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-76.md",
+            "title": "76. Hypoplastic Left Heart Syndrome",
+            "russian": "76. Синдром гипоплазии левых отделов сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       }

@@ -44,9 +44,10 @@
       "chapter-72",
       "chapter-73",
       "chapter-74",
-      "chapter-75"
+      "chapter-75",
+      "chapter-76"
     ],
-    "totalQuestions": 209
+    "totalQuestions": 214
   },
   "questions": [
     {
@@ -6885,6 +6886,172 @@
         "bidirectional_glenn",
         "single_ventricle_palliation",
         "rv_to_pa_conduit"
+      ]
+    },
+    {
+      "id": 210,
+      "questionEn": "Which is the most common form of HLHS?",
+      "questionRu": "Какая анатомическая форма СГЛОС встречается наиболее часто?",
+      "optionsEn": {
+        "A": "Aortic stenosis with mitral stenosis",
+        "B": "Aortic atresia with mitral stenosis",
+        "C": "Aortic atresia with mitral atresia",
+        "D": "Aortic stenosis with mitral atresia",
+        "E": "Aortic atresia with interrupted aortic arch"
+      },
+      "optionsRu": {
+        "A": "Стеноз аорты со стенозом митрального клапана",
+        "B": "Атрезия аорты со стенозом митрального клапана",
+        "C": "Атрезия аорты с атрезией митрального клапана",
+        "D": "Стеноз аорты с атрезией митрального клапана",
+        "E": "Атрезия аорты с перерывом дуги аорты"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Aortic atresia with mitral atresia.</b></p><h3>🔬 Why It Is Correct</h3><p>By AV and semilunar valve morphology, <span style=\"color:#3498db\"><b>aortic atresia with mitral atresia</b></span> is the most frequent subset of HLHS, accounting for <b>40%</b> of cases.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; B:</b> <b>Aortic stenosis with mitral stenosis</b> and <b>aortic atresia with mitral stenosis</b> each account for approximately <b>30%</b> of HLHS cases.</li><li><b>D:</b> <b>Aortic stenosis with mitral atresia</b> is rare.</li><li><b>E:</b> Interruption of the aortic arch associated with HLHS is rare (<b>&lt; 5%</b>).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">HLHS Subsets (Fig. 76-1): AA + MA = 40% (#1) | AS + MS = 30% | AA + MS = 30% | AS + MA / IAA = Rare (&lt;5%).</span></p><h3>✅ Take-home Message</h3><p>Combined aortic atresia and mitral atresia accounts for 40% of HLHS cases, followed by AS/MS (30%) and AA/MS (30%).</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Атрезия аорты с атрезией митрального клапана.</b></p><h3>🔬 Почему это верно</h3><p>По морфологии АВ- и полулунных клапанов самым частым вариантом СГЛОС является <span style=\"color:#3498db\"><b>сочетание атрезии аорты и митральной атрезии</b></span>, на долю которого приходится <b>40%</b> всех случаев.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и B:</b> <b>Стеноз аорты со стенозом МК</b> и <b>атрезия аорты со стенозом МК</b> составляют примерно по <b>30%</b> каждый.</li><li><b>D:</b> <b>Стеноз аорты с митральной атрезией</b> встречается редко.</li><li><b>E:</b> Сочетание СГЛОС с перерывом дуги аорты — редкий вариант (<b>&lt; 5%</b>).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Подтипы СГЛОС (Рис. 76-1): АА + МА = 40% (№1) | АС + МС = 30% | АА + МС = 30% | АС + МА / ПДА = редко (&lt;5%).</span></p><h3>✅ Итог</h3><p>Атрезия аорты в сочетании с атрезией митрального клапана — наиболее частый анатомический вариант СГЛОС (40%).</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "hypoplastic_left_heart_syndrome"
+      ]
+    },
+    {
+      "id": 211,
+      "questionEn": "Which is correct regarding epidemiology of HLHS?",
+      "questionRu": "Какое утверждение об эпидемиологии СГЛОС верно?",
+      "optionsEn": {
+        "A": "The syndrome is responsible for nearly 50 percent of cardiac deaths during the first week of life.",
+        "B": "There is a slight male predominance.",
+        "C": "Up to 20 percent will have a chromosomal abnormality.",
+        "D": "Williams syndrome is the most common associated syndrome lesion.",
+        "E": "Recurrence rate is less than 1 percent for one affected sibling."
+      },
+      "optionsRu": {
+        "A": "Синдром обусловливает почти 50% кардиальных смертей на первой неделе жизни.",
+        "B": "Отмечается небольшое преобладание лиц мужского пола.",
+        "C": "До 20% пациентов имеют хромосомные аномалии.",
+        "D": "Синдром Вильямса — наиболее частый ассоциированный синдром.",
+        "E": "Риск повторения в семье при одном больном сибсе составляет менее 1%."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: There is a slight male predominance.</b></p><h3>🔬 Why It Is Correct</h3><p>HLHS affects approximately <b>1.8 per 10,000</b> live births (<b>5%</b> of CHD) and demonstrates a <span style=\"color:#3498db\"><b>slight male predominance</b></span>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> HLHS causes nearly <b>25%</b> (not 50%) of cardiac deaths during the first week of life.</li><li><b>C:</b> Only about <b>5%</b> have chromosomal abnormalities (typically trisomy 13, 18, or 21), whereas <b>25%</b> have noncardiac malformations.</li><li><b>D:</b> Among syndromic associations, <b>Turner syndrome (monosomy X)</b> is most common (not Williams syndrome).</li><li><b>E:</b> Family recurrence is <b>2.2%</b> for one affected sibling and <b>6%</b> for two affected siblings.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">HLHS Epidemiology: 5% CHD (~1.8/10,000) | Slight male predominance | 25% wk-1 deaths | 25% noncardiac | 5% chromosomal (Turner #1) | Recurrence 2.2% / 6%.</span></p><h3>✅ Take-home Message</h3><p>HLHS shows a slight male predominance, causes ~25% of first-week cardiac deaths, carries ~5% chromosomal anomalies (Turner syndrome #1), and has a 2.2% sibling recurrence risk.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Отмечается небольшое преобладание лиц мужского пола.</b></p><h3>🔬 Почему это верно</h3><p>СГЛОС встречается с частотой около <b>1.8 на 10,000</b> живорождённых (<b>5%</b> всех ВПС) и характеризуется <span style=\"color:#3498db\"><b>небольшим преобладанием мальчиков</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> СГЛОС вызывает почти <b>25%</b> (а не 50%) смертей от болезней сердца на 1-й неделе жизни.</li><li><b>C:</b> Хромосомные нарушения (обычно трисомии 13, 18, 21) встречаются примерно у <b>5%</b> (внесердечные пороки — у <b>25%</b>).</li><li><b>D:</b> Среди синдромальной патологии чаще всего выявляется <b>синдром Шерешевского–Тёрнера (моносомия X)</b>.</li><li><b>E:</b> Риск повторения составляет <b>2.2%</b> при 1 больном сибсе и <b>6%</b> при 2 больных сибсах.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Эпидемиология СГЛОС: 5% ВПС (~1.8/10 000) | Небольшое преобладание мальчиков | 25% смертей 1-й нед. | 5% хромосомных (Тёрнер №1) | Рецидив 2.2% / 6%.</span></p><h3>✅ Итог</h3><p>Для СГЛОС характерны небольшое преобладание мальчиков, ~25% неонатальной смертности 1-й недели, ~5% хромосомных аномалий (чаще синдром Тёрнера) и 2.2% риск при 1 больном сибсе.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle"
+      ],
+      "tags": [
+        "hypoplastic_left_heart_syndrome"
+      ]
+    },
+    {
+      "id": 212,
+      "questionEn": "Which is correct regarding stage I reconstruction for HLHS?",
+      "questionRu": "Какое утверждение относительно I этапа реконструкции при СГЛОС верно?",
+      "optionsEn": {
+        "A": "DHCA is required for stage I techniques.",
+        "B": "The interatrial septum is carefully fenestrated to calibrate shunting.",
+        "C": "The aortotomy is carried under the arch just proximal to the ductus arteriosus.",
+        "D": "The proximal end of the Sano shunt is performed with the heart beating.",
+        "E": "The hybrid stage I repair is associated with reverse coarctation."
+      },
+      "optionsRu": {
+        "A": "Для всех методик I этапа обязательна глубокая гипотермическая остановка кровообращения (DHCA).",
+        "B": "Межпредсердную перегородку аккуратно фенестрируют для калибровки сброса.",
+        "C": "Аортотомию проводят по дуге непосредственно проксимальнее артериального протока.",
+        "D": "Проксимальный анастомоз кондуита Сано выполняют на работающем сердце.",
+        "E": "Гибридная паллиация I этапа ассоциирована с развитием реверсной коарктации."
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: The hybrid stage I repair is associated with reverse coarctation.</b></p><h3>🔬 Why It Is Correct</h3><p>In hybrid Stage I palliation, the distal end of the ductal stent can obstruct the proximal aortic arch—causing <span style=\"color:#3498db\"><b>reverse coarctation (retrograde aortic arch obstruction, RAAO) in ~25% of patients</b></span>, threatening coronary and cerebral perfusion especially in aortic atresia.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Either <b>DHCA</b> or <b>selective antegrade continuous cerebral perfusion</b> may be used for Stage I palliation.</li><li><b>B:</b> The interatrial septum is <b>completely excised</b> (atrial septectomy) to guarantee unrestrictive mixing.</li><li><b>C:</b> The aortotomy is carried under the arch <b>~1 cm distal (past) the ductal insertion site</b>, excising all redundant ductal tissue to prevent recoarctation.</li><li><b>D:</b> The proximal anastomosis of the <b>5.0-mm RV–PA (Sano) conduit</b> is performed <b>with the heart arrested</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Stage I HLHS: DHCA or ACP | Complete atrial septectomy | Aortotomy ~1 cm PAST PDA (excise ductal tissue) | Sano proximal = arrested heart | Hybrid = ~25% reverse coarctation.</span></p><h3>✅ Take-home Message</h3><p>Hybrid Stage I carries a ~25% incidence of reverse coarctation (RAAO); surgical Stage I requires complete atrial septectomy, ductal excision past the PDA, and arrested-heart proximal Sano anastomosis.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Гибридная паллиация I этапа ассоциирована с развитием реверсной коарктации.</b></p><h3>🔬 Почему это верно</h3><p>При гибридном I этапе дистальный край стента ОАП может перекрывать проксимальную дугу аорты, вызывая <span style=\"color:#3498db\"><b>реверсную коарктацию (ретроградную обструкцию дуги, RAAO) примерно у 25% больных</b></span>, что особенно опасно при атрезии аорты.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> На I этапе применимы как <b>DHCA</b>, так и <b>непрерывная антеградная церебральная перфузия</b>.</li><li><b>B:</b> Межпредсердную перегородку <b>полностью иссекают</b> (атриосептэктомия) для свободного смешивания.</li><li><b>C:</b> Аортотомию продлевают <b>на ~1 см дистальнее места впадения ОАП</b> с полным иссечением дуктальной ткани.</li><li><b>D:</b> Проксимальный анастомоз <b>кондуита Сано (5.0 мм ПЖ–ЛА)</b> формируют <b>на остановленном сердце</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">I этап СГЛОС: DHCA или АЦП | Полная септэктомия | Разрез дуги за ОАП (~1 см) | Проксимальный Сано — на остановленном сердце | Гибрид = ~25% RAAO.</span></p><h3>✅ Итог</h3><p>Специфическим осложнением гибридного I этапа служит реверсная коарктация (~25%), а при открытом I этапе обязательны полная септэктомия и продление аортотомии за ОАП.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle"
+      ],
+      "tags": [
+        "hypoplastic_left_heart_syndrome",
+        "norwood_procedure",
+        "hybrid_stage_i_palliation",
+        "sano_modification",
+        "damus_kaye_stansel_procedure"
+      ]
+    },
+    {
+      "id": 213,
+      "questionEn": "Which is correct regarding stage II reconstruction for HLHS?",
+      "questionRu": "Какое утверждение относительно II этапа реконструкции при СГЛОС верно?",
+      "optionsEn": {
+        "A": "A Glenn shunt is preferred for patients eventually requiring a lateral tunnel operation.",
+        "B": "Use of a cavopulmonary anastomosis before 3 months of age is associated with increased hypoxia.",
+        "C": "The hemi-Fontan procedure sets the patient up for an extracardiac conduit.",
+        "D": "The SVC is anastomosed as far laterally as possible during the Glenn procedure.",
+        "E": "Partial bypass is required for the hemi-Fontan procedure."
+      },
+      "optionsRu": {
+        "A": "Шунт Гленна предпочтителен у пациентов, которым в последующем планируется латеральный тоннель Фонтена.",
+        "B": "Выполнение кавопульмонального анастомоза в возрасте до 3 месяцев ассоциировано с нарастанием гипоксемии.",
+        "C": "Операция полу-Фонтена подготавливает пациента к экстракардиальному кондуиту.",
+        "D": "При операции Гленна ВПВ анастомозируют как можно латеральнее.",
+        "E": "Для выполнения операции полу-Фонтена требуется частичное искусственное кровообращение."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Use of a cavopulmonary anastomosis before 3 months of age is associated with increased hypoxia.</b></p><h3>🔬 Why It Is Correct</h3><p>Stage II superior cavopulmonary anastomosis is typically performed at <b>4 to 6 months</b> of age; performing it <span style=\"color:#3498db\"><b>before 3 months of age causes increased hypoxia and upper-body venous congestion</b></span> due to elevated neonatal PVR.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; C:</b> A <b>bidirectional Glenn</b> sets up an <b>extracardiac conduit Fontan</b>, whereas a <b>hemi-Fontan</b> sets up a <b>lateral tunnel Fontan</b>.</li><li><b>D:</b> During a Glenn, the SVC is anastomosed to the superior aspect of the right PA <b>as far medially as possible</b> toward the left PA.</li><li><b>E:</b> The <b>hemi-Fontan</b> is usually performed under <b>deep hypothermic circulatory arrest (DHCA)</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Stage II HLHS (~4–6 mo, avoid &lt;3 mo): Glenn (SVC→RPA medially) ⇒ Extracardiac Conduit | Hemi-Fontan (DHCA, homograft dam) ⇒ Lateral Tunnel.</span></p><h3>✅ Take-home Message</h3><p>Stage II is delayed until 4–6 months (&lt;3 months increases hypoxia and SVC congestion); Glenn pairs with extracardiac Fontan while hemi-Fontan (under DHCA) pairs with lateral tunnel Fontan.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Выполнение кавопульмонального анастомоза в возрасте до 3 месяцев ассоциировано с нарастанием гипоксемии.</b></p><h3>🔬 Почему это верно</h3><p>II этап обычно выполняют в <b>4–6 месяцев</b>; наложение кавопульмонального анастомоза <span style=\"color:#3498db\"><b>ранее 3 месяцев жизни сопровождается усилением гипоксемии и венозным застоем в верхней половине тела</b></span>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и C:</b> <b>Двунаправленный Гленн</b> готовит пациента к <b>экстракардиальному кондуиту</b>, а <b>полу-Фонтен</b> — к <b>латеральному тоннелю</b>.</li><li><b>D:</b> При шунте Гленна ВПВ подшивают к правой ЛА <b>максимально медиально</b> по направлению к левой ЛА.</li><li><b>E:</b> <b>Полу-Фонтен</b> выполняется в условиях <b>DHCA</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">II этап СГЛОС (~4–6 мес, не &lt;3 мес): Гленн (ВПВ→ПЛА медиально) ⇒ Экстракардиальный | Полу-Фонтен (DHCA, перемычка) ⇒ Латеральный тоннель.</span></p><h3>✅ Итог</h3><p>Кавопульмональный анастомоз ранее 3 месяцев повышает гипоксемию и застой; Гленн подготавливает к экстракардиальному Фонтену, а полу-Фонтен (на DHCA) — к латеральному тоннелю.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle",
+        "chd_shunts"
+      ],
+      "tags": [
+        "hypoplastic_left_heart_syndrome",
+        "bidirectional_glenn",
+        "deep_hypothermic_circulatory_arrest"
+      ]
+    },
+    {
+      "id": 214,
+      "questionEn": "Which is correct regarding outcomes after surgery for HLHS?",
+      "questionRu": "Какое утверждение об исходах хирургического лечения СГЛОС верно?",
+      "optionsEn": {
+        "A": "Ten-year survival is 25 percent.",
+        "B": "Need for ECMO or VAD support prior to operation does not affect operative mortality.",
+        "C": "Home monitoring programs do not significantly reduce interstage attrition.",
+        "D": "Use of an RV-PA conduit may improve outcomes after stage I reconstruction.",
+        "E": "The most common reintervention is revision of a lateral tunnel or extracardiac conduit."
+      },
+      "optionsRu": {
+        "A": "Десятилетняя выживаемость составляет 25%.",
+        "B": "Потребность в ЭКМО или VAD не влияет на госпитальную летальность.",
+        "C": "Программы домашнего мониторинга существенно не снижают межэтапную летальность.",
+        "D": "Использование кондуита ПЖ–ЛА способно улучшить ранние исходы после I этапа реконструкции.",
+        "E": "Наиболее частым повторным вмешательством является ревизия латерального тоннеля или экстракардиального кондуита."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Use of an RV-PA conduit may improve outcomes after stage I reconstruction.</b></p><h3>🔬 Why It Is Correct</h3><p>In the NIH Single Ventricle Reconstruction (SVR) randomized trial, <span style=\"color:#3498db\"><b>12-month transplantation-free survival was higher with the RV–PA (Sano) conduit than with the mBT shunt (74% vs 64%, P = 0.01)</b></span>, although the RV–PA group had more unintended interventions and survival converged beyond 12 months.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> In CHOP's 840-patient series, <b>10-year and 15-year survival was 39% (~40%)</b>, with later eras improving markedly.</li><li><b>B:</b> Need for <b>ECMO or VAD</b> support is a significant predictor of operative mortality after Stage I.</li><li><b>C:</b> <b>Home surveillance programs</b> (daily weight + SpO₂) cut interstage mortality from <b>15.8% to 0%</b>.</li><li><b>E:</b> In Petko's post-Fontan series, the #1 reintervention was <b>pacemaker insertion or revision (48%)</b>, whereas tunnel/conduit revision was <b>11%</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">HLHS Outcomes: SVR 12-mo TFS = 74% RV–PA vs 64% mBT (P=0.01, equal &gt;12 mo) | Home Monit. = 15.8%→0% | #1 Fontan Reint. = Pacemaker (48%).</span></p><h3>✅ Take-home Message</h3><p>The RV–PA conduit improved 12-month transplant-free survival in the SVR trial (74% vs 64%), home monitoring abolished interstage mortality in that series (15.8%→0%), and pacemaker procedures (48%) lead post-Fontan reinterventions.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Использование кондуита ПЖ–ЛА способно улучшить ранние исходы после I этапа реконструкции.</b></p><h3>🔬 Почему это верно</h3><p>В рандомизированном исследовании NIH SVR <span style=\"color:#3498db\"><b>12-месячная выживаемость без трансплантации при кондуите ПЖ–ЛА (Сано) была выше, чем при мБТШ (74% против 64%, P = 0.01)</b></span>, хотя сопровождалась большим числом вмешательств на кондуите, а после 12 месяцев различия нивелировались.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> В серии CHOP (840 больных) <b>10-летняя и 15-летняя выживаемость составила 39% (~40%)</b> (и существенно выросла в позднюю эпоху).</li><li><b>B:</b> Потребность в <b>ЭКМО или VAD</b> является предиктором операционной летальности.</li><li><b>C:</b> <b>Домашний мониторинг</b> (масса тела + SpO₂) снизил межэтапную летальность с <b>15.8% до 0%</b>.</li><li><b>E:</b> По данным Petko, самой частой реинтервенцией после Фонтена стала <b>имплантация/ревизия ЭКС (48%)</b>, тогда как ревизия тоннеля/кондуита составила <b>11%</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы СГЛОС: SVR 12 мес = 74% ПЖ–ЛА vs 64% мБТШ (P=0.01, &gt;12 мес равно) | Дом. монитор = 15.8%→0% | №1 реинтервенция = ЭКС (48%).</span></p><h3>✅ Итог</h3><p>Кондуит ПЖ–ЛА повысил 12-месячную выживаемость без трансплантации в исследовании SVR (74% против 64%), домашний мониторинг снизил межэтапную летальность до 0%, а лидируют среди реинтервенций после Фонтена вмешательства на ЭКС (48%).</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle"
+      ],
+      "tags": [
+        "hypoplastic_left_heart_syndrome",
+        "rv_pa_conduit",
+        "sano_modification",
+        "fontan_completion"
       ]
     }
   ]
