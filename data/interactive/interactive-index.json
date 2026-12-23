@@ -671,5 +671,179 @@
         "titleEn": "Interactive HLHS 3-Stage Norwood / Sano / Hybrid Pathway & SVR Outcomes Simulator"
       }
     ]
+  },
+  {
+    "id": "fontan-single-ventricle-simulator",
+    "titleRu": "Интерактивный симулятор АТК и единственного желудочка: алгоритм Рис. 77-2, «Десять заповедей» Choussat и исходы Фонтена",
+    "titleEn": "Tricuspid Atresia & Single Ventricle: Fig. 77-2 Flowchart, Choussat Criteria & Fontan Outcomes Simulator",
+    "descriptionRu": "Интерактивный клинический модуль к главе 77: алгоритм выбора тактики при низком/сбалансированном/высоком ЛК и LVOTO (шунт, PAB, Норвуд/DKS → Гленн с сохранением непарной вены при перерыве НПВ → экстракардиальный PTFE ≥16/22 мм или латеральный тоннель EV–CT), калькулятор 10 заповедей Choussat + McGoon/Nakata/гипертрофия и данные исходов (ранняя лет. <2%, 5/10-лет. 93%/91%, PLE, АВМ).",
+    "descriptionEn": "Interactive clinical module for Ch. 77: Fig. 77-2 decision flowchart for low/balanced/high PBF and LVOTO (shunt, PAB, Norwood/DKS → Glenn preserving azygos in IVC interruption → extracardiac PTFE ≥16/22 mm or lateral tunnel EV–CT), interactive Choussat Ten Commandments & McGoon/Nakata/hypertrophy scorer, and late Fontan outcomes (early mort. <2%, 5/10-yr 93%/91%, PLE, PAVMs).",
+    "path": "assets/interactive/fontan-single-ventricle-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "tricuspid_atresia",
+      "single_ventricle",
+      "bidirectional_glenn",
+      "fontan_completion",
+      "choussat_criteria_for_fontan"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 77 (Tricuspid Atresia and the Functionally Single Ventricle, Figs. 77-1–77-5, Table 77-1; C. van Doorn, V. Tsang, M. de Leval)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-77",
+        "section": "SURGICAL THERAPY",
+        "titleRu": "Интерактивный алгоритм единственного желудочка (Рис. 77-2), критерии Choussat и исходы Фонтена",
+        "titleEn": "Interactive Single-Ventricle Flowchart (Fig. 77-2), Choussat Criteria & Fontan Outcomes Simulator"
+      }
+    ]
+  },
+  {
+    "id": "lvoto-pediatric-simulator",
+    "titleRu": "Интерактивный алгоритм неонатальной LVOTO (Рис. 78-4), пороги уровней обструкции и исходы операций",
+    "titleEn": "Pediatric LVOTO Simulator: Neonatal Fig. 78-4 Flowchart, Obstruction Thresholds & Repair Outcomes",
+    "descriptionRu": "Интерактивный клинический модуль к главе 78: алгоритм тактики при критической неонатальной LVOTO с отбором 1V/2V по CHSS/Rhodes (Рис. 78-4), пороги и хирургическая тактика при клапанном (вальвулотомия, Росс, Конно, Росс–Конно), подклапанном (дискретная мембрана, модифицированный Конно при туннельном стенозе) и надклапанном стенозе (McGoon, Doty, Brom, Myers–Waldhausen, коронарные устья и SVG при синдроме Вильямса) и сравнение отдалённых исходов.",
+    "descriptionEn": "Interactive clinical module for Ch. 78: neonatal critical LVOTO Fig. 78-4 decision flowchart with CHSS/Rhodes 1V vs 2V triage, surgical thresholds and techniques across valvar (valvotomy, Ross, Konno, Ross–Konno), subvalvar (discrete SAM myectomy vs modified Konno for tunnel), and supravalvar AS (McGoon, Doty, Brom, Myers–Waldhausen, LMCA ostial repair/SVG in Williams syndrome), plus late outcome benchmarks.",
+    "path": "assets/interactive/lvoto-pediatric-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "left_ventricular_outflow_tract_obstruction",
+      "critical_neonatal_aortic_stenosis",
+      "congenital_valvar_aortic_stenosis",
+      "subaortic_stenosis",
+      "supravalvar_aortic_stenosis"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 78 (Surgery for Left Ventricular Outflow Tract Obstruction in Children, Figs. 78-1–78-17; Tara Karamlou, Lester C. Permut, Marco Ricci, Gordon A. Cohen)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-78",
+        "section": "TREATMENT",
+        "titleRu": "Интерактивный алгоритм неонатальной LVOTO (Рис. 78-4), пороги уровней обструкции и исходы",
+        "titleEn": "Interactive Pediatric LVOTO Flowchart (Fig. 78-4), Obstruction Levels & Repair Outcomes"
+      }
+    ]
+  },
+  {
+    "id": "coarctation-iaa-simulator",
+    "titleRu": "Интерактивный модуль коарктации аорты (CoA) и перерыва дуги аорты (IAA): выбор пластики, классификация Celoria–Patton и исходы",
+    "titleEn": "Coarctation of the Aorta (CoA) & Interrupted Aortic Arch (IAA): Repair Selector, Celoria–Patton & Outcomes",
+    "descriptionRu": "Интерактивный клинический модуль к главе 79: выбор метода коррекции коарктации аорты по возрасту, анатомии дуги и ДМЖП (резекция К-в-К Crafoord, расширенный К-в-К, подключичный/обратный лоскут Waldhausen, заплата PTFE vs Дакрон, баллонная ангиопластика рекоарктации >90%, одно-/двухэтапная коррекция с ДМЖП), интерактивная схема перерыва дуги по Celoria–Patton (типы A/B/C, делеция 22q11, мышца Муларта, Y-ИК и поворот ЛОСА), а также таблица 79-1 отдалённых осложнений.",
+    "descriptionEn": "Interactive clinical module for Ch. 79: CoA operative & catheter selector by age, arch anatomy, and VSD (Crafoord EEA, Extended EEA, Waldhausen subclavian/reverse flap, PTFE vs Dacron patch, post-op recoarctation balloon dilation >90%, 1- vs 2-stage CoA+VSD), interactive Celoria–Patton Type A/B/C IAA schematic & Y-CPB / LCCA turndown strategy, and Table 79-1 late outcomes dashboard.",
+    "path": "assets/interactive/coarctation-iaa-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "coarctation_of_the_aorta",
+      "interrupted_aortic_arch",
+      "left_ventricular_outflow_tract_obstruction"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 79 (Coarctation of the Aorta and Interrupted Aortic Arch, Figs. 79-1–79-16, Table 79-1; Mark D. Rodefeld)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-79",
+        "section": "Surgical Therapy",
+        "titleRu": "Интерактивный клинический модуль: выбор тактики при CoA и IAA, классификация Celoria–Patton и отдалённые исходы",
+        "titleEn": "Interactive Clinical Module: CoA & IAA Surgical Selector, Celoria–Patton Classification & Late Outcomes"
+      }
+    ]
+  },
+  {
+    "id": "cor-triatriatum-simulator",
+    "titleRu": "Интерактивный модуль трёхпредсердного сердца (Cor Triatriatum Sinister vs Dexter): гемодинамика и доступы",
+    "titleEn": "Cor Triatriatum Simulator: Sinister vs Dexter Hemodynamics & Surgical Approaches (Figs. 80-8 / 80-9)",
+    "descriptionRu": "Интерактивный клинический модуль к главе 80: сравнение морфологических типов cor triatriatum sinister (диафрагмальный, песочные часы, тубулярный) и dexter (от crista terminalis), влияние диаметра фенестрации (≤3 мм) и ДМПП на гемодинамику (обструкция ЛВ vs лево-правый сброс vs цианоз из НПВ), а также выбор правопредсердного и левопредсердного хирургических доступов.",
+    "descriptionEn": "Interactive clinical module for Ch. 80: compares cor triatriatum sinister (diaphragmatic, hourglass, tubular) vs dexter (persistent right sinus venosus valve from crista terminalis), fenestration (≤3 mm) & ASD physiology, and infant right atrial trans-septal vs older left atrial surgical approaches.",
+    "path": "assets/interactive/cor-triatriatum-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "cor_triatriatum",
+      "total_anomalous_pulmonary_venous_connection",
+      "partial_anomalous_pulmonary_venous_connection"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 80 (Cor Triatriatum, Figs. 80-1–80-9; Giancarlo Crupi)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-80",
+        "section": "SURGICAL MANAGEMENT",
+        "titleRu": "Интерактивный клинический модуль: гемодинамика и выбор доступа при Cor Triatriatum (Sinister vs Dexter)",
+        "titleEn": "Interactive Clinical Module: Cor Triatriatum (Sinister vs Dexter) Hemodynamics & Surgical Approach"
+      }
+    ]
+  },
+  {
+    "id": "pediatric-valvular-simulator",
+    "titleRu": "Интерактивный модуль клапанов сердца у детей: тактика при пороках МК/АК (протокол RCH Мельбурн) и исходы",
+    "titleEn": "Pediatric Valvular Disease Simulator: RCH Mitral & Aortic Repair-First Algorithm & Outcomes",
+    "descriptionRu": "Интерактивный клинический модуль к главе 81: выбор тактики при пороках митрального клапана по диаметру кольца (<19–20 мм, 20–30 мм, >30/32 мм), классу по Карпантье (I/II/III) и этиологии (врождённый порок, РБС 6–12 мес, ИЭ), а также аортальная стратегия RCH Мельбурн (ограничение баллона 3-створчатым клапаном с z≥0, трикуспидизация ДАК с аутоперикардом 0.625%, беззаплатная пластика ДМЖП–АН и выбор между механическим протезом ≥19 мм и операцией Росса).",
+    "descriptionEn": "Interactive clinical module for Ch. 81: mitral valve management by annular diameter (<19–20 mm, 20–30 mm, >30/32 mm), Carpentier mechanism (I/II/III), and etiology (congenital, RHD, IE); aortic repair-first selector (restricting BAV to tricuspid z≥0, neocommissure tricuspidization & 0.625% glutaraldehyde cusp extension, no-patch VSD-AR repair, mechanical ≥19 mm vs Ross); and long-term durability benchmarks.",
+    "path": "assets/interactive/pediatric-valvular-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "mitral_valve_repair",
+      "congenital_mitral_stenosis",
+      "bicuspid_aortic_valve",
+      "ross_procedure"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 81 (Valvular Disease in Children, Figs. 81-1–81-26; Christian P. Brizard & Yves d'Udekem d'Acoz)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-81",
+        "section": "Treatment",
+        "titleRu": "Интерактивный клинический модуль: тактика при пороках митрального и аортального клапанов у детей",
+        "titleEn": "Interactive Clinical Module: Pediatric Mitral & Aortic Valve Repair vs Replacement Simulator"
+      }
+    ]
+  },
+  {
+    "id": "connective-aortopathy-pediatric-simulator",
+    "titleRu": "Интерактивный модуль детских аортопатий соединительной ткани и David AVSRR (гл. 82)",
+    "titleEn": "Pediatric Connective Tissue Aortopathy Selector & David AVSRR Protocol (Ch. 82)",
+    "descriptionRu": "Интерактивный клинический модуль к главе 82: дифференцированные пороги вмешательства (Table 82-2) и выбор операции (Table 82-3: David AVSRR, Бенталл, гомографт, формальное противопоказание к операции Росса) при синдромах Марфана, Лойса–Дитца (типы I/II), сосудистом Элерсе–Данлосе и ДАК; калькулятор подбора графта для реимплантации (+2–4 мм к СТС, Valsalva Gelweave ≥ 24 мм), 7 этапов JHH (Fig. 82-3) и сводка исходов.",
+    "descriptionEn": "Interactive clinical module for Ch. 82: differentiated surgical thresholds (Table 82-2) and procedure selection (Table 82-3: David AVSRR, Bentall, homograft, formal contraindication to Ross) across Marfan, Loeys–Dietz Types I/II, vascular Ehlers–Danlos, and BAV; David AVSRR graft sizer (+2 to +4 mm above coapting STJ, Valsalva Gelweave ≥ 24 mm), 7-step JHH protocol (Fig. 82-3), and outcomes dashboard.",
+    "path": "assets/interactive/connective-aortopathy-pediatric-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "marfan_syndrome",
+      "loeys_dietz_syndrome",
+      "vascular_ehlers_danlos_syndrome",
+      "david_valve_sparing_root_reimplantation"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 82 (Cardiac Surgical Intervention in Pediatric Patients with Connective Tissue Disorders, Tables 82-1–82-3, Figs. 82-1–82-3; Giorgio Zanotti, Duke E. Cameron, Luca A. Vricella)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-82",
+        "section": "SURGICAL INTERVENTIONS",
+        "titleRu": "Интерактивный клинический модуль: выбор тактики при детских аортопатиях и протокол David AVSRR",
+        "titleEn": "Interactive Clinical Module: Pediatric Connective Tissue Aortopathy Selector & David AVSRR Protocol"
+      }
+    ]
   }
 ]

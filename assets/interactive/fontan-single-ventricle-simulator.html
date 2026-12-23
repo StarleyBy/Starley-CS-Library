@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Tricuspid Atresia &amp; Single Ventricle: Fig. 77-2 Flowchart, Choussat Criteria &amp; Fontan Outcomes (Ch. 77)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.7px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}
+.bar-lbl{width:205px;flex-shrink:0;color:var(--tx2);font-weight:600}
+.bar-trk{flex:1;height:13px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fil{height:100%;border-radius:999px}
+.bar-num{width:85px;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{color:var(--tx2);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.note{font-size:12px;color:var(--tx2);line-height:1.5}
+.chk-list{display:flex;flex-direction:column;gap:6px}
+.chk-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font-size:12px}
+.chk-item select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:6px;padding:4px 7px;font-size:11.5px;font-family:inherit}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-77" id="lnk-back">← Ch. 77 Reader</a>
+    <span class="nm-t" id="nav-title">Tricuspid Atresia &amp; Single Ventricle: Flowchart, Choussat Criteria &amp; Fontan</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Tricuspid Atresia &amp; Functionally Single Ventricle: Fig. 77-2 Pathway, Choussat Criteria &amp; Outcomes</h1>
+      <p id="hdr-sub">Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 77 — Carin A. van Doorn, Victor T. Tsang &amp; Marc R. de Leval</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. Fig. 77-2 Clinical Flowchart</button>
+    <button class="tab-btn" id="tab-cho-btn">2. Choussat "Ten Commandments" (Table 77-1)</button>
+    <button class="tab-btn" id="tab-out-btn">3. Fontan Late Outcomes, PLE &amp; Failing Fontan</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p-hdr">Neonatal PBF, Infancy Staging &amp; TCPC Strategy</h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-pbf">1. Neonatal Pulmonary Blood Flow &amp; LVOTO</div>
+          <div class="seg" id="seg-pbf">
+            <button data-v="low" class="on ok">Low PBF (Cyanosis)<br><span style="font-weight:500">PS / Restrictive VSD</span></button>
+            <button data-v="bal" class="pur">Balanced Flow<br><span style="font-weight:500">Mean 8 yr Natural</span></button>
+            <button data-v="high_no" class="warn">High PBF (No LVOTO)<br><span style="font-weight:500">CHF → PAB</span></button>
+            <button data-v="high_lv" class="bad">High PBF + LVOTO<br><span style="font-weight:500">TGA + SubAo / CoA</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-cand">2. Fontan Candidacy Evaluation</div>
+          <div class="seg" id="seg-cand">
+            <button data-v="yes" class="on ok">Fontan Candidate<br><span style="font-weight:500">Low/Mod Risk</span></button>
+            <button data-v="no" class="bad">Not a Candidate<br><span style="font-weight:500">High PVR / Failing V</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-tcpc">3. Age 2–6 Years TCPC Technique</div>
+          <div class="seg" id="seg-tcpc">
+            <button data-v="ec" class="on ok">Extracardiac Conduit<br><span style="font-weight:500">≥ 16 mm (18–20 / 22)</span></button>
+            <button data-v="lt" class="pur">Lateral Tunnel<br><span style="font-weight:500">≥ 16 mm PTFE + EV–CT</span></button>
+          </div>
+        </div>
+
+        <div class="insp">
+          <div class="insp-t" id="insp-title">Node Inspector</div>
+          <div id="insp-body">Click any step in the Fig. 77-2 flowchart to inspect Ch. 77 details.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">Fig. 77-2 Decision Flowchart: Neonatal Period → Early Infancy → Age 2–6 Years</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+
+        <div class="kpis" id="kpis"></div>
+        <div class="rec ok" id="rec-box">
+          <h3 id="rec-title">Strategy Summary</h3>
+          <div id="rec-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-cho">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="cho-hdr">Choussat "Ten Commandments" (1978) &amp; Modern Evolution</h2>
+        <div class="chk-list" id="cho-list"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="cho-eval-hdr">Candidacy &amp; Risk Stratification Verdict</h2>
+        <div class="rec ok" id="cho-verdict">
+          <h3 id="cho-vt">Fontan Suitability</h3>
+          <div id="cho-vb"></div>
+        </div>
+        <div class="rec warn">
+          <h3 id="cho-note-t">McGoon Ratio, Nakata Index &amp; Ventricular Hypertrophy</h3>
+          <div id="cho-note-b"></div>
+        </div>
+        <table class="tbl" id="cho-tbl"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="out-bars-hdr">Survival, Arrhythmia Freedom &amp; Late Complication Rates</h2>
+        <div id="out-bars"></div>
+        <div class="rec bad" style="margin-top:6px">
+          <h3 id="ple-t">Protein-Losing Enteropathy (PLE) &amp; Pulmonary AVMs</h3>
+          <div id="ple-b"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="fail-hdr">Conduit Sizing, Failing Fontan &amp; Post-Fontan Transplant</h2>
+        <table class="tbl" id="fail-tbl"></table>
+        <div class="rec warn">
+          <h3 id="ap-t">Conversion of Atriopulmonary Fontan &amp; Heterotaxy Mortality</h3>
+          <div id="ap-b"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = (Q.get('lang') === 'ru') ? 'ru' : 'en';
+  const state = {
+    pbf:'low', cand:'yes', tcpc:'ec', selNode:'n_glenn', preset:'ta_low',
+    c_age:'ok', c_rhythm:'ok', c_caval:'ok', c_ra:'ok', c_pap:'ok', c_pvr:'ok',
+    c_ratio:'ok', c_ef:'ok', c_avv:'ok', c_shunt:'ok', c_pv:'ok', c_hyp:'ok'
+  };
+
+  const I18N = {
+    en: {
+      back: '← Ch. 77 Reader',
+      nav: 'Tricuspid Atresia & Single Ventricle: Flowchart, Choussat Criteria & Fontan',
+      title: 'Tricuspid Atresia & Functionally Single Ventricle: Fig. 77-2 Pathway, Choussat Criteria & Outcomes',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 77 — Carin A. van Doorn, Victor T. Tsang & Marc R. de Leval',
+      t1: '1. Fig. 77-2 Clinical Flowchart',
+      t2: '2. Choussat "Ten Commandments" (Table 77-1)',
+      t3: '3. Fontan Late Outcomes, PLE & Failing Fontan',
+      phdr: 'Neonatal PBF, Infancy Staging & TCPC Strategy',
+      fhdr: 'Fig. 77-2 Decision Flowchart: Neonatal Period → Early Infancy → Age 2–6 Years',
+      lpbf: '1. Neonatal Pulmonary Blood Flow & LVOTO',
+      lcand: '2. Fontan Candidacy Evaluation',
+      ltcpc: '3. Age 2–6 Years TCPC Technique',
+      choHdr: 'Choussat "Ten Commandments" (1978) & Modern Modifiers',
+      choEvalHdr: 'Candidacy & Risk Stratification Verdict',
+      outBarsHdr: 'Survival, Arrhythmia Freedom & Late Complication Rates',
+      failHdr: 'Conduit Sizing, Failing Fontan & Post-Fontan Transplant'
+    },
+    ru: {
+      back: '← К главе 77',
+      nav: 'АТК и единственный желудочек: Рис. 77-2, критерии Choussat и Фонтен',
+      title: 'Атрезия трикуспидального клапана и функционально единственный желудочек: алгоритм (Рис. 77-2) и Фонтен',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.), гл. 77 — C. van Doorn, V. Tsang & M. de Leval',
+      t1: '1. Клинический алгоритм (Рис. 77-2)',
+      t2: '2. «Десять заповедей» Choussat (Табл. 77-1)',
+      t3: '3. Отдалённые исходы, PLE и несостоятельность Фонтена',
+      phdr: 'Неонатальный ЛК, этапность и выбор TCPC',
+      fhdr: 'Схема принятия решений (Рис. 77-2): Новорождённость → Младенчество → 2–6 лет',
+      lpbf: '1. Неонатальный лёгочный кровоток и обструкция ВОЛЖ',
+      lcand: '2. Оценка пригодности к операции Фонтена',
+      ltcpc: '3. Вариант TCPC в возрасте 2–6 лет',
+      choHdr: '«Десять заповедей» Choussat (1978) и современные модификаторы',
+      choEvalHdr: 'Оценка пригодности и стратификация риска',
+      outBarsHdr: 'Выживаемость, свобода от аритмий и поздние осложнения',
+      failHdr: 'Размер кондуита, несостоятельный Фонтен и трансплантация'
+    }
+  };
+
+  const PRESETS = [
+    { id:'ta_low', en:'Low PBF → Shunt → Glenn → Extracardiac', ru:'Низкий ЛК → Шунт → Гленн → Экстракард.', pbf:'low', cand:'yes', tcpc:'ec', node:'n_shunt' },
+    { id:'ta_tga_pab', en:'High PBF (No LVOTO) → PAB → LT Fontan', ru:'Высокий ЛК (без LVOTO) → PAB → Лат. тоннель', pbf:'high_no', cand:'yes', tcpc:'lt', node:'n_pab' },
+    { id:'tga_coa', en:'High PBF + LVOTO / CoA → Norwood/DKS', ru:'Высокий ЛК + LVOTO / КоА → Норвуд/DKS', pbf:'high_lv', cand:'yes', tcpc:'ec', node:'n_dks' },
+    { id:'unfit', en:'Not Fontan Candidate → Palliation / Transplant', ru:'Не кандидат на Фонтен → Паллиация / Трансплант.', pbf:'low', cand:'no', tcpc:'ec', node:'n_tx' }
+  ];
+
+  const SEG_TX = {
+    pbf: {
+      low:     { en:'Low PBF (Cyanosis)\nPS / Restrictive VSD', ru:'Низкий ЛК (цианоз)\nСЛА / рестр. ДМЖП' },
+      bal:     { en:'Balanced Flow\nMean 8 yr Natural', ru:'Сбалансированный ЛК\nСр. выж. 8 лет без опер.' },
+      high_no: { en:'High PBF (No LVOTO)\nCHF → PAB', ru:'Высокий ЛК (без LVOTO)\nСН → бандаж ЛА (PAB)' },
+      high_lv: { en:'High PBF + LVOTO\nTGA + SubAo / CoA', ru:'Высокий ЛК + LVOTO\nТМА + субаорт. стеноз/КоА' }
+    },
+    cand: {
+      yes: { en:'Fontan Candidate\nLow/Mod Risk', ru:'Кандидат на Фонтен\nНизк./умер. риск' },
+      no:  { en:'Not a Candidate\nHigh PVR / Failing V', ru:'Не кандидат\nВысокое PVR / срыв Ж' }
+    },
+    tcpc: {
+      ec: { en:'Extracardiac Conduit\n≥ 16 mm (18–20 / 22)', ru:'Экстракард. кондуит\n≥ 16 мм (18–20 / 22)' },
+      lt: { en:'Lateral Tunnel\n≥ 16 mm PTFE + EV–CT', ru:'Латеральный тоннель\n≥ 16 мм PTFE + EV–CT' }
+    }
+  };
+
+  const NODES = [
+    { id:'n_shunt', x:8, y:16, w:192, h:54,
+      enT:'Low PBF: PA Shunt', enS:'PGE₁ | 90% 1-yr mort. untr.',
+      ruT:'Низкий ЛК: Шунт', ruS:'ПГЕ₁ | 90% гибель в 1 г.',
+      enD:'Majority of tricuspid atresia infants have restricted PBF (infundibular PS, restrictive VSD, or PA atresia). PGE₁ maintains PDA prior to systemic-to-PA shunt.',
+      ruD:'У большинства младенцев с АТК лёгочный кровоток снижен (инфундибулярный СЛА, рестриктивный ДМЖП или атрезия ЛА). До шунта поддерживают ОАП инфузией ПГЕ₁.' },
+
+    { id:'n_bal', x:212, y:16, w:192, h:54,
+      enT:'Balanced PBF/SVR', enS:'Mean 8 yr natural surv.',
+      ruT:'Сбалансированный ЛК', ruS:'Ср. выживаемость 8 лет',
+      enD:'Rare subset with unobstructed systemic outflow and optimal VSD/PS restriction preventing pulmonary overcirculation; serial evaluation determines timing for cavopulmonary staging.',
+      ruD:'Редкая подгруппа со свободным системным оттоком и умеренным ограничением ЛК; наблюдение и гемодинамическая оценка определяют сроки этапной операции.' },
+
+    { id:'n_pab', x:416, y:16, w:192, h:54,
+      enT:'High PBF: PA Band', enS:'Diuretics | Watch TGA subAo',
+      ruT:'Высокий ЛК: PAB', ruS:'Диуретики | ТМА: риск САС',
+      enD:'PAB controls pulmonary overcirculation and prevents early PVOD. In TGA + tricuspid atresia, PAB or progressive VSD narrowing can induce subaortic stenosis—monitor closely or choose Norwood.',
+      ruD:'PAB ограничивает гиперволемию МКК и защищает сосуды лёгких. При ТМА после PAB (и при сужении ДМЖП) возможен субаортальный стеноз — показан контроль или операция Норвуда.' },
+
+    { id:'n_dks', x:620, y:16, w:192, h:54,
+      enT:'High PBF + LVOTO: DKS', enS:'TGA + CoA → Norwood / DKS',
+      ruT:'Высокий ЛК+LVOTO: DKS', ruS:'ТМА+КоА → Норвуд / DKS',
+      enD:'When TGA coexists with aortic coarctation or subaortic stenosis, Norwood/DKS simultaneously relieves systemic obstruction and avoids ventricular hypertrophy (key Fontan failure risk).',
+      ruD:'При ТМА с коарктацией аорты или субаортальным стенозом операция Норвуда/DKS устраняет обструкцию оттока и предотвращает гипертрофию миокарда (фактор срыва Фонтена).' },
+
+    { id:'n_glenn', x:80, y:168, w:310, h:56,
+      enT:'Early Infancy: Bidirectional Glenn (SVC → PA)', enS:'Unloads single V | PRESERVE azygos if IVC interruption!',
+      ruT:'Раннее младенчество: Гленн (ВПВ → ЛА)', ruS:'Разгружает ЕЖ | Непарную вену СОХРАНИТЬ при перерыве НПВ!',
+      enD:'SVC-to-PA anastomosis delivers desaturated venous blood (more O₂ uptake/mL) and unloads ventricular volume. Ligate azygos UNLESS IVC interruption with azygos continuation is present.',
+      ruD:'Направляет венозную кровь ВПВ в ЛА и разгружает единственный желудочек по объёму. Непарную вену лигируют, НО ПРИ ПЕРЕРЫВЕ НПВ С НЕПАРНЫМ ПРОДОЛЖЕНИЕМ ЕЁ ОБЯЗАТЕЛЬНО СОХРАНЯЮТ!' },
+
+    { id:'n_eval2', x:455, y:168, w:310, h:56,
+      enT:'Pre-Fontan Screening (CMR First → Cath)', enS:'Evaluate PA size/flow, EF, AVV, LVOTO, PAP <15, PVR <4',
+      ruT:'Скрининг перед Фонтеном (сначала МРТ → катетер.)', ruS:'Оценка ЛА, ФВ, АВК, ВОЛЖ, ДЛА <15 мм, PVR <4 Ед/м²',
+      enD:'CMR should serve as initial pre-Fontan screening (PA branch size/flow, ventricular function, CI, AV valve, outflow) prior to diagnostic/interventional catheterization.',
+      ruD:'МРТ при доступности — метод первичного скрининга перед Фонтеном (размер и кровоток ветвей ЛА, ФВ, сердечный индекс, АВ-клапан, отток) до катетеризации.' },
+
+    { id:'n_tcpc', x:60, y:294, w:350, h:58,
+      enT:'Age 2–6 yr: TCPC ± Selective 4-mm Fenestration', enS:'EC PTFE ≥16 mm (18–20 opt., 22 adult) OR Lateral Tunnel EV–CT',
+      ruT:'2–6 лет: TCPC ± селективная фенестрация 4 мм', ruS:'ЭК PTFE ≥16 мм (18–20 опт., 22 взр.) или лат. тоннель EV–CT',
+      enD:'Lateral tunnel (EV–CT, ≥16 mm PTFE, protect sinus node) achieves 93%/91% 5/10-yr survival. Extracardiac PTFE (18–20 mm avoids oversizing thrombosis; 22 mm adults) avoids atrial suture lines.',
+      ruD:'Латеральный тоннель (ориентиры EV–CT, ≥16 мм PTFE, беречь СУ) даёт выживаемость 93%/91% за 5/10 лет. Экстракардиальный PTFE (18–20 мм без переразмеривания; 22 мм у взрослых) не требует швов в ПП.' },
+
+    { id:'n_tx', x:455, y:294, w:340, h:58,
+      enT:'Not Candidate / Failing: Palliation or Transplant', enS:'AP Fontan failure → TCPC conversion + cryo; Tx mort. 7–67%',
+      ruT:'Не кандидат / срыв: паллиация или трансплантация', ruS:'Срыв АП-Фонтена → конверсия TCPC + крио; лет. ТПС 7–67%',
+      enD:'Patients failing candidacy receive alternative palliation (e.g., added small shunt) or transplantation. Failing atriopulmonary Fontan benefits from TCPC conversion + cryoablation (Mavroudis).',
+      ruD:'При непригодности к Фонтену — альтернативная паллиация или трансплантация сердца (летальность 7–67%). При срыве атриопульмонального Фонтена эффективна конверсия в TCPC + криоаблация (Mavroudis).' }
+  ];
+
+  const EDGES = [
+    ['n_shunt','n_glenn'], ['n_bal','n_glenn'], ['n_pab','n_glenn'], ['n_dks','n_glenn'],
+    ['n_glenn','n_eval2'], ['n_eval2','n_tcpc'], ['n_eval2','n_tx']
+  ];
+  const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+  function renderPresets() {
+    const box = document.getElementById('presets');
+    box.innerHTML = PRESETS.map(p => `<button data-p="${p.id}" class="${state.preset === p.id ? 'on' : ''}">${lang === 'ru' ? p.ru : p.en}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const p = PRESETS.find(x => x.id === b.dataset.p);
+      state.preset = p.id; state.pbf = p.pbf; state.cand = p.cand; state.tcpc = p.tcpc; state.selNode = p.node;
+      syncSegs(); renderAlg();
+    });
+  }
+
+  function syncSegs() {
+    Object.keys(SEG_TX).forEach(k => {
+      const el = document.getElementById('seg-' + k);
+      if (!el) return;
+      el.querySelectorAll('button').forEach(btn => {
+        const v = btn.dataset.v;
+        btn.classList.toggle('on', state[k] === v);
+        const lines = (SEG_TX[k][v][lang]).split('\n');
+        btn.innerHTML = lines[0] + (lines[1] ? `<br><span style="font-weight:500">${lines[1]}</span>` : '');
+      });
+    });
+  }
+
+  function computeAlg() {
+    const s1 = state.pbf === 'low' ? 'n_shunt' : state.pbf === 'bal' ? 'n_bal' : state.pbf === 'high_no' ? 'n_pab' : 'n_dks';
+    const end = state.cand === 'yes' ? 'n_tcpc' : 'n_tx';
+    const active = [s1, 'n_glenn', 'n_eval2', end];
+    const cls = state.cand === 'no' ? 'bad' : state.pbf === 'high_lv' ? 'bad' : state.pbf === 'high_no' ? 'warn' : state.pbf === 'bal' ? 'pur' : 'ok';
+
+    const tcpcLbl = state.tcpc === 'ec'
+      ? (lang === 'ru' ? 'Экстракард. PTFE (≥16 / 18–20 мм)' : 'Extracardiac PTFE (≥16 / 18–20 mm)')
+      : (lang === 'ru' ? 'Латеральный тоннель (EV–CT)' : 'Lateral Tunnel (EV–CT)');
+
+    const recT = state.cand === 'no'
+      ? (lang === 'ru' ? 'Не кандидат на Фонтен → Альтернативная паллиация / Трансплантация' : 'Not a Fontan Candidate → Alternative Palliation or Transplant')
+      : (lang === 'ru' ? `Этапный путь к TCPC (${tcpcLbl})` : `Staged Pathway to TCPC (${tcpcLbl})`);
+
+    let recB = '';
+    if (state.cand === 'no') {
+      recB = lang === 'ru'
+        ? 'При неблагоприятной гемодинамике (высокое PVR, необратимая дисфункция) показана альтернативная паллиация (напр., малый шунт после Гленна) или трансплантация сердца (операционная летальность <b>7–67%</b> после Фонтена). Оценка PVR до ТПС затруднена.'
+        : 'Unfavorable hemodynamics (elevated PVR, irreversible ventricular failure) require alternative palliation (e.g., small arterial shunt after Glenn) or transplantation (operative mortality <b>7–67%</b> after Fontan; pretransplant PVR is difficult to measure).';
+    } else if (state.pbf === 'high_lv') {
+      recB = lang === 'ru'
+        ? 'Сочетание высокого ЛК и обструкции ВОЛЖ/КоА требует <b>первичной операции Норвуда/DKS</b> (раннее устранение гипертрофии ЛЖ/ПЖ — критичного предиктора срыва Фонтена), далее двунаправленный Гленн и ' + tcpcLbl + '.'
+        : 'High PBF + LVOTO (e.g., TGA with subaortic stenosis or coarctation) favors a <b>Norwood/DKS procedure</b> to relieve systemic obstruction early and prevent ventricular hypertrophy, followed by Glenn and ' + tcpcLbl + '.';
+    } else if (state.pbf === 'high_no') {
+      recB = lang === 'ru'
+        ? '<b>Бандажирование ЛА (PAB)</b> при отсутствии LVOTO (при ТМА нужен частый контроль для выявления субаортального стеноза!), далее <b>Гленн</b> (сохранить непарную вену при перерыве НПВ) и ' + tcpcLbl + ' с <b>селективной фенестрацией 4 мм</b>.'
+        : '<b>PA banding</b> controls overcirculation without LVOTO (monitor TGA closely for subaortic stenosis!), followed by <b>bidirectional Glenn</b> (preserve azygos if IVC interruption) and ' + tcpcLbl + ' (± selective 4-mm fenestration).';
+    } else {
+      recB = lang === 'ru'
+        ? 'Неонатальная паллиация (шунт или наблюдение сбалансированного ЛК) → <b>двунаправленный Гленн</b> → <b>МРТ-скрининг</b> перед катетеризацией → <b>TCPC в 2–6 лет</b> (ранняя летальность <b>&lt; 2%</b>, кроме гетеротаксии — в 2–3 раза выше).'
+        : 'Neonatal palliation (shunt for cyanosis, or surveillance if balanced) → <b>bidirectional Glenn</b> → <b>CMR screening</b> prior to cath → <b>TCPC at 2–6 yr</b> (early operative mortality <b>&lt; 2%</b>, though 2–3× higher in heterotaxy).';
+    }
+
+    const kpis = [
+      { l: lang === 'ru' ? 'Неонатальный этап' : 'Neonatal Step', v: nodeMap[s1][lang==='ru'?'ruT':'enT'].split(':')[0], c: cls },
+      { l: lang === 'ru' ? 'II этап' : 'Stage II', v: lang==='ru'?'Гленн (SVC→PA)':'Glenn (SVC→PA)', c: 'ac' },
+      { l: lang === 'ru' ? 'Ранняя лет. TCPC' : 'TCPC Early Mort.', v: lang==='ru'?'< 2% (2–3× гетер.)':'< 2% (2–3× Het.)', c: 'ok' },
+      { l: lang === 'ru' ? 'Выжив. 5 / 10 л' : '5y / 10y Surv.', v: '93% / 91%', c: 'ok' }
+    ];
+
+    return { active, cls, kpis, recT, recB };
+  }
+
+  function renderAlg() {
+    const res = computeAlg();
+    const edgesG = document.getElementById('svg-edges');
+    const nodesG = document.getElementById('svg-nodes');
+    const actSet = new Set(res.active);
+
+    edgesG.innerHTML = EDGES.map(([a, b]) => {
+      const na = nodeMap[a], nb = nodeMap[b];
+      const on = actSet.has(a) && actSet.has(b);
+      let x1 = na.x + na.w/2, y1 = na.y + na.h, x2 = nb.x + nb.w/2, y2 = nb.y;
+      if (a === 'n_glenn' && b === 'n_eval2') { x1 = na.x + na.w; y1 = na.y + na.h/2; x2 = nb.x; y2 = nb.y + nb.h/2; }
+      const my = (y1 + y2) / 2;
+      const eCls = on ? ('edge on-' + res.cls) : 'edge';
+      const d = (a === 'n_glenn' && b === 'n_eval2') ? `M${x1},${y1} L${x2},${y2}` : `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`;
+      return `<path class="${eCls}" d="${d}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    nodesG.innerHTML = NODES.map(n => {
+      const on = actSet.has(n.id);
+      const sel = state.selNode === n.id;
+      const aCls = on ? ('active-' + res.cls) : 'dim';
+      return `<g class="node-g ${aCls} ${sel ? 'sel' : ''}" data-nid="${n.id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 20}">${lang === 'ru' ? n.ruT : n.enT}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 37}">${lang === 'ru' ? n.ruS : n.enS}</text>
+      </g>`;
+    }).join('');
+
+    nodesG.querySelectorAll('.node-g').forEach(g => g.onclick = () => {
+      state.selNode = g.dataset.nid;
+      renderAlg();
+    });
+
+    const sn = nodeMap[state.selNode] || nodeMap.n_glenn;
+    document.getElementById('insp-title').textContent = lang === 'ru' ? sn.ruT : sn.enT;
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.ruD : sn.enD;
+
+    document.getElementById('kpis').innerHTML = res.kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rb = document.getElementById('rec-box');
+    rb.className = 'rec ' + res.cls;
+    document.getElementById('rec-title').textContent = res.recT;
+    document.getElementById('rec-body').innerHTML = res.recB;
+    postHeight();
+  }
+
+  const CHOUSSAT_ITEMS = [
+    { k:'c_age', en:'1. Minimum Age 4 yr (relaxed ≥ 7 mo)', ru:'1. Возраст ≥ 4 лет (смягчено до ≥ 7 мес)', okEn:'≥ 4 yr (Classic)', okRu:'≥ 4 лет (класс.)', warnEn:'7 mo – 3 yr (Relaxed)', warnRu:'7 мес – 3 г (допуст.)', type:'relaxed' },
+    { k:'c_rhythm', en:'2. Sinus Rhythm', ru:'2. Синусовый ритм', okEn:'Sinus Rhythm', okRu:'Синусовый', warnEn:'Non-sinus (Non-abs.)', warnRu:'Несинус. (не абс.)', type:'relaxed' },
+    { k:'c_caval', en:'3. Normal Caval Drainage', ru:'3. Нормальный дренаж полых вен', okEn:'Normal', okRu:'Норма', warnEn:'Anomalous (Non-abs.)', warnRu:'Аномалия (не абс.)', type:'relaxed' },
+    { k:'c_ra', en:'4. Normal Right Atrial Volume', ru:'4. Нормальный объём ПП', okEn:'Normal', okRu:'Норма', warnEn:'Enlarged (Non-abs.)', warnRu:'Увеличено (не абс.)', type:'relaxed' },
+    { k:'c_pap', en:'5. Mean PA Pressure ≤ 15 mm Hg', ru:'5. Среднее ДЛА ≤ 15 мм рт. ст.', okEn:'≤ 15 mm Hg', okRu:'≤ 15 мм рт. ст.', warnEn:'> 15 mm Hg (High Risk)', warnRu:'> 15 мм (выс. риск)', type:'hard' },
+    { k:'c_pvr', en:'6. PVR < 4 U/m²', ru:'6. Лёгочное сопротивление < 4 Ед/м²', okEn:'< 4 U/m²', okRu:'< 4 Ед/м²', warnEn:'≥ 4 U/m² (High Risk)', warnRu:'≥ 4 Ед/м² (выс. риск)', type:'hard' },
+    { k:'c_ratio', en:'7. PA / Ao Diameter Ratio ≥ 0.75', ru:'7. Отношение диаметра ЛА/Ао ≥ 0.75', okEn:'≥ 0.75', okRu:'≥ 0.75', warnEn:'< 0.75 (Small PA)', warnRu:'< 0.75 (малые ЛА)', type:'hard' },
+    { k:'c_ef', en:'8. Normal Ventricular Function (EF > 0.6)', ru:'8. Функция желудочка (ФВ > 0.6)', okEn:'EF > 0.6', okRu:'ФВ > 0.6', warnEn:'Vol-Load Dysfunc. (Rev.)', warnRu:'От перегрузки (обрат.)', type:'mod' },
+    { k:'c_avv', en:'9. Competent Left AV Valve', ru:'9. Состоятельный левый АВ-клапан', okEn:'Competent', okRu:'Состоятелен', warnEn:'Mild-Mod AVVR (Repair)', warnRu:'Умер. ТР/МР (пластика)', type:'mod' },
+    { k:'c_shunt', en:'10. No Impairing Prior Shunt Effects', ru:'10. Нет повреждений от прежних шунтов', okEn:'None', okRu:'Нет', warnEn:'PA Distortion (Correct)', warnRu:'Деформация ЛА (испр.)', type:'mod' },
+    { k:'c_pv', en:'Obligatory: Unobstructed PV Drainage', ru:'Обязательно: свободный дренаж ЛВ', okEn:'Unobstructed', okRu:'Свободный', warnEn:'OBSTRUCTED (Contraind.)', warnRu:'ОБСТРУКЦИЯ (запрет!)', type:'abs' },
+    { k:'c_hyp', en:'Modern Risk: Ventricular Hypertrophy', ru:'Современ. риск: гипертрофия желудочка', okEn:'Absent', okRu:'Отсутствует', warnEn:'Present (SubAo/CoA!)', warnRu:'Есть (субаорт./КоА!)', type:'hard' }
+  ];
+
+  function renderChoussat() {
+    const list = document.getElementById('cho-list');
+    list.innerHTML = CHOUSSAT_ITEMS.map(item => `
+      <div class="chk-item">
+        <span>${lang === 'ru' ? item.ru : item.en}</span>
+        <select data-ck="${item.k}">
+          <option value="ok" ${state[item.k]==='ok'?'selected':''}>${lang==='ru'?item.okRu:item.okEn}</option>
+          <option value="warn" ${state[item.k]==='warn'?'selected':''}>${lang==='ru'?item.warnRu:item.warnEn}</option>
+        </select>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('select').forEach(s => s.onchange = () => {
+      state[s.dataset.ck] = s.value;
+      updateChoussatVerdict();
+    });
+
+    document.getElementById('cho-note-t').textContent = lang === 'ru' ? 'Индексы ЛА (McGoon и Nakata) и риск гипертрофии' : 'McGoon Ratio, Nakata Index & Hypertrophy Risk';
+    document.getElementById('cho-note-b').innerHTML = lang === 'ru'
+      ? '• <b>Индекс McGoon:</b> сумма предбифуркационных диаметров ПЛА + ЛЛА / диаметр нисходящей аорты над диафрагмой.<br>• <b>Индекс Nakata:</b> в сноске учебника указана сумма диаметров ПЛА + ЛЛА / ППТ (в классической статье — площадь сечения). Оба индекса созданы для бивентрикулярных сердец и не учитывают комплаенс лёгких.<br>• <b>Гипертрофия желудочка:</b> важный предиктор срыва Фонтена — субаортальный стеноз и коарктацию устраняют максимально рано.'
+      : '• <b>McGoon ratio:</b> (prebranching LPA + RPA diameters) / descending aortic diameter just above diaphragm.<br>• <b>Nakata index:</b> textbook footnote writes sum of LPA + RPA diameters / BSA (ref. 18 measures cross-sectional areas). Neither index accounts for pulmonary vascular bed compliance.<br>• <b>Ventricular hypertrophy:</b> key risk factor for Fontan failure — relieve subaortic obstruction or coarctation early.';
+
+    const tblRows = lang === 'ru' ? [
+      ['Группа критериев', 'Статус в современной хирургии (Ch. 77)'],
+      ['Возраст ≥ 4 лет, синус. ритм, полые вены, объём ПП', 'Не абсолютны (успешный Фонтен описан с 7 мес)'],
+      ['Беспрепятственный дренаж лёгочных вен', 'ОБЯЗАТЕЛЬНОЕ условие'],
+      ['Умеренная дисфункция / АВ-регургитация от шунта', 'Не абсолютное противопоказание (обратимо после II этапа)'],
+      ['Среднее ДЛА < 15 мм, PVR < 4 Ед/м², гипертрофия', 'Критические маркёры риска (низк. / средн. / высок. риск)']
+    ] : [
+      ['Criterion Group', 'Contemporary Status (Ch. 77)'],
+      ['Age ≥ 4 yr, Sinus rhythm, Caval drainage, RA vol.', 'No longer absolute (successful Fontan as young as 7 mo)'],
+      ['Unobstructed pulmonary venous drainage', 'OBLIGATORY requirement'],
+      ['Mild–mod shunt volume dysfunction / AVVR', 'Not absolute contraindication (often resolves at Stage II)'],
+      ['Mean PAP < 15 mm Hg, PVR < 4 U/m², Hypertrophy', 'Key risk drivers (Low / Intermediate / High stratification)']
+    ];
+    document.getElementById('cho-tbl').innerHTML = '<tr>' + tblRows[0].map(c => `<th>${c}</th>`).join('') + '</tr>'
+      + tblRows.slice(1).map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('');
+
+    updateChoussatVerdict();
+  }
+
+  function updateChoussatVerdict() {
+    const absFail = state.c_pv === 'warn';
+    const hardFails = CHOUSSAT_ITEMS.filter(i => i.type === 'hard' && state[i.k] === 'warn').length;
+    const modFails = CHOUSSAT_ITEMS.filter(i => (i.type === 'mod' || i.type === 'relaxed') && state[i.k] === 'warn').length;
+    const box = document.getElementById('cho-verdict');
+    let cls = 'ok', vt = '', vb = '';
+
+    if (absFail) {
+      cls = 'bad';
+      vt = lang === 'ru' ? 'Абсолютный запрет: Обструкция лёгочных вен!' : 'Obligatory Exclusion: Obstructed Pulmonary Venous Drainage!';
+      vb = lang === 'ru' ? 'Свободный дренаж лёгочных вен — строго обязательное условие операции Фонтена (Ch. 77). Сначала устраните обструкцию ЛВ.' : 'Unobstructed pulmonary venous drainage is obligatory for the Fontan circulation (Ch. 77). Relieve PV obstruction before considering TCPC.';
+    } else if (hardFails > 0) {
+      cls = 'bad';
+      vt = lang === 'ru' ? `Высокий риск для Фонтена (нарушены жёсткие критерии: ${hardFails})` : `High-Risk Fontan Candidate (${hardFails} Critical Factor(s))`;
+      vb = lang === 'ru' ? 'Повышенное ДЛА (>15 мм), PVR (≥4 Ед/м²), малые ветви ЛА или гипертрофия желудочка требуют предварительной коррекции (субаорт. стеноз/КоА/пластика ЛА) или альтернативной тактики.' : 'Elevated PAP (>15 mm Hg), PVR (≥4 U/m²), small PAs, or ventricular hypertrophy demand early correction (subaortic obstruction/CoA/PA plasty) or alternative palliation.';
+    } else if (modFails > 0) {
+      cls = 'warn';
+      vt = lang === 'ru' ? `Промежуточный риск / смягчённые критерии (${modFails})` : `Intermediate Risk / Relaxed Criteria Present (${modFails})`;
+      vb = lang === 'ru' ? 'Нарушены неабсолютные или обратимые критерии (возраст <4 лет [до 7 мес], несинусовый ритм, объёмная перегрузка/умеренная АВ-регургитация, деформация ЛА) — возможна успешная коррекция сопутствующих дефектов.' : 'Relaxed or reversible shunt-related factors present (age <4 yr [down to 7 mo], non-sinus rhythm, volume-loaded dysfunction/mild-mod AVVR, or shunt PA distortion); remediable before/during staging.';
+    } else {
+      cls = 'ok';
+      vt = lang === 'ru' ? 'Низкий риск — Идеальный кандидат на Фонтен (10/10)' : 'Low Risk — Ideal Fontan Candidate (10/10 Met)';
+      vb = lang === 'ru' ? 'Выполнены все 10 заповедей Choussat и современные критерии: операционная летальность < 2% в ведущих центрах (при отсутствии гетеротаксии).' : 'All 10 Choussat criteria and contemporary requirements met: modern operative mortality < 2% in leading centers (outside heterotaxy).';
+    }
+    box.className = 'rec ' + cls;
+    document.getElementById('cho-vt').textContent = vt;
+    document.getElementById('cho-vb').textContent = vb;
+    postHeight();
+  }
+
+  function renderOut() {
+    const bars = lang === 'ru' ? [
+      ['Выжив. лат. тоннель (5 лет)', 93, 'var(--grn)', '93%'],
+      ['Выжив. лат. тоннель (10 лет)', 91, 'var(--grn)', '91%'],
+      ['Свобода от СВТ (5 / 10 лет)', 96, 'var(--ac)', '96% / 91%'],
+      ['Свобода от брадиаритмий (5 / 10 л)', 88, 'var(--pur)', '88% / 79%'],
+      ['Инсульты (пост-Фонтен)', 19, 'var(--amb)', '3–19%'],
+      ['Венозные тромбозы', 16, 'var(--amb)', '3–16%'],
+      ['Частота PLE (летальность 50% к 5 г.)', 15, 'var(--red)', 'до 15%'],
+      ['Ранняя летальность (лучшие центры)', 2, 'var(--grn)', '< 2%']
+    ] : [
+      ['Lateral Tunnel 5-Yr Survival', 93, 'var(--grn)', '93%'],
+      ['Lateral Tunnel 10-Yr Survival', 91, 'var(--grn)', '91%'],
+      ['SVT Freedom (5 / 10 yr)', 96, 'var(--ac)', '96% / 91%'],
+      ['New Bradyarrhythmia Freedom (5/10y)', 88, 'var(--pur)', '88% / 79%'],
+      ['Stroke Incidence (Post-Fontan)', 19, 'var(--amb)', '3–19%'],
+      ['Venous Thrombosis', 16, 'var(--amb)', '3–16%'],
+      ['PLE Incidence (50% 5-yr mort.)', 15, 'var(--red)', 'up to 15%'],
+      ['Early Mortality (Best Centers)', 2, 'var(--grn)', '< 2%']
+    ];
+    document.getElementById('out-bars').innerHTML = bars.map(([l, pct, c, txt]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${pct}%;background:${c}"></div></div><div class="bar-num">${txt}</div></div>`
+    ).join('');
+
+    document.getElementById('ple-t').textContent = lang === 'ru' ? 'PLE (энтеропатия с потерей белка) и лёгочные АВМ' : 'Protein-Losing Enteropathy (PLE) & Pulmonary AVMs';
+    document.getElementById('ple-b').innerHTML = lang === 'ru'
+      ? '• <b>PLE (до 15%, 5-летняя летальность 50%):</b> асцит, выпоты, отёки, иммунодефицит, коагулопатия; диагноз подтверждает <b>α₁-антитрипсин кала</b>.<br>• <b>Терапия PLE:</b> ГКС (<b>1–2 мг/кг/сут ≥ 2–3 нед</b>), НФГ (<b>5000 Ед/м²/сут</b>), коррекция кондуита/фенестрация/ЭКС/разобщение/трансплантация.<br>• <b>Лёгочные АВ-фистулы:</b> из-за исключения <b>«печёночного фактора»</b>; регрессируют при направлении печёночных вен в ЛА.'
+      : '• <b>PLE (up to 15%, 50% 5-yr mortality):</b> ascites, effusions, edema, immunodeficiency, coagulopathy; diagnosed by <b>elevated fecal α₁-antitrypsin</b>.<br>• <b>PLE Options:</b> high-dose steroids (<b>1–2 mg/kg/d ≥ 2–3 wk</b>), UFH (<b>5000 U/m²/d</b>), pathway optimization, fenestration, pacing, Fontan takedown, or transplantation.<br>• <b>Pulmonary AVMs:</b> linked to excluding <b>hepatic venous effluent</b> from PAs; may regress after hepatic vein redirection.';
+
+    const failRows = lang === 'ru' ? [
+      ['Параметр / Ситуация', 'Данные Главы 77'],
+      ['Калибр экстракард. кондуита', '≥ 16 мм (оптимально 18–20 мм без проблем роста; 22 мм у взрослых); переразмеривание → стаз и тромбоз'],
+      ['Атриопульмональный Фонтен (срыв)', 'Конверсия в TCPC + сопутствующая криоаблация аритмий (Mavroudis) улучшает переносимость нагрузок'],
+      ['Морфология желудочка', 'При морфологическом ПЖ после Фонтена переносимость физической нагрузки ниже'],
+      ['Трансплантация после Фонтена', 'Сложна оценка PVR; высокая летальность в листе ожидания; операционная летальность 7–67%']
+    ] : [
+      ['Clinical Situation', 'Ch. 77 Evidence & Rules'],
+      ['Extracardiac Conduit Size', '≥ 16 mm PTFE (18–20 mm avoids growth mismatch; 22 mm adults); oversizing causes poor hemodynamics & thrombosis'],
+      ['Failing Atriopulmonary Fontan', 'Fontan conversion to TCPC + concomitant arrhythmia cryoablation (Mavroudis) improves exercise tolerance'],
+      ['Systemic Ventricular Morphology', 'Reduced aerobic exercise capacity in Fontan patients with a morphologic RV'],
+      ['Post-Fontan Transplantation', 'Pretransplant PVR unreliable; complex multi-redo vascular reconstruction; operative mortality 7–67%']
+    ];
+    document.getElementById('fail-tbl').innerHTML = '<tr>' + failRows[0].map(c => `<th>${c}</th>`).join('') + '</tr>'
+      + failRows.slice(1).map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('');
+
+    document.getElementById('ap-t').textContent = lang === 'ru' ? 'Ранняя гемодинамика, плевральный выпот и гетеротаксия' : 'Early LCOS, Pleural Effusions & Heterotaxy Risk';
+    document.getElementById('ap-b').innerHTML = lang === 'ru'
+      ? '• При синдроме единственного желудочка с <b>гетеротаксией</b> ранняя летальность <b>в 2–3 раза выше</b>.<br>• При синдроме <b>низкого сердечного выброса</b> сразу после TCPC — быстрая диагностика и <b>ранняя фенестрация или разобщение НПВ</b>.'
+      : '• Single ventricle with <b>heterotaxy</b> carries <b>2–3× higher early mortality</b>.<br>• Immediate post-TCPC <b>low cardiac output</b> demands prompt evaluation (dysfunction, subaortic stenosis, high PVR, arrhythmia) and early fenestration or takedown.';
+    postHeight();
+  }
+
+  function applyLang() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('lnk-back').textContent = t.back;
+    document.getElementById('nav-title').textContent = t.nav;
+    document.getElementById('hdr-title').textContent = t.title;
+    document.getElementById('hdr-sub').textContent = t.sub;
+    document.getElementById('tab-alg-btn').textContent = t.t1;
+    document.getElementById('tab-cho-btn').textContent = t.t2;
+    document.getElementById('tab-out-btn').textContent = t.t3;
+    document.getElementById('p-hdr').textContent = t.phdr;
+    document.getElementById('f-hdr').textContent = t.fhdr;
+    document.getElementById('lbl-pbf').textContent = t.lpbf;
+    document.getElementById('lbl-cand').textContent = t.lcand;
+    document.getElementById('lbl-tcpc').textContent = t.ltcpc;
+    document.getElementById('cho-hdr').textContent = t.choHdr;
+    document.getElementById('cho-eval-hdr').textContent = t.choEvalHdr;
+    document.getElementById('out-bars-hdr').textContent = t.outBarsHdr;
+    document.getElementById('fail-hdr').textContent = t.failHdr;
+    renderPresets();
+    syncSegs();
+    renderAlg();
+    renderChoussat();
+    renderOut();
+  }
+
+  ['pbf','cand','tcpc'].forEach(k => {
+    const el = document.getElementById('seg-' + k);
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      state[k] = b.dataset.v;
+      state.preset = '';
+      renderPresets();
+      syncSegs();
+      renderAlg();
+    });
+  });
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'fontan-single-ventricle-simulator' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','cho','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-cho-btn').onclick = () => activateTab('cho');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','cho','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

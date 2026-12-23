@@ -643,6 +643,60 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-77.md",
+            "title": "77. Tricuspid Atresia and the Functionally Single Ventricle",
+            "russian": "77. Атрезия трикуспидального клапана и функционально единственный желудочек",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-78.md",
+            "title": "78. Surgery for Left Ventricular Outflow Tract Obstruction in Children",
+            "russian": "78. Хирургия обструкции выводного тракта левого желудочка у детей",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-79.md",
+            "title": "79. Coarctation of the Aorta and Interrupted Aortic Arch",
+            "russian": "79. Коарктация аорты и перерыв дуги аорты",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-80.md",
+            "title": "80. Cor Triatriatum",
+            "russian": "80. Трёхпредсердное сердце (Cor Triatriatum)",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-81.md",
+            "title": "81. Valvular Disease in Children",
+            "russian": "81. Патология клапанов сердца у детей",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-82.md",
+            "title": "82. Cardiac Surgical Intervention in Pediatric Patients with Connective Tissue Disorders",
+            "russian": "82. Хирургические вмешательства на сердце у детей с заболеваниями соединительной ткани",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       }

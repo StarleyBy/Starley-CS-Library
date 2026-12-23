@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pediatric LVOTO: Fig. 78-4 Algorithm, Root / Subvalvar / Supravalvar Repair &amp; Outcomes (Ch. 78)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:85px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.6px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}
+.bar-lbl{width:205px;flex-shrink:0;color:var(--tx2);font-weight:600}
+.bar-trk{flex:1;height:13px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fil{height:100%;border-radius:999px}
+.bar-num{width:90px;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{color:var(--tx2);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-78" id="lnk-back">← Ch. 78 Reader</a>
+    <span class="nm-t" id="nav-title">Pediatric LVOTO: Fig. 78-4 Algorithm &amp; Multi-Level Surgical Strategy</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">🌙 Dark</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Pediatric LVOTO: Fig. 78-4 Flowchart, Subvalvar / Supravalvar Repairs &amp; Outcomes</h1>
+      <p id="hdr-sub">Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 78 — Karamlou, Permut, Ricci &amp; Cohen</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">🌙 Dark</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-alg-btn">1. Neonatal Algorithm (Fig. 78-4)</button>
+    <button class="tab-btn" id="tab-lvl-btn">2. Valvar / Subvalvar / Supravalvar Repair</button>
+    <button class="tab-btn" id="tab-out-btn">3. Procedural Outcomes &amp; Benchmarks</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-alg">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p-hdr">CHSS Triage, Arch Hypoplasia &amp; LVOTO Complexity</h2>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-vent">1. CHSS Score / Ventricular Adequacy</div>
+          <div class="seg" id="seg-vent">
+            <button data-v="2v" class="on ok">Biventricular (CHSS &lt; 0)<br><span style="font-weight:500">LVEDV &gt; 20 mL/m²</span></button>
+            <button data-v="1v_st" class="warn">Single Ventricle (CHSS &gt; 0)<br><span style="font-weight:500">Norwood or Hybrid</span></button>
+            <button data-v="1v_tx" class="bad">1V + Severe AVVR / Heterotaxy<br><span style="font-weight:500">Poor Ventr. Function</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-arch">2. Arch Status &amp; Intrinsic AS Level</div>
+          <div class="seg" id="seg-arch">
+            <button data-v="no_s" class="on ok">No Arch Hypopl. (Single)<br><span style="font-weight:500">Isolated Valvar AS</span></button>
+            <button data-v="no_m" class="pur">No Arch Hypopl. (Multi)<br><span style="font-weight:500">Multi-level LVOTO</span></button>
+            <button data-v="arch_as" class="warn">Arch + Intrinsic AS<br><span style="font-weight:500">Complex 2V Root</span></button>
+            <button data-v="arch_only" class="ok">Arch Hypopl. (No AS)<br><span style="font-weight:500">No Intrinsic AS</span></button>
+          </div>
+        </div>
+
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-sub1v">3. Technique / Palliation Preference</div>
+          <div class="seg" id="seg-sub1v">
+            <button data-v="prim" class="on">Primary / Norwood / Konno<br><span style="font-weight:500">Standard Choice</span></button>
+            <button data-v="alt" class="pur">Surgical Valv. / Hybrid / Ross–K.<br><span style="font-weight:500">Alternative / Marginal</span></button>
+          </div>
+        </div>
+
+        <div class="insp">
+          <div class="insp-t" id="insp-title">Node Inspector</div>
+          <div id="insp-body">Click any step in the Fig. 78-4 pathway to view Ch. 78 criteria.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">Fig. 78-4 Algorithm for Neonates &amp; Infants with Critical LVOTO</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 272" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+
+        <div class="kpis" id="kpis"></div>
+        <div class="rec ok" id="rec-box">
+          <h3 id="rec-title">Recommended Strategy</h3>
+          <div id="rec-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-lvl">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="lvl-hdr">Anatomic Level &amp; Surgical Technique Selector</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-atype">Select LVOTO Level (Distribution: 50% / 25% / 10% + 15% Multi)</div>
+          <div class="seg" id="seg-atype">
+            <button data-v="valv" class="on ok">Valvar AS (50%)<br><span style="font-weight:500">Older Child Thresholds</span></button>
+            <button data-v="sub_d" class="warn">Subvalvar: Discrete (25%)<br><span style="font-weight:500">Membrane (SAM)</span></button>
+            <button data-v="sub_t" class="bad">Subvalvar: Tunnel<br><span style="font-weight:500">Modified Konno</span></button>
+            <button data-v="supra" class="pur">Supravalvar (10%)<br><span style="font-weight:500">McGoon/Doty/Brom/M–W</span></button>
+          </div>
+        </div>
+
+        <div class="rec ok" id="lvl-ind-box">
+          <h3 id="lvl-ind-t">Indications &amp; Thresholds</h3>
+          <div id="lvl-ind-b"></div>
+        </div>
+
+        <div class="rec warn" id="lvl-tech-box">
+          <h3 id="lvl-tech-t">Operative Safeguards</h3>
+          <div id="lvl-tech-b"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="supra-hdr">Surgical Anatomy, Root Safeguards &amp; Supravalvar Sinus Comparison</h2>
+        <table class="tbl" id="lvl-tbl"></table>
+        <div class="rec bad" style="margin-top:4px">
+          <h3 id="cor-t">Coronary Ostial &amp; Conduction Traps (Ch. 78)</h3>
+          <div id="cor-b"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="out-bars-hdr">Long-Term Survival &amp; Reoperation-Free Benchmarks</h2>
+        <div id="out-bars"></div>
+        <div class="rec warn" style="margin-top:6px">
+          <h3 id="ross-warn-t">Ross Autograft Dilation &amp; Neonatal Caveat</h3>
+          <div id="ross-warn-b"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="out-tbl-hdr">Operative Mortality, Complications &amp; Late Risks</h2>
+        <table class="tbl" id="out-tbl"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = (Q.get('lang') === 'ru') ? 'ru' : 'en';
+  const state = { vent:'2v', arch:'no_s', sub1v:'prim', selNode:'n_balv', preset:'biv_s', atype:'valv' };
+
+  const I18N = {
+    en: {
+      back: '← Ch. 78 Reader',
+      nav: 'Pediatric LVOTO: Fig. 78-4 Algorithm & Multi-Level Surgical Strategy',
+      title: 'Pediatric LVOTO: Fig. 78-4 Flowchart, Subvalvar / Supravalvar Repairs & Outcomes',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 78 — Karamlou, Permut, Ricci & Cohen',
+      t1: '1. Neonatal Algorithm (Fig. 78-4)',
+      t2: '2. Valvar / Subvalvar / Supravalvar Repair',
+      t3: '3. Procedural Outcomes & Benchmarks',
+      phdr: 'CHSS Triage, Arch Hypoplasia & LVOTO Complexity',
+      fhdr: 'Fig. 78-4 Algorithm for Neonates & Infants with Critical LVOTO',
+      lvent: '1. CHSS Score / Ventricular Adequacy',
+      larch: '2. Arch Status & Intrinsic AS Level',
+      lsub1v: '3. Technique / Palliation Preference',
+      lvlHdr: 'Anatomic Level & Surgical Technique Selector',
+      latype: 'Select LVOTO Level (Distribution: 50% / 25% / 10% + 15% Multi)',
+      supraHdr: 'Surgical Anatomy, Root Safeguards & Supravalvar Sinus Comparison',
+      outBarsHdr: 'Long-Term Survival & Reoperation-Free Benchmarks',
+      outTblHdr: 'Operative Mortality, Complications & Late Risks'
+    },
+    ru: {
+      back: '← К главе 78',
+      nav: 'Обструкция ВОЛЖ у детей: алгоритм (Рис. 78-4) и тактика по уровням',
+      title: 'Обструкция ВОЛЖ у детей: алгоритм Рис. 78-4, пластика под-/надклапанного АС и исходы',
+      sub: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.), гл. 78 — Karamlou, Permut, Ricci & Cohen',
+      t1: '1. Алгоритм у новорождённых (Рис. 78-4)',
+      t2: '2. Клапанный / подклапанный / надклапанный АС',
+      t3: '3. Исходы операций и ориентиры выживаемости',
+      phdr: 'Шкала CHSS, гипоплазия дуги и уровни обструкции',
+      fhdr: 'Алгоритм лечения критической неонатальной LVOTO (Рис. 78-4)',
+      lvent: '1. Шкала CHSS / пригодность ЛЖ к 2V',
+      larch: '2. Состояние дуги аорты и уровень стеноза',
+      lsub1v: '3. Выбор методики / альтернативной тактики',
+      lvlHdr: 'Уровень обструкции ВОЛЖ и выбор хирургической техники',
+      latype: 'Выберите уровень (50% клапан. / 25% подклап. / 10% надклап. + 15% смеш.)',
+      supraHdr: 'Анатомия, защита проводящих путей/КА и синусные пластики',
+      outBarsHdr: 'Отдалённая выживаемость и свобода от реопераций',
+      outTblHdr: 'Госпитальная летальность, осложнения и поздние риски'
+    }
+  };
+
+  const PRESETS = [
+    { id:'biv_s', en:'2V Isolated Valvar → Balloon Valv.', ru:'2V изолированный АС → Баллонная вальв.', vent:'2v', arch:'no_s', sub1v:'prim', node:'n_balv' },
+    { id:'biv_arch', en:'2V Arch + AS → Arch + Konno/AVR', ru:'2V дуга + АС → Дуга + Конно/ПАК', vent:'2v', arch:'arch_as', sub1v:'prim', node:'n_arch_as' },
+    { id:'biv_multi', en:'2V Multi-Level → Konno/AVR or Ross–K.', ru:'2V многоуровн. → Конно/ПАК / Росс–К.', vent:'2v', arch:'no_m', sub1v:'alt', node:'n_multi' },
+    { id:'sv_nor', en:'1V (CHSS > 0) → Norwood', ru:'1V (CHSS > 0) → Норвуд', vent:'1v_st', arch:'arch_as', sub1v:'prim', node:'n_norw' },
+    { id:'sv_tx', en:'1V Severe AVVR / Het. → Transplant', ru:'1V тяж. АВ-рег. / гетер. → Трансплант.', vent:'1v_tx', arch:'no_s', sub1v:'prim', node:'n_tx' }
+  ];
+
+  const SEG_TX = {
+    vent: {
+      '2v':    { en:'Biventricular (CHSS < 0)\nLVEDV > 20 mL/m²', ru:'Бивентрикул. (CHSS < 0)\nКДО ЛЖ > 20 мл/м²' },
+      '1v_st': { en:'Single Ventricle (CHSS > 0)\nNorwood or Hybrid', ru:'Единый Ж (CHSS > 0)\nНорвуд или Гибрид' },
+      '1v_tx': { en:'1V + Severe AVVR / Het.\nPoor Ventr. Function', ru:'1V + тяж. АВ-рег. / гетер.\nДисфункция Ж' }
+    },
+    arch: {
+      no_s:      { en:'No Arch Hypopl. (Single)\nIsolated Valvar AS', ru:'Без гипопл. дуги (1 ур.)\nИзолированный АС' },
+      no_m:      { en:'No Arch Hypopl. (Multi)\nMulti-level LVOTO', ru:'Без гипопл. дуги (многоур.)\nМногоуровн. LVOTO' },
+      arch_as:   { en:'Arch + Intrinsic AS\nComplex 2V Root', ru:'Дуга + клапанный АС\nСложный корень Ао' },
+      arch_only: { en:'Arch Hypopl. (No AS)\nNo Intrinsic AS', ru:'Гипопл. дуги (без АС)\nИзолиров. дуга' }
+    },
+    sub1v: {
+      prim: { en:'Standard Option\nBalloon / Norwood / Konno', ru:'Базовый выбор\nБаллон / Норвуд / Конно' },
+      alt:  { en:'Alternative Option\nSurg. Valv. / Hybrid / Ross–K.', ru:'Альтернатива\nХир. вальв. / Гибрид / Росс–К.' }
+    },
+    atype: {
+      valv:  { en:'Valvar AS (50%)\nOlder Child Thresholds', ru:'Клапанный АС (50%)\nПороги у старших детей' },
+      sub_d: { en:'Subvalvar: Discrete (25%)\nMembrane (SAM)', ru:'Подклапанный: дискрет. (25%)\nСубаорт. мембрана' },
+      sub_t: { en:'Subvalvar: Tunnel\nModified Konno', ru:'Подклапанный: туннель\nМодифицированный Конно' },
+      supra: { en:'Supravalvar (10%)\nMcGoon/Doty/Brom/M–W', ru:'Надклапанный (10%)\nMcGoon/Doty/Brom/M–W' }
+    }
+  };
+
+  const NODES = [
+    { id:'n_root', x:260, y:10, w:300, h:44,
+      enT:'Critical LVOTO in Neonate (CHSS Score)', enS:'Intubate, inotropes, PGE₁ | Echo vs Norwood (+ vs −)',
+      ruT:'Критическая неонатальная LVOTO (CHSS)', ruS:'Интубация, инотропы, ПГЕ₁ | Эхо: 2V (−) vs Норвуд (+)',
+      enD:'Emergency resuscitation with intubation, inotropes, and PGE₁. Triage using Hammon (LVEDV >20 mL/m²), Rhodes, and CHSS Critical AS calculator (+ favors Norwood, − favors 2V repair).',
+      ruD:'Неотложная стабилизация (интубация, инотропы, ПГЕ₁). Отбор к 1V vs 2V: КДО ЛЖ >20 мл/м² (Hammon), индекс Rhodes и калькулятор CHSS (>0 — Норвуд, <0 — бивентрикулярно).' },
+
+    { id:'n_norw', x:12, y:102, w:126, h:52,
+      enT:'Norwood (1V)', enS:'Staged SV Pall.',
+      ruT:'Норвуд (1V)', ruS:'Этапная корр.',
+      enD:'Standard single-ventricle staged reconstruction for CHSS-positive neonates unsuitable for 2V circulation.',
+      ruD:'Стандартная одножелудочковая этапная реконструкция при положительном балле CHSS.' },
+
+    { id:'n_hyb', x:146, y:102, w:126, h:52,
+      enT:'Hybrid (1V)', enS:'Duct Stent + PAB',
+      ruT:'Гибрид (1V)', ruS:'Стент + БАЛА',
+      enD:'Ductal stent + bilateral PA bands reserved for marginal candidates with contraindications to Norwood or as bridge to transplant.',
+      ruD:'Стентирование ОАП и двусторонний бандаж ЛА для маргинальных больных или моста к трансплантации.' },
+
+    { id:'n_tx', x:12, y:204, w:260, h:54,
+      enT:'Primary Heart Transplant', enS:'Severe AVVR, Heterotaxy, Poor Ventr. Fn.',
+      ruT:'Первичная трансплантация', ruS:'Тяж. АВ-рег., гетеротаксия, слабый Ж',
+      enD:'Orthotopic heart transplantation is attractive for neonates with severe AV valve regurgitation, visceral heterotaxy, or poor systemic ventricular function.',
+      ruD:'Первичная ортотопическая трансплантация сердца предпочтительна при тяжёлой АВ-регургитации, гетеротаксии или выраженной дисфункции желудочка.' },
+
+    { id:'n_arch_as', x:296, y:102, w:172, h:56,
+      enT:'Arch + Intrinsic AS', enS:'Konno/AVR vs Ross–K.',
+      ruT:'Дуга + клап. АС', ruS:'Конно/ПАК vs Росс–К.',
+      enD:'Arch patch aortoplasty + neonatal AVR/Konno (institutional preference due to 31–36% early mortality with neonatal Ross in MV/arch disease; or Yasui if VSD present).',
+      ruD:'Пластика дуги + неонатальный Конно/ПАК (предпочтение авторов из-за 31–36% летальности неонатального Росса при пороках МК/дуги; при ДМЖП возможен Yasui).' },
+
+    { id:'n_arch_only', x:296, y:204, w:172, h:54,
+      enT:'Isolated Arch Repair', enS:'No Intrinsic Valvar AS',
+      ruT:'Только пластика дуги', ruS:'Без истинного АС',
+      enD:'When arch hypoplasia or coarctation exists without intrinsic valvar AS, perform isolated aortic arch repair (Ch. 79).',
+      ruD:'При гипоплазии дуги/коарктации без собственного клапанного стеноза выполняют изолированную пластику дуги (гл. 79).' },
+
+    { id:'n_balv', x:490, y:102, w:162, h:56,
+      enT:'Balloon Valvotomy', enS:'1-Level | 0–20% mort.',
+      ruT:'Баллон. вальвулот.', ruS:'1 ур. | лет. 0–20%',
+      enD:'First-line for isolated critical neonatal AS suitable for 2V (avoids CPB; 0–20% hosp. mort.; higher AR risk; 41% 10-yr reintervention).',
+      ruD:'Метод 1-й линии при изолированном критическом АС (без ИК; летальность 0–20%; выше риск АН; 41% реинтервенций за 10 лет).' },
+
+    { id:'n_svalv', x:490, y:204, w:162, h:54,
+      enT:'Surgical Valvotomy', enS:'85% 5y reint.-free',
+      ruT:'Хир. вальвулотомия', ruS:'85% 5 л без реинт.',
+      enD:'Open or closed transventricular valvotomy; Miyamoto reported 85% 5-year freedom from reintervention in 34 neonates.',
+      ruD:'Открытая или закрытая вальвулотомия; у новорождённых описана 85% 5-летняя свобода от реинтервенций (Miyamoto).' },
+
+    { id:'n_multi', x:664, y:102, w:146, h:156,
+      enT:'Multi-Level LVOTO', enS:'Konno/AVR* or Ross–K.',
+      ruT:'Многоуровн. LVOTO', ruS:'Конно/ПАК* или Росс–К.',
+      enD:'For multilevel neonatal LVOTO without arch hypoplasia: Konno/AVR (*if LV adequate) or Ross–Konno (0–7% mortality even < 1 yr).',
+      ruD:'При многоуровневом неонатальном поражении без гипоплазии дуги: Конно/ПАК (*при достаточном ЛЖ) или Росс–Конно (0–7% лет. < 1 г.).' }
+  ];
+
+  const EDGES = [
+    ['n_root','n_norw'], ['n_root','n_hyb'], ['n_root','n_tx'],
+    ['n_root','n_arch_as'], ['n_root','n_arch_only'], ['n_root','n_balv'], ['n_root','n_svalv'], ['n_root','n_multi']
+  ];
+  const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+  function renderPresets() {
+    const box = document.getElementById('presets');
+    box.innerHTML = PRESETS.map(p => `<button data-p="${p.id}" class="${state.preset === p.id ? 'on' : ''}">${lang === 'ru' ? p.ru : p.en}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const p = PRESETS.find(x => x.id === b.dataset.p);
+      state.preset = p.id; state.vent = p.vent; state.arch = p.arch; state.sub1v = p.sub1v; state.selNode = p.node;
+      syncSegs(); renderAlg();
+    });
+  }
+
+  function syncSegs() {
+    Object.keys(SEG_TX).forEach(k => {
+      const el = document.getElementById('seg-' + k);
+      if (!el) return;
+      el.querySelectorAll('button').forEach(btn => {
+        const v = btn.dataset.v;
+        btn.classList.toggle('on', state[k] === v);
+        const lines = (SEG_TX[k][v][lang]).split('\n');
+        btn.innerHTML = lines[0] + (lines[1] ? `<br><span style="font-weight:500">${lines[1]}</span>` : '');
+      });
+    });
+  }
+
+  function computeAlg() {
+    let target = 'n_balv', cls = 'ok';
+    if (state.vent === '1v_tx') { target = 'n_tx'; cls = 'bad'; }
+    else if (state.vent === '1v_st') { target = state.sub1v === 'alt' ? 'n_hyb' : 'n_norw'; cls = 'warn'; }
+    else {
+      if (state.arch === 'arch_as') { target = 'n_arch_as'; cls = 'warn'; }
+      else if (state.arch === 'arch_only') { target = 'n_arch_only'; cls = 'ok'; }
+      else if (state.arch === 'no_m') { target = 'n_multi'; cls = 'pur'; }
+      else { target = state.sub1v === 'alt' ? 'n_svalv' : 'n_balv'; cls = 'ok'; }
+    }
+    const active = ['n_root', target];
+    const tn = nodeMap[target];
+    const recT = lang === 'ru' ? `Рекомендуемый путь: ${tn.ruT}` : `Recommended Pathway: ${tn.enT}`;
+    const recB = lang === 'ru' ? tn.ruD : tn.enD;
+
+    const kpis = [
+      { l: lang === 'ru' ? 'Путь' : 'Pathway', v: state.vent==='2v' ? (lang==='ru'?'Бивентрикул. (2V)':'Biventricular (2V)') : (lang==='ru'?'Единый Ж (1V)':'Single Ventr. (1V)'), c: cls },
+      { l: lang === 'ru' ? 'Операция' : 'Procedure', v: lang==='ru'?tn.ruT:tn.enT, c: cls },
+      { l: lang === 'ru' ? 'Отбор 1V/2V' : '1V/2V Triage', v: 'CHSS (+1V / −2V)', c: 'ac' },
+      { l: lang === 'ru' ? 'Неон. 10-л реинт.' : 'Valv. 10y Reint.', v: '41% (0–20% mort.)', c: 'warn' }
+    ];
+    return { active, cls, kpis, recT, recB };
+  }
+
+  function renderAlg() {
+    const res = computeAlg();
+    const edgesG = document.getElementById('svg-edges');
+    const nodesG = document.getElementById('svg-nodes');
+    const actSet = new Set(res.active);
+
+    edgesG.innerHTML = EDGES.map(([a, b]) => {
+      const na = nodeMap[a], nb = nodeMap[b];
+      const on = actSet.has(a) && actSet.has(b);
+      const x1 = na.x + na.w/2, y1 = na.y + na.h, x2 = nb.x + nb.w/2, y2 = nb.y;
+      const my = 76;
+      const eCls = on ? ('edge on-' + res.cls) : 'edge';
+      if (b === 'n_arch_only' || b === 'n_svalv') {
+        const gx = b === 'n_arch_only' ? 284 : 479;
+        return `<path class="${eCls}" d="M${x1},${y1} L${x1},${my} L${gx},${my} L${gx},181 L${x2},181 L${x2},${y2}" marker-end="url(#arw)"/>`;
+      }
+      return `<path class="${eCls}" d="M${x1},${y1} L${x1},${my} L${x2},${my} L${x2},${y2}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    nodesG.innerHTML = NODES.map(n => {
+      const on = actSet.has(n.id);
+      const sel = state.selNode === n.id;
+      const aCls = on ? ('active-' + res.cls) : 'dim';
+      return `<g class="node-g ${aCls} ${sel ? 'sel' : ''}" data-nid="${n.id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 21}">${lang === 'ru' ? n.ruT : n.enT}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 38}">${lang === 'ru' ? n.ruS : n.enS}</text>
+      </g>`;
+    }).join('');
+
+    nodesG.querySelectorAll('.node-g').forEach(g => g.onclick = () => {
+      state.selNode = g.dataset.nid;
+      renderAlg();
+    });
+
+    const sn = nodeMap[state.selNode] || nodeMap.n_balv;
+    document.getElementById('insp-title').textContent = lang === 'ru' ? sn.ruT : sn.enT;
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.ruD : sn.enD;
+
+    document.getElementById('kpis').innerHTML = res.kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const rb = document.getElementById('rec-box');
+    rb.className = 'rec ' + res.cls;
+    document.getElementById('rec-title').textContent = res.recT;
+    document.getElementById('rec-body').textContent = res.recB;
+    postHeight();
+  }
+
+  function renderLevels() {
+    const a = state.atype;
+    const indBox = document.getElementById('lvl-ind-box');
+    const techBox = document.getElementById('lvl-tech-box');
+    let cls = 'ok', it = '', ib = '', tt = '', tb = '';
+
+    if (a === 'valv') {
+      cls = 'ok';
+      it = lang === 'ru' ? 'Показания при клапанном АС у старших детей' : 'Valvar AS Indications (Older Children)';
+      ib = lang === 'ru'
+        ? '• <b>Классификация (ср. Эхо-градиент):</b> лёгкий &lt; 25, умеренный 25–40, тяжёлый ≥ 40 мм рт. ст. Внезапная смерть &lt; 1%.<br>• <b>Оперировать:</b> любые симптомы OR бессимптомно при ≥ 40 мм рт. ст. (при умеренном — при ↓ ФВ ЛЖ, ЭКГ-strain или патологической пробе с нагрузкой).<br>• <b>Первая линия:</b> открытая/расширенная вальвулотомия (отсрочивает ПКА); далее Росс или механический протез.'
+        : '• <b>Mean Echo Gradient:</b> mild &lt; 25, moderate 25–40, severe ≥ 40 mm Hg (sudden death &lt; 1%).<br>• <b>Operate:</b> any symptomatic patient OR asymptomatic ≥ 40 mm Hg (plus moderate AS with LV dysfunction, ECG strain, or abnormal exercise test).<br>• <b>Priority:</b> Valvotomy first whenever feasible to delay replacement; Nicks/Manougian often inadequate in small children (use Konno / Ross–Konno; posterior enlargement OK in larger 19-mm teens).';
+      tt = lang === 'ru' ? 'Ключевые технические ориентиры (Вальвулотомия / Росс / Конно)' : 'Key Safeguards (Valvotomy / Ross / Konno)';
+      tb = lang === 'ru'
+        ? '• <b>Вальвулотомия:</b> не доходить разрезом до стенки аорты (профилактика АН); при расширенной (Ilbawi) — надрезы у истинных комиссур и рафе.<br>• <b>Росс:</b> отступ ~5 мм ниже клапана ЛА; беречь <b>1-ю септальную ветвь ПНА</b> слева.<br>• <b>Конно:</b> аортотомия <b>левее ПКА</b>; разрез перегородки <b>СЛЕВА от мышцы Ланчизи</b>!'
+        : '• <b>Valvotomy:</b> stop commissurotomy short of aortic wall (avoids AI); Ilbawi extended technique incises above true commissures/raphe.<br>• <b>Ross:</b> harvest 5 mm below PV; protect <b>1st septal perforator of LAD</b> leftward.<br>• <b>Konno:</b> vertical aortotomy <b>left of RCA</b>; septal incision <b>LEFT of muscle of Lancisi</b>!';
+    } else if (a === 'sub_d') {
+      cls = 'warn';
+      it = lang === 'ru' ? 'Дискретная субаортальная мембрана (SAM)' : 'Discrete Subaortic Membrane (SAM)';
+      ib = lang === 'ru'
+        ? '• <b>Показания:</b> симптомы, <b>средний градиент &gt; 30 мм рт. ст.</b> или <b>умеренно-тяжёлая АН</b> (&gt;50% имеют АН; 31% сопутствующие аномалии МК/папиллярные тяжи).<br>• <b>Рецидив:</b> <b>15–20% к 5 годам</b>; прогрессия АН у 25% к 10 годам (риск выше при дооп. &gt;30 мм рт. ст.).<br>• 1-й рецидив → более широкая миоэктомия; <b>2-й рецидив → модифицированный Конно</b>.'
+        : '• <b>Operate:</b> symptoms, <b>mean gradient &gt; 30 mm Hg</b>, or <b>mod–severe AI</b> (&gt;50% have AI; 31% associated MV/papillary anomalies).<br>• <b>Recurrence:</b> <b>15–20% at 5 yr</b>; AI progresses in 25% at 10 yr (driven by preop &gt;30 mm Hg or residual gradient).<br>• 1st recurrence → aggressive myectomy; <b>2nd recurrence → modified Konno</b>.';
+      tt = lang === 'ru' ? 'Техника чрезаортального иссечения' : 'Transaortic Excision Safeguards';
+      tb = lang === 'ru'
+        ? '• Радиальный надрез мембраны <b>чуть ЛЕВЕЕ воображаемой линии от устья ПКА</b> в миокард МЖП; вылущивание против часовой стрелки, беречь ПС МК и АК + миоэктомия (± мобилизация тригонов по Yacoub). Летальность ~0%, АВ-блокада/ДМЖП &lt; 5%.'
+        : '• Radial incision <b>just LEFT of imaginary line from RCA ostium</b> into septum; counterclockwise blunt excision protecting AML &amp; AoV + septal myectomy (± Yacoub trigone resection). Mortality ~0%, CHB/VSD &lt; 5%.';
+    } else if (a === 'sub_t') {
+      cls = 'bad';
+      it = lang === 'ru' ? 'Диффузный туннельный субаортальный стеноз' : 'Diffuse Fibromuscular Tunnel Subaortic Stenosis';
+      ib = lang === 'ru'
+        ? '• Врождённая диффузная гипоплазия ВОЛЖ с гипертрофией МЖП и эндокардиальным фиброзом.<br>• Простой миоэктомии часто недостаточно из-за протяжённого циркулярного сужения → <b>метод выбора — модифицированный Конно</b> (превосходит апикоаортальный кондуит).'
+        : '• Congenital diffuse LVOT hypoplasia with thickened septal muscle &amp; endocardial fibrosis.<br>• Simple septal resection is frequently inadequate due to long circumferential narrowing → <b>Modified Konno is procedure of choice</b> (preferred over LV apicoaortic conduit).';
+      tt = lang === 'ru' ? 'Техника и исходы модифицированного Конно' : 'Modified Konno Technique & Outcomes';
+      tb = lang === 'ru'
+        ? '• Поперечная аортотомия + поперечная вентрикулотомия ВОПЖ (зажим через АК определяет безопасное место разреза МЖП) → продольный разрез МЖП + резекция → заплата ДМЖП (Dacron/Gore-Tex) → заплата ВОПЖ бычьим перикардом. <b>Ранняя летальность 0</b>, нет стойкой блокады, <b>95–100% свободы к 3 г.</b>'
+        : '• Transverse aortotomy + transverse RV infundibulotomy (right-angle clamp via AoV guides septal cut) → longitudinal septal incision + resection → Dacron/Gore-Tex VSD patch → bovine pericardial RVOT patch. <b>0% early mortality</b>, no permanent CHB, <b>95–100% 3-yr freedom</b>.';
+    } else {
+      cls = 'pur';
+      it = lang === 'ru' ? 'Надклапанный аортальный стеноз (7q11.23, Вильямс)' : 'Supravalvar AS (7q11.23 Elastin / Williams)';
+      ib = lang === 'ru'
+        ? '• Локальный на уровне STJ (<b>85%</b>, «песочные часы») vs диффузная гипоплазия (<b>15%</b>). У <b>25%</b> — стеноз устья КА (чаще СЛКА); у 20–40% — сопутствующий клап./подклап. АС.<br>• <b>Диагностика:</b> Эхо плохо отражает пиковый градиент → <b>рутинная катетеризация перед операцией!</b><br>• <b>Пороги:</b> симптомы, пик катетер. <b>&gt; 50 мм рт. ст.</b> или Z-score кольца <b>&lt; −3</b>.'
+        : '• Localized STJ narrowing (<b>85%</b>, hourglass/membrane) vs diffuse ascending/arch hypoplasia (<b>15%</b>). <b>25%</b> coronary ostial stenosis (mostly LMCA); 20–40% valvar/subvalvar AS.<br>• <b>Diagnosis:</b> Echo correlates poorly → <b>routine catheterization required preop!</b><br>• <b>Repair Threshold:</b> symptoms, <b>cath peak &gt; 50 mm Hg</b>, or <b>annulus Z-score &lt; −3</b>.';
+      tt = lang === 'ru' ? 'Коронарные устья при надклапанном АС' : 'Coronary Ostial Management in Supravalvar AS';
+      tb = lang === 'ru'
+        ? '• Утолщение устья → пластика по <b>Brom с продлением разреза на СЛКА</b> (остиопластика).<br>• Припаянная створка → отделить створку + иссечь гребень.<br>• Диффузный стеноз СЛКА → <b>АКШ аутовеной (БПВ предпочтительнее ВГА</b> из-за риска артериопатии подключичной артерии!).'
+        : '• Ostial wall thickening → <b>Brom repair extended into LMCA</b> (ostioplasty).<br>• Leaflet adherence → separate fused cusp + excise ridge.<br>• Diffuse LMCA narrowing → <b>CABG (saphenous vein preferred over LIMA</b> due to possible subclavian arteriopathy!).';
+    }
+    indBox.className = 'rec ' + cls;
+    document.getElementById('lvl-ind-t').textContent = it;
+    document.getElementById('lvl-ind-b').innerHTML = ib;
+    document.getElementById('lvl-tech-t').textContent = tt;
+    document.getElementById('lvl-tech-b').innerHTML = tb;
+
+    const tbl = lang === 'ru' ? [
+      ['Методика надклапанной пластики', 'Охват синусов и детали'],
+      ['McGoon (1961)', '1 синус (некоронарный) — продольный разрез + эллиптическая заплата'],
+      ['Doty (1977)', '2 синуса (некоронарный + правый, левее ПКА) — «штанообразная» заплата'],
+      ['Brom (1988)', 'Все 3 синуса — пересечение Ао + 3 треугольные заплаты (лучше в сериях Kaushal/Metton)'],
+      ['Myers–Waldhausen (1993)', 'Все 3 синуса аутотканью (скользящая аортопластика без синтетических заплат)']
+    ] : [
+      ['Supravalvar Technique', 'Sinus Coverage & Geometry'],
+      ['McGoon (1961)', '1-sinus (noncoronary) longitudinal aortotomy + elliptical/diamond patch'],
+      ['Doty (1977)', '2-sinus inverted Y (noncoronary + right sinus, left of RCA) + pantaloon patch'],
+      ['Brom (1988)', '3-sinus transection + triangular patches (superior AI/reop rates in Kaushal & Metton)'],
+      ['Myers–Waldhausen (1993)', 'Autologous 3-sinus slide aortoplasty (no prosthetic patches; counter-incisions opposite commissures)']
+    ];
+    document.getElementById('lvl-tbl').innerHTML = '<tr>' + tbl[0].map(c => `<th>${c}</th>`).join('') + '</tr>'
+      + tbl.slice(1).map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('');
+
+    document.getElementById('cor-t').textContent = lang === 'ru' ? 'Критические ориентиры проводящих путей и КА' : 'Critical Conduction & Coronary Traps';
+    document.getElementById('cor-b').innerHTML = lang === 'ru'
+      ? '• <b>Пучок Гиса:</b> под мембранозной перегородкой (под комиссурой ПК–НК) со стороны ЛЖ.<br>• <b>Конно:</b> разрез аорты левее устья ПКА, разрез перегородки <b>слева от мышцы Ланчизи</b>.<br>• <b>Росс:</b> беречь <b>1-ю септальную ветвь ПНА</b> слева.<br>• <b>Надклапанный АС:</b> при диффузном стенозе СЛКА брать <b>БПВ</b> вместо ВГА!'
+      : '• <b>His Bundle:</b> below membranous septum beneath right–noncoronary commissure on LV side.<br>• <b>Konno:</b> aortotomy left of RCA; septal incision <b>left of muscle of Lancisi</b>.<br>• <b>Ross:</b> protect <b>1st septal branch of LAD</b> on leftward septum.<br>• <b>Supravalvar AS:</b> use <b>SVG over LIMA</b> for diffuse LMCA narrowing!';
+    postHeight();
+  }
+
+  function renderOut() {
+    const bars = lang === 'ru' ? [
+      ['Модифицированный Конно (3 г. без реоп.)', 97, 'var(--grn)', '95–100%'],
+      ['Конно (10-лет. выживаемость)', 92, 'var(--grn)', '92%'],
+      ['Надклап. локальн. АС (10-лет. выж.)', 92, 'var(--grn)', '90–95%'],
+      ['Ross свобода от интерв. на корне (6 л.)', 88, 'var(--ac)', '88%'],
+      ['Мех. ПАК (20-лет. свобода от реинтерв.)', 86, 'var(--ac)', '86%'],
+      ['Конно (10-лет. свобода от реоп.)', 85, 'var(--ac)', '80–89%'],
+      ['Неонат. хир. вальв. (5 л. без реинт.)', 85, 'var(--pur)', '85%'],
+      ['Ross (5-лет. выживаемость у детей)', 77, 'var(--amb)', '77%'],
+      ['Ross свобода от умеренной АН (6 л.)', 60, 'var(--red)', '60%']
+    ] : [
+      ['Modified Konno (3-Yr Reop-Free)', 97, 'var(--grn)', '95–100%'],
+      ['Konno (10-Yr Survival)', 92, 'var(--grn)', '92%'],
+      ['Localized Supravalvar (10-Yr Surv.)', 92, 'var(--grn)', '90–95%'],
+      ['Ross Root Reintervention-Free (6 yr)', 88, 'var(--ac)', '88%'],
+      ['Mechanical AVR (20-Yr Reint.-Free)', 86, 'var(--ac)', '86%'],
+      ['Konno (10-Yr Reop-Free)', 85, 'var(--ac)', '80–89%'],
+      ['Neonatal Surg. Valvotomy (5y Reint-Free)', 85, 'var(--pur)', '85%'],
+      ['Pediatric Ross (5-Yr Survival)', 77, 'var(--amb)', '77%'],
+      ['Ross Freedom from Mod AR (6 yr)', 60, 'var(--red)', '60%']
+    ];
+    document.getElementById('out-bars').innerHTML = bars.map(([l, pct, c, txt]) =>
+      `<div class="bar-row"><div class="bar-lbl">${l}</div><div class="bar-trk"><div class="bar-fil" style="width:${pct}%;background:${c}"></div></div><div class="bar-num">${txt}</div></div>`
+    ).join('');
+
+    document.getElementById('ross-warn-t').textContent = lang === 'ru' ? 'Дилатация аутографта после Росса и риск у младенцев' : 'Ross Autograft Dilation & Neonatal Subgroup Risk';
+    document.getElementById('ross-warn-b').innerHTML = lang === 'ru'
+      ? '• По данным <b>Pasquali</b> (к 6 годам): свобода от Z-score корня неоаорты &gt; 4 всего <b>3%</b> (свобода от умеренной АН — <b>60%</b>).<br>• У младенцев &lt; 3 мес или с патологией МК/дуги ранняя летальность Росса достигает <b>31–36%</b> (1-лет. выживаемость новорождённых &lt; 50%, <b>Hickey / Shinkawa</b>).'
+      : '• Serial echo data (<b>Pasquali</b>, 6 yr): freedom from root Z-score &gt; 4 is only <b>3%</b> (freedom from mod AR <b>60%</b>).<br>• Early mortality is <b>31–36%</b> when &lt; 3 mo or combined with MV/arch disease (&lt; 50% 1-yr survival in neonates, <b>Hickey / Shinkawa</b>).';
+
+    const tbl = lang === 'ru' ? [
+      ['Вмешательство', 'Ранняя летальность и ключевые риски'],
+      ['Неонатальная вальвулотомия (баллон vs хир.)', '0–20% (выше при ДАК); 41% реинтервенций за 10 лет'],
+      ['Вальвулотомия старше 1 года', '< 2%; реоперации 2% к 10 годам (+3.3%/год позже)'],
+      ['Мех. протез (ПКА)', '< 5%; 3% АВ-блокада, ≤2% тромбоз/эмб./эндокардит, 0.15%/год кровотеч.'],
+      ['Биопротез / Аллографт (15 лет)', '82% реопераций на клапане за 15 лет при 86% выживаемости'],
+      ['Конно / Росс–Конно', 'Конно 5–15% (10% ЛН к 16 годам); Росс–Конно 0–7% даже < 1 года'],
+      ['Дискретная субаорт. мембрана', '~0%; < 5% блокада/ДМЖП; 15–20% рецидивов (5 лет); 25% прогр. АН (10 лет)'],
+      ['Надклапанный АС (локал. vs дифф.)', 'Локальный < 2% (пик 90 → 10–30 мм рт. ст.); диффузный > 10%']
+    ] : [
+      ['Procedure', 'Operative Mortality & Late Risk Profile'],
+      ['Neonatal Valvotomy (Balloon vs Open)', '0–20% (higher if bicuspid); 41% reintervention within 10 yr'],
+      ['Valvotomy (> 1 yr old)', '< 2% mort.; 2% reoperation at 10 yr (+3.3%/yr thereafter)'],
+      ['Mechanical AVR', '< 5% mort.; 3% CHB, ≤2% thrombosis/embolism/IE, 0.15%/pt-yr bleeding'],
+      ['Bioprosthesis / Allograft (15 yr)', '82% valve reoperation at 15 yr with 86% 15-yr survival'],
+      ['Konno / Ross–Konno', 'Konno 5–15% (10% PR at 16 yr); Ross–Konno 0–7% even < 1 yr'],
+      ['Discrete Subaortic Excision', '~0% mort.; < 5% CHB/VSD; 15–20% 5-yr recurrence; 25% 10-yr AI progression'],
+      ['Supravalvar AS (Local vs Diffuse)', 'Localized < 2% (peak 90 → 10–30 mm Hg); Diffuse > 10% early mort.']
+    ];
+    document.getElementById('out-tbl').innerHTML = '<tr>' + tbl[0].map(c => `<th>${c}</th>`).join('') + '</tr>'
+      + tbl.slice(1).map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td></tr>').join('');
+    postHeight();
+  }
+
+  function applyLang() {
+    const t = I18N[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('lnk-back').textContent = t.back;
+    document.getElementById('nav-title').textContent = t.nav;
+    document.getElementById('hdr-title').textContent = t.title;
+    document.getElementById('hdr-sub').textContent = t.sub;
+    document.getElementById('tab-alg-btn').textContent = t.t1;
+    document.getElementById('tab-lvl-btn').textContent = t.t2;
+    document.getElementById('tab-out-btn').textContent = t.t3;
+    document.getElementById('p-hdr').textContent = t.phdr;
+    document.getElementById('f-hdr').textContent = t.fhdr;
+    document.getElementById('lbl-vent').textContent = t.lvent;
+    document.getElementById('lbl-arch').textContent = t.larch;
+    document.getElementById('lbl-sub1v').textContent = t.lsub1v;
+    document.getElementById('lvl-hdr').textContent = t.lvlHdr;
+    document.getElementById('lbl-atype').textContent = t.latype;
+    document.getElementById('supra-hdr').textContent = t.supraHdr;
+    document.getElementById('out-bars-hdr').textContent = t.outBarsHdr;
+    document.getElementById('out-tbl-hdr').textContent = t.outTblHdr;
+    renderPresets();
+    syncSegs();
+    renderAlg();
+    renderLevels();
+    renderOut();
+  }
+
+  ['vent','arch','sub1v','atype'].forEach(k => {
+    const el = document.getElementById('seg-' + k);
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      state[k] = b.dataset.v;
+      if (k !== 'atype') state.preset = '';
+      renderPresets();
+      syncSegs();
+      if (k === 'atype') renderLevels();
+      else renderAlg();
+    });
+  });
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light','oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    const label = theme === 'light' ? '☀️ Light' : theme === 'oled' ? '⬛ OLED' : '🌙 Dark';
+    document.getElementById('btn-theme').textContent = label;
+    document.getElementById('btn-theme-hdr').textContent = label;
+  }
+  function currentTheme() {
+    if (document.documentElement.classList.contains('light')) return 'light';
+    if (document.documentElement.classList.contains('oled')) return 'oled';
+    return 'dark';
+  }
+  function cycleTheme() {
+    const order = ['dark','light','oled'];
+    setTheme(order[(order.indexOf(currentTheme()) + 1) % order.length]);
+  }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'lvoto-pediatric-simulator' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['alg','lvl','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-alg-btn').onclick = () => activateTab('alg');
+  document.getElementById('tab-lvl-btn').onclick = () => activateTab('lvl');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['alg','lvl','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

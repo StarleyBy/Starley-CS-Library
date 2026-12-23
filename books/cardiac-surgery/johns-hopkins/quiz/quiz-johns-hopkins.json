@@ -45,9 +45,14 @@
       "chapter-73",
       "chapter-74",
       "chapter-75",
-      "chapter-76"
+      "chapter-76",
+      "chapter-77",
+      "chapter-78",
+      "chapter-79",
+      "chapter-80",
+      "chapter-82"
     ],
-    "totalQuestions": 214
+    "totalQuestions": 237
   },
   "questions": [
     {
@@ -7052,6 +7057,769 @@
         "rv_pa_conduit",
         "sano_modification",
         "fontan_completion"
+      ]
+    },
+    {
+      "id": 215,
+      "questionEn": "Which is correct regarding morphology of tricuspid atresia?",
+      "questionRu": "Какое утверждение относительно морфологии атрезии трикуспидального клапана верно?",
+      "optionsEn": {
+        "A": "The least common type of single ventricle is tricuspid atresia.",
+        "B": "The right atrium is small.",
+        "C": "The right ventricle is hypoplastic and lacks an outflow portion.",
+        "D": "A VSD is usually present.",
+        "E": "The ventriculoarterial connection is usually discordant."
+      },
+      "optionsRu": {
+        "A": "Атрезия трикуспидального клапана — наиболее редкий вариант единственного желудочка.",
+        "B": "Правое предсердие имеет малые размеры.",
+        "C": "Правый желудочек гипоплазирован и лишён выводного отдела.",
+        "D": "Обычно присутствует дефект межжелудочковой перегородки (ДМЖП).",
+        "E": "Желудочково-артериальное соединение обычно дискордантное."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: A VSD is usually present.</b></p><h3>🔬 Why It Is Correct</h3><p>Tricuspid atresia is uniformly associated with other cardiac malformations, and a <span style=\"color:#3498db\"><b>ventricular septal defect (VSD)</b></span> is usually present to carry flow into the rudimentary right ventricle.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Tricuspid atresia is the <b>most common</b> type of functionally single ventricle (<b>1–3%</b> of all CHD).</li><li><b>B:</b> The <b>right atrium is large</b>, with an obligatory interatrial communication.</li><li><b>C:</b> The hypoplastic RV lacks an <b>inflow (inlet) portion</b>, whereas its trabecular and outflow portions may be well formed.</li><li><b>E:</b> The ventriculoarterial connection is usually <b>concordant</b> (and less commonly discordant / TGA).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Tricuspid Atresia Anatomy: #1 single ventricle (1–3% CHD) | Large RA + ASD | Small RV lacking INLET | VSD usually present | Usually concordant VA.</span></p><h3>✅ Take-home Message</h3><p>In tricuspid atresia, a VSD is usually present, the RA is enlarged, the hypoplastic RV lacks an inlet portion, and VA alignment is usually concordant.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Обычно присутствует дефект межжелудочковой перегородки (ДМЖП).</b></p><h3>🔬 Почему это верно</h3><p>Атрезия трикуспидального клапана неизменно сочетается с другими пороками, и <span style=\"color:#3498db\"><b>ДМЖП обычно присутствует</b></span>, обеспечивая поступление крови в рудиментарный правый желудочек.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Атрезия трикуспидального клапана — <b>наиболее частый</b> вариант функционально единственного желудочка (<b>1–3%</b> ВПС).</li><li><b>B:</b> <b>Правое предсердие расширено</b>, всегда есть межпредсердное сообщение.</li><li><b>C:</b> Гипоплазированный ПЖ лишён <b>приточного (inlet) отдела</b>, тогда как трабекулярный и выводной отделы могут быть развиты.</li><li><b>E:</b> Желудочково-артериальное соединение обычно <b>конкордантное</b> (дискордантность / ТМА встречается реже).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Анатомия АТК: №1 среди ЕЖ (1–3% ВПС) | Большое ПП + ДМПП | Малый ПЖ без ПРИТОЧНОГО отдела | ДМЖП обычно есть | Обычно конкордантная ЖА-связь.</span></p><h3>✅ Итог</h3><p>Для трикуспидальной атрезии характерны наличие ДМЖП, увеличенное ПП, отсутствие приточного отдела ПЖ и обычно конкордантные магистральные сосуды.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle"
+      ],
+      "tags": [
+        "tricuspid_atresia",
+        "single_ventricle"
+      ]
+    },
+    {
+      "id": 216,
+      "questionEn": "Which is correct regarding clinical features of tricuspid atresia?",
+      "questionRu": "Какое утверждение относительно клинических проявлений трикуспидальной атрезии верно?",
+      "optionsEn": {
+        "A": "Most patients present with cyanosis in the first day of life.",
+        "B": "In most patients, the cyanosis is progressive due to delayed closure of the patent ductus arteriosus.",
+        "C": "There is no obstruction to pulmonary blood flow in most patients.",
+        "D": "Symptoms may improve as pulmonary vascular resistance increases over the first few months of life.",
+        "E": "Electrocardiography demonstrates right-axis deviation and small p-waves."
+      },
+      "optionsRu": {
+        "A": "Большинство пациентов манифестируют цианозом уже в первые сутки жизни.",
+        "B": "У большинства цианоз прогрессирует вследствие отсроченного закрытия артериального протока.",
+        "C": "У большинства пациентов нет препятствий лёгочному кровотоку.",
+        "D": "Симптомы уменьшаются по мере повышения ЛСС в первые месяцы жизни.",
+        "E": "На ЭКГ выявляются отклонение ЭОС вправо и низкие зубцы P."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Most patients present with cyanosis in the first day of life.</b></p><h3>🔬 Why It Is Correct</h3><p>In tricuspid atresia, restricted pulmonary blood flow is the rule, and <span style=\"color:#3498db\"><b>cyanosis typically appears in the earliest days of life</b></span>—precipitated acutely when a duct-dependent pulmonary circulation loses PDA patency.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Progressive cyanosis over infancy is typically caused by increasing <b>infundibular stenosis and/or progressive VSD restriction</b> (not delayed PDA closure).</li><li><b>C:</b> <b>Obstruction to pulmonary blood flow</b> is present in the majority of patients (unobstructed overcirculation is the minority).</li><li><b>D:</b> Postnatally, <b>PVR decreases</b> (not increases) over the first weeks of life, worsening pulmonary overcirculation symptoms in unobstructed cases.</li><li><b>E:</b> Classic ECG findings are <b>left-axis deviation</b> and <b>tall (&gt;2.5 mm) notched P waves</b> reflecting RA enlargement.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Tricuspid Atresia Presentation: Early neonatal cyanosis (#1) | Progressive due to VSD restriction / infundibular PS | ECG = Left-axis deviation + tall notched P (&gt;2.5 mm).</span></p><h3>✅ Take-home Message</h3><p>Most infants with tricuspid atresia present early with cyanosis from obstructed PBF and show left-axis deviation with tall notched P waves on ECG.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Большинство пациентов манифестируют цианозом уже в первые сутки жизни.</b></p><h3>🔬 Почему это верно</h3><p>При АТК преобладает ограничение лёгочного кровотока, поэтому <span style=\"color:#3498db\"><b>цианоз возникает уже с первых суток/дней жизни</b></span> (и резко нарастает при закрытии ОАП у проток-зависимых детей).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Постепенное нарастание цианоза связано с прогрессированием <b>инфундибулярного стеноза и/или сужением ДМЖП</b>.</li><li><b>C:</b> Препятствие лёгочному кровотоку имеется у <b>большинства</b> больных (гиперволемия — в меньшинстве).</li><li><b>D:</b> После рождения <b>PVR снижается</b>, что при свободном ЛК усиливает симптомы сердечной недостаточности в первые недели жизни.</li><li><b>E:</b> Типичные признаки ЭКГ — <b>отклонение ЭОС влево</b> и <b>высокие (&gt;2.5 мм) зазубренные зубцы P</b> (гипертрофия ПП).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Клиника АТК: Ранний неонатальный цианоз (№1) | Прогрессия из-за сужения ДМЖП/инфундиб. стеноза | ЭКГ = отклонение ЭОС влево + P &gt;2.5 мм.</span></p><h3>✅ Итог</h3><p>Большинство пациентов с трикуспидальной атрезией рано манифестируют цианозом, а классическая ЭКГ показывает левую ЭОС и высокий зазубренный зубец P.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle"
+      ],
+      "tags": [
+        "tricuspid_atresia",
+        "single_ventricle"
+      ]
+    },
+    {
+      "id": 217,
+      "questionEn": "Which is not a criterion for the Fontan procedure?",
+      "questionRu": "Что из перечисленного не является обязательным критерием к операции Фонтена в современной практике?",
+      "optionsEn": {
+        "A": "Age over 1 year",
+        "B": "Unobstructed pulmonary venous drainage",
+        "C": "Adequately sized pulmonary arteries",
+        "D": "Adequate ventricular function",
+        "E": "Only mild or moderate atrioventricular valve insufficiency"
+      },
+      "optionsRu": {
+        "A": "Возраст старше 1 года",
+        "B": "Беспрепятственный дренаж лёгочных вен",
+        "C": "Достаточный калибр лёгочных артерий",
+        "D": "Сохранная функция желудочка",
+        "E": "Лишь лёгкая или умеренная недостаточность АВ-клапана"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Age over 1 year.</b></p><h3>🔬 Why It Is Correct</h3><p>Although Choussat originally required minimum age <b>4 years</b>, the age floor has been progressively lowered, and <span style=\"color:#3498db\"><b>successful Fontan completion has been performed as young as 7 months</b></span> in hypoxic patients with favorable hemodynamics.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> <b>Unobstructed pulmonary venous drainage</b> remains strictly <b>obligatory</b>.</li><li><b>C:</b> Adequate <b>pulmonary artery size/low PVR (&lt;4 U/m², mean PAP &lt;15 mm Hg)</b> and repair of shunt distortion are critical.</li><li><b>D &amp; E:</b> Preserved <b>ventricular function</b> and no worse than reversible mild-to-moderate volume-loaded <b>AV valve insufficiency</b> are key prerequisites for successful Fontan physiology.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Modern Fontan Criteria: Age floor relaxed (&lt;1 yr, down to 7 mo) | Sinus rhythm/caval return non-absolute | OBLIGATORY = unobstructed PV drainage + low PVR.</span></p><h3>✅ Take-home Message</h3><p>Age over 1 year is not an absolute Fontan requirement (done down to 7 months), whereas unobstructed PV drainage, adequate PAs, preserved ventricle, and no severe AVVR remain essential.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Возраст старше 1 года.</b></p><h3>🔬 Почему это верно</h3><p>Хотя исходные критерии Choussat требовали возраст от <b>4 лет</b>, порог возраста постепенно снижен, и <span style=\"color:#3498db\"><b>успешную операцию Фонтена выполняли даже в возрасте от 7 месяцев</b></span> при благоприятной гемодинамике.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> <b>Беспрепятственный дренаж лёгочных вен</b> остаётся строго <b>обязательным</b> условием.</li><li><b>C:</b> Достаточный размер <b>лёгочных артерий и низкое PVR (&lt;4 Ед/м², ДЛА &lt;15 мм рт. ст.)</b> критически важны.</li><li><b>D и E:</b> Сохранная функция желудочка и не более чем умеренная/обратимая недостаточность АВ-клапана необходимы для стабильной циркуляции Фонтена.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Критерии Фонтена сегодня: возраст &gt;1 г. необязателен (возможен с 7 мес) | ОБЯЗАТЕЛЬНО = свободный дренаж ЛВ, низкое PVR, сохранный Ж.</span></p><h3>✅ Итог</h3><p>Возраст старше 1 года не является строгим порогом для Фонтена, в отличие от свободного дренажа ЛВ, достаточных ЛА и сохранного желудочка.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle"
+      ],
+      "tags": [
+        "tricuspid_atresia",
+        "choussat_criteria_for_fontan",
+        "fontan_completion"
+      ]
+    },
+    {
+      "id": 218,
+      "questionEn": "Which is correct regarding bidirectional cavopulmonary shunting?",
+      "questionRu": "Какое утверждение относительно двунаправленного кавопульмонального анастомоза верно?",
+      "optionsEn": {
+        "A": "The venous blood that enters the pulmonary artery is less desaturated.",
+        "B": "Systemic venous blood is diverted to the lungs, reducing the volume load on the single ventricle.",
+        "C": "Creation of the shunt does not require occlusion of the SVC.",
+        "D": "Bidirectional cavopulmonary shunts reduce the formation of pulmonary arteriovenous malformations.",
+        "E": "Aortopulmonary collateral vessels reduce the volume load on the heart."
+      },
+      "optionsRu": {
+        "A": "Венозная кровь, поступающая в лёгочную артерию, менее десатурирована.",
+        "B": "Системная венозная кровь направляется в лёгкие, снижая объёмную нагрузку на единственный желудочек.",
+        "C": "Формирование анастомоза не требует пережатия верхней полой вены (ВПВ).",
+        "D": "Двунаправленный кавопульмональный шунт снижает частоту образования лёгочных АВ-мальформаций.",
+        "E": "Аортолёгочные коллатерали уменьшают объёмную нагрузку на сердце."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Systemic venous blood is diverted to the lungs, reducing the volume load on the single ventricle.</b></p><h3>🔬 Why It Is Correct</h3><p>Unlike an arterial shunt (which keeps the single ventricle pumping to both beds), a bidirectional Glenn shunt <span style=\"color:#3498db\"><b>diverts SVC systemic venous return directly into the PAs, reducing single-ventricle volume overload</b></span> while delivering more desaturated blood for higher O₂ uptake per mL.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Venous blood entering the PA is <b>more desaturated</b> (not less), maximizing oxygen uptake per milliliter.</li><li><b>C:</b> Constructing the anastomosis requires <b>complete occlusion of the SVC</b> (hence usually performed on CPB or with a temporary cavoatrial/cavopulmonary shunt).</li><li><b>D:</b> Bidirectional cavopulmonary shunts are <b>associated with forming pulmonary AV fistulas</b> (due to preferential lower-lobe flow and hepatic factor exclusion).</li><li><b>E:</b> <b>Aortopulmonary collateral vessels increase</b> (not reduce) volume load on the single ventricle.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Bidirectional Glenn: Diverts SVC → PA = ↓ ventricular volume load + ↑ O₂ uptake/mL | Requires SVC occlusion | Risks: PAVMs (no hepatic factor), VV/AP collaterals.</span></p><h3>✅ Take-home Message</h3><p>Bidirectional cavopulmonary shunting volume-unloads the single ventricle and increases O₂ uptake efficiency, while predisposing to pulmonary AVMs and collaterals.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Системная венозная кровь направляется в лёгкие, снижая объёмную нагрузку на единственный желудочек.</b></p><h3>🔬 Почему это верно</h3><p>В отличие от артериального шунта, двунаправленный шунт Гленна <span style=\"color:#3498db\"><b>направляет системный венозный возврат из ВПВ прямо в ЛА, уменьшая объёмную перегрузку единственного желудочка</b></span> и повышая захват O₂ на миллилитр крови.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Венозная кровь, поступающая в ЛА, <b>более десатурирована</b>, что делает газообмен эффективнее.</li><li><b>C:</b> Формирование анастомоза требует <b>полного пережатия ВПВ</b> (поэтому обычно применяют ИК или временный кавоатриальный/кавопульмональный шунт).</li><li><b>D:</b> Шунт Гленна, напротив, <b>способствует развитию лёгочных АВ-фистул</b> (в т.ч. из-за исключения печёночного фактора).</li><li><b>E:</b> <b>Аортолёгочные коллатерали увеличивают</b> объёмную нагрузку на сердце.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Шунт Гленна: ВПВ → ЛА = ↓ объёмной нагрузки + более десатурированная кровь | Требует пережатия ВПВ | Риск: лёгочные АВМ и коллатерали.</span></p><h3>✅ Итог</h3><p>Двунаправленный шунт Гленна разгружает единственный желудочек по объёму, требуя пережатия ВПВ и неся риск развития лёгочных АВ-фистул.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle",
+        "chd_shunts"
+      ],
+      "tags": [
+        "bidirectional_glenn",
+        "single_ventricle",
+        "tricuspid_atresia"
+      ]
+    },
+    {
+      "id": 219,
+      "questionEn": "Which is true regarding outcomes after Fontan procedure?",
+      "questionRu": "Какое утверждение относительно исходов после операции Фонтена верно?",
+      "optionsEn": {
+        "A": "Survival at 10 years after the extracardiac Fontan procedure is 80 percent.",
+        "B": "Incidence of atrial arrhythmias is reduced after the lateral tunnel procedure.",
+        "C": "Arteriovenous malformations are eliminated after Fontan completion.",
+        "D": "Thromboembolism rates are less than 10 percent.",
+        "E": "Ventricular dysfunction is almost always due to atrioventricular valve regurgitation."
+      },
+      "optionsRu": {
+        "A": "Выживаемость через 10 лет после экстракардиального Фонтена составляет 80%.",
+        "B": "Частота предсердных аритмий снижена после операции латерального тоннеля.",
+        "C": "После завершения Фонтена артериовенозные мальформации полностью исчезают.",
+        "D": "Частота тромбоэмболических осложнений составляет менее 10%.",
+        "E": "Дисфункция желудочка почти всегда обусловлена недостаточностью АВ-клапана."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Incidence of atrial arrhythmias is reduced after the lateral tunnel procedure.</b></p><h3>🔬 Why It Is Correct</h3><p>Compared with the historical dilated atriopulmonary Fontan, the <span style=\"color:#3498db\"><b>lateral tunnel Fontan markedly reduces atrial arrhythmias</b></span>, achieving <b>96% (5-yr) and 91% (10-yr) freedom from SVT</b> and <b>88%/79% freedom from bradyarrhythmias</b>.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Contemporary lateral tunnel survival reaches <b>93% at 5 yr and 91% at 10 yr (~90%)</b>, with similar intermediate outcomes for the extracardiac Fontan.</li><li><b>C:</b> Pulmonary <b>arteriovenous malformations</b> can occur both after Glenn and after Fontan (regression relies on redirecting hepatic venous effluent to PAs).</li><li><b>D:</b> Reported post-Fontan thromboembolism rates range from <b>3–16% for venous thrombosis</b> and <b>3–19% for stroke</b> (up to ~20%).</li><li><b>E:</b> Post-Fontan ventricular dysfunction is <b>multifactorial</b> (reduced preload, increased series afterload, intrinsic myocardial disease, subaortic stenosis, AVVR, arrhythmias, CS hypertension).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Fontan Outcomes: LT 5/10y surv. = 93%/91% | SVT freedom = 96%/91% | VTE 3–16%, Stroke 3–19% | PLE up to 15% (50% 5y mort.).</span></p><h3>✅ Take-home Message</h3><p>The lateral tunnel Fontan reduces atrial arrhythmias (96% SVT-free at 5 yr, 91% at 10 yr), with ~90%+ 10-year survival; thromboembolism, PLE, and multifactorial ventricular dysfunction remain major late issues.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Частота предсердных аритмий снижена после операции латерального тоннеля.</b></p><h3>🔬 Почему это верно</h3><p>По сравнению с классическим атриопульмональным Фонтеном, <span style=\"color:#3498db\"><b>латеральный тоннель существенно снижает частоту предсердных аритмий</b></span>: свобода от <b>СВТ составляет 96% (5 лет) и 91% (10 лет)</b>, от новых брадиаритмий — <b>88% и 79%</b>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> В современных сериях выживаемость достигает <b>93% к 5 годам и 91% (~90%) к 10 годам</b>, с сопоставимыми данными для экстракардиального кондуита.</li><li><b>C:</b> <b>Лёгочные АВ-мальформации</b> могут возникать как после Гленна, так и после Фонтена (регресс требует включения печёночных вен в лёгочный поток).</li><li><b>D:</b> Зарегистрированная частота тромбоэмболий достигает <b>3–16% (венозные)</b> и <b>3–19% (инсульты)</b>.</li><li><b>E:</b> Дисфункция желудочка после Фонтена носит <b>многофакторный</b> характер (сниженная преднагрузка, повышенная постнагрузка, исходная миопатия, субаортальный стеноз, АВ-регургитация, аритмии, гипертензия коронарного синуса).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы Фонтена: 5/10-лет. выж. = 93%/91% | Свобода от СВТ = 96%/91% | ВТЭ 3–16%, инсульт 3–19% | PLE до 15% (лет. 50% за 5 лет).</span></p><h3>✅ Итог</h3><p>Латеральный тоннель снизил частоту предсердных аритмий (свобода от СВТ 91% к 10 годам), однако тромбоэмболии, PLE и многофакторная дисфункция желудочка сохраняют клиническую значимость.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle"
+      ],
+      "tags": [
+        "fontan_completion",
+        "fontan_physiology",
+        "tricuspid_atresia",
+        "failing_fontan"
+      ]
+    },
+    {
+      "id": 220,
+      "questionEn": "A 16-year-old male weighing 110 kg presents with severe isolated tricuspid valvar aortic stenosis. All of the following surgical options are acceptable EXCEPT:",
+      "questionRu": "У 16-летнего юноши весом 110 кг выявлен тяжёлый изолированный клапанный стеноз трёхстворчатого аортального клапана. Все перечисленные хирургические варианты приемлемы, ЗА ИСКЛЮЧЕНИЕМ:",
+      "optionsEn": {
+        "A": "Mechanical aortic valve replacement",
+        "B": "Surgical valvotomy of the fused right and noncoronary commissures",
+        "C": "Pulmonary autograft (Ross) procedure",
+        "D": "Bioprosthetic aortic valve replacement"
+      },
+      "optionsRu": {
+        "A": "Протезирование аортального клапана механическим протезом",
+        "B": "Хирургическая вальвулотомия сросшихся правой и некоронарной комиссур",
+        "C": "Операция Росса (имплантация лёгочного аутографта)",
+        "D": "Протезирование аортального клапана биопротезом"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Surgical valvotomy of the fused right and noncoronary commissures</b> (as the EXCEPT option).</p><h3>🔬 Why This Option Is Unsuitable</h3><p>Open commissurotomy/valvotomy relies on freeing congenitally fused commissures in an otherwise pliable valve (most commonly a <span style=\"color:#3498db\"><b>bicuspid valve with right–left cusp fusion</b></span>) to preserve native leaflet coaptation in younger children. In an older, full-sized adolescent (110 kg) with a <b>tricuspid</b> aortic valve and severe valvar stenosis, limited commissural incision between right and noncoronary cusps rarely relieves gradients durably without inducing significant aortic insufficiency, so valve replacement is preferred.</p><h3>❌ Why the Other Options Are Acceptable</h3><ul><li><b>A: Mechanical AVR:</b> Durable option in an adult-sized 110-kg teenager (86% 20-year freedom from reoperation, 3% CHB, &lt;5% mortality), provided lifelong warfarin is acceptable.</li><li><b>C: Ross procedure:</b> Valid alternative avoiding anticoagulation in active patients, though root dilation and conduit reintervention remain late considerations.</li><li><b>D: Bioprosthetic AVR:</b> Acceptable when anticoagulation is contraindicated or declined, despite higher structural degeneration and reoperation rates (up to ~82% by 15 years in pediatric series).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pediatric Valvar AS: Bicuspid = R–L cusp fusion most common | Adult-sized 110-kg tricuspid severe AS → AVR (Mech / Bioprosthetic / Ross) rather than commissurotomy.</span></p><h3>✅ Take-home Message</h3><p>In a full-grown adolescent with severe stenosis of a trileaflet aortic valve, durable relief requires valve replacement (mechanical, bioprosthetic, or Ross) rather than surgical valvotomy.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Хирургическая вальвулотомия сросшихся правой и некоронарной комиссур</b> (неприемлемый вариант).</p><h3>🔬 Почему этот вариант не подходит</h3><p>Открытая комиссуротомия эффективна прежде всего у детей при <span style=\"color:#3498db\"><b>двустворчатом аортальном клапане с эластичными створками</b></span> (чаще сращение правой и левой створок) для отсрочки протезирования. У крупного подростка массой 110 кг с <b>трёхстворчатым</b> клапаном и тяжёлым стенозом изолированное рассечение правой–некоронарной комиссуры не обеспечивает стойкого устранения градиента и создаёт высокий риск аортальной недостаточности.</p><h3>❌ Почему остальные варианты приемлемы</h3><ul><li><b>A: Механический протез:</b> надёжный вариант для пациента взрослой комплекции (86% 20-летней свободы от реопераций), требующий пожизненного приёма варфарина.</li><li><b>C: Операция Росса:</b> позволяет избежать антикоагуляции у активного подростка (при условии наблюдения за корнем неоаорты и ПЖ–ЛА кондуитом).</li><li><b>D: Биопротез:</b> допустим при отказе или противопоказаниях к антикоагулянтам, хотя связан с более высокой частотой реопераций в отдалённом периоде.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Тяжёлый АС у крупного подростка с трёхстворчатым клапаном: показана замена клапана (механика / биопротез / Росс), а не вальвулотомия.</span></p><h3>✅ Итог</h3><p>Для взрослого по массе подростка с тяжёлым стенозом трёхстворчатого аортального клапана методом выбора служит протезирование или операция Росса, а не комиссуротомия.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "aortic_valve",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "congenital_valvar_aortic_stenosis",
+        "ross_procedure",
+        "left_ventricular_outflow_tract_obstruction"
+      ]
+    },
+    {
+      "id": 221,
+      "questionEn": "A newborn infant presents in cardiogenic shock and metabolic acidosis. Echocardiography reveals a bicuspid aortic valve with a peak gradient of 70 mm Hg. What is the most appropriate next step in management?",
+      "questionRu": "Новорождённый поступает в состоянии кардиогенного шока и метаболического ацидоза. При эхокардиографии выявлен двустворчатый аортальный клапан с пиковым градиентом 70 мм рт. ст. Каков наиболее правильный следующий шаг ведения?",
+      "optionsEn": {
+        "A": "Immediate percutaneous balloon aortic valvotomy",
+        "B": "Administration of prostaglandin E₁ and inotropic support, with assessment of adequacy of left-sided cardiac structures",
+        "C": "Immediate venoarterial extracorporeal membrane oxygenation (VA-ECMO)",
+        "D": "Prostaglandin E₁ infusion and emergent surgical aortic valvotomy"
+      },
+      "optionsRu": {
+        "A": "Немедленная чрескожная баллонная вальвулотомия аортального клапана",
+        "B": "Назначение простагландина E₁ и инотропной поддержки с оценкой достаточности левых отделов сердца",
+        "C": "Немедленное подключение вено-артериальной ЭКМО",
+        "D": "Инфузия простагландина E₁ и экстренная хирургическая вальвулотомия"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Administration of prostaglandin E₁ and inotropic support, with assessment of adequacy of left-sided cardiac structures</b>.</p><h3>🔬 Why It Is Correct</h3><p>Neonates with critical aortic stenosis are often <span style=\"color:#3498db\"><b>ductus-dependent for systemic perfusion</b></span>; ductal closure precipitates cardiogenic shock and acidosis. Immediate medical stabilization requires <b>intubation, inotropes, and PGE₁</b> to reopen the ductus arteriosus, followed by echocardiographic triage using the <b>CHSS Critical AS Calculator / Rhodes / Hammon criteria (LVEDV &gt; 20 mL/m²)</b> to determine biventricular vs single-ventricle (Norwood) suitability before intervention.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; D:</b> Both percutaneous balloon valvotomy and surgical valvotomy are inappropriate before stabilizing shock/acidosis with PGE₁ and proving that left-sided structures can sustain a two-ventricle circulation.</li><li><b>C:</b> VA-ECMO is reserved for refractory circulatory collapse unresponsive to PGE₁, intubation, and inotropic resuscitation.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Critical Neonatal AS + Shock: Stabilize first (Intubate + Inotropes + PGE₁) → Echo 1V vs 2V triage (CHSS / LVEDV &gt; 20 mL/m²) → then Balloon/Surgical Valvotomy or Norwood.</span></p><h3>✅ Take-home Message</h3><p>In critical neonatal aortic stenosis with shock, restore systemic perfusion with PGE₁ and inotropes and assess left-heart adequacy before proceeding to balloon/surgical relief or Norwood palliation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Назначение простагландина E₁ и инотропной поддержки с оценкой достаточности левых отделов сердца</b>.</p><h3>🔬 Почему это верно</h3><p>У новорождённых критический стеноз аорты часто <span style=\"color:#3498db\"><b>дуктус-зависим по системному кровотоку</b></span>: закрытие ОАП ведёт к шоку и ацидозу. Первоочередная тактика — <b>интубация, инотропы и ПГЕ₁</b> для поддержания ОАП, а затем эхокардиографическая оценка пригодности левых отделов к бивентрикулярной коррекции по критериям <b>CHSS / Rhodes / Hammon (КДО ЛЖ &gt; 20 мл/м²)</b>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и D:</b> Экстренная баллонная или хирургическая вальвулотомия не выполняется до стабилизации шока на фоне ПГЕ₁ и подтверждения достаточности левого желудочка для 2V-циркуляции.</li><li><b>C:</b> ВА-ЭКМО применяется лишь при рефрактерном шоке, не отвечающем на интубацию, ПГЕ₁ и инотропы.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Критическая неонатальная LVOTO + шок: Интубация + Инотропы + ПГЕ₁ → Отбор 1V/2V (CHSS, КДО ЛЖ &gt; 20 мл/м²) → Вальвулотомия или Норвуд.</span></p><h3>✅ Итог</h3><p>При критическом неонатальном АС с шоком вначале стабилизируют системную перфузию с помощью ПГЕ₁ и инотропов и оценивают структуры левого сердца, после чего выбирают 2V- или 1V-вмешательство.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "aortic_valve",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "critical_neonatal_aortic_stenosis",
+        "bicuspid_aortic_valve",
+        "congenital_valvar_aortic_stenosis"
+      ]
+    },
+    {
+      "id": 222,
+      "questionEn": "Which of the following is an indication for surgical intervention in a patient with discrete aortic valvar stenosis?",
+      "questionRu": "Что из перечисленного является показанием к хирургическому вмешательству при изолированном клапанном стенозе аорты у детей?",
+      "optionsEn": {
+        "A": "Mean echocardiographic gradient greater than 40 mm Hg",
+        "B": "Mean echocardiographic gradient greater than 25 mm Hg",
+        "C": "Left ventricular hypertrophy",
+        "D": "Concomitant aortic insufficiency and aortic stenosis"
+      },
+      "optionsRu": {
+        "A": "Средний эхокардиографический градиент более 40 мм рт. ст.",
+        "B": "Средний эхокардиографический градиент более 25 мм рт. ст.",
+        "C": "Гипертрофия левого желудочка",
+        "D": "Сочетание аортальной недостаточности и аортального стеноза"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Mean echocardiographic gradient greater than 40 mm Hg</b>.</p><h3>🔬 Why It Is Correct</h3><p>Pediatric valvar AS severity is stratified by <span style=\"color:#3498db\"><b>mean Doppler echocardiographic gradient</b></span>: mild &lt; 25 mm Hg, moderate 25–40 mm Hg, and <b>severe ≥ 40 mm Hg</b>. Intervention is indicated for <b>any symptomatic patient</b> or an <b>asymptomatic child with severe AS (mean gradient ≥ 40 mm Hg)</b> (and selectively in moderate AS 25–40 mm Hg only when accompanied by LV dysfunction, ECG strain, or an abnormal exercise study).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> A mean gradient &gt; 25 mm Hg represents <b>moderate</b> AS (25–40 mm Hg) and is managed conservatively unless LV dysfunction, ECG strain, or symptoms/abnormal exercise test develop.</li><li><b>C:</b> Compensatory LVH alone without severe gradient, ECG strain, or symptoms does not mandate immediate surgery.</li><li><b>D:</b> Mild concomitant AI with nonsevere AS does not automatically trigger surgery (unlike subvalvar membrane with moderate–severe AI or &gt;30 mm Hg mean gradient).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pediatric Valvar AS Cutoffs (Mean Echo ΔP): &lt;25 Mild | 25–40 Moderate | ≥40 mm Hg Severe → Operate (or if symptomatic) | Subvalvar SAM threshold &gt;30 mm Hg.</span></p><h3>✅ Take-home Message</h3><p>Asymptomatic children with valvar aortic stenosis warrant intervention once mean echocardiographic gradient reaches the severe range (≥ 40 mm Hg), or earlier for symptoms, LV dysfunction, or ECG strain.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Средний эхокардиографический градиент более 40 мм рт. ст.</b></p><h3>🔬 Почему это верно</h3><p>Тяжесть клапанного стеноза аорты у детей оценивают по <span style=\"color:#3498db\"><b>среднему эхокардиографическому градиенту</b></span>: лёгкий &lt; 25, умеренный 25–40, <b>тяжёлый ≥ 40 мм рт. ст.</b> Вмешательство показано при <b>любых симптомах</b> либо у <b>бессимптомного ребёнка с тяжёлым стенозом (≥ 40 мм рт. ст.)</b> (при умеренном стенозе — лишь при снижении ФВ ЛЖ, признаках перегрузки/strain на ЭКГ или патологической нагрузочной пробе).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Средний градиент &gt; 25 мм рт. ст. соответствует <b>умеренному</b> стенозу (25–40 мм рт. ст.) и сам по себе не требует операции без дисфункции ЛЖ, ЭКГ-strain или симптомов.</li><li><b>C:</b> Изолированная компенсаторная ГЛЖ без критического градиента или признаков перегрузки не является самостоятельным показанием к операции.</li><li><b>D:</b> Сопутствующая лёгкая АН при умеренном клапанном АС наблюдается динамически (в отличие от дискретной субаортальной мембраны с порогом &gt; 30 мм рт. ст. и умеренно-тяжёлой АН).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Пороги среднего Эхо-градиента у детей: Клапанный АС ≥ 40 мм рт. ст. | Подклапанная мембрана &gt; 30 мм рт. ст. | Надклапанный АС (катетеризация, пик) &gt; 50 мм рт. ст.</span></p><h3>✅ Итог</h3><p>Средний эхокардиографический градиент ≥ 40 мм рт. ст. является стандартным порогом хирургического вмешательства при бессимптомном клапанном стенозе аорты у детей.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "aortic_valve",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "congenital_valvar_aortic_stenosis",
+        "left_ventricular_outflow_tract_obstruction"
+      ]
+    },
+    {
+      "id": 223,
+      "questionEn": "What is the primary advantage of the pulmonary autograft (Ross) procedure compared with bioprosthetic aortic valve replacement in children?",
+      "questionRu": "В чём заключается главное преимущество операции Росса (лёгочного аутографта) по сравнению с протезированием биопротезом у детей?",
+      "optionsEn": {
+        "A": "The pulmonary autograft possesses somatic growth potential",
+        "B": "No long-term systemic anticoagulation is required",
+        "C": "Shorter cardiopulmonary bypass and aortic cross-clamp times",
+        "D": "Reduced lifetime need for reintervention"
+      },
+      "optionsRu": {
+        "A": "Лёгочный аутографт обладает потенциалом соматического роста",
+        "B": "Отсутствует необходимость в длительной системной антикоагуляции",
+        "C": "Меньшая продолжительность искусственного кровообращения и пережатия аорты",
+        "D": "Сниженная потребность в повторных вмешательствах в течение жизни"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: The pulmonary autograft possesses somatic growth potential</b>.</p><h3>🔬 Why It Is Correct</h3><p>The defining pediatric advantage of transplanting the living native pulmonary root into the aortic position (<span style=\"color:#3498db\"><b>Ross procedure</b></span>) is <b>growth potential</b> alongside optimal hemodynamics in growing infants and children. Neither a bioprosthesis nor an autograft requires long-term warfarin, so somatic growth is what uniquely separates Ross from bioprosthetic AVR.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> <b>Bioprosthetic valves also do not require long-term systemic anticoagulation</b>, so this does not distinguish Ross from a bioprosthesis (though it does distinguish Ross from mechanical AVR).</li><li><b>C:</b> The Ross procedure is technically demanding (double-root surgery with coronary transfer + RV–PA conduit) and entails <b>longer</b> CPB and cross-clamp times than simple AVR.</li><li><b>D:</b> Reintervention remains frequent after Ross (both for RV–PA conduit outgrowth and late autograft root dilation/neoaortic AR; Pasquali showed only 60% free from moderate AR at 6 years).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ross vs Bioprosthesis: Neither needs warfarin — the unique Ross edge is LIVING AUTOGRAFT GROWTH, traded against RV–PA conduit &amp; neoaortic root reoperations.</span></p><h3>✅ Take-home Message</h3><p>Compared with a bioprosthesis, the unique advantage of the Ross pulmonary autograft in children is somatic growth potential, at the expense of longer operative time and future conduit/root reinterventions.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Лёгочный аутографт обладает потенциалом соматического роста</b>.</p><h3>🔬 Почему это верно</h3><p>Ключевое преимущество перемещения собственного жизнеспособного лёгочного корня в аортальную позицию (<span style=\"color:#3498db\"><b>операция Росса</b></span>) у растущего ребёнка — <b>потенциал роста</b> при отличной гемодинамике. Длительная антикоагуляция не нужна ни после Росса, ни после биопротеза, поэтому именно способность к росту отличает их принципиально.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> <b>Биопротез также не требует пожизненного приёма варфарина</b> — этот фактор отличает Росса от механического протеза, но не от биопротеза.</li><li><b>C:</b> Операция Росса включает два корня, реимплантацию коронарных артерий и ПЖ–ЛА кондуит, поэтому время ИК и пережатия аорты <b>больше</b>.</li><li><b>D:</b> Частота повторных вмешательств остаётся значительной как из-за ПЖ–ЛА кондуита, так и из-за дилатации неоаорты (по Pasquali: 60% без умеренной АН к 6 годам).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Росс vs Биопротез: Антикоагулянты не нужны ни там, ни там — уникальное преимущество Росса у детей = РОСТ аутографта.</span></p><h3>✅ Итог</h3><p>По сравнению с биопротезом главное преимущество операции Росса у детей — способность живого лёгочного аутографта расти вместе с пациентом.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "aortic_valve",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "ross_procedure",
+        "congenital_valvar_aortic_stenosis"
+      ]
+    },
+    {
+      "id": 224,
+      "questionEn": "An 18-year-old active male weighing 100 kg undergoes aortic valve replacement. Intraoperatively, after debridement, the aortic annulus measures only 19 mm. What is the most appropriate management?",
+      "questionRu": "У 18-летнего активного юноши весом 100 кг выполняется протезирование аортального клапана. Интраоперационно после иссечения створок диаметр фиброзного кольца составил всего 19 мм. Какова наиболее правильная тактика?",
+      "optionsEn": {
+        "A": "Implant a 19-mm prosthetic aortic valve",
+        "B": "Perform a posterior annular enlargement (Manouguian or Nicks procedure) and re-size the annulus",
+        "C": "Perform a Konno anterior aortoventriculoplasty",
+        "D": "Implant a 21-mm prosthetic valve in the supra-annular position"
+      },
+      "optionsRu": {
+        "A": "Имплантировать протез размером 19 мм",
+        "B": "Выполнить заднее расширение корня (операцию Манугяна или Никса) и повторно измерить кольцо",
+        "C": "Выполнить переднюю аортовентрикулопластику по Конно",
+        "D": "Имплантировать протез 21 мм в супрааннулярную позицию"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Perform a posterior annular enlargement (Manouguian or Nicks procedure) and re-size the annulus</b>.</p><h3>🔬 Why It Is Correct</h3><p>A 19-mm prosthesis in a 100-kg adult-sized male (BSA &gt; 2.1 m²) causes severe patient–prosthesis mismatch (PPM). In an older adolescent/adult without tubular subvalvar narrowing, a <span style=\"color:#3498db\"><b>posterior root enlargement (Nicks into noncoronary sinus or Manouguian through L–NC commissure into anterior mitral leaflet)</b></span> safely adds 1–2 valve sizes with minimal complexity. By contrast, in younger small children, posterior enlargement yields limited gain and a Konno aortoventriculoplasty is preferred.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Implanting a 19-mm valve in a 100-kg patient guarantees severe PPM, elevated postoperative gradients, and impaired survival.</li><li><b>C:</b> Anterior Konno aortoventriculoplasty (~2× enlargement, 5–15% mortality, bicaval/RVOT incision) is more extensive and reserved for small pediatric annuli or tunnel subvalvar hypoplasia when posterior enlargement is insufficient.</li><li><b>D:</b> Attempting to force a 21-mm supra-annular valve into a rigid 19-mm annulus still fails to address true anatomic restriction and risks coronary ostial crowding or root distortion.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Annular Enlargement by Age/Size: Small children → Konno / Ross–Konno | Adult-sized 100-kg teen (19 mm annulus) → Posterior Nicks/Manouguian first to prevent PPM.</span></p><h3>✅ Take-home Message</h3><p>To prevent severe patient–prosthesis mismatch in a 100-kg 18-year-old with a 19-mm aortic annulus, perform a posterior annular enlargement (Nicks or Manouguian) and re-size before escalating to a Konno procedure.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Выполнить заднее расширение корня (операцию Манугяна или Никса) и повторно измерить кольцо</b>.</p><h3>🔬 Почему это верно</h3><p>Протез 19 мм у крупного 18-летнего пациента массой 100 кг неизбежно приведёт к тяжёлому несоответствию «протез–пациент» (PPM). У подростка взрослой комплекции при отсутствии диффузного туннельного стеноза <span style=\"color:#3498db\"><b>заднее расширение корня (по Никсу в некоронарный синус или по Манугяну через левую–некоронарную комиссуру на переднюю створку МК)</b></span> безопасно увеличивает диаметр на 1–2 размера без вскрытия ВОПЖ. Напротив, у маленьких детей заднее расширение часто недостаточно, и предпочтение отдают пластике по Конно.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Имплантация протеза 19 мм при массе 100 кг вызывает клинически значимое PPM и высокий остаточный градиент.</li><li><b>C:</b> Операция Конно (летальность 5–15%, разрез ВОПЖ и МЖП) избыточно травматична в качестве первого шага у взрослого по массе пациента без туннельного субаортального сужения.</li><li><b>D:</b> Попытка установить протез 21 мм супрааннулярно в нерасширенное 19-мм кольцо повышает риск деформации корня и компрометации устьев коронарных артерий.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Расширение кольца: Маленькие дети → Конно / Росс–Конно | Крупный подросток (100 кг, 19 мм) → Заднее расширение (Никс / Манугян) для профилактики PPM.</span></p><h3>✅ Итог</h3><p>При фиброзном кольце 19 мм у 100-килограммового 18-летнего пациента следует выполнить заднее расширение корня по Никсу или Манугяну и повторно подобрать размер протеза.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "aortic_valve",
+        "chd_obstructive"
+      ],
+      "tags": [
+        "aortic_root_enlargement_nicks_manouguian",
+        "konno_aortoventriculoplasty",
+        "congenital_valvar_aortic_stenosis"
+      ]
+    },
+    {
+      "id": 225,
+      "questionEn": "Which of the following is NOT typically associated with coarctation of the aorta (CoA)?",
+      "questionRu": "Что из перечисленного НЕ характерно для сочетания с коарктацией аорты (CoA)?",
+      "optionsEn": {
+        "A": "Ventricular septal defect (VSD)",
+        "B": "Bicuspid aortic valve",
+        "C": "Partial atrioventricular septal defect",
+        "D": "Taussig–Bing anomaly",
+        "E": "Shone complex"
+      },
+      "optionsRu": {
+        "A": "Дефект межжелудочковой перегородки (ДМЖП)",
+        "B": "Двустворчатый аортальный клапан",
+        "C": "Частичный атриовентрикулярный септальный дефект (ЧАВК)",
+        "D": "Аномалия Тауссиг–Бинг",
+        "E": "Комплекс Шона (Shone)"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Partial atrioventricular septal defect</b>.</p><h3>🔬 Why It Is Correct</h3><p>Because CoA develops alongside fetal hemodynamic lesions that reduce left-heart/isthmic outflow, it strongly clusters with <span style=\"color:#3498db\"><b>left-sided obstructive or conotruncal flow lesions</b></span> rather than endocardial cushion (partial AV canal) defects.</p><h3>❌ Why the Other Options ARE Associated with CoA</h3><ul><li><b>A (VSD):</b> Present in <b>11%</b> of unselected series (and ~1/3 of neonatal presentations).</li><li><b>B (Bicuspid aortic valve):</b> Coexists in approximately <b>50%</b> of patients with CoA.</li><li><b>D (Taussig–Bing anomaly):</b> Conal malalignment subaortic narrowing causes CoA in up to <b>50%</b> of cases (vs &lt; 10% in simple TGA and 80% in HLHS).</li><li><b>E (Shone complex):</b> Classic serial left-heart obstruction triad/tetrad combining parachute mitral valve, supra-annular mitral ring, subaortic stenosis, and <b>CoA</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CoA Associations: BAV 50% | HLHS 80% | Taussig–Bing up to 50% | VSD 11–33% | Shone complex | Partial AVSD NOT typical.</span></p><h3>✅ Take-home Message</h3><p>VSD, bicuspid aortic valve, Taussig–Bing anomaly, and Shone complex are well-established associations of CoA, whereas partial atrioventricular septal defect is not.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Частичный атриовентрикулярный септальный дефект (ЧАВК)</b>.</p><h3>🔬 Почему это верно</h3><p>Коарктация аорты патогенетически связана с пороками, обедняющими фетальный кровоток через выводной тракт ЛЖ и перешеек (<span style=\"color:#3498db\"><b>левосторонние обструкции, СГЛОС, конотрункальные аномалии</b></span>), тогда как дефекты эндокардиальных подушек (частичный АВК) для неё нехарактерны.</p><h3>❌ Почему остальные пороки ассоциированы с CoA</h3><ul><li><b>A (ДМЖП):</b> встречается в <b>11%</b> общей выборки (и у трети неонатальных пациентов).</li><li><b>B (Двустворчатый АК):</b> сопутствует примерно у <b>50%</b> больных.</li><li><b>D (Аномалия Тауссиг–Бинг):</b> смещение кональной перегородки ведёт к CoA до <b>50%</b> случаев (против &lt; 10% при простой ТМА и 80% при СГЛОС).</li><li><b>E (Комплекс Шона):</b> парашютный МК, надклапанное митральное кольцо, субаортальный стеноз и <b>CoA</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ассоциации CoA: ДАК 50% | СГЛОС 80% | Тауссиг–Бинг до 50% | ДМЖП 11–33% | Комплекс Шона | ЧАВК нетипичен.</span></p><h3>✅ Итог</h3><p>ДМЖП, ДАК, аномалия Тауссиг–Бинг и комплекс Шона типично сочетаются с коарктацией аорты, в отличие от частичного АВ-канала.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "coarctation_of_the_aorta",
+        "bicuspid_aortic_valve",
+        "shone_complex"
+      ]
+    },
+    {
+      "id": 226,
+      "questionEn": "Which of the following statements is correct regarding catheter-based interventions for coarctation of the aorta?",
+      "questionRu": "Какое утверждение относительно катетерных вмешательств при коарктации аорты верно?",
+      "optionsEn": {
+        "A": "Nearly 60 percent of neonates undergoing primary balloon angioplasty require subsequent surgical repair",
+        "B": "Up to 25 percent of neonates develop saccular aneurysms after balloon angioplasty",
+        "C": "Less than 5 percent of neonates develop recoarctation after surgical repair",
+        "D": "Balloon angioplasty has about a 50 percent success rate for relieving the gradient in recurrent coarctation",
+        "E": "There is a 5 percent incidence of restenosis after balloon angioplasty for recurrent coarctation"
+      },
+      "optionsRu": {
+        "A": "Около 60% новорождённых после первичной баллонной ангиопластики нуждаются в последующей операции",
+        "B": "До 25% новорождённых развивают мешотчатые аневризмы после баллонной ангиопластики",
+        "C": "Менее 5% новорождённых развивают рекоарктацию после хирургической пластики",
+        "D": "Успех баллонной ангиопластики в снижении градиента при рекоарктации составляет около 50%",
+        "E": "Частота рестеноза после баллонной ангиопластики по поводу рекоарктации составляет 5%"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Nearly 60 percent of neonates undergoing primary balloon angioplasty require subsequent surgical repair</b>.</p><h3>🔬 Why It Is Correct</h3><p>Primary balloon angioplasty of native neonatal CoA leaves active ductal tissue behind and carries high early recurrence, aneurysm risk, and femoral vessel injury: in the comparative Fiore series, <span style=\"color:#3498db\"><b>nearly 60% required subsequent surgery and 13% (&lt; 15%) developed saccular aneurysms</b></span>, versus 18% recoarctation and 0% aneurysms after surgical repair.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Saccular aneurysm incidence after neonatal balloon angioplasty is <b>13% (&lt; 15%)</b>, not 25%.</li><li><b>C:</b> Neonatal surgical recoarctation occurs in <b>~15–20%</b> (18% in that comparative cohort; up to 44% under 2 kg).</li><li><b>D &amp; E:</b> For <b>postsurgical recoarctation</b>, balloon angioplasty is the treatment of choice with <b>&gt; 90% acute gradient relief</b> and a <b>16% (~15%)</b> restenosis reintervention rate.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Neonatal CoA: Surgery = primary choice | Native neo balloon → ~60% reop, 13% aneurysm | Post-op recoarctation → Balloon &gt; 90% success (16% restenosis).</span></p><h3>✅ Take-home Message</h3><p>Primary balloon angioplasty in neonates leads to subsequent surgery in nearly 60% of cases, whereas balloon dilatation is the treatment of choice for postsurgical recoarctation (&gt; 90% success).</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Около 60% новорождённых после первичной баллонной ангиопластики нуждаются в последующей операции</b>.</p><h3>🔬 Почему это верно</h3><p>Первичная баллонная ангиопластика нативной коарктации у новорождённых не удаляет дуктальную ткань: в сравнительном анализе (Fiore) <span style=\"color:#3498db\"><b>около 60% младенцев потребовалась операция и у 13% (&lt; 15%) развились мешотчатые аневризмы</b></span> (после первичной хирургии: 18% рекоарктации и 0% аневризм).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Частота мешотчатых аневризм после баллона у новорождённых составляет <b>13% (&lt; 15%)</b>, а не 25%.</li><li><b>C:</b> Рекоарктация после хирургии у новорождённых составляет <b>~15–20%</b> (18% в сравнительной серии; до 44% при массе &lt; 2 кг).</li><li><b>D и E:</b> При <b>послеоперационной рекоарктации</b> баллон — метод выбора: успех устранения градиента <b>&gt; 90%</b>, рестеноз <b>16% (~15%)</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Катетер vs Хирургия: Нативная неон. CoA + баллон = ~60% операций, 13% аневризм | Послеоп. рекоарктация + баллон = успех &gt; 90%, рестеноз 16%.</span></p><h3>✅ Итог</h3><p>При нативной CoA у новорождённых первичная баллонная дилатация в ~60% завершается операцией, зато при послеоперационной рекоарктации баллон эффективен более чем в 90% случаев.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "coarctation_of_the_aorta",
+        "balloon_angioplasty_and_stenting_for_coarctation",
+        "recoarctation"
+      ]
+    },
+    {
+      "id": 227,
+      "questionEn": "Which of the following is correct regarding postoperative complications after surgical repair of coarctation of the aorta?",
+      "questionRu": "Какое утверждение относительно послеоперационных осложнений после коррекции коарктации аорты верно?",
+      "optionsEn": {
+        "A": "Arterial hypertension is uncommon after adequate repair",
+        "B": "Postcoarctectomy syndrome occurs in 5 to 10 percent of older patients",
+        "C": "Paraplegia occurs in approximately 2 percent of patients",
+        "D": "Division of arterial collaterals is not a risk factor for paraplegia",
+        "E": "Neonatal repair carries an operative mortality of 3 percent"
+      },
+      "optionsRu": {
+        "A": "Артериальная гипертензия после адекватной пластики встречается редко",
+        "B": "Посткоарктэктомический синдром возникает у 5–10% старших пациентов",
+        "C": "Параплегия возникает примерно у 2% пациентов",
+        "D": "Пересечение артериальных коллатералей не относится к факторам риска параплегии",
+        "E": "Операционная летальность при коррекции у новорождённых составляет 3%"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Postcoarctectomy syndrome occurs in 5 to 10 percent of older patients</b>.</p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#3498db\"><b>Postcoarctectomy syndrome</b></span> presents in <b>5–10%</b> of older patients as transient abdominal discomfort over several postoperative days; most resolve with bowel rest and nasogastric decompression, though severe cases can progress to necrotizing mesenteric arteritis unless hypertension is aggressively controlled.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Postoperative (<b>paradoxical</b>) hypertension is <b>common</b> independently of pain (catecholamine surge + renin–angiotensin activation).</li><li><b>C &amp; D:</b> Postoperative paraplegia occurs in <b>up to 0.5% (&lt; 1%)</b> and is strongly linked to <b>collateral division</b>, cross-clamp <b>&gt; 30 min</b>, and intraoperative hypotension.</li><li><b>E:</b> Neonatal surgical mortality is <b>1.2% (&lt; 2%)</b> in modern NICU/surgical care (Serfontein &amp; Kron).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CoA Post-op Comps: Paradoxical HTN = Common | Postcoarctectomy = 5–10% | Paraplegia ≤ 0.5% (clamp &gt; 30 min, collaterals) | Neo Mort = 1.2%.</span></p><h3>✅ Take-home Message</h3><p>Postcoarctectomy abdominal pain affects 5–10% of older patients; paradoxical hypertension is frequent, neonatal mortality is &lt; 2% (1.2%), and paraplegia is ≤ 0.5%.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Посткоарктэктомический синдром возникает у 5–10% старших пациентов</b>.</p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Посткоарктэктомический синдром</b></span> (преходящие боли в животе в течение нескольких суток) развивается у <b>5–10%</b> старших пациентов и обычно купируется покоем кишечника и декомпрессией, но без жёсткого контроля АД способен переходить в некротизирующий мезентериальный артериит.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Послеоперационная (<b>парадоксальная</b>) гипертензия развивается <b>часто</b>, независимо от боли.</li><li><b>C и D:</b> Параплегия встречается в <b>≤ 0.5% (&lt; 1%)</b> случаев, и её ключевыми факторами риска служат <b>пересечение артериальных коллатералей</b>, пережатие <b>&gt; 30 мин</b> и гипотензия.</li><li><b>E:</b> Современная неонатальная летальность — <b>1.2% (&lt; 2%)</b> (Serfontein и Kron).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Осложнения после CoA: Парадоксальная гипертензия часто | Посткоарктэктомический с-м 5–10% | Параплегия ≤ 0.5% | Неон. летальность 1.2%.</span></p><h3>✅ Итог</h3><p>Посткоарктэктомический синдром развивается у 5–10% старших больных; контроль АД снижает риск мезентериального артериита.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "coarctation_of_the_aorta",
+        "paradoxical_hypertension_after_coarctation_repair",
+        "neonatal_coarctation_repair"
+      ]
+    },
+    {
+      "id": 228,
+      "questionEn": "Which of the following is NOT associated with interrupted aortic arch (IAA)?",
+      "questionRu": "Что из перечисленного НЕ характерно для перерыва дуги аорты (IAA)?",
+      "optionsEn": {
+        "A": "Microdeletion of chromosome 22q11",
+        "B": "Ventricular septal defect (VSD)",
+        "C": "Aberrant right subclavian artery",
+        "D": "Subpulmonary stenosis",
+        "E": "Bicuspid aortic valve"
+      },
+      "optionsRu": {
+        "A": "Микроделеция 22q11 хромосомы",
+        "B": "Дефект межжелудочковой перегородки (ДМЖП)",
+        "C": "Аберрантная правая подключичная артерия",
+        "D": "Подклапанный лёгочный (субпульмональный) стеноз",
+        "E": "Двустворчатый аортальный клапан"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Subpulmonary stenosis</b>.</p><h3>🔬 Why It Is Correct</h3><p>IAA characteristically causes <span style=\"color:#3498db\"><b>subaortic LVOTO</b></span>—NOT subpulmonary stenosis—when posterior displacement/malalignment of the infundibular septum (forming the prominent <b>muscle of Moulaert</b>) narrows the left ventricular outflow tract beneath the aortic valve.</p><h3>❌ Why the Other Options ARE Associated with IAA</h3><ul><li><b>A (22q11 microdeletion / DiGeorge syndrome):</b> Strongly linked specifically to <b>Type B IAA</b> (60–70% of IAA cases) with thymic agenesis.</li><li><b>B (Large VSD):</b> Present in <b>~75%</b> of IAA cases (often posterior malalignment type).</li><li><b>C (Aberrant right subclavian artery):</b> Frequently arises from the descending thoracic aorta in Type B (Type B1/B2) and occasionally Type A.</li><li><b>E (Bicuspid aortic valve):</b> Coexists in <b>30–50%</b> of infants with IAA.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">IAA Hallmarks: Type B (LCCA–LSCA) = 60–70% + 22q11 DiGeorge + Aberrant RSCA + VSD (75%) + Muscle of Moulaert → SUBAORTIC (not subpulmonary) stenosis.</span></p><h3>✅ Take-home Message</h3><p>Interrupted aortic arch is classically linked to posterior malalignment VSD, subaortic stenosis (muscle of Moulaert), bicuspid aortic valve, aberrant RSCA, and 22q11 microdeletion—not subpulmonary stenosis.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Подклапанный лёгочный (субпульмональный) стеноз</b>.</p><h3>🔬 Почему это верно</h3><p>При перерыве дуги аорты вследствие заднего смещения кональной перегородки и выступания <span style=\"color:#3498db\"><b>мышцы Муларта (Moulaert)</b></span> типично развивается <b>субаортальный стеноз (LVOTO)</b>, а не субпульмональный стеноз.</p><h3>❌ Почему остальные варианты ассоциированы с IAA</h3><ul><li><b>A (Микроделеция 22q11 / синдром Ди Джорджи):</b> характерна именно для <b>типа B</b> с агенезией тимуса.</li><li><b>B (ДМЖП):</b> выявляется у <b>~75%</b> больных с IAA.</li><li><b>C (Аберрантная ППкА):</b> часто отходит от нисходящей аорты при типе B и иногда при типе A.</li><li><b>E (ДАК):</b> встречается у <b>30–50%</b> пациентов с IAA.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ассоциации IAA: Тип B (60–70%) + 22q11 Ди Джорджи + ДМЖП (75%) + Мышца Муларта = СУБАОРТАЛЬНАЯ обструкция, но не субпульмональный стеноз.</span></p><h3>✅ Итог</h3><p>Для IAA характерны субаортальный (а не субпульмональный) стеноз, ДМЖП, ДАК, аберрантная ППкА и делеция 22q11.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "interrupted_aortic_arch",
+        "digeorge_22q11_deletion",
+        "aberrant_right_subclavian_artery",
+        "bicuspid_aortic_valve"
+      ]
+    },
+    {
+      "id": 229,
+      "questionEn": "Which of the following is correct regarding outcomes after surgical repair of interrupted aortic arch (IAA)?",
+      "questionRu": "Какое утверждение относительно исходов хирургического лечения перерыва дуги аорты (IAA) верно?",
+      "optionsEn": {
+        "A": "Hospital mortality is approximately 15 percent",
+        "B": "Coexistent cardiac anomalies have little effect on operative risk",
+        "C": "Five-year actuarial survival is approximately 70 percent",
+        "D": "Patients with a direct arch anastomosis have a low incidence of late arch obstruction",
+        "E": "Subaortic obstruction occurs in nearly 75 percent of patients at 3 years"
+      },
+      "optionsRu": {
+        "A": "Госпитальная летальность составляет около 15%",
+        "B": "Сопутствующие пороки сердца мало влияют на операционный риск",
+        "C": "5-летняя актуарная выживаемость составляет около 70%",
+        "D": "У пациентов после прямого анастомоза дуги поздняя обструкция возникает редко",
+        "E": "Субаортальная обструкция развивается почти у 75% пациентов к 3 годам"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Five-year actuarial survival is approximately 70 percent</b>.</p><h3>🔬 Why It Is Correct</h3><p>Following modern neonatal IAA repair and complete intracardiac correction, reported <span style=\"color:#3498db\"><b>5-year survival is approximately 70%</b></span> (with 16-year CHSS overall survival at 59% and arch reintervention at 28%).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Contemporary hospital mortality is <b>&lt; 10%</b> (as low as 4% for Type A and 11% for Type B).</li><li><b>B:</b> Coexisting anomalies, interruption subtype (lowest survival in Type C), preoperative resuscitation status, and LVOTO all <b>significantly affect</b> survival.</li><li><b>D:</b> In historical direct arch anastomosis cohorts, late obstruction (&gt; 30 mm Hg within 18 mo) approached <b>60%</b> (though modern Asou series show 86% 3-yr arch reintervention-free).</li><li><b>E:</b> <b>Freedom from subaortic LVOTO reintervention</b> at 3 years is <b>77% (~75%)</b>—meaning ~23–25% require reintervention, not 75% developing obstruction.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">IAA Outcomes: Hosp. Mort &lt; 10% (4% A / 11% B) | 5-yr Surv ~70% | 16-yr Surv 59% | 3-yr Freedom from Arch/LVOTO Reint = 86% / 77%.</span></p><h3>✅ Take-home Message</h3><p>Modern single-stage IAA repair yields hospital mortality &lt; 10% and ~70% 5-year survival, with 77% freedom from subaortic LVOTO reintervention at 3 years.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: 5-летняя актуарная выживаемость составляет около 70%</b>.</p><h3>🔬 Почему это верно</h3><p>После радикальной коррекции перерыва дуги аорты в современную эру <span style=\"color:#3498db\"><b>5-летняя выживаемость достигает ~70%</b></span> (по 16-летнему наблюдению CHSS — 59% при 28% реинтервенций на дуге).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Госпитальная летальность в современных сериях составляет <b>&lt; 10%</b> (4% при типе A, 11% при типе B).</li><li><b>B:</b> Сопутствующие аномалии, тип перерыва (наихудший прогноз при типе C), исходная стабилизация и выраженность LVOTO <b>существенно влияют</b> на риск.</li><li><b>D:</b> В исторических сериях прямого анастомоза градиент &gt; 30 мм рт. ст. к 18 мес достигал <b>60%</b> (в современных сериях свобода от реинтервенции на дуге к 3 годам — 86%).</li><li><b>E:</b> К 3 годам около <b>77% (~75%) пациентов свободны</b> от вмешательств по поводу субаортальной обструкции (то есть обструкция возникает ~ у 23–25%, а не у 75%).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы IAA: Госп. лет. &lt; 10% | 5-лет. выж. ~70% | Свобода к 3 годам: дуга 86%, субаортальный LVOTO 77%.</span></p><h3>✅ Итог</h3><p>Современная хирургия IAA обеспечивает госпитальную летальность &lt; 10% и около 70% 5-летней выживаемости.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "interrupted_aortic_arch",
+        "recoarctation"
+      ]
+    },
+    {
+      "id": 230,
+      "questionEn": "Which of the following is NOT associated with subdivided left atrium (cor triatriatum sinister)?",
+      "questionRu": "Что из перечисленного НЕ характерно для сочетания с разделённым левым предсердием (cor triatriatum sinister)?",
+      "optionsEn": {
+        "A": "Ventricular septal defect (VSD)",
+        "B": "Partial atrioventricular septal defect",
+        "C": "Tetralogy of Fallot",
+        "D": "Left superior vena cava",
+        "E": "Pulmonary stenosis"
+      },
+      "optionsRu": {
+        "A": "Дефект межжелудочковой перегородки (ДМЖП)",
+        "B": "Частичный атриовентрикулярный септальный дефект",
+        "C": "Тетрада Фалло",
+        "D": "Добавочная левая верхняя полая вена (ЛВПВ)",
+        "E": "Стеноз лёгочной артерии (клапанный)"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Pulmonary stenosis</b>.</p><h3>🔬 Why It Is Correct</h3><p>Isolated pulmonary valve stenosis or atresia (along with hypoplastic right ventricle and tricuspid stenosis/atresia) characteristically associates with <span style=\"color:#3498db\"><b>subdivided right atrium (cor triatriatum dexter)</b></span>—NOT subdivided left atrium (<i>sinister</i>).</p><h3>❌ Why the Other Options ARE Associated with Sinister</h3><ul><li><b>A &amp; B:</b> Both <b>VSD</b> and <b>AVSD (partial or complete AV canal)</b> are documented congenital associations (> 50% overall have associated anomalies).</li><li><b>C:</b> <b>Tetralogy of Fallot</b> and coarctation of the aorta occur alongside subdivided left atrium (in addition to PAPVC/TAPVC).</li><li><b>D:</b> A persistent <b>left superior vena cava (LSVC)</b> occurs more frequently in subdivided left atrium than in other CHDs—and warrants ruling out an <b>unroofed coronary sinus</b> preoperatively.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Sinister (&gt; 50% assoc.): PAPVC/TAPVC, VSD, AVSD, TOF, CoA, LSVC (+ unroofed CS) | Dexter assoc.: PS/PA, hypoplastic RV, TS/TA.</span></p><h3>✅ Take-home Message</h3><p>Subdivided left atrium associates with anomalous pulmonary veins, VSD, AVSD, TOF, CoA, and LSVC; pulmonary valve stenosis is instead typical of subdivided right atrium (<i>dexter</i>).</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Стеноз лёгочной артерии (клапанный)</b>.</p><h3>🔬 Почему это верно</h3><p>Стеноз/атрезия клапана лёгочной артерии, гипоплазия ПЖ и пороки трикуспидального клапана типично сочетаются с <span style=\"color:#3498db\"><b>разделённым правым предсердием (cor triatriatum dexter)</b></span>, а не с левопредсердной формой (<i>sinister</i>).</p><h3>❌ Почему остальные пороки сочетаются с Sinister</h3><ul><li><b>A и B:</b> <b>ДМЖП</b> и <b>АВК</b> (включая частичный АВК) описаны как сопутствующие пороки при разделённом ЛП (более чем у 50% пациентов).</li><li><b>C:</b> <b>Тетрада Фалло</b> и коарктация аорты (наряду с ЧАДЛВ/ТАДЛВ) характерны для sinister.</li><li><b>D:</b> <b>Левая ВПВ (ЛВПВ)</b> встречается чаще, чем при других ВПС; при её наличии обязательно исключают <b>безкрыший коронарный синус</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ассоциации Sinister (&gt; 50%): АДЛВ, ДМЖП, АВК, Тетрада Фалло, КоА, ЛВПВ | Dexter: стеноз/атрезия ЛА, гипоплазия ПЖ, ТК.</span></p><h3>✅ Итог</h3><p>Для разделённого ЛП характерны ДМЖП, АВК, тетрада Фалло, КоА и ЛВПВ; изолированный стеноз ЛА ассоциирован с формой dexter.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "cor_triatriatum",
+        "total_anomalous_pulmonary_venous_connection"
+      ]
+    },
+    {
+      "id": 231,
+      "questionEn": "Which of the following statements is true regarding the surgical management of subdivided atrium (cor triatriatum)?",
+      "questionRu": "Какое утверждение относительно хирургического лечения трёхпредсердного сердца верно?",
+      "optionsEn": {
+        "A": "Approximately 50 percent of infants born with subdivided left atrium die in infancy without treatment",
+        "B": "Urgent surgical repair is indicated in older patients presenting with chronic symptoms",
+        "C": "Deep hypothermic circulatory arrest is used routinely in all patients with subdivided left atrium",
+        "D": "A left atrial approach is recommended for repair of subdivided left atrium in infants",
+        "E": "Percutaneous catheter disruption is the preferred primary therapy for subdivided right atrium"
+      },
+      "optionsRu": {
+        "A": "Около 50% младенцев с разделённым ЛП умирают в грудном возрасте без лечения",
+        "B": "Срочная хирургическая коррекция показана старшим пациентам с хроническими симптомами",
+        "C": "Глубокая гипотермическая остановка кровообращения применяется рутинно у всех больных с разделённым ЛП",
+        "D": "У младенцев с разделённым ЛП рекомендуется левопредсердный хирургический доступ",
+        "E": "Чрескожное катетерное разрушение мембраны является основным методом выбора при разделённом ПП"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Urgent surgical repair is indicated in older patients presenting with chronic symptoms</b>.</p><h3>🔬 Why It Is Correct</h3><p>Because surgery is the only definitive therapy for subdivided left atrium, <span style=\"color:#3498db\"><b>urgent repair is indicated in older children and adults presenting with chronic pulmonary venous hypertension symptoms</b></span>, just as prompt emergency/early repair is required in severely obstructed neonates and infants.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Without surgery, <b>75%</b> (not 50%) of patients with significant left-atrial obstruction die within infancy.</li><li><b>C:</b> Moderately hypothermic or normothermic CPB with bicaval cannulation and cold blood cardioplegia suffices in straightforward cases; <b>DHCA is reserved for complex associated lesions</b>.</li><li><b>D:</b> In infants and small children (especially with an enlarged common PV chamber), a <b>right atrial trans-septal approach</b> through the fossa ovalis is recommended; the left atrial approach is reserved for older children and adults.</li><li><b>E:</b> <b>Surgical resection</b> remains the treatment of choice for subdivided right atrium; percutaneous disruption is an alternative only in selected isolated cases.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Sinister Repair: 75% untreated infant mortality | Infants → RA trans-septal + pericardial patch | Older/Adults → LA posterior groove | DHCA only if complex.</span></p><h3>✅ Take-home Message</h3><p>Older patients with chronic symptoms require urgent repair; infants are repaired via a right atrial approach (75% untreated mortality), and surgical resection remains primary for dexter.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Срочная хирургическая коррекция показана старшим пациентам с хроническими симптомами</b>.</p><h3>🔬 Почему это верно</h3><p>Поскольку хирургия — единственный радикальный метод лечения разделённого ЛП, <span style=\"color:#3498db\"><b>старшим детям и взрослым с хроническими симптомами венозного застоя показана срочная операция</b></span> (как и экстренная/ранняя коррекция младенцам с тяжёлой обструкцией).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Без операции на 1-м году жизни при выраженной обструкции умирают <b>75%</b> пациентов (а не 50%).</li><li><b>C:</b> При изолированном пороке используют нормотермическое или умеренно гипотермическое ИК; <b>ГЦО применяют только при сложных сочетанных ВПС</b>.</li><li><b>D:</b> У младенцев рекомендован <b>правопредсердный чрессептальный доступ</b> через овальную ямку; левопредсердный доступ используют у старших детей и взрослых.</li><li><b>E:</b> При разделённом ПП методом выбора остаётся <b>хирургическое иссечение</b> (катетерная методика — лишь альтернатива при отсутствии сопутствующих пороков).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Тактика: 75% летальность без операции | Младенцы → ПП доступ + аутоперикард | Старшие → ЛП доступ | Хронич. симптомы = срочная операция.</span></p><h3>✅ Итог</h3><p>Срочная операция показана старшим пациентам с хроническими симптомами; у младенцев выбирают правопредсердный доступ, а хирургия остаётся стандартом при dexter.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "cor_triatriatum"
+      ]
+    },
+    {
+      "id": 232,
+      "questionEn": "Which of the following is correct regarding the pathophysiology of subdivided atrium (cor triatriatum)?",
+      "questionRu": "Какое утверждение относительно патофизиологии трёхпредсердного сердца верно?",
+      "optionsEn": {
+        "A": "Severe pulmonary hypertension occurs when the fenestration is small and the atrial septum is open",
+        "B": "A large atrial septal defect worsens pulmonary venous hypertension via left-to-right shunting",
+        "C": "Cyanosis is frequent due to preferential shunting of IVC blood through an ASD",
+        "D": "Elevated central venous pressures occur when a large ASD coexists with RVOT obstruction",
+        "E": "Obstruction of pulmonary arterial outflow is the key hemodynamic feature of subdivided left atrium"
+      },
+      "optionsRu": {
+        "A": "Тяжёлая лёгочная гипертензия развивается при малой фенестрации и открытой межпредсердной перегородке",
+        "B": "Крупный ДМПП усиливает лёгочную венозную гипертензию вследствие лево-правого сброса",
+        "C": "Цианоз возникает часто вследствие преимущественного сброса крови из НПВ через ДМПП",
+        "D": "Повышение ЦВД развивается при сочетании крупного ДМПП и обструкции ВОПЖ",
+        "E": "Ведущим гемодинамическим нарушением при разделённом ЛП является обструкция артериального оттока из ПЖ"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Cyanosis is frequent due to preferential shunting of IVC blood through an ASD</b>.</p><h3>🔬 Why It Is Correct</h3><p>In <b>subdivided right atrium (<i>cor triatriatum dexter</i>)</b>, an obstructing membrane originating from the crista terminalis <span style=\"color:#3498db\"><b>deflects inferior vena cava (IVC) venous return right-to-left across the fossa ovalis/ASD into the left atrium</b></span>, making cyanosis a frequent presenting feature (often well tolerated into adulthood).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; B:</b> In subdivided left atrium, severe pulmonary venous hypertension mimics obstructed TAPVC when the fenestration is restrictive (<b>≤ 3 mm</b>) and the <b>atrial septum is intact</b>; conversely, a <b>large ASD relieves pulmonary venous hypertension</b> by decompressing the proximal chamber L→R into the RA (causing pulmonary overcirculation).</li><li><b>D:</b> Elevated CVP and right heart failure in <i>dexter</i> occur with an <b>intact atrial septum</b> and TV/RVOT inflow–outflow obstruction (not a decompressing large ASD).</li><li><b>E:</b> The hallmark hemodynamic abnormality of subdivided left atrium is obstruction of <b>pulmonary venous return</b>, not pulmonary arterial outflow.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Cor Triatriatum Flow: Sinister + intact IAS = PVH (TAPVC mimic); Sinister + large ASD = ↓ PVH + ↑ Qp | Dexter + ASD = Cyanosis (IVC→LA); Dexter + intact IAS = ↑ CVP / RHF.</span></p><h3>✅ Take-home Message</h3><p>In cor triatriatum dexter with an ASD, preferential deflection of IVC flow into the left atrium causes cyanosis, whereas in sinister a large ASD decompresses pulmonary venous hypertension.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Цианоз возникает часто вследствие преимущественного сброса крови из НПВ через ДМПП</b>.</p><h3>🔬 Почему это верно</h3><p>При <b>разделённом правом предсердии (<i>dexter</i>)</b> мембрана от пограничного гребня <span style=\"color:#3498db\"><b>направляет поток крови из нижней полой вены (НПВ) справа-налево через овальную ямку/ДМПП в левое предсердие</b></span>, вызывая цианоз (нередко хорошо переносимый до взрослого возраста).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и B:</b> При разделённом ЛП тяжёлая лёгочная венозная гипертензия возникает при малом отверстии (<b>≤ 3 мм</b>) и <b>интактной МПП</b>; напротив, <b>крупный ДМПП разгружает</b> общую лёгочно-венозную камеру в ПП (уменьшая венозный застой за счёт лево-правого сброса).</li><li><b>D:</b> Высокое ЦВД и правожелудочковая недостаточность при <i>dexter</i> развиваются при <b>интактной МПП</b> и обструкции ТК/ВОПЖ, а не при крупном ДМПП.</li><li><b>E:</b> Ключевой механизм при разделённом ЛП — обструкция <b>лёгочного венозного возврата</b>, а не артериального оттока из ПЖ.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Гемодинамика: Sinister + интактная МПП = ЛВ-гипертензия | Sinister + крупный ДМПП = сброс Л→П | Dexter + ДМПП = цианоз (НПВ→ЛП) | Dexter + интакт. МПП = ↑ ЦВД.</span></p><h3>✅ Итог</h3><p>При разделённом ПП наличие ДМПП ведёт к преимущественному сбросу крови из НПВ в ЛП с цианозом, а при разделённом ЛП ДМПП снижает лёгочно-венозную гипертензию.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "cor_triatriatum",
+        "total_anomalous_pulmonary_venous_connection"
+      ]
+    },
+    {
+      "id": 233,
+      "questionEn": "Which is correct regarding pathophysiology of connective tissue disorders?",
+      "questionRu": "Какое утверждение относительно патофизиологии заболеваний соединительной ткани верно?",
+      "optionsEn": {
+        "A": "Marfan syndrome is caused by deficiency of fibrillin-2.",
+        "B": "Ehlers-Danlos vascular type is associated with alteration of type I collagen.",
+        "C": "Bicuspid aortic valve aneurysms are caused by altered elastin production.",
+        "D": "Increased TGF-β signaling leads to decreased collagen synthesis.",
+        "E": "Molecular events in the adventitia may have a role in aneurysm formation."
+      },
+      "optionsRu": {
+        "A": "Синдром Марфана вызван дефицитом фибриллина-2.",
+        "B": "Сосудистый тип синдрома Элерса–Данлоса связан с нарушением коллагена I типа.",
+        "C": "Аневризмы при двустворчатом аортальном клапане вызваны нарушением синтеза эластина.",
+        "D": "Усиление сигнализации TGF-β приводит к снижению синтеза коллагена.",
+        "E": "Молекулярные процессы в адвентиции могут играть роль в формировании аневризмы."
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Molecular events in the adventitia may have a role in aneurysm formation</b>.</p><h3>🔬 Why It Is Correct</h3><p>Recent studies challenge the purely medial model and emphasize <span style=\"color:#3498db\"><b>molecular events in the adventitia</b></span> (supported by preserved wall integrity after endarterectomy and absence of aneurysms in generalized medial disorganization/failed elastogenesis), within an overall network orchestrated by altered <b>TGF-β</b> signaling across the entire aortic wall.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Marfan syndrome is caused by deficiency of <b>fibrillin-1</b> (not fibrillin-2).</li><li><b>B:</b> Vascular Ehlers–Danlos syndrome is caused by mutations in <i>COL3A1</i> affecting <b>type III collagen</b> (not type I).</li><li><b>C:</b> Bicuspid aortic valve aneurysms have classically been attributed to <b>altered vascular collagen production</b> (and amplified TGF-β signaling).</li><li><b>D:</b> Amplified TGF-β signaling in the media (e.g., Loeys–Dietz <i>TGFBR1/2</i>) leads to <b>increased collagen synthesis</b>, loss of elastin content, and elastic fiber disarray.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CTD Matrix &amp; Signaling: Marfan = Fibrillin-1 | vEDS = Type III Collagen (COL3A1) | BAV = Altered Collagen | ↑ TGF-β = ↑ Collagen + ↓ Elastin + Adventitial Remodeling.</span></p><h3>✅ Take-home Message</h3><p>Modern aneurysm pathophysiology highlights adventitial molecular events and amplified TGF-β signaling across the whole aortic wall, with fibrillin-1 in Marfan and type III collagen in vascular EDS.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Молекулярные процессы в адвентиции могут играть роль в формировании аневризмы</b>.</p><h3>🔬 Почему это верно</h3><p>Современные исследования пересматривают исключительно медиальную модель и подчёркивают <span style=\"color:#3498db\"><b>активную роль молекулярных событий в адвентиции</b></span> (подтверждается сохранностью стенки после эндартерэктомии и отсутствием аневризм при врождённых дефектах эластогенеза) в рамках общей перестройки стенки под действием изменённого <b>TGF-β</b>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Синдром Марфана вызван дефицитом <b>фибриллина-1</b> (не фибриллина-2).</li><li><b>B:</b> Сосудистый Элерс–Данлос обусловлен мутациями <i>COL3A1</i> с нарушением <b>коллагена III типа</b> (не I типа).</li><li><b>C:</b> Аневризмы при ДАК связывают с <b>изменённой продукцией сосудистого коллагена</b> и усилением сигнализации TGF-β.</li><li><b>D:</b> Усиленная сигнализация TGF-β в медии (включая синдром Лойса–Дитца) ведёт к <b>повышению синтеза коллагена</b>, потере эластина и дезорганизации эластических волокон.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Патогенез: Марфан = фибриллин-1 | Сосудистый ЭД = коллаген III (COL3A1) | ДАК = коллаген | ↑ TGF-β = ↑ коллагена + ↓ эластина + адвентиция.</span></p><h3>✅ Итог</h3><p>Формирование аневризм у детей определяется не только медией, но и активным молекулярным ремоделированием в адвентиции под действием TGF-β.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "marfan_connective"
+      ],
+      "tags": [
+        "marfan_syndrome",
+        "vascular_ehlers_danlos_syndrome",
+        "bicuspid_aortopathy",
+        "loeys_dietz_syndrome"
+      ]
+    },
+    {
+      "id": 234,
+      "questionEn": "Which is not a clinical feature of Marfan syndrome?",
+      "questionRu": "Что НЕ является характерной клинической особенностью синдрома Марфана?",
+      "optionsEn": {
+        "A": "In 25 percent of patients, the disease presents de novo.",
+        "B": "The infantile form is dominated by mitral valve disease.",
+        "C": "Rupture of an enlarged root is the leading cause of death in older adolescents.",
+        "D": "Aortic regurgitation is common once the root reaches 4 cm in diameter.",
+        "E": "Dissection is more common if the root expands at a rate of more than 15 mm/year."
+      },
+      "optionsRu": {
+        "A": "У 25% пациентов заболевание возникает как мутация de novo.",
+        "B": "В клинической картине младенческой формы доминирует поражение митрального клапана.",
+        "C": "Ведущая причина смерти у старших подростков — разрыв расширенного корня аорты.",
+        "D": "Аортальная регургитация часто возникает уже при диаметре корня 4 см.",
+        "E": "Диссекция встречается чаще при темпе расширения корня более 15 мм/год."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Aortic regurgitation is common once the root reaches 4 cm in diameter</b> (this statement is <b>FALSE</b>).</p><h3>🔬 Why It Is Correct</h3><p>In pediatric and adolescent Marfan syndrome, <span style=\"color:#3498db\"><b>aortic regurgitation rarely begins when the aortic diameter is &lt; 6 cm</b></span>; importantly, many adolescents experience aortic dissection at root diameters well below 6 cm without prior severe AR (mean root diameter at dissection is <b>5.1 cm</b>).</p><h3>❌ Why the Other Options Are True Features</h3><ul><li><b>A:</b> Approximately <b>25%</b> of Marfan cases result from spontaneous <i>de novo</i> mutations.</li><li><b>B:</b> Infantile Marfan syndrome has an aggressive course dominated by <b>mitral valve disease</b> (leading cause of morbidity/mortality in infants), while aortic catastrophes &lt; 12 years are exceedingly rare.</li><li><b>C:</b> <b>Rupture of an enlarged aortic root</b> is the leading cause of death in adolescents.</li><li><b>E:</b> Root expansion <b>&gt; 15 mm/year</b> strongly increases aortic dissection risk (and &gt; 6 cm raises rupture risk 4- to 8-fold).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Marfan Milestones: ~25% de novo | Infant = MV disease | Adolescent death = Root rupture | AR rare &lt; 6 cm (yet dissects ~5.1 cm!) | &gt; 15 mm/yr = ↑ Dissection.</span></p><h3>✅ Take-home Message</h3><p>Aortic regurgitation is rare in Marfan patients with roots &lt; 6 cm; waiting for AR to intervene risks fatal dissection, which occurs at a mean diameter of 5.1 cm.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Аортальная регургитация часто возникает уже при диаметре корня 4 см</b> (утверждение <b>НЕВЕРНО</b>).</p><h3>🔬 Почему это верно</h3><p>При синдроме Марфана <span style=\"color:#3498db\"><b>аортальная регургитация редко развивается при диаметре аорты &lt; 6 см</b></span>; при этом многие подростки переносят диссекцию при существенно меньшем корне (средний диаметр в момент диссекции — <b>5.1 см</b>).</p><h3>❌ Почему остальные утверждения верны</h3><ul><li><b>A:</b> Примерно у <b>25%</b> пациентов заболевание обусловлено мутацией <i>de novo</i>.</li><li><b>B:</b> При младенческой форме тяжесть течения и летальность определяются <b>патологией митрального клапана</b>, а катастрофы аорты до 12 лет крайне редки.</li><li><b>C:</b> Главная причина смерти подростков — <b>разрыв расширенного корня аорты</b>.</li><li><b>E:</b> Темп роста корня <b>&gt; 15 мм/год</b> существенно повышает риск расслоения (а диаметр &gt; 6 см увеличивает риск разрыва в 4–8 раз).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Марфан: 25% de novo | Младенцы = МК | Подростки = разрыв корня | АН редка до 6 см (диссекция в среднем при 5.1 см!) | &gt; 15 мм/год = ↑ риск.</span></p><h3>✅ Итог</h3><p>Отсутствие аортальной недостаточности при корне 4–5 см не исключает риск фатальной диссекции при синдроме Марфана.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "marfan_connective"
+      ],
+      "tags": [
+        "marfan_syndrome",
+        "aortic_root_aneurysm",
+        "aortic_regurgitation"
+      ]
+    },
+    {
+      "id": 235,
+      "questionEn": "Which is not an indication for surgery in patients with connective tissue disorders?",
+      "questionRu": "Что НЕ является показанием к операции у пациентов с заболеваниями соединительной ткани (в классическом алгоритме для синдрома Марфана / ЭД / ДАК)?",
+      "optionsEn": {
+        "A": "Marfan syndrome and aortic root size 5 cm",
+        "B": "Bicuspid aortic valve and aneurysm growth rate 12 mm during the last year",
+        "C": "Progressive aortic insufficiency",
+        "D": "Family history of premature aortic dissection",
+        "E": "Eight-year old patient with z-score over 3"
+      },
+      "optionsRu": {
+        "A": "Синдром Марфана и диаметр корня аорты 5 см",
+        "B": "Двустворчатый аортальный клапан и рост аневризмы на 12 мм за последний год",
+        "C": "Прогрессирующая аортальная недостаточность",
+        "D": "Семейный анамнез ранней диссекции аорты",
+        "E": "Восьмилетний пациент с z-score более 3"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Eight-year old patient with z-score over 3</b>.</p><h3>🔬 Why It Is Correct</h3><p>In children younger than 12 years with Marfan syndrome, Ehlers–Danlos type IV, or bicuspid aortic valve, <span style=\"color:#3498db\"><b>z-score is NOT utilized as an indication for surgery</b></span> because aortic dissection in this young age group is exceptionally rare irrespective of dilatation; clinicians instead look for adult-sized (&ldquo;giant&rdquo;) aneurysms (<b>&gt; 5.0 cm</b>), rapid expansion, or progressive AR. <i>(Contrast: in aggressive Loeys–Dietz syndrome, Table 82-2 incorporates z-score thresholds due to early small-diameter dissection.)</i></p><h3>❌ Why the Other Options Are Accepted Indications</h3><ul><li><b>A:</b> Aortic root/ascending diameter reaching <b>5.0 cm</b> is the standard size cutoff in Marfan, EDS IV, and BAV.</li><li><b>B:</b> Growth rate exceeding <b>1 cm/year</b> (12 mm &gt; 10 mm/yr) warrants earlier intervention even below 5.0 cm.</li><li><b>C &amp; D:</b> <b>Progressive aortic insufficiency (&gt; mild)</b> and <b>family history of premature dissection (&lt; 5 cm)</b> are both established indications for earlier surgery.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pediatric Cutoffs (&lt;12 yr): Marfan/EDS/BAV → NO z-score (use &gt;5.0 cm &ldquo;giant&rdquo; aneurysm, &gt;1 cm/yr, AR, fam hx) | Loeys–Dietz → uses z-score &amp; smaller sizes (defer &gt;18 mm annulus if stable).</span></p><h3>✅ Take-home Message</h3><p>An isolated z-score &gt; 3 in an 8-year-old is not a standard surgical trigger outside Loeys–Dietz syndrome; absolute size (5 cm), &gt; 1 cm/year growth, progressive AR, and premature family dissection guide timing.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Восьмилетний пациент с z-score более 3</b>.</p><h3>🔬 Почему это верно</h3><p>У детей младше 12 лет с синдромом Марфана, Элерса–Данлоса IV типа или ДАК <span style=\"color:#3498db\"><b>z-score НЕ используется как показание к операции</b></span>, поскольку диссекция в этом возрасте крайне редка независимо от степени дилатации; ориентируются на «гигантскую» аневризму взрослого размера (<b>&gt; 5.0 см</b>), быстрый рост или прогрессирующую АН. <i>(Исключение — агрессивный синдром Лойса–Дитца, Табл. 82-2.)</i></p><h3>❌ Почему остальные варианты являются показаниями</h3><ul><li><b>A:</b> Диаметр корня/восходящей аорты <b>5.0 см</b> — стандартный порог при Марфане, ЭД IV и ДАК.</li><li><b>B:</b> Темп роста <b>&gt; 1 см/год</b> (12 мм за год) требует более ранней операции.</li><li><b>C и D:</b> <b>Прогрессирующая аортальная недостаточность</b> и <b>семейный анамнез ранней диссекции (&lt; 5 см)</b> — принятые показания к раннему вмешательству.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Дети &lt; 12 лет: Марфан/ЭД/ДАК → z-score НЕ используют (&gt; 5.0 см, рост &gt; 1 см/год, АН, семья) | Лойс–Дитц → применяют z-score (отложить до кольца &gt; 18 мм при стабильности).</span></p><h3>✅ Итог</h3><p>У детей с синдромами Марфана/ЭД/ДАК критерием вмешательства служит абсолютный размер (5 см) или быстрый рост (&gt; 1 см/год), а не z-score &gt; 3.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "marfan_connective"
+      ],
+      "tags": [
+        "aortic_diameter_thresholds_for_surgery",
+        "aortic_root_z_score",
+        "marfan_syndrome",
+        "bicuspid_aortopathy"
+      ]
+    },
+    {
+      "id": 236,
+      "questionEn": "Which of the following would not be a suitable patient for valve-sparing root replacement?",
+      "questionRu": "Какой из перечисленных пациентов НЕ подходит для клапан-сберегающего протезирования корня аорты (AVSRR)?",
+      "optionsEn": {
+        "A": "Acute aortic dissection",
+        "B": "Asymmetric valve prolapse",
+        "C": "Annulus size 20 mm",
+        "D": "Bicuspid aortic valve",
+        "E": "Simultaneous mitral valve repair"
+      },
+      "optionsRu": {
+        "A": "Острая диссекция аорты",
+        "B": "Асимметричный пролапс створок клапана",
+        "C": "Диаметр фиброзного кольца 20 мм",
+        "D": "Двустворчатый аортальный клапан",
+        "E": "Необходимость одномоментной пластики митрального клапана"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Asymmetric valve prolapse</b>.</p><h3>🔬 Why It Is Correct</h3><p>A grossly abnormal aortic valve with <span style=\"color:#3498db\"><b>severe asymmetric leaflet prolapse</b></span> (or prominent leaflet elongation, fenestrations, stress lesions, and calcification) generally renders the cusps unrepairable, making composite root replacement (<b>Bentall procedure</b>) the favored operation over AVSRR.</p><h3>❌ Why the Other Options Can Be Suitable for AVSRR</h3><ul><li><b>A:</b> While clinically challenging in acute aortic dissection (making Bentall common in unstable cases), AVSRR can be safely performed if the leaflets remain normal and competent.</li><li><b>C:</b> An aortic annulus <b>&gt; 18 mm</b> (such as 20 mm) meets the Johns Hopkins size threshold for first-line AVSRR.</li><li><b>D:</b> A <b>bicuspid aortic valve</b> is <i>not</i> a contraindication to AVSRR provided leaflets are pliable and symmetric without calcification or severe asymmetric prolapse.</li><li><b>E:</b> <b>Simultaneous mitral valve repair</b> is compatible with AVSRR (standard sequence: repair the mitral valve first; in contrast, need for mechanical <i>mitral replacement</i> favors Bentall).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">AVSRR Selection: Annulus &gt; 18 mm + Pliable/Symmetric Cusps (incl. Repairable BAV) + Concurrent MV Repair OK | Bentall if Unrepairable/Asymmetric Prolapse or Mech. MVR | Ross = Contraindicated.</span></p><h3>✅ Take-home Message</h3><p>Grossly asymmetric leaflet prolapse or severe cusp elongation/fenestration precludes durable AVSRR and favors a Bentall procedure; annulus &gt; 18 mm, repairable BAV, and concomitant MV repair remain suitable.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Асимметричный пролапс створок клапана</b>.</p><h3>🔬 Почему это верно</h3><p>Грубо изменённый клапан с <span style=\"color:#3498db\"><b>выраженным асимметричным пролапсом створок</b></span> (а также значительным удлинением, фенестрациями или кальцинозом) делает пластику ненадёжной; в таких случаях предпочтительна операция <b>Бенталла</b>.</p><h3>❌ Почему остальные пациенты подходят для AVSRR</h3><ul><li><b>A:</b> При острой диссекции операция Бенталла часто надёжнее в тяжёлых случаях, однако при сохранных створках AVSRR технически выполнима и эффективна.</li><li><b>C:</b> Диаметр кольца <b>&gt; 18 мм</b> (20 мм) удовлетворяет критерию AVSRR первой линии.</li><li><b>D:</b> <b>Двустворчатый АК</b> сам по себе не противопоказан для AVSRR при податливых некальцинированных створках.</li><li><b>E:</b> При одномоментной <b>пластике МК</b> сначала корригируют митральный клапан, затем выполняют AVSRR (а вот необходимость <i>механического протезирования МК</i> требует Бенталла).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Отбор на AVSRR: Кольцо &gt; 18 мм + симметричные створки (вкл. ДАК) + пластика МК | Бенталл при асимметричном пролапсе/фенестрациях или ПМК | Росс противопоказан!</span></p><h3>✅ Итог</h3><p>Выраженный асимметричный пролапс створок — ключевой ограничитель для AVSRR в пользу кондуита Бенталла.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "marfan_connective",
+        "aortic_valve"
+      ],
+      "tags": [
+        "david_valve_sparing_root_reimplantation",
+        "prophylactic_aortic_root_replacement",
+        "bicuspid_aortic_valve",
+        "bentall_procedure"
+      ]
+    },
+    {
+      "id": 237,
+      "questionEn": "Which of the following is true for outcomes after operative [intervention] for patients with connective tissue disorders?",
+      "questionRu": "Какое утверждение об исходах хирургического лечения у пациентов с заболеваниями соединительной ткани верно?",
+      "optionsEn": {
+        "A": "Remodeling techniques should be considered obsolete for pediatric patients.",
+        "B": "Ten-year survival for root replacement in children with Marfan syndrome is approximately 60 percent.",
+        "C": "The main cause for late reintervention is aortic regurgitation [printed: 'in aortic regurgitation']",
+        "D": "Prophylactic root replacement eliminates late cardiovascular morbidity.",
+        "E": "Surgical mortality for patients with Ehlers-Danlos syndrome is similar to other connective tissue disorders."
+      },
+      "optionsRu": {
+        "A": "Методики ремоделирования корня аорты (типа Yacoub) следует считать устаревшими у детей.",
+        "B": "Десятилетняя выживаемость после протезирования корня у детей с синдромом Марфана составляет около 60%.",
+        "C": "Главная причина поздних реинтервенций — аортальная регургитация [в ориг. опечатка 'in aortic regurgitation'].",
+        "D": "Профилактическое протезирование корня полностью устраняет позднюю сердечно-сосудистую заболеваемость.",
+        "E": "Хирургическая летальность при синдроме Элерса–Данлоса сопоставима с другими болезнями соединительной ткани."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Remodeling techniques should be considered obsolete for pediatric patients</b>.</p><h3>🔬 Why It Is Correct</h3><p>In pediatric connective tissue disorders, <span style=\"color:#3498db\"><b>aortic valve reimplantation (David) is superior to root remodeling (Yacoub)</b></span>; remodeling techniques should be considered obsolete in children because of late aortic root instability and clinically significant aortic insufficiency.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Kaplan–Meier <b>10-year survival</b> after aortic root replacement in children with Marfan syndrome approaches <b>80%</b> (not 60%), though 10-year freedom from reoperation is as low as <b>41%</b>.</li><li><b>C:</b> The main causes of late reintervention in Marfan children are <b>distal aortic pathology</b> and <b>need for mitral valve repair or replacement</b> (not isolated AR).</li><li><b>D:</b> Prophylactic root replacement does <b>not</b> eliminate late cardiovascular morbidity/mortality (late mortality remains primarily cardiovascular; lifelong clinical &amp; radiologic surveillance is mandatory, and Loeys–Dietz carries ~7% late remote arterial dissection risk).</li><li><b>E:</b> Vascular Ehlers–Danlos syndrome carries <b>higher surgical mortality (10%)</b> alongside <b>46% significant postoperative bleeding</b> and <b>40% late anastomotic disruption/pseudoaneurysms</b> due to extreme tissue friability.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pediatric CTD Outcomes: David &gt; Yacoub (obsolete) | Marfan 10-yr surv ~80% / 41% reop-free (distal aorta + MV) | vEDS = 10% mort / 46% bleed / 40% pseudoaneurysm | LDS = 7% remote dissection.</span></p><h3>✅ Take-home Message</h3><p>Yacoub remodeling is obsolete in pediatric CTDs due to root instability; David reimplantation is standard, Marfan 10-yr survival reaches ~80% (with high distal/MV reoperation rates), and vascular EDS carries distinctly elevated surgical mortality and bleeding.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Методики ремоделирования корня аорты (типа Yacoub) следует считать устаревшими у детей</b>.</p><h3>🔬 Почему это верно</h3><p>У детей с болезнями соединительной ткани <span style=\"color:#3498db\"><b>реимплантация по David превосходит ремоделирование (Yacoub)</b></span>; методики ремоделирования считаются устаревшими ввиду поздней нестабильности корня и клинически значимой аортальной недостаточности.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> 10-летняя выживаемость детей с синдромом Марфана после протезирования корня достигает <b>~80%</b> (а не 60%), однако 10-летняя свобода от реопераций составляет около <b>41%</b>.</li><li><b>C:</b> Ведущие причины поздних реопераций — <b>патология дистальной аорты</b> и необходимость <b>пластики/протезирования митрального клапана</b>.</li><li><b>D:</b> Профилактическое вмешательство на корне <b>не устраняет</b> позднюю сердечно-сосудистую заболеваемость — необходим пожизненный контроль.</li><li><b>E:</b> При сосудистом синдроме Элерса–Данлоса операционная летальность <b>выше (10%)</b> на фоне <b>46%</b> тяжёлых кровотечений и <b>40%</b> несостоятельности анастомозов/псевдоаневризм.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы: Реимплантация David &gt; ремоделирование (устарело) | Марфан: выжив. 80%, свобода от реоп. 41% (дист. аорта + МК) | ЭД: 10% лет. / 46% кровот. / 40% псевдоаневр.</span></p><h3>✅ Итог</h3><p>У детей при аортопатиях соединительной ткани ремоделирование корня признано устаревшим; методом выбора является реимплантация клапана при обязательном пожизненном наблюдении за дистальной аортой и МК.</p>",
+      "disciplines": [
+        "congenital",
+        "adult_cardiac"
+      ],
+      "topics": [
+        "marfan_connective"
+      ],
+      "tags": [
+        "yacoub_root_remodeling",
+        "david_valve_sparing_root_reimplantation",
+        "marfan_syndrome",
+        "vascular_ehlers_danlos_syndrome"
       ]
     }
   ]

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Coarctation of the Aorta &amp; Interrupted Aortic Arch: Repair Selector, Celoria–Patton &amp; Outcomes (Ch. 79)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.presets button{background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:5px 10px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.presets button:hover{border-color:var(--ac);color:var(--tx)}
+.presets button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:90px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:670px}
+.node-g{cursor:pointer;transition:opacity .15s}
+.node-g:hover rect{stroke:var(--ac);stroke-width:2}
+.node-rect{fill:var(--card);stroke:var(--bd);stroke-width:1.3;transition:all .18s}
+.node-g.active-ok .node-rect{fill:rgba(74,222,128,.14);stroke:var(--grn);stroke-width:2.2}
+.node-g.active-warn .node-rect{fill:rgba(251,191,36,.15);stroke:var(--amb);stroke-width:2.2}
+.node-g.active-bad .node-rect{fill:rgba(248,113,113,.15);stroke:var(--red);stroke-width:2.2}
+.node-g.active-pur .node-rect{fill:rgba(167,139,250,.15);stroke:var(--pur);stroke-width:2.2}
+.node-g.sel .node-rect{stroke-dasharray:4 2}
+.node-g.dim{opacity:.38}
+.edge{fill:none;stroke:var(--bd);stroke-width:1.6;transition:all .18s}
+.edge.on-ok{stroke:var(--grn);stroke-width:2.4}
+.edge.on-warn{stroke:var(--amb);stroke-width:2.4}
+.edge.on-bad{stroke:var(--red);stroke-width:2.4}
+.edge.on-pur{stroke:var(--pur);stroke-width:2.4}
+.ntxt{font-family:var(--sans);font-size:10px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:8.6px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+.bar-row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:12px}
+.bar-lbl{width:210px;flex-shrink:0;color:var(--tx2);font-weight:600}
+.bar-trk{flex:1;height:13px;background:var(--bg);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fil{height:100%;border-radius:999px}
+.bar-num{width:95px;text-align:right;font-family:var(--mono);font-size:11.5px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th,.tbl td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+.tbl th{color:var(--tx2);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-79" id="lnk-back">← Ch. 79 Reader</a>
+    <span class="nm-t" id="nav-title">Coarctation of the Aorta &amp; Interrupted Aortic Arch (Ch. 79)</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU</button>
+    <button class="bt" id="btn-theme">Theme</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">CoA &amp; Interrupted Aortic Arch: Operative Selector, Celoria–Patton &amp; Outcomes</h1>
+      <p id="hdr-sub">Interactive decision support based on Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 79 (Rodefeld)</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU</button>
+      <button class="bt" id="btn-theme-hdr">Theme</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-coa-btn">1. CoA Repair Selector</button>
+    <button class="tab-btn" id="tab-iaa-btn">2. IAA Celoria–Patton &amp; CPB</button>
+    <button class="tab-btn" id="tab-out-btn">3. Hazards &amp; Table 79-1 Outcomes</button>
+  </div>
+
+  <!-- TAB 1: CoA Repair Selector -->
+  <div class="tab-pane on" id="pane-coa">
+    <div class="presets" id="presets"></div>
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="c-hdr">Patient &amp; Arch Profile</h2>
+        <div class="ctl-grp">
+          <span class="ctl-lbl" id="l-age">Age / Weight Group</span>
+          <div class="seg" id="seg-age">
+            <button data-v="neo" class="on ok">Neonate / Infant<br><span style="font-weight:500">PGE₁-dependent / &lt;1 yr</span></button>
+            <button data-v="child">Child (&gt; 1 yr)<br><span style="font-weight:500">Growing aorta</span></button>
+            <button data-v="adult">Adolescent / Adult<br><span style="font-weight:500">Fragile collaterals</span></button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <span class="ctl-lbl" id="l-arch">CoA Morphology / Scenario</span>
+          <div class="seg" id="seg-arch">
+            <button data-v="disc" class="on ok">Discrete Juxtaductal<br><span style="font-weight:500">Standard shelf</span></button>
+            <button data-v="hypo" class="warn">Transverse Arch Hypopl.<br><span style="font-weight:500">Severe proximal arch</span></button>
+            <button data-v="long" class="pur">Long Segment / Flap<br><span style="font-weight:500">Minimal dissection</span></button>
+            <button data-v="reco" class="bad">Post-Op Recoarctation<br><span style="font-weight:500">Gradient &gt; 20 mm Hg</span></button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <span class="ctl-lbl" id="l-vsd">Concomitant VSD / Technique Note</span>
+          <div class="seg" id="seg-vsd">
+            <button data-v="no_vsd" class="on ok">Isolated CoA<br><span style="font-weight:500">Left 4th ICS thoracotomy</span></button>
+            <button data-v="vsd_1" class="warn">Large VSD (1-Stage)<br><span style="font-weight:500">Sternotomy + DHCA/ACP</span></button>
+            <button data-v="vsd_2" class="pur">Large VSD (2-Stage)<br><span style="font-weight:500">Thoracotomy + PAB</span></button>
+          </div>
+        </div>
+        <div class="insp" id="insp-box">
+          <div class="insp-t" id="insp-title">Extended Resection &amp; End-to-End</div>
+          <div id="insp-body">Click any flowchart node to inspect surgical nuances and safeguards.</div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="f-hdr">Surgical &amp; Transcatheter Strategy Map (CoA)</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 264" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" style="color:var(--tx2)"/>
+              </marker>
+            </defs>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="rec ok" id="rec-box">
+          <h3 id="rec-title">Recommended Approach</h3>
+          <div id="rec-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: IAA Celoria-Patton & CPB Strategy -->
+  <div class="tab-pane" id="pane-iaa">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="i-hdr">IAA Classification &amp; Repair Mode</h2>
+        <div class="ctl-grp">
+          <span class="ctl-lbl" id="l-itype">Celoria–Patton Type (Fig. 79-11)</span>
+          <div class="seg" id="seg-itype">
+            <button data-v="typeA" class="ok">Type A<br><span style="font-weight:500">Distal to LSCA</span></button>
+            <button data-v="typeB" class="on warn">Type B (60–70%)<br><span style="font-weight:500">LCCA–LSCA (22q11)</span></button>
+            <button data-v="typeC" class="bad">Type C (&lt; 5%)<br><span style="font-weight:500">IA–LCCA (Rarest)</span></button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <span class="ctl-lbl" id="l-irep">Operative Strategy (Figs. 79-14–79-16)</span>
+          <div class="seg" id="seg-irep">
+            <button data-v="single" class="on warn">1-Stage Sternotomy<br><span style="font-weight:500">Y-CPB + End-to-Side</span></button>
+            <button data-v="staged" class="pur">Staged Turndown<br><span style="font-weight:500">LCCA Swing + PAB</span></button>
+            <button data-v="typea_no_vsd" class="ok">Thoracotomy EEA<br><span style="font-weight:500">Type A w/o VSD (No CPB)</span></button>
+          </div>
+        </div>
+        <div class="insp">
+          <div class="insp-t" id="iaa-stab-t">Preoperative Stabilization Checklist</div>
+          <div id="iaa-stab-b"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="iaa-d-hdr">Interactive Arch Discontinuity &amp; Perfusion Schematic</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" id="svg-iaa"></svg>
+        </div>
+        <div class="kpis" id="iaa-kpis"></div>
+        <div class="rec warn" id="iaa-rec-box">
+          <h3 id="iaa-rec-t">Type B &amp; CPB Architecture</h3>
+          <div id="iaa-rec-b"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: Hazards & Table 79-1 Outcomes -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="o1-hdr">Recurrence &amp; Survival Benchmarks (Ch. 79)</h2>
+        <div id="bars-out"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="o2-hdr">Postoperative Hazards &amp; Critical Thresholds</h2>
+        <div id="haz-list" style="font-size:12.5px;line-height:1.55"></div>
+      </div>
+    </div>
+    <div class="pnl" style="margin-top:12px">
+      <h2 id="o3-hdr">Table 79-1: Late Complications &amp; Risk Factors Following CoA Repair</h2>
+      <div style="overflow-x:auto">
+        <table class="tbl" id="tbl-79-1"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+  let curTheme = 'dark';
+  const themes = ['dark','light','oled'];
+
+  const state = {
+    preset: 'neo_disc',
+    age: 'neo',
+    arch: 'disc',
+    vsd: 'no_vsd',
+    selNode: 'n_eea',
+    itype: 'typeB',
+    irep: 'single'
+  };
+
+  const PRESETS = [
+    { id:'neo_disc',   en:'Neonatal Critical CoA (2V)', ru:'Критическая неонатальная CoA', age:'neo', arch:'disc', vsd:'no_vsd', node:'n_eea' },
+    { id:'neo_hypo',   en:'Severe Transverse Arch Hypoplasia', ru:'Гипоплазия поперечной дуги', age:'neo', arch:'hypo', vsd:'no_vsd', node:'n_exeea' },
+    { id:'coa_vsd1',   en:'CoA + Large VSD (1-Stage)', ru:'CoA + большой ДМЖП (1 этап)', age:'neo', arch:'hypo', vsd:'vsd_1', node:'n_vsd1' },
+    { id:'adult_long', en:'Adult / Long-Segment CoA', ru:'Взрослый / протяжённая CoA', age:'adult', arch:'long', vsd:'no_vsd', node:'n_patch' },
+    { id:'reco_bal',   en:'Post-Op Recoarctation (> 20 mm Hg)', ru:'Рекоарктация (> 20 мм рт. ст.)', age:'child', arch:'reco', vsd:'no_vsd', node:'n_cath' }
+  ];
+
+  const SEG_TX = {
+    age: {
+      neo:   { en:'Neonate / Infant\nPGE₁-dependent / <1 yr', ru:'Новорождённый / младенец\nПГЕ₁-зависимый / <1 г.' },
+      child: { en:'Child (> 1 yr)\nGrowing aorta', ru:'Ребёнок (> 1 года)\nРастущая аорта' },
+      adult: { en:'Adolescent / Adult\nFragile collaterals', ru:'Подросток / взрослый\nХрупкие коллатерали' }
+    },
+    arch: {
+      disc: { en:'Discrete Juxtaductal\nStandard posterior shelf', ru:'Дискретная CoA\nКлассический гребень ОАП' },
+      hypo: { en:'Transverse Arch Hypopl.\nSevere proximal arch', ru:'Гипоплазия дуги\nСужение проксим. дуги' },
+      long: { en:'Long Segment / Patch\nMinimal collateral mob.', ru:'Длинный сегмент / Заплата\nМин. мобилизация' },
+      reco: { en:'Post-Op Recoarctation\nGradient > 20 mm Hg', ru:'Рекоарктация\nГрадиент > 20 мм рт. ст.' }
+    },
+    vsd: {
+      no_vsd: { en:'Isolated CoA\nLeft 4th ICS thoracotomy', ru:'Изолированная CoA\nЛевая торакотомия (4 м/р)' },
+      vsd_1:  { en:'Large VSD (1-Stage)\nSternotomy + DHCA/ACP', ru:'Большой ДМЖП (1 этап)\nСтернотомия + ИК' },
+      vsd_2:  { en:'Large VSD (2-Stage)\nThoracotomy + PAB', ru:'Большой ДМЖП (2 этапа)\nТоракотомия + PAB' }
+    },
+    itype: {
+      typeA: { en:'Type A\nDistal to LSCA', ru:'Тип A\nДистальнее ЛПА' },
+      typeB: { en:'Type B (60–70%)\nLCCA–LSCA (22q11)', ru:'Тип B (60–70%)\nЛОСА–ЛПА (22q11)' },
+      typeC: { en:'Type C (< 5%)\nIA–LCCA (Rarest)', ru:'Тип C (< 5%)\nБЦС–ЛОСА (редкий)' }
+    },
+    irep: {
+      single:       { en:'1-Stage Sternotomy\nY-CPB + End-to-Side', ru:'1 этап (Стернотомия)\nY-ИК + Конец-в-бок' },
+      staged:       { en:'Staged Turndown\nLCCA Swing + PAB', ru:'2 этапа (Поворот ЛОСА)\nТурндаун + PAB' },
+      typea_no_vsd: { en:'Thoracotomy EEA\nType A w/o VSD (No CPB)', ru:'Торакотомия (без ИК)\nТип A без ДМЖП' }
+    }
+  };
+
+  // Strict non-overlapping geometry on 820x264 canvas
+  const NODES = [
+    { id:'n_root', x:210, y:10, w:400, h:42,
+      enT:'CoA Operative Indication (> 20 mm Hg + > 50% Narrowing)', enS:'Stabilize neonates with PGE₁ (monitor apnea); rule out collaterals masking ΔP',
+      ruT:'Показание к коррекции CoA (> 20 мм рт. ст. + > 50%)', ruS:'У новорождённых стабилизация ПГЕ₁; коллатерали могут занижать градиент',
+      enD:'Operate for symptomatic neonates/infants or asymptomatic upper-to-lower mean ΔP > 20 mm Hg with HTN and > 50% luminal narrowing. Right radial arterial line mandatory.',
+      ruD:'Показана операция всем симптомным детям, а также при бессимптомном среднем градиенте > 20 мм рт. ст., гипертензии и сужении просвета > 50%. Обязательна правая лучевая линия.' },
+
+    { id:'n_eea', x:10, y:102, w:144, h:52,
+      enT:'End-to-End (Crafoord)', enS:'7-0 running | < 30 min',
+      ruT:'Конец-в-конец', ruS:'Пролен 7-0 | < 30 мин',
+      enD:'Excise entire coarctation and all macroscopic ductal tissue; continuous 7-0 polypropylene. Keep innominate artery patent (NIRS + right radial) and clamp < 30 min.',
+      ruD:'Полное иссечение коарктации и дуктальной ткани; непрерывный шов пролен 7-0. Сохранять проходимость БЦС (NIRS + правая лучевая), пережатие < 30 мин.' },
+
+    { id:'n_exeea', x:170, y:102, w:148, h:52,
+      enT:'Extended EEA', enS:'Flush on IA | Arch hypopl.',
+      ruT:'Расширенный К-в-К', ruS:'Зажим у БЦС | Гипопл. дуги',
+      enD:'Clamp flush on innominate artery/ascending Ao; spatulate underside of transverse arch and bevel descending Ao to enlarge severely hypoplastic arch.',
+      ruD:'Зажим вплотную к БЦС/восх. Ао; продольное рассечение нижней полуокружности дуги и косой срез нисходящей аорты для устранения гипоплазии дуги.' },
+
+    { id:'n_flap', x:334, y:102, w:146, h:52,
+      enT:'Subclavian Flap', enS:'Infants only (Waldhausen)',
+      ruT:'Лоскут ЛПА', ruS:'Только младенцы',
+      enD:'Ligate LSCA at 1st branch (± vertebral artery to prevent subclavian steal), turn flap down. Reverse flap augments proximal arch. Avoid beyond infancy.',
+      ruD:'Перевязка ЛПА у первой ветви (± позвоночная во избежание синдрома обкрадывания) и разворот книзу. Обратный лоскут — при проксим. гипоплазии. Избегать старше 1 года.' },
+
+    { id:'n_patch', x:496, y:102, w:146, h:52,
+      enT:'PTFE Patch / Graft', enS:'0/125 true aneurysms',
+      ruT:'Заплата PTFE / Графт', ruS:'0 аневризм / 125 б.',
+      enD:'Leave posterior ridge intact; PTFE oval patch gave 0 true aneurysms in 125 pts (vs > 50% with Dacron). Interposition tube graft suitable for adults.',
+      ruD:'Гребень не иссекают; овальная заплата PTFE дала 0 истинных аневризм на 125 больных (при Дакроне — > 50%). У взрослых возможна интерпозиция графта.' },
+
+    { id:'n_cath', x:658, y:102, w:150, h:52,
+      enT:'Balloon / Stent', enS:'> 90% Post-op recoarct.',
+      ruT:'Баллон / Стент', ruS:'> 90% при рекоаркт.',
+      enD:'Balloon dilatation is treatment of choice for post-op recoarctation (> 90% relief, 16% restenosis). Primary neonatal balloon = ~60% reop, 13% aneurysm; stents for older children/adults.',
+      ruD:'Баллон — метод выбора при послеоперационной рекоарктации (успех > 90%, рестеноз 16%). Первично у новорождённых: ~60% операций и 13% аневризм. Стенты — старшим детям/взрослым.' },
+
+    { id:'n_vsd1', x:170, y:194, w:218, h:54,
+      enT:'1-Stage Sternotomy (CoA + VSD)', enS:'Gaynor: 96% surv | 59% 2y reint.-free',
+      ruT:'1 этап из стернотомии', ruS:'Gaynor: 96% выж | 59% 2 г. без реинт.',
+      enD:'For mod–large VSD with CHF + arch hypoplasia: single-stage DHCA/low-flow cerebral perfusion repair (96% survival, 71% 1-yr / 59% 2-yr reintervention-free).',
+      ruD:'При крупном ДМЖП с ХСН и гипоплазией дуги: одноэтапная коррекция из стернотомии (выживаемость 96%, свобода от реинтервенций 71% к 1 г. и 59% к 2 г.).' },
+
+    { id:'n_vsd2', x:422, y:194, w:226, h:54,
+      enT:'2-Stage: CoA Repair + PAB', enS:'97% 2y surv | VSD closed at 4–6 mo',
+      ruT:'2 этапа: CoA + Бандаж ЛА', ruS:'97% 2-л выж | Закрытие в 4–6 мес',
+      enD:'Left thoracotomy CoA repair + pulmonary artery banding, followed by VSD closure/debanding at 4–6 mo (97% 2-yr survival; 53% free from further surgery at 2 yr).',
+      ruD:'Торакотомическая пластика CoA + бандажирование ЛА, затем закрытие ДМЖП в 4–6 мес (97% 2-летняя выживаемость; 53% без повторных операций к 2 г.).' }
+  ];
+
+  const EDGES = [
+    ['n_root','n_eea'], ['n_root','n_exeea'], ['n_root','n_flap'],
+    ['n_root','n_patch'], ['n_root','n_cath'], ['n_root','n_vsd1'], ['n_root','n_vsd2']
+  ];
+  const nodeMap = Object.fromEntries(NODES.map(n => [n.id, n]));
+
+  function renderPresets() {
+    const box = document.getElementById('presets');
+    box.innerHTML = PRESETS.map(p => `<button data-p="${p.id}" class="${state.preset === p.id ? 'on' : ''}">${lang === 'ru' ? p.ru : p.en}</button>`).join('');
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      const p = PRESETS.find(x => x.id === b.dataset.p);
+      state.preset = p.id; state.age = p.age; state.arch = p.arch; state.vsd = p.vsd; state.selNode = p.node;
+      syncSegs(); renderCoa();
+    });
+  }
+
+  function syncSegs() {
+    Object.keys(SEG_TX).forEach(k => {
+      const el = document.getElementById('seg-' + k);
+      if (!el) return;
+      el.querySelectorAll('button').forEach(btn => {
+        const v = btn.dataset.v;
+        btn.classList.toggle('on', state[k] === v);
+        const lines = SEG_TX[k][v][lang].split('\n');
+        btn.innerHTML = lines[0] + (lines[1] ? `<br><span style="font-weight:500">${lines[1]}</span>` : '');
+      });
+    });
+  }
+
+  function computeCoa() {
+    let target = 'n_eea', cls = 'ok';
+    if (state.vsd === 'vsd_1') { target = 'n_vsd1'; cls = 'warn'; }
+    else if (state.vsd === 'vsd_2') { target = 'n_vsd2'; cls = 'pur'; }
+    else if (state.arch === 'reco') { target = 'n_cath'; cls = 'bad'; }
+    else if (state.arch === 'hypo') { target = 'n_exeea'; cls = 'warn'; }
+    else if (state.arch === 'long' || state.age === 'adult') { target = 'n_patch'; cls = 'pur'; }
+    else if (state.age === 'neo' && state.arch === 'disc') { target = 'n_eea'; cls = 'ok'; }
+
+    const active = ['n_root', target];
+    const tn = nodeMap[target];
+    const recT = (lang === 'ru' ? 'Рекомендуемая тактика: ' : 'Recommended Strategy: ') + (lang === 'ru' ? tn.ruT : tn.enT);
+    let recB = lang === 'ru' ? tn.ruD : tn.enD;
+    if (state.arch === 'disc' && state.age === 'neo') {
+      recB += lang === 'ru'
+        ? ' При пограничной проксимальной дуге расширяйте разрез до расширенного «конец-в-конец»; у младенцев при нехватке длины допустим подключичный лоскут.'
+        : ' If borderline proximal arch narrowing coexists, convert smoothly to Extended EEA; in infants, subclavian flap remains an option.';
+    }
+
+    const kpis = [
+      { l: lang==='ru'?'Метод':'Strategy', v: lang==='ru'?tn.ruT:tn.enT, c: cls },
+      { l: lang==='ru'?'Доступ':'Approach', v: target==='n_vsd1'?'Sternotomy + CPB':(target==='n_cath'?'Transcatheter':'Left 4th ICS'), c: 'ac' },
+      { l: lang==='ru'?'Безопасное время':'Clamp Limit', v: target==='n_cath'?'90%+ relief':'< 30 min (cord)', c: 'warn' },
+      { l: lang==='ru'?'Неон. лет.':'Neo. Mort.', v: '1.2% (< 3% all)', c: 'ok' }
+    ];
+    return { active, cls, kpis, recT, recB };
+  }
+
+  function renderCoa() {
+    const res = computeCoa();
+    const edgesG = document.getElementById('svg-edges');
+    const nodesG = document.getElementById('svg-nodes');
+    const actSet = new Set(res.active);
+
+    // Clear gap routing so Row-2 edges never pass behind Row-1 boxes
+    // Gap between n_eea (ends 154) and n_exeea (starts 170) = x 162
+    // Gap between n_flap (ends 480) and n_patch (starts 496) = x 488
+    edgesG.innerHTML = EDGES.map(([a, b]) => {
+      const na = nodeMap[a], nb = nodeMap[b];
+      const on = actSet.has(a) && actSet.has(b);
+      const x1 = na.x + na.w/2, y1 = na.y + na.h, x2 = nb.x + nb.w/2, y2 = nb.y;
+      const my = 76;
+      const eCls = on ? ('edge on-' + res.cls) : 'edge';
+      if (b === 'n_vsd1' || b === 'n_vsd2') {
+        const gx = b === 'n_vsd1' ? 162 : 488;
+        return `<path class="${eCls}" d="M${x1},${y1} L${x1},${my} L${gx},${my} L${gx},174 L${x2},174 L${x2},${y2}" marker-end="url(#arw)"/>`;
+      }
+      return `<path class="${eCls}" d="M${x1},${y1} L${x1},${my} L${x2},${my} L${x2},${y2}" marker-end="url(#arw)"/>`;
+    }).join('');
+
+    nodesG.innerHTML = NODES.map(n => {
+      const on = actSet.has(n.id);
+      const sel = state.selNode === n.id;
+      const aCls = on ? ('active-' + res.cls) : 'dim';
+      return `<g class="node-g ${aCls} ${sel ? 'sel' : ''}" data-nid="${n.id}">
+        <rect class="node-rect" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>
+        <text class="ntxt" x="${n.x + n.w/2}" y="${n.y + 20}">${lang === 'ru' ? n.ruT : n.enT}</text>
+        <text class="nsub" x="${n.x + n.w/2}" y="${n.y + 37}">${lang === 'ru' ? n.ruS : n.enS}</text>
+      </g>`;
+    }).join('');
+
+    nodesG.querySelectorAll('.node-g').forEach(g => g.onclick = () => {
+      state.selNode = g.dataset.nid;
+      renderCoa();
+    });
+
+    const sn = nodeMap[state.selNode] || nodeMap.n_eea;
+    document.getElementById('insp-title').textContent = lang === 'ru' ? sn.ruT : sn.enT;
+    document.getElementById('insp-body').textContent = lang === 'ru' ? sn.ruD : sn.enD;
+    document.getElementById('kpis').innerHTML = res.kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+    const rb = document.getElementById('rec-box');
+    rb.className = 'rec ' + res.cls;
+    document.getElementById('rec-title').textContent = res.recT;
+    document.getElementById('rec-body').textContent = res.recB;
+    postHeight();
+  }
+
+  function renderIAA() {
+    const t = state.itype;
+    const r = state.irep;
+    document.getElementById('iaa-stab-t').textContent = lang === 'ru' ? 'Предоперационная стабилизация IAA' : 'IAA Preoperative Stabilization (Ch. 79)';
+    document.getElementById('iaa-stab-b').innerHTML = lang === 'ru'
+      ? '• <b>ПГЕ₁</b> (внедрён Elliot в 1976): обязательное открытие ОАП.<br>• <b>Повышение ЛСС (Qp:Qs):</b> снизить FiO₂, гиповентиляция с допустимой гиперкапнией.<br>• <b>Реанимация:</b> коррекция метаболического ацидоза, ОЦК, инотропы.<br>• <b>Без лечения:</b> гибель в <b>4–10 сут</b> (75% к 1 мес; 90% к 1 году).'
+      : '• <b>PGE₁</b> (1976): imperative to restore ductal lower-body perfusion.<br>• <b>Maximize PVR (Qp:Qs balance):</b> minimize O₂ + hypoventilation / permissive hypercapnia.<br>• <b>Resuscitate:</b> correct metabolic acidosis, optimize volume, add inotropes.<br>• <b>Untreated natural history:</b> median death <b>4–10 days</b> (75% 1-mo, 90% 1-yr mort.).';
+
+    // Interactive SVG schematic highlighting Type A, B, C discontinuity + MPA->PDA->DA continuity
+    const svg = document.getElementById('svg-iaa');
+    const cA = t==='typeA'?'var(--grn)':'var(--bd)';
+    const cB = t==='typeB'?'var(--amb)':'var(--bd)';
+    const cC = t==='typeC'?'var(--red)':'var(--bd)';
+    const lblT = (tp) => tp==='typeA'?'Type A (Distal to LSCA)':(tp==='typeB'?'Type B (60–70%, LCCA–LSCA)':'Type C (<5%, IA–LCCA)');
+    const cpbNote = r==='staged'
+      ? (lang==='ru'?'Поворот ЛОСА + бандаж ЛА (PAB)':'LCCA Turndown + PA Banding')
+      : (r==='typea_no_vsd'
+        ? (lang==='ru'?'Торакотомия расшир. К-в-К без ИК':'Thoracotomy Extended EEA (No CPB)')
+        : (lang==='ru'?'Y-канюляция ИК: Восх.Ао + ЛА→ОАП | Турникеты ЛА':'Y-CPB: Asc Ao + MPA→PDA | Branch PA Snares'));
+
+    svg.innerHTML = `
+      <rect x="12" y="14" width="246" height="192" rx="10" fill="var(--card)" stroke="${cA}" stroke-width="${t==='typeA'?2.4:1.2}"/>
+      <text class="ntxt" x="135" y="34">${lang==='ru'?'Тип A — Дистальнее ЛПА':'Type A — Distal to LSCA'}</text>
+      <path d="M55,165 C55,95 75,65 135,65" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/>
+      <line x1="78" y1="78" x2="72" y2="46" stroke="var(--red)" stroke-width="5"/>
+      <line x1="106" y1="67" x2="105" y2="44" stroke="var(--red)" stroke-width="5"/>
+      <line x1="133" y1="66" x2="138" y2="44" stroke="var(--red)" stroke-width="5"/>
+      <path d="M168,125 L168,175" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M120,145 C138,118 158,116 168,125" fill="none" stroke="var(--ac)" stroke-width="9" stroke-linecap="round"/>
+      <line x1="145" y1="54" x2="164" y2="84" stroke="${cA}" stroke-width="2" stroke-dasharray="3 2"/>
+      <text class="nsub" x="135" y="195">${lang==='ru'?'Тяж до 3 см ("атрезия") | Летал. ~4%':'Up to 3 cm fibrous cord | Mort. ~4%'}</text>
+
+      <rect x="287" y="14" width="246" height="192" rx="10" fill="var(--card)" stroke="${cB}" stroke-width="${t==='typeB'?2.4:1.2}"/>
+      <text class="ntxt" x="410" y="34">${lang==='ru'?'Тип B — ЛОСА–ЛПА (60–70%)':'Type B — LCCA–LSCA (60–70%)'}</text>
+      <path d="M335,165 C335,98 350,68 386,66" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/>
+      <line x1="354" y1="80" x2="346" y2="46" stroke="var(--red)" stroke-width="5"/>
+      <line x1="382" y1="68" x2="380" y2="44" stroke="var(--red)" stroke-width="5"/>
+      <line x1="444" y1="90" x2="448" y2="46" stroke="var(--red)" stroke-width="5"/>
+      <path d="M444,90 L444,175" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M396,145 C416,118 434,116 444,125" fill="none" stroke="var(--ac)" stroke-width="9" stroke-linecap="round"/>
+      <rect x="404" y="54" width="24" height="22" rx="4" fill="none" stroke="var(--amb)" stroke-width="1.8" stroke-dasharray="3 2"/>
+      <text class="nsub" x="410" y="195">${lang==='ru'?'22q11 Ди Джорджи | Мышца Муларта | Летал. 11%':'22q11 DiGeorge | Moulaert ridge | Mort. 11%'}</text>
+
+      <rect x="562" y="14" width="246" height="192" rx="10" fill="var(--card)" stroke="${cC}" stroke-width="${t==='typeC'?2.4:1.2}"/>
+      <text class="ntxt" x="685" y="34">${lang==='ru'?'Тип C — БЦС–ЛОСА (< 5%)':'Type C — IA–LCCA (< 5%)'}</text>
+      <path d="M610,165 C610,108 620,84 636,74" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/>
+      <line x1="632" y1="76" x2="624" y2="46" stroke="var(--red)" stroke-width="5"/>
+      <line x1="688" y1="72" x2="682" y2="44" stroke="var(--red)" stroke-width="5"/>
+      <line x1="718" y1="88" x2="726" y2="46" stroke="var(--red)" stroke-width="5"/>
+      <path d="M720,86 L720,175" fill="none" stroke="var(--red)" stroke-width="11" stroke-linecap="round"/>
+      <path d="M674,145 C694,118 710,116 720,125" fill="none" stroke="var(--ac)" stroke-width="9" stroke-linecap="round"/>
+      <rect x="650" y="54" width="22" height="22" rx="4" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="3 2"/>
+      <text class="nsub" x="685" y="195">${lang==='ru'?'Самый редкий (< 5%) | Низкая выживаемость':'Rarest (< 5%) | Lowest survival'}</text>
+    `;
+
+    const kpis = [
+      { l: lang==='ru'?'Тип':'Type', v: lblT(t), c: t==='typeA'?'ok':(t==='typeB'?'warn':'bad') },
+      { l: lang==='ru'?'Внутрисерд.':'VSD / LVOTO', v: '~75% VSD | 30–50% BAV', c: 'ac' },
+      { l: lang==='ru'?'ИК / Мозг':'CPB / Temp', v: r==='single'?'16–18°C | 50 mL/kg/m':'LCCA/Thorac.', c: 'pur' },
+      { l: lang==='ru'?'Летальность':'Hosp. Mort.', v: '< 10% (5y 70%)', c: 'warn' }
+    ];
+    document.getElementById('iaa-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const recB = document.getElementById('iaa-rec-box');
+    recB.className = 'rec ' + (t==='typeA'?'ok':(t==='typeB'?'warn':'bad'));
+    document.getElementById('iaa-rec-t').textContent = cpbNote;
+    document.getElementById('iaa-rec-b').innerHTML = lang === 'ru'
+      ? `<b>Анатомия:</b> ${t==='typeB'?'Самый частый тип (60–70%), тесная связь с <b>22q11 / Ди Джорджи</b> и аберрантной ППкА (B1/B2); высокий риск субаортальной обструкции из-за <b>мышцы Муларта</b> (~75% ДМЖП).':(t==='typeA'?'Дистальнее ЛПА (до 3 см фиброзного тяжа); при отсутствии ДМЖП лечится как CoA (расширенный К-в-К через левую торакотомию без ИК).':'Самый редкий (< 5%, между БЦС и ЛОСА) с наименьшей выживаемостью.')}<br><b>Техника:</b> При 1-этапном доступе: линия в <b>правой лучевой артерии</b>, бифуркационная артериальная Y-канюля (восх. Ао справа от БЦС + ствол ЛА→ОАП с турникетами на ветвях ЛА), охлаждение <b>16–18°C</b> (или САПЦ <b>50 мл/кг/мин при 22°C</b>), полное иссечение дуктальной ткани, прямой анастомоз «конец-в-бок» (при тяжёлом LVOTO — <b>Yasui</b> или <b>DKS + mBTS</b>). При 2-этапной тактике Индианы (поворот ЛОСА + PAB) — 0.3% [1/44] летальность в источнике (расчётно ~2.3%).`
+      : `<b>Morphology:</b> ${t==='typeB'?'Most common subtype (60–70%), specifically linked to <b>22q11 / DiGeorge syndrome</b> and aberrant RSCA (B1 vs B2); high subaortic LVOTO risk via <b>muscle of Moulaert</b> (~75% VSD).':(t==='typeA'?'Distal to LSCA (fibrous cord up to 3 cm); if no VSD/intracardiac defect, treat like CoA via left thoracotomy extended EEA without CPB.':'Rarest subtype (< 5%, between IA and LCCA) with lowest published survival.')}<br><b>Technique:</b> Single-stage sternotomy uses <b>right radial arterial monitoring</b>, Y-split arterial CPB (right lateral Asc Ao + MPA→PDA with tightened PA branch snares), profound hypothermia (<b>16–18°C</b>) or selective ACP (<b>50 mL/kg/min at 22°C</b>), complete ductal excision, and direct end-to-side anastomosis (extreme LVOTO → <b>Yasui baffle/RV-PA conduit</b> or <b>DKS + mBTS</b>). Staged LCCA swing-down + PAB avoids neonatal CPB in very low birth weight/complex patients.`;
+    postHeight();
+  }
+
+  function renderOut() {
+    const bars = lang === 'ru' ? [
+      { l:'Успех баллона при рекоарктации', v:92, t:'> 90%', c:'var(--grn)' },
+      { l:'Рестеноз после баллона (рекоаркт.)', v:16, t:'16%', c:'var(--amb)' },
+      { l:'Повторная операция после перв. баллона (неон.)', v:60, t:'~60%', c:'var(--red)' },
+      { l:'Рекоарктация < 2 кг (неонатал.)', v:44, t:'до 44%', c:'var(--red)' },
+      { l:'Рекоарктация общая у младенцев', v:18, t:'15–20%', c:'var(--amb)' },
+      { l:'Рекоарктация у взрослых', v:2, t:'2%', c:'var(--grn)' },
+      { l:'IAA: 5-летняя выживаемость', v:70, t:'70%', c:'var(--ac)' },
+      { l:'IAA: 3-г. свобода от реинт. на дуге', v:86, t:'86%', c:'var(--grn)' },
+      { l:'IAA: 3-г. свобода от субаорт. LVOTO', v:77, t:'77%', c:'var(--pur)' }
+    ] : [
+      { l:'Post-Op Recoarct. Balloon Relief', v:92, t:'> 90%', c:'var(--grn)' },
+      { l:'Post-Op Recoarct. Balloon Restenosis', v:16, t:'16%', c:'var(--amb)' },
+      { l:'Neo. Primary Balloon → Surgery', v:60, t:'~60%', c:'var(--red)' },
+      { l:'Neo. < 2 kg Recoarctation Rate', v:44, t:'up to 44%', c:'var(--red)' },
+      { l:'Overall Neonatal Recoarctation', v:18, t:'15–20%', c:'var(--amb)' },
+      { l:'Adult CoA Recoarctation Rate', v:2, t:'2%', c:'var(--grn)' },
+      { l:'IAA 5-Year Actuarial Survival', v:70, t:'70%', c:'var(--ac)' },
+      { l:'IAA 3-Yr Arch Reint.-Free', v:86, t:'86%', c:'var(--grn)' },
+      { l:'IAA 3-Yr Subaortic LVOTO-Free', v:77, t:'77%', c:'var(--pur)' }
+    ];
+    document.getElementById('bars-out').innerHTML = bars.map(b => `
+      <div class="bar-row">
+        <div class="bar-lbl">${b.l}</div>
+        <div class="bar-trk"><div class="bar-fil" style="width:${Math.min(b.v,100)}%;background:${b.c}"></div></div>
+        <div class="bar-num" style="color:${b.c}">${b.t}</div>
+      </div>`).join('');
+
+    document.getElementById('haz-list').innerHTML = lang === 'ru'
+      ? `• <b>Неонатальная летальность (CoA):</b> <b>1.2%</b> (Serfontein и Kron), общая периоперационная &lt; 3%.<br>• <b>Посткоарктэктомический синдром (5–10%):</b> абдоминальные боли, редко некротизирующий мезентериальный артериит; важен жёсткий контроль АД.<br>• <b>Параплегия (до 0.5%):</b> пережатие &gt; 30 мин, пересечение коллатералей, гипотензия; у старших — мониторинг ССВП.<br>• <b>Аневризмы заплаты:</b> Дакрон &gt; 50% vs <b>PTFE 0 из 125</b>.<br>• <b>Осложнения дуги при IAA:</b> парез левых ВГН и диафрагмального нерва, синдром «тетивы» со сдавлением <b>левого главного бронха</b>.`
+      : `• <b>Neonatal CoA Mortality:</b> <b>1.2%</b> (Serfontein &amp; Kron); &lt; 3% overall regardless of technique.<br>• <b>Postcoarctectomy Syndrome (5–10%):</b> abdominal pain, rarely progressing to necrotizing mesenteric arteritis; treat HTN aggressively.<br>• <b>Paraplegia (≤ 0.5%):</b> risk from clamp &gt; 30 min, collateral division, hypotension; use SSEP in older patients.<br>• <b>Patch Aneurysms:</b> Dacron &gt; 50% vs <b>PTFE 0 of 125</b>.<br>• <b>IAA Airway/Nerve Morbidity:</b> left RLN / phrenic injury; anastomotic tension causing <b>"bowstring" left mainstem bronchus compression</b>.`;
+
+    const rows = lang === 'ru' ? [
+      ['ИБС', '5–23', '25–66', 'Длительность дооп. гипертензии; послеоперационная гипертензия'],
+      ['Артериальная гипертензия', '25–75', '–', 'Возраст операции; рекоарктация; срок наблюдения; АН'],
+      ['Инсульт', '3', '0–12', 'До-/послеоп. гипертензия; ягодная аневризма'],
+      ['Сердечная недостаточность', 'Неизвестно', '9–35', 'Гипертензия; порок АК; ИБС'],
+      ['Рекоарктация', '3.1–10.8', '–', 'Операция в младенчестве; подключичный лоскут; баллон'],
+      ['Аневризма / разрыв', '5.4–20', '5–35', 'Пластика заплатой; баллонная ангиопластика']
+    ] : [
+      ['Coronary artery disease', '5–23', '25–66', 'Duration of preoperative HTN; Postoperative HTN'],
+      ['Hypertension', '25–75', '–', 'Age at repair; Recoarctation; Follow-up duration; AI'],
+      ['Cerebrovascular accident', '3', '0–12', 'Pre- & postop HTN; Berry aneurysm'],
+      ['Heart failure', 'Unknown', '9–35', 'Hypertension; Aortic valve disease; CAD'],
+      ['Recoarctation', '3.1–10.8', '–', 'Repair in infancy; Subclavian flap; Balloon angioplasty'],
+      ['Aneurysm/rupture', '5.4–20', '5–35', 'Patch aortoplasty; Balloon angioplasty']
+    ];
+    const hdrs = lang==='ru' ? ['Осложнение','Частота (%)','Причина смерти (%)','Факторы риска'] : ['Complication','Prevalence (%)','Cause of Death (%)','Risk Factors'];
+    document.getElementById('tbl-79-1').innerHTML = `<thead><tr>${hdrs.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    postHeight();
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    const isRu = lang === 'ru';
+    document.getElementById('lnk-back').textContent = isRu ? '← К главе 79' : '← Ch. 79 Reader';
+    document.getElementById('nav-title').textContent = isRu ? 'Коарктация аорты и перерыв дуги аорты (Гл. 79)' : 'Coarctation of the Aorta & Interrupted Aortic Arch (Ch. 79)';
+    document.getElementById('hdr-title').textContent = isRu ? 'CoA и перерыв дуги аорты: выбор пластики, классификация Celoria–Patton и исходы' : 'CoA & Interrupted Aortic Arch: Operative Selector, Celoria–Patton & Outcomes';
+    document.getElementById('hdr-sub').textContent = isRu ? 'Интерактивный модуль к гл. 79 Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.)' : 'Interactive decision support based on Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 79 (Rodefeld)';
+    document.getElementById('tab-coa-btn').textContent = isRu ? '1. Тактика при CoA' : '1. CoA Repair Selector';
+    document.getElementById('tab-iaa-btn').textContent = isRu ? '2. IAA (Celoria–Patton и ИК)' : '2. IAA Celoria–Patton & CPB';
+    document.getElementById('tab-out-btn').textContent = isRu ? '3. Осложнения и Табл. 79-1' : '3. Hazards & Table 79-1 Outcomes';
+    document.getElementById('c-hdr').textContent = isRu ? 'Профиль пациента и дуги' : 'Patient & Arch Profile';
+    document.getElementById('l-age').textContent = isRu ? 'Возраст / масса' : 'Age / Weight Group';
+    document.getElementById('l-arch').textContent = isRu ? 'Анатомия CoA / сценарий' : 'CoA Morphology / Scenario';
+    document.getElementById('l-vsd').textContent = isRu ? 'Сопутствующий ДМЖП / доступ' : 'Concomitant VSD / Approach';
+    document.getElementById('f-hdr').textContent = isRu ? 'Карта хирургической и катетерной тактики (CoA)' : 'Surgical & Transcatheter Strategy Map (CoA)';
+    document.getElementById('i-hdr').textContent = isRu ? 'Классификация IAA и стратегия ИК' : 'IAA Classification & Repair Mode';
+    document.getElementById('l-itype').textContent = isRu ? 'Тип по Celoria–Patton (Рис. 79-11)' : 'Celoria–Patton Type (Fig. 79-11)';
+    document.getElementById('l-irep').textContent = isRu ? 'Хирургическая стратегия (Рис. 79-14–16)' : 'Operative Strategy (Figs. 79-14–79-16)';
+    document.getElementById('iaa-d-hdr').textContent = isRu ? 'Схема анатомии перерыва дуги (Типы A / B / C)' : 'Interactive Arch Discontinuity Schematic (Types A / B / C)';
+    document.getElementById('o1-hdr').textContent = isRu ? 'Рекоарктация, баллон и выживаемость IAA' : 'Recurrence & Survival Benchmarks (Ch. 79)';
+    document.getElementById('o2-hdr').textContent = isRu ? 'Послеоперационные риски и пороги' : 'Postoperative Hazards & Critical Thresholds';
+    document.getElementById('o3-hdr').textContent = isRu ? 'Таблица 79-1: Отдалённые осложнения после пластики CoA' : 'Table 79-1: Late Complications & Risk Factors Following CoA Repair';
+    document.getElementById('btn-lang').textContent = isRu ? 'EN' : 'RU';
+    document.getElementById('btn-lang-hdr').textContent = isRu ? 'EN' : 'RU';
+    document.getElementById('btn-theme').textContent = isRu ? 'Тема' : 'Theme';
+    document.getElementById('btn-theme-hdr').textContent = isRu ? 'Тема' : 'Theme';
+
+    renderPresets(); syncSegs(); renderCoa(); renderIAA(); renderOut();
+  }
+
+  ['age','arch','vsd','itype','irep'].forEach(k => {
+    const el = document.getElementById('seg-' + k);
+    if (!el) return;
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      state[k] = b.dataset.v;
+      if (k === 'age' || k === 'arch' || k === 'vsd') state.preset = '';
+      syncSegs();
+      if (k === 'itype' || k === 'irep') renderIAA();
+      else { renderPresets(); renderCoa(); }
+    });
+  });
+
+  function setTheme(t) {
+    curTheme = themes.includes(t) ? t : 'dark';
+    document.documentElement.className = curTheme === 'dark' ? '' : curTheme;
+  }
+  function cycleTheme() { setTheme(themes[(themes.indexOf(curTheme)+1)%themes.length]); }
+
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try {
+        window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'coarctation-iaa-simulator' }, '*');
+      } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['coa','iaa','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-coa-btn').onclick = () => activateTab('coa');
+  document.getElementById('tab-iaa-btn').onclick = () => activateTab('iaa');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['coa','iaa','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

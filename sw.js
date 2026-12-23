@@ -19,8 +19,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
 } else {
 
-  const CACHE_STATIC = 'static-v41';
-  const CACHE_DYNAMIC = 'dynamic-v41';
+  const CACHE_STATIC = 'static-v42';
+  const CACHE_DYNAMIC = 'dynamic-v42';
 
   const APP_SHELL = [
     './',
@@ -95,6 +95,12 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   './assets/interactive/dtga-management-simulator.html',
   './assets/interactive/cctga-management-simulator.html',
   './assets/interactive/hlhs-management-simulator.html',
+  './assets/interactive/fontan-single-ventricle-simulator.html',
+  './assets/interactive/lvoto-pediatric-simulator.html',
+  './assets/interactive/coarctation-iaa-simulator.html',
+  './assets/interactive/cor-triatriatum-simulator.html',
+  './assets/interactive/pediatric-valvular-simulator.html',
+  './assets/interactive/connective-aortopathy-pediatric-simulator.html',
     './slides.html',
     './assets/css/slides.css',
     './assets/js/slides.js',

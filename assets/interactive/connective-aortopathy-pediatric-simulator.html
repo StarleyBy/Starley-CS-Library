@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pediatric Connective Tissue Aortopathy &amp; David AVSRR Simulator (Ch. 82)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2);display:flex;justify-content:space-between;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:95px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+.rng-val{font-family:var(--mono);font-size:12px;color:var(--ac);font-weight:800}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:610px}
+.ntxt{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.4px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;flex-direction:column;gap:4px}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.bar-track{height:10px;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=books/cardiac-surgery/johns-hopkins&amp;chapter=chapter-82.md" id="nav-back">← К главе</a>
+    <div class="nm-t" id="nav-title">Johns Hopkins Ch. 82 · Детские аортопатии</div>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">Theme</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Детские аортопатии соединительной ткани: пороги и David AVSRR</h1>
+      <p id="hdr-sub">Интерактивный клинический модуль по главе 82 (Zanotti, Cameron, Vricella · Tables 82-1–82-3, Fig. 82-3)</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">Theme</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-syn-btn">1. Синдромы, пороги и выбор операции</button>
+    <button class="tab-btn" id="tab-av-btn">2. Протокол David AVSRR (JHH, Fig. 82-3)</button>
+    <button class="tab-btn" id="tab-out-btn">3. Исходы и естественное течение</button>
+  </div>
+
+  <div class="tab-pane on" id="pane-syn">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="syn-cfg-h">Параметры пациента</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-syn">Синдром / этиология (Table 82-1)</div>
+          <div class="seg" data-k="syn">
+            <button data-v="marfan" class="on">Marfan (FBN1)</button>
+            <button data-v="lds1" class="bad">Loeys–Dietz I</button>
+            <button data-v="lds2" class="warn">Loeys–Dietz II</button>
+            <button data-v="eds" class="pur">Vascular EDS</button>
+            <button data-v="bav">BAV Aortopathy</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-age">Возрастная группа (Table 82-2)</div>
+          <div class="seg" data-k="age">
+            <button data-v="child" class="on">Дети &lt; 12 лет</button>
+            <button data-v="adol">Подростки (≥ 12 лет)</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-anat">Анатомия корня и клапана (Table 82-3)</div>
+          <div class="seg" data-k="anat">
+            <button data-v="pl_gt18" class="ok on">Элект. · Податливые · &gt; 18 мм</button>
+            <button data-v="diss_unrep" class="bad">Диссекция / Несохр. створки / Мех. ПМК</button>
+            <button data-v="small_ac" class="warn">Кольцо &lt; 18 мм / Нет антикоаг.</button>
+            <button data-v="mv_rep">Сочетанная пластика МК</button>
+          </div>
+        </div>
+        <div class="insp" id="syn-med-box"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="syn-res-h">Показания и хирургическая тактика</h2>
+        <div class="kpis" id="syn-kpis"></div>
+        <div class="svg-wrap" id="syn-svg"></div>
+        <div class="rec" id="syn-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="pane-av">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="av-cfg-h">Расчёт графта и этапы (Johns Hopkins)</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl">
+            <span id="lbl-stj">Оптимальный диаметр СТС для коаптации</span>
+            <span class="rng-val" id="stj-val">22 мм</span>
+          </div>
+          <input type="range" id="stj-rng" min="16" max="30" step="1" value="22">
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-tee">Находка на ЧПЭхоКГ после снятия зажима</div>
+          <div class="seg" data-k="tee">
+            <button data-v="ok_nod" class="ok on">Лёгк. центр. АН (узелки Аранция)</button>
+            <button data-v="prolapse" class="bad">&gt; Лёгкой АН / Пролапс створки</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-arch">Аортальная дуга и воронкообразная грудь</div>
+          <div class="seg" data-k="arch">
+            <button data-v="norm" class="on">Дуга не расширена</button>
+            <button data-v="dil" class="warn">Дуга расширена / диссекция</button>
+            <button data-v="pectus" class="ok">+ Pectus excavatum</button>
+          </div>
+        </div>
+        <div class="insp" id="av-steps-box"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="av-vis-h">Схема реимплантации корня (David AVSRR)</h2>
+        <div class="kpis" id="av-kpis"></div>
+        <div class="svg-wrap" id="av-svg"></div>
+        <div class="rec" id="av-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="out-b-h">Ключевые хирургические показатели (гл. 82)</h2>
+        <div class="bars" id="out-bars"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="out-c-h">Клинико-анатомические акценты исходов</h2>
+        <div id="out-cards" style="display:flex;flex-direction:column;gap:9px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(window.location.search);
+  let lang = Q.get('lang') === 'en' ? 'en' : 'ru';
+  const themes = ['dark','light','oled'];
+  let curTheme = themes.includes(Q.get('theme')) ? Q.get('theme') : 'dark';
+
+  const st = {
+    syn: 'marfan',
+    age: 'child',
+    anat: 'pl_gt18',
+    stj: 22,
+    tee: 'ok_nod',
+    arch: 'norm'
+  };
+
+  const SYN_DATA = {
+    marfan: {
+      siteRu:'Корень аорты', siteEn:'Aortic root',
+      onsetRu:'Младенчество', onsetEn:'Infancy',
+      dissSmallRu:'Возможна', dissSmallEn:'Possible',
+      life:'70',
+      cutChildRu:'> 5.0 см (или >1 см/г, АН>лёгк., сем. <5 см, МК)',
+      cutChildEn:'> 5.0 cm (or >1 cm/y, AR>mild, fam <5 cm, MV)',
+      cutAdolRu:'> 5.0 см (как у детей; разрыв корня — №1 смерть)',
+      cutAdolEn:'> 5.0 cm (same as children; root rupture #1 death)',
+      noteRu:'У детей < 12 лет z-score НЕ используют; агрессивное младенческое течение определяется пороком МК, а катастрофы аорты < 12 лет редки (средний размер диссекции 5.1 см; > 6 см → риск разрыва ×4–8; > 15 мм/год).',
+      noteEn:'In children < 12 yr z-score is NOT used; aggressive infantile morbidity is driven by mitral valve disease and aortic catastrophe < 12 yr is rare (mean dissection 5.1 cm; > 6 cm → 4–8× rupture risk; > 15 mm/yr).'
+    },
+    lds1: {
+      siteRu:'Корень аорты', siteEn:'Aortic root',
+      onsetRu:'Внутриутробно', onsetEn:'In utero',
+      dissSmallRu:'Вероятна (< 5.0 см)', dissSmallEn:'Likely (< 5.0 cm)',
+      life:'37',
+      cutChildRu:'z < 3.0* / >99‰ или 3–3.5 см; >0.5 см/г; кольцо ≥1.8 см',
+      cutChildEn:'z < 3.0* / >99th% or 3–3.5 cm; >0.5 cm/y; ann ≥1.8 cm',
+      cutAdolRu:'> 4.0 см или рост > 0.5 см/год',
+      cutAdolEn:'> 4.0 cm or growth > 0.5 cm/yr',
+      noteRu:'Триада типа I: гипертелоризм (90%), расщеплённый язычок/нёбо (90%), извитость артерий с аневризмами (84%); у 98% ранняя аневризма корня. *Примечание Table 82-2: в оригинале напечатано z-score <3.0 (при лёгких формах >4.0).',
+      noteEn:'Type I triad: hypertelorism (90%), bifid uvula/cleft palate (90%), generalized arterial tortuosity/aneurysms (84%); 98% early root aneurysm. *Note Table 82-2 prints z-score <3.0 (vs >4.0 for mild features).'
+    },
+    lds2: {
+      siteRu:'Корень аорты', siteEn:'Aortic root',
+      onsetRu:'Внутриутробно', onsetEn:'In utero',
+      dissSmallRu:'Вероятна (< 5.0 см)', dissSmallEn:'Likely (< 5.0 cm)',
+      life:'37',
+      cutChildRu:'z > 4.0 или рост > 0.5 см/год (желательно кольцо >18 мм)',
+      cutChildEn:'z > 4.0 or growth > 0.5 cm/yr (defer until ann >18 mm)',
+      cutAdolRu:'> 4.0 см или рост > 0.5 см/год',
+      cutAdolEn:'> 4.0 cm or growth > 0.5 cm/yr',
+      noteRu:'Тип II: ≥ 2 признаков Элерса–Данлоса без дефицита коллагена III типа (может быть бифидный язычок). Течение несколько мягче типа I, но диссекции всё равно возникают значительно < 5.0 см.',
+      noteEn:'Type II: ≥ 2 Ehlers–Danlos features without type III collagen deficit (bifid uvula may occur). Milder than Type I, yet dissections still occur well under 5.0 cm.'
+    },
+    eds: {
+      siteRu:'Восходящая аорта', siteEn:'Ascending aorta',
+      onsetRu:'Подростки', onsetEn:'Adolescence',
+      dissSmallRu:'Вероятна', dissSmallEn:'Likely',
+      life:'48',
+      cutChildRu:'Аналогично синдрому Марфана (> 5.0 см / > 1 см/год)',
+      cutChildEn:'Similar to Marfan syndrome (> 5.0 cm / > 1 cm/yr)',
+      cutAdolRu:'Аналогично синдрому Марфана (25% событий к 20 г.)',
+      cutAdolEn:'Similar to Marfan syndrome (25% events by 20 yr)',
+      noteRu:'Мутация COL3A1 (проколлаген III типа); 75% дебютируют у взрослых, 80% смертей — диссекция/разрыв артерий. Крайняя хрупкость тканей: риск тяжёлого кровотечения 46%, псевдоаневризм 40%.',
+      noteEn:'COL3A1 mutation (type III procollagen); 75% adult presentation, 80% death from arterial rupture/dissection. Extreme vessel fragility: 46% major post-op bleeding, 40% late anastomotic pseudoaneurysm.'
+    },
+    bav: {
+      siteRu:'Восходящая аорта', siteEn:'Ascending aorta',
+      onsetRu:'Детство', onsetEn:'Childhood',
+      dissSmallRu:'Возможна (< 5.0 см)', dissSmallEn:'Possible (< 5.0 cm)',
+      lifeRu:'≈Норма', lifeEn:'≈Norm',
+      cutChildRu:'> 5.0 см (или >1 см/год, или >4.5 см при операции на АК)',
+      cutChildEn:'> 5.0 cm (or >1 cm/yr, or >4.5 cm if AV surgery needed)',
+      cutAdolRu:'> 5.0 см (или > 4.5 см при вмешательстве на АК)',
+      cutAdolEn:'> 5.0 cm (or > 4.5 cm if AV surgery needed)',
+      noteRu:'Частота 0.5–2/100; дилатация начинается с 1 года (у 1/3 к взрослости аневризма). Двустворчатый клапан НЕ противопоказание к David AVSRR при отсутствии кальциноза/стресс-поражения и грубого асимметричного пролапса.',
+      noteEn:'Prevalence 0.5–2/100; dilatation starts by 1 yr (1/3 develop ascending aneurysm by adulthood). BAV is NOT a contraindication to David AVSRR unless calcified, stress-lesioned, or grossly asymmetric prolapse.'
+    }
+  };
+
+  function renderSyn() {
+    const ru = lang === 'ru';
+    const d = SYN_DATA[st.syn];
+    const cutoff = st.age === 'child' ? (ru ? d.cutChildRu : d.cutChildEn) : (ru ? d.cutAdolRu : d.cutAdolEn);
+
+    const kpis = [
+      { l: ru?'Преимущ. зона':'Primary Site', v: ru?d.siteRu:d.siteEn, c:'ac' },
+      { l: ru?'Диссекция мал. Ø':'Small-Ø Diss.', v: ru?d.dissSmallRu:d.dissSmallEn, c:(st.syn==='lds1'||st.syn==='lds2'||st.syn==='eds')?'bad':'warn' },
+      { l: ru?'Ожид. жизнь (лет)':'Treated Life (yr)', v: d.lifeRu ? (ru?d.lifeRu:d.lifeEn) : d.life, c:st.syn==='lds1'||st.syn==='lds2'?'bad':(st.syn==='eds'?'warn':'ok') },
+      { l: ru?'Операция Росса':'Ross Procedure', v: ru?'ПРОТИВОПОКАЗАНА':'CONTRAINDICATED', c:'bad' }
+    ];
+    document.getElementById('syn-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    let opTitle, opBody, recCls;
+    if (st.anat === 'pl_gt18') {
+      recCls = 'ok';
+      opTitle = ru ? '1-я линия: David AVSRR (реимплантация корня АК)' : 'First-Line: David AVSRR (Root Reimplantation)';
+      opBody = ru
+        ? `Порог (${st.age==='child'?'<12 лет':'подростки'}): <b>${cutoff}</b>. При кольце &gt; 18 мм и податливых створках выполняется реимплантация по David (Valsalva Gelweave ≥ 24 мм; в т.ч. при симметричном ДАК). Операция Yacoub у детей считается устаревшей.`
+        : `Threshold (${st.age==='child'?'<12 yr':'adolescent'}): <b>${cutoff}</b>. With annulus &gt; 18 mm and pliable cusps, perform David reimplantation (Valsalva Gelweave ≥ 24 mm; feasible in repairable BAV). Yacoub remodeling is considered obsolete in children.`;
+    } else if (st.anat === 'diss_unrep') {
+      recCls = 'bad';
+      opTitle = ru ? 'Выбор: операция Бенталла (механический кондуит)' : 'Favored: Composite Bentall Procedure (Mechanical)';
+      opBody = ru
+        ? `При острой диссекции аорты, выраженном удлинении/фенестрациях, грубом асимметричном пролапсе или необходимости механического протезирования МК показана операция Бенталла (порог: <b>${cutoff}</b>).`
+        : `In acute aortic dissection, unrepairable leaflet elongation/fenestrations, gross asymmetric prolapse, or need for mechanical MVR, perform a Bentall composite root replacement (threshold: <b>${cutoff}</b>).`;
+    } else if (st.anat === 'small_ac') {
+      recCls = 'warn';
+      opTitle = ru ? 'Резерв: гомографт или био-Бенталл (при стабилизации — ждать > 18 мм)' : 'Fallback: Homograft / Tissue Bentall (Defer > 18 mm if possible)';
+      opBody = ru
+        ? `При несохраняемом клапане и кольце &lt; 18 мм (младенцы) либо противопоказаниях к антикоагуляции/планировании беременности применяют гомографт (долговечность ограничена, метод уходит в прошлое) или био-кондуит. По возможности — медикаментозно дотянуть до &gt; 18 мм. <b>Росс формально противопоказан!</b>`
+        : `When unrepairable with annulus &lt; 18 mm or anticoagulation contraindication/pregnancy desire, use aortic homograft (disappointing durability, becoming obsolete) or tissue Bentall. Defer until annulus &gt; 18 mm whenever safely possible. <b>Ross is formally contraindicated!</b>`;
+    } else {
+      recCls = 'pur';
+      opTitle = ru ? 'Порядок: сначала митральный этап → далее корень' : 'Sequence: Mitral Valve First → Root Procedure';
+      opBody = ru
+        ? `Если планируется пластика МК — стандартно начинают с митрального клапана, затем выполняют David AVSRR. Если МК требует механического протезирования — показан Бенталл. Порог корня: <b>${cutoff}</b>.`
+        : `When concomitant mitral repair is needed, start with the mitral valve and proceed to AVSRR. If the mitral valve requires mechanical replacement, Bentall is the sounder option. Root cutoff: <b>${cutoff}</b>.`;
+    }
+
+    document.getElementById('syn-rec').className = 'rec ' + recCls;
+    document.getElementById('syn-rec').innerHTML = `<h3>${opTitle}</h3><div>${opBody}</div>`;
+
+    document.getElementById('syn-med-box').innerHTML = `
+      <div class="insp-t">${ru ? 'Наблюдение и фармакотерапия' : 'Surveillance & Medical Therapy'}</div>
+      <div>${ru ? d.noteRu : d.noteEn}<br><br>
+      <b>${ru?'План:':'Plan:'}</b> ${ru
+        ? 'КТ/МРА всей аорты при диагнозе и ежегодно; ЭхоКГ каждые 6 мес (после операции — через 1 мес и ежегодно). 1-я линия — β-блокаторы (атенолол); лозартан/периндоприл — перспективны, но только операция меняет естественное течение.'
+        : 'Whole-aorta CT/MRA at diagnosis & yearly; Echo q6mo (post-op at 1 mo & yearly). First-line β-blockers (atenolol); losartan/perindopril promising, yet only surgery alters natural history.'}</div>
+    `;
+
+    const cRoot = st.anat==='pl_gt18'||st.anat==='mv_rep' ? '#4ade80' : (st.anat==='diss_unrep' ? '#f87171' : '#fbbf24');
+    const stepText1 = ru ? (st.syn==='lds1'||st.syn==='lds2' ? 'LDS: учёт z-score / 3–4 см' : 'Марфан/ЭД/ДАК: порог 5.0 см') : (st.syn==='lds1'||st.syn==='lds2' ? 'LDS: z-score / 3–4 cm' : 'Marfan/EDS/BAV: 5.0 cm');
+    const stepText2 = st.anat==='pl_gt18'
+      ? (ru ? 'David AVSRR (> 18 мм)' : 'David AVSRR (> 18 mm)')
+      : (st.anat==='diss_unrep'
+        ? (ru ? 'Бенталл (мех.)' : 'Bentall (Mech.)')
+        : (st.anat==='small_ac'
+          ? (ru ? 'Гомографт / Био' : 'Homograft / Tissue')
+          : (ru ? 'Пластика МК → AVSRR' : 'MV Repair → AVSRR')));
+    document.getElementById('syn-svg').innerHTML = `
+      <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="22" width="190" height="58" rx="9" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="109" y="46" class="ntxt">${ru ? d.siteRu : d.siteEn}</text>
+        <text x="109" y="62" class="nsub">${stepText1}</text>
+        <line x1="204" y1="51" x2="236" y2="51" stroke="#64748b" stroke-width="2"/>
+        <polygon points="236,51 228,46 228,56" fill="#64748b"/>
+
+        <rect x="236" y="22" width="196" height="58" rx="9" fill="rgba(255,255,255,.03)" stroke="${cRoot}" stroke-width="1.8"/>
+        <text x="334" y="46" class="ntxt">${stepText2}</text>
+        <text x="334" y="62" class="nsub">${ru?'Yacoub у детей устарел':'Yacoub obsolete in kids'}</text>
+        <line x1="432" y1="51" x2="464" y2="51" stroke="#64748b" stroke-width="2"/>
+        <polygon points="464,51 456,46 456,56" fill="#64748b"/>
+
+        <rect x="464" y="22" width="202" height="58" rx="9" fill="rgba(74,222,128,.08)" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="565" y="46" class="ntxt">${ru?'Пожизненный контроль':'Lifelong Surveillance'}</text>
+        <text x="565" y="62" class="nsub">${ru?'Дистальная аорта + МК + ветви':'Distal aorta + MV + remote'}</text>
+
+        <rect x="14" y="102" width="652" height="54" rx="9" fill="rgba(248,113,113,.08)" stroke="#f87171" stroke-width="1.3" stroke-dasharray="5,4"/>
+        <text x="340" y="124" class="ntxt" style="fill:#f87171">${ru ? 'Красное правило гл. 82: операция Росса ФОРМАЛЬНО ПРОТИВОПОКАЗАНА' : 'Ch. 82 Red Rule: Ross Procedure is FORMALLY CONTRAINDICATED'}</text>
+        <text x="340" y="142" class="nsub">${ru ? 'Врождённая слабость стенки лёгочного ствола/корня при всех болезнях соединительной ткани' : 'Intrinsic weakness of the pulmonary root across connective tissue disorders'}</text>
+      </svg>`;
+  }
+
+  function renderAv() {
+    const ru = lang === 'ru';
+    const lo = st.stj + 2, hi = st.stj + 4;
+    const gelStrict = lo >= 24;
+    const gelRange = hi >= 24;
+    document.getElementById('stj-val').textContent = st.stj + (ru ? ' мм' : ' mm');
+
+    const kpis = [
+      { l: ru?'Оптим. СТС':'Optimal STJ', v: st.stj + (ru?' мм':' mm'), c:'ac' },
+      { l: ru?'Размер графта (+2–4)':'Graft Size (+2–4)', v: `${lo}–${hi}` + (ru?' мм':' mm'), c:'ok' },
+      { l: 'Valsalva Gelweave', v: gelStrict ? (ru?'ДА (≥ 24 мм)':'YES (≥ 24 mm)') : (gelRange ? (ru?'Если выбран ≥ 24 мм':'If ≥ 24 mm chosen') : (ru?'Обычн. (< 24 мм)':'Tubular (< 24 mm)')), c:gelStrict?'ok':(gelRange?'ac':'warn') },
+      { l: ru?'Протезир. дуги':'Arch Policy', v: st.arch==='dil' ? (ru?'ПОКАЗАНО':'REPLACE') : (ru?'НЕ профилактически':'Never Prophylactic'), c:st.arch==='dil'?'warn':'ok' }
+    ];
+    document.getElementById('av-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    const recOk = st.tee === 'ok_nod';
+    document.getElementById('av-rec').className = 'rec ' + (recOk ? 'ok' : 'bad');
+    document.getElementById('av-rec').innerHTML = recOk
+      ? `<h3>${ru ? 'ЧПЭхоКГ приемлема (реимплантация стабильна)' : 'TEE Acceptable (Stable Reimplantation)'}</h3><div>${ru
+          ? `Лёгкая центральная АН от утолщённых узелков Аранция не прогрессирует и допустима. ${st.arch==='pectus' ? 'При воронкообразной груди в конце операции возможно одномоментное выполнение <b>операции Насса (Nuss)</b>.' : ''}`
+          : `Mild central AR due to thickened nodules of Arantius does not progress and is acceptable. ${st.arch==='pectus' ? 'Concomitant <b>Nuss procedure</b> for pectus excavatum may be performed at the end.' : ''}`}</div>`
+      : `<h3>${ru ? 'ЧПЭхоКГ НЕПРИЕМЛЕМА: требуется немедленная коррекция!' : 'TEE UNACCEPTABLE: Immediate Revision Required!'}</h3><div>${ru
+          ? 'Любая АН &gt; лёгкой или выраженный пролапс створки (часто из-за заниженного размера протеза) нестабильны и обречены на прогрессирование — корригировать сразу до завершения операции.'
+          : 'Any AR &gt; mild or substantial leaflet prolapse (often caused by graft undersizing) renders the valve apparatus unstable and must be promptly addressed.'}</div>`;
+
+    document.getElementById('av-steps-box').innerHTML = `
+      <div class="insp-t">${ru ? '7 технических шагов Johns Hopkins (Fig. 82-3)' : '7 Johns Hopkins Operative Steps (Fig. 82-3)'}</div>
+      <div>${ru ? `
+        1. Срединная стернотомия, дистальная восходящая + бикавальная канюляция, холод. кров. КП, дренаж через ПВЛВ, <b>CO₂</b>.<br>
+        2. <b>Рутинно вскрыть ПП</b> и исключить <b>ООО</b>.<br>
+        3. Пробы коаптации СТС → графт <b>+2–4 мм</b> (${lo}–${hi} мм); синусы иссечь с краем <b>4–5 мм</b>.<br>
+        4. <b>3 П-образных шва 2-0 Tevdek с прокладками</b> ниже надира синусов.<br>
+        5. Комиссуры к СТС (<b>5-0 Prolene с прокладками</b>) + непрерывный <b>5-0 Prolene</b> внутри протеза.<br>
+        6. Коронарные устья укрепить <b>полосками тефлонового фетра</b>.<br>
+        7. Водная проба + максимально дистальный анастомоз (дуга — только при дилатации/диссекции).`
+        : `
+        1. Median sternotomy, distal ascending + bicaval CPB, cold blood cardioplegia, RSPV LV vent, <b>CO₂</b> flooding.<br>
+        2. <b>Routinely open RA</b> to rule out <b>PFO</b>.<br>
+        3. STJ coaptation sizing → upsize Dacron graft <b>+2–4 mm</b> (${lo}–${hi} mm); trim sinuses leaving <b>4–5 mm</b> rim.<br>
+        4. <b>3 pledgeted 2-0 Tevdek horizontal sutures</b> below sinus nadir.<br>
+        5. Resuspend commissures (<b>pledgeted 5-0 Prolene</b>) + running <b>5-0 Prolene</b> hemostatic seam.<br>
+        6. Coronary buttons reinforced with <b>Teflon felt strips</b>.<br>
+        7. Saline test + distal suture line as distal as possible (arch only if dilated/dissected).`}</div>
+    `;
+
+    document.getElementById('av-svg').innerHTML = `
+      <svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="18" width="145" height="142" rx="10" fill="rgba(56,189,248,.07)" stroke="#38bdf8" stroke-width="1.4"/>
+        <text x="92" y="42" class="ntxt">${ru?'1. Синусы (4–5 мм)':'1. Sinuses (4–5 mm)'}</text>
+        <text x="92" y="62" class="nsub">${ru?'Иссечение + коронары':'Excised + mobilized'}</text>
+        <text x="92" y="84" class="nsub">${ru?'3 шва 2-0 Tevdek':'3× 2-0 Tevdek'}</text>
+        <text x="92" y="100" class="nsub">${ru?'ниже надира кольца':'below sinus nadir'}</text>
+        <text x="92" y="132" class="ntxt" style="fill:#38bdf8">${ru?'СТС':'STJ'}: ${st.stj} ${ru?'мм':'mm'}</text>
+
+        <line x1="165" y1="88" x2="195" y2="88" stroke="#64748b" stroke-width="2"/>
+        <polygon points="195,88 187,83 187,93" fill="#64748b"/>
+
+        <rect x="195" y="18" width="215" height="142" rx="10" fill="rgba(74,222,128,.08)" stroke="#4ade80" stroke-width="1.6"/>
+        <text x="302" y="42" class="ntxt">${ru?'2. Реимплантация (Рис. 82-3B)':'2. Reimplantation (Fig. 82-3B)'}</text>
+        <text x="302" y="64" class="ntxt" style="fill:#4ade80">${ru?'Графт':'Graft'}: ${lo}–${hi} ${ru?'мм':'mm'}</text>
+        <text x="302" y="84" class="nsub">${ru?'5-0 Prolene + фетровые полоски':'5-0 Prolene + Teflon felt'}</text>
+        <text x="302" y="104" class="nsub">${gelStrict ? (ru?'Valsalva Gelweave (≥ 24 мм)':'Valsalva Gelweave (≥ 24 mm)') : (ru?'Трубчатый дакрон / Gelweave ≥ 24 мм':'Tubular Dacron / Gelweave ≥ 24 mm')}</text>
+        <text x="302" y="134" class="nsub">${ru?'Водная проба + дистальный шов':'Saline test + distal anastomosis'}</text>
+
+        <line x1="410" y1="88" x2="440" y2="88" stroke="#64748b" stroke-width="2"/>
+        <polygon points="440,88 432,83 432,93" fill="#64748b"/>
+
+        <rect x="440" y="18" width="220" height="142" rx="10" fill="${recOk?'rgba(74,222,128,.09)':'rgba(248,113,113,.1)'}" stroke="${recOk?'#4ade80':'#f87171'}" stroke-width="1.6"/>
+        <text x="550" y="44" class="ntxt">${ru?'3. Итоговый контроль ЧПЭхоКГ':'3. Post-Bypass TEE Check'}</text>
+        <text x="550" y="72" class="ntxt" style="fill:${recOk?'#4ade80':'#f87171'}">${recOk ? (ru?'≤ Лёгк. центр. АН: ОК':'≤ Mild central AR: OK') : (ru?'> Лёгк. / Пролапс: РЕВИЗИЯ':'> Mild / Prolapse: REVISE')}</text>
+        <text x="550" y="98" class="nsub">${st.arch==='dil' ? (ru?'Дуга расширена → протезир.':'Arch dilated → replace') : (ru?'Дугу не трогать профилактич.':'No prophylactic arch repl.')}</text>
+        <text x="550" y="122" class="nsub">${st.arch==='pectus' ? (ru?'Возможна одномоментная оп. Насса':'Concomitant Nuss possible') : (ru?'Исключено ООО (вскрыто ПП)':'PFO excluded (RA opened)')}</text>
+      </svg>`;
+  }
+
+  function renderOut() {
+    const ru = lang === 'ru';
+    const bars = ru ? [
+      { l:'Марфан: 10-летняя выживаемость после операции на корне', v:80, t:'~80%', c:'var(--grn)' },
+      { l:'Марфан: 10-летняя свобода от реоперации (дистальная аорта + МК)', v:41, t:'41%', c:'var(--amb)' },
+      { l:'Сосудистый ЭД: выживаемость к 50 годам после операций', v:68, t:'68%', c:'var(--ac)' },
+      { l:'Сосудистый ЭД: массивное п/о кровотечение / псевдоаневризмы', v:46, t:'46% / 40%', c:'var(--red)' },
+      { l:'Сосудистый ЭД: хирургическая летальность', v:10, t:'10%', c:'var(--red)' },
+      { l:'Лойс–Дитц (JHH 21 пац.): поздняя смерть от отдалённой диссекции', v:7, t:'7% (0% ранняя)', c:'var(--pur)' }
+    ] : [
+      { l:'Marfan: 10-yr Kaplan–Meier Survival after Root Replacement', v:80, t:'~80%', c:'var(--grn)' },
+      { l:'Marfan: 10-yr Freedom from Reoperation (Distal Aorta + MV)', v:41, t:'41%', c:'var(--amb)' },
+      { l:'Vascular EDS: Surgical Survival at Age 50 yr', v:68, t:'68%', c:'var(--ac)' },
+      { l:'Vascular EDS: Major Post-op Bleeding / Anastomotic Pseudoaneurysm', v:46, t:'46% / 40%', c:'var(--red)' },
+      { l:'Vascular EDS: Operative Mortality', v:10, t:'10%', c:'var(--red)' },
+      { l:'Loeys–Dietz (JHH n=21): Late Remote Dissection Mortality', v:7, t:'7% (0% op mort.)', c:'var(--pur)' }
+    ];
+    document.getElementById('out-bars').innerHTML = bars.map(b =>
+      `<div class="bar-row"><div class="bar-top"><span>${b.l}</span><span style="color:${b.c};font-family:var(--mono)">${b.t}</span></div><div class="bar-track"><div class="bar-fill" style="width:${b.v}%;background:${b.c}"></div></div></div>`
+    ).join('');
+
+    const cards = ru ? [
+      { cls:'ok', h:'Loeys–Dietz (серия JHH: 21 пациент)', b:'0 операционных смертей, 0 ранних реопераций, 0 кровотечений и эндокардитов. Главный поздний риск — диссекция в удалённых от протеза артериях (7%).' },
+      { cls:'warn', h:'Синдром Марфана у детей vs взрослых', b:'У детей выше 10-летний риск повторной операции (свобода 41%), чем у взрослых, из-за большей продолжительности жизни впереди — ведущие причины: дистальная аорта и митральный клапан.' },
+      { cls:'bad', h:'Сосудистый Элерс–Данлос (COL3A1)', b:'Крайняя ломкость сосудистой стенки при манипуляциях даёт 10% летальности, 46% кровотечений и 40% ложных аневризм/несостоятельности анастомозов; 25% осложнений уже к 20 годам.' },
+      { cls:'pur', h:'Позиция AVSRR против Bentall и Yacoub', b:'Бенталл формально остаётся историческим золотым стандартом без 20-летних кривых AVSRR, однако реимплантация по David избавляет от варфарина и ИЭ; ремоделирование (Yacoub) у детей устарело.' }
+    ] : [
+      { cls:'ok', h:'Loeys–Dietz (JHH Initial Series: n = 21)', b:'Zero operative deaths, zero early reoperations, no hemorrhage or endocarditis. Late morbidity/mortality is driven by dissection at remote arterial sites (7% of surgical cohort).' },
+      { cls:'warn', h:'Marfan Reoperation Burden vs Adults', b:'10-yr survival approaches 80%, yet children carry higher reoperation risk (41% 10-yr freedom) due to longer life horizon—primarily distal aortic pathology and mitral valve surgery.' },
+      { cls:'bad', h:'Vascular Ehlers–Danlos (COL3A1)', b:'Extreme vessel friability yields 10% surgical mortality, 46% major postoperative bleeding, and 40% anastomotic disruption/pseudoaneurysms; 25% suffer a major event by age 20.' },
+      { cls:'pur', h:'AVSRR vs Bentall & Remodeling', b:'Bentall remains the long-term benchmark pending decades-long AVSRR series, yet David reimplantation avoids endocarditis and warfarin; Yacoub remodeling is obsolete in children.' }
+    ];
+    document.getElementById('out-cards').innerHTML = cards.map(c =>
+      `<div class="rec ${c.cls}"><h3>${c.h}</h3><div>${c.b}</div></div>`
+    ).join('');
+  }
+
+  function applyLang() {
+    const ru = lang === 'ru';
+    document.getElementById('nav-back').textContent = ru ? '← К главе' : '← Back to Chapter';
+    document.getElementById('nav-title').textContent = ru ? 'Johns Hopkins Гл. 82 · Детские аортопатии' : 'Johns Hopkins Ch. 82 · Pediatric Aortopathies';
+    document.getElementById('btn-theme').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('btn-theme-hdr').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('hdr-title').textContent = ru ? 'Детские аортопатии соединительной ткани: пороги и David AVSRR' : 'Pediatric Connective Tissue Aortopathies: Cutoffs & David AVSRR';
+    document.getElementById('hdr-sub').textContent = ru
+      ? 'Интерактивный клинический модуль по главе 82 (Zanotti, Cameron, Vricella · Табл. 82-1–82-3, Рис. 82-3)'
+      : 'Interactive clinical module for Ch. 82 (Zanotti, Cameron, Vricella · Tables 82-1–82-3, Fig. 82-3)';
+    document.getElementById('tab-syn-btn').textContent = ru ? '1. Синдромы, пороги и выбор операции' : '1. Syndromes, Cutoffs & Surgery';
+    document.getElementById('tab-av-btn').textContent = ru ? '2. Протокол David AVSRR (JHH, Рис. 82-3)' : '2. David AVSRR Protocol (JHH, Fig. 82-3)';
+    document.getElementById('tab-out-btn').textContent = ru ? '3. Исходы и естественное течение' : '3. Surgical Outcomes & Benchmarks';
+    document.getElementById('syn-cfg-h').textContent = ru ? 'Параметры пациента' : 'Patient Parameters';
+    document.getElementById('lbl-syn').textContent = ru ? 'Синдром / этиология (Табл. 82-1)' : 'Syndrome / Etiology (Table 82-1)';
+    document.getElementById('lbl-age').textContent = ru ? 'Возрастная группа (Табл. 82-2)' : 'Age Group (Table 82-2)';
+    document.getElementById('lbl-anat').textContent = ru ? 'Анатомия корня и клапана (Табл. 82-3)' : 'Root & Valve Anatomy (Table 82-3)';
+    document.getElementById('syn-res-h').textContent = ru ? 'Показания и хирургическая тактика' : 'Indications & Operative Strategy';
+    document.getElementById('av-cfg-h').textContent = ru ? 'Расчёт графта и этапы (Johns Hopkins)' : 'Graft Sizing & Operative Steps (JHH)';
+    document.getElementById('lbl-stj').textContent = ru ? 'Оптимальный диаметр СТС для коаптации' : 'Optimal Coapting STJ Diameter';
+    document.getElementById('lbl-tee').textContent = ru ? 'Находка на ЧПЭхоКГ после снятия зажима' : 'Post-Bypass TEE Finding';
+    document.getElementById('lbl-arch').textContent = ru ? 'Аортальная дуга и воронкообразная грудь' : 'Aortic Arch & Chest Wall';
+    document.getElementById('av-vis-h').textContent = ru ? 'Схема реимплантации корня (David AVSRR)' : 'David AVSRR Reimplantation Schematic';
+    document.getElementById('out-b-h').textContent = ru ? 'Ключевые хирургические показатели (гл. 82)' : 'Key Surgical Benchmarks (Ch. 82)';
+    document.getElementById('out-c-h').textContent = ru ? 'Клинико-анатомические акценты исходов' : 'Clinical & Anatomic Outcome Takeaways';
+
+    const labels = {
+      syn: {
+        marfan:[ru?'Марфан (FBN1)':'Marfan (FBN1)'],
+        lds1:[ru?'Лойс–Дитц I':'Loeys–Dietz I'],
+        lds2:[ru?'Лойс–Дитц II':'Loeys–Dietz II'],
+        eds:[ru?'Сосудистый ЭД':'Vascular EDS'],
+        bav:[ru?'Аортопатия ДАК':'BAV Aortopathy']
+      },
+      age: { child:[ru?'Дети < 12 лет':'Children < 12 yr'], adol:[ru?'Подростки (≥ 12 лет)':'Adolescents (≥ 12 yr)'] },
+      anat: {
+        pl_gt18:[ru?'Элект. · Податливые · > 18 мм':'Elective · Pliable · > 18 mm'],
+        diss_unrep:[ru?'Диссекция / Несохр. / Мех. ПМК':'Dissection / Unrepair. / Mech MVR'],
+        small_ac:[ru?'Кольцо < 18 мм / Нет антикоаг.':'Annulus < 18 mm / No Anticoag'],
+        mv_rep:[ru?'Сочетанная пластика МК':'Concomitant MV Repair']
+      },
+      tee: {
+        ok_nod:[ru?'Лёгк. центр. АН (узелки Аранция)':'Mild Central AR (Arantius)'],
+        prolapse:[ru?'> Лёгкой АН / Пролапс створки':'> Mild AR / Leaflet Prolapse']
+      },
+      arch: {
+        norm:[ru?'Дуга не расширена':'Normal Arch'],
+        dil:[ru?'Дуга расширена / диссекция':'Arch Dilated / Dissected'],
+        pectus:[ru?'+ Воронкообразная грудь':'+ Pectus Excavatum']
+      }
+    };
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      if (!labels[k]) return;
+      g.querySelectorAll('button').forEach(b => {
+        if (labels[k][b.dataset.v]) b.textContent = labels[k][b.dataset.v][0];
+      });
+    });
+
+    renderSyn();
+    renderAv();
+    renderOut();
+    postHeight();
+  }
+
+  function syncSegs() {
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      g.querySelectorAll('button').forEach(b => b.classList.toggle('on', st[k] === b.dataset.v));
+    });
+  }
+
+  document.querySelectorAll('.seg').forEach(g => {
+    const k = g.dataset.k;
+    g.querySelectorAll('button').forEach(b => b.onclick = () => {
+      st[k] = b.dataset.v;
+      syncSegs();
+      if (k === 'tee' || k === 'arch') renderAv(); else renderSyn();
+      postHeight();
+    });
+  });
+
+  document.getElementById('stj-rng').oninput = e => {
+    st.stj = parseInt(e.target.value, 10);
+    renderAv();
+    postHeight();
+  };
+
+  function setTheme(t) {
+    curTheme = themes.includes(t) ? t : 'dark';
+    document.documentElement.className = curTheme === 'dark' ? '' : curTheme;
+  }
+  function cycleTheme() { setTheme(themes[(themes.indexOf(curTheme)+1)%themes.length]); }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try { window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'connective-aortopathy-pediatric-simulator' }, '*'); } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['syn','av','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-syn-btn').onclick = () => activateTab('syn');
+  document.getElementById('tab-av-btn').onclick = () => activateTab('av');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['syn','av','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

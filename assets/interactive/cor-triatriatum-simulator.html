@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Cor Triatriatum (Sinister vs Dexter): Hemodynamics &amp; Surgical Approach (Ch. 80)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:95px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:640px}
+.ntxt{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.3px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=cardiac-surgery/johns-hopkins&chapter=chapter-80" id="lnk-back">← Ch. 80 Reader</a>
+    <span class="nm-t" id="nav-title">Cor Triatriatum: Sinister vs Dexter Hemodynamics &amp; Repair (Ch. 80)</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU</button>
+    <button class="bt" id="btn-theme">Theme</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Cor Triatriatum: Sinister vs Dexter Pathophysiology &amp; Surgical Approach</h1>
+      <p id="hdr-sub">Interactive decision module based on Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 80 (Crupi)</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU</button>
+      <button class="bt" id="btn-theme-hdr">Theme</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-hem-btn">1. Morphology &amp; Hemodynamics (Sinister vs Dexter)</button>
+    <button class="tab-btn" id="tab-surg-btn">2. Surgical Approach &amp; Outcomes (Figs. 80-8 / 80-9)</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div class="tab-pane on" id="pane-hem">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="c1-hdr">Anatomic &amp; Septal Profile</h2>
+        <div class="ctl-grp">
+          <span class="ctl-lbl" id="l-side">Atrial Side Involved</span>
+          <div class="seg" id="seg-side">
+            <button data-v="sin" class="on ok"></button>
+            <button data-v="dex" class="pur"></button>
+          </div>
+        </div>
+        <div class="ctl-grp" id="grp-morph">
+          <span class="ctl-lbl" id="l-morph">Sinister Variant (Fig. 80-2)</span>
+          <div class="seg" id="seg-morph">
+            <button data-v="dia" class="on ok"></button>
+            <button data-v="hrg" class="warn"></button>
+            <button data-v="tub" class="pur"></button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <span class="ctl-lbl" id="l-sept">Orifice / Atrial Septum Status</span>
+          <div class="seg" id="seg-sept">
+            <button data-v="rest_int" class="on bad"></button>
+            <button data-v="asd" class="warn"></button>
+            <button data-v="mild" class="ok"></button>
+          </div>
+        </div>
+        <div class="insp">
+          <div class="insp-t" id="i-ass-t">Associated Anomalies Check</div>
+          <div id="i-ass-b"></div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="d1-hdr">Interactive Chamber &amp; Flow Schematic</h2>
+        <div class="svg-wrap">
+          <svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg" id="svg-hem"></svg>
+        </div>
+        <div class="kpis" id="h-kpis"></div>
+        <div class="rec bad" id="h-rec">
+          <h3 id="h-rec-t">Hemodynamic Profile</h3>
+          <div id="h-rec-b"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="tab-pane" id="pane-surg">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="s1-hdr">Approach Selection (Sinister vs Dexter)</h2>
+        <div class="seg" id="seg-app" style="margin-bottom:4px">
+          <button data-v="ra_inf" class="on ok"></button>
+          <button data-v="la_old" class="warn"></button>
+          <button data-v="dex_res" class="pur"></button>
+        </div>
+        <div class="rec ok" id="s-rec">
+          <h3 id="s-rec-t"></h3>
+          <div id="s-rec-b"></div>
+        </div>
+      </div>
+      <div class="pnl">
+        <h2 id="s2-hdr">Perioperative Safeguards &amp; Outcomes</h2>
+        <div id="s-safe" style="font-size:12.5px;line-height:1.58"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+  let curTheme = 'dark';
+  const themes = ['dark','light','oled'];
+
+  const state = { side:'sin', morph:'dia', sept:'rest_int', app:'ra_inf' };
+
+  const SEG = {
+    side: {
+      sin: { en:'Subdivided LA (Sinister)\n0.1–0.4% of all CHD', ru:'Разделённое ЛП (Sinister)\n0.1–0.4% всех ВПС' },
+      dex: { en:'Subdivided RA (Dexter)\nPersistent R venous valve', ru:'Разделённое ПП (Dexter)\nКлапан венозного синуса' }
+    },
+    morph: {
+      dia: { en:'Type A: Diaphragmatic\nFibromuscular membrane', ru:'Тип A: Диафрагмальный\nФибромышечная мембрана' },
+      hrg: { en:'Type B: Hourglass\nExternal waist (no memb.)', ru:'Тип B: Песочные часы\nНаружный перехват' },
+      tub: { en:'Type C: Tubular\nTubular PV channel', ru:'Тип C: Тубулярный\nТрубчатый канал ЛВ' }
+    },
+    sept: {
+      rest_int: { en:'Restrictive + Intact IAS\n≤ 3 mm orifice / severe', ru:'Рестрикция + Интакт. МПП\n≤ 3 мм / тяж. обструкция' },
+      asd:      { en:'With Large ASD\nAtrial decompression', ru:'С крупным ДМПП\nМежпредсердный сброс' },
+      mild:     { en:'Mild / Unrestrictive\nOrifice ~1 cm / mild', ru:'Незначимая обструкция\nОтверстие ~1 см' }
+    },
+    app: {
+      ra_inf:  { en:'RA Trans-Septal (Fig. 80-8)\nInfants / Enlarged CPVC', ru:'Правопредсердный (Рис. 80-8)\nМладенцы / Крупная камера' },
+      la_old:  { en:'LA Posterior Groove (Fig. 80-9)\nOlder Children / Adults', ru:'Левопредсердный (Рис. 80-9)\nСтаршие дети / Взрослые' },
+      dex_res: { en:'Dexter Resection / Cath\nSubdivided Right Atrium', ru:'При Dexter (ПП)\nИссечение / Катетер' }
+    }
+  };
+
+  function syncSegs() {
+    Object.keys(SEG).forEach(k => {
+      const el = document.getElementById('seg-' + k);
+      if (!el) return;
+      el.querySelectorAll('button').forEach(b => {
+        const v = b.dataset.v;
+        b.classList.toggle('on', state[k] === v);
+        const lines = SEG[k][v][lang].split('\n');
+        b.innerHTML = lines[0] + (lines[1] ? `<br><span style="font-weight:500">${lines[1]}</span>` : '');
+      });
+    });
+    document.getElementById('grp-morph').style.display = state.side === 'sin' ? 'flex' : 'none';
+  }
+
+  function renderHem() {
+    const isRu = lang === 'ru';
+    const isSin = state.side === 'sin';
+    const svg = document.getElementById('svg-hem');
+
+    // Clean 820x220 diagram: Sinister (Proximal CPVC -> Membrane/Waist/Tubule -> Distal LA with LAA & MV, plus RA/ASD) vs Dexter (Venae cavae -> Sinus venosus membrane from crista terminalis -> RAA/TV, plus ASD)
+    if (isSin) {
+      const mColor = state.sept === 'rest_int' ? 'var(--red)' : (state.sept === 'asd' ? 'var(--amb)' : 'var(--grn)');
+      const asdOpen = state.sept === 'asd';
+      const labelType = state.morph === 'dia'
+        ? (isRu ? 'Тип A: Диафрагма (≤ 3 мм – 1 см)' : 'Type A: Diaphragmatic (≤ 3 mm–1 cm)')
+        : (state.morph === 'hrg' ? (isRu ? 'Тип B: Песочные часы (без мембр.)' : 'Type B: Hourglass (No Membrane)') : (isRu ? 'Тип C: Тубулярный канал ЛВ' : 'Type C: Tubular Channel'));
+      svg.innerHTML = `
+        <rect x="20" y="16" width="230" height="188" rx="12" fill="var(--card)" stroke="var(--bd)" stroke-width="1.4"/>
+        <text class="ntxt" x="135" y="40">${isRu ? 'Правое предсердие (RA)' : 'Right Atrium (RA)'}</text>
+        <text class="nsub" x="135" y="58">${isRu ? 'ТК / полые вены' : 'IVC / SVC → Tricuspid Valve'}</text>
+
+        <rect x="280" y="16" width="520" height="84" rx="12" fill="var(--card)" stroke="${mColor}" stroke-width="2"/>
+        <text class="ntxt" x="540" y="42">${isRu ? 'Проксимальная общая лёгочно-венозная камера (CPVC)' : 'Proximal Common Pulmonary Venous Chamber (ALA)'}</text>
+        <text class="nsub" x="540" y="62">${isRu ? 'Принимает правые и левые лёгочные вены | ' + labelType : 'Receives all R & L Pulmonary Veins | ' + labelType}</text>
+
+        <rect x="330" y="106" width="420" height="18" rx="5" fill="var(--bg)" stroke="${mColor}" stroke-width="1.6"/>
+        <text class="nsub" x="540" y="119" style="fill:${mColor};font-weight:700">${state.morph==='dia'?(isRu?'ФИБРОМЫШЕЧНАЯ МЕМБРАНА':'FIBROMUSCULAR MEMBRANE'):(isRu?'ПЕРЕХВАТ / СУЖЕНИЕ':'CONSTRICTION / TUBULE')}</text>
+
+        <rect x="280" y="130" width="520" height="74" rx="12" fill="var(--card)" stroke="var(--bd)" stroke-width="1.4"/>
+        <text class="ntxt" x="540" y="158">${isRu ? 'Дистальная камера (истинное ЛП): Ушко ЛП + Митральный клапан' : 'Distal Chamber (True LA): Left Atrial Appendage + Mitral Valve'}</text>
+        <text class="nsub" x="540" y="180">${isRu ? 'Синхронизированный отток в ЛЖ (исключить ЛВПВ / безкрыший КС)' : 'Drains to LV (verify all PVs & rule out LSVC / unroofed CS)'}</text>
+
+        ${asdOpen ? `<path d="M312,68 C278,56 248,56 216,68" fill="none" stroke="var(--amb)" stroke-width="3" stroke-dasharray="5 3"/><polygon points="212,69 221,62 223,71" fill="var(--amb)"/><rect x="200" y="75" width="130" height="19" rx="5" fill="var(--bg2)" stroke="var(--amb)" stroke-width="1.2"/><text class="nsub" x="265" y="88" style="fill:var(--amb);font-weight:700">${isRu ? 'Л→П сброс (ДМПП)' : 'L→R Shunt via ASD'}</text>` : ''}
+      `;
+    } else {
+      const hasAsd = state.sept === 'asd';
+      svg.innerHTML = `
+        <rect x="20" y="16" width="500" height="84" rx="12" fill="var(--card)" stroke="var(--pur)" stroke-width="2"/>
+        <text class="ntxt" x="270" y="42">${isRu ? 'Системный венозный отсек ПП (ВПВ + НПВ + Коронарный синус)' : 'Systemic Venous RA Compartment (IVC, SVC & Coronary Sinus)'}</text>
+        <text class="nsub" x="270" y="62">${isRu ? 'Персистирующий правый клапан венозного синуса от crista terminalis' : 'Persistent Right Sinus Venosus Valve Originating from Crista Terminalis'}</text>
+
+        <rect x="55" y="106" width="430" height="18" rx="5" fill="var(--bg)" stroke="var(--pur)" stroke-width="1.6"/>
+        <text class="nsub" x="270" y="119" style="fill:var(--pur);font-weight:700">${isRu ? 'МЕМБРАНА ОТ ПОГРАНИЧНОГО ГРЕБНЯ (отлич. от евстах./тебез. клапанов)' : 'OBSTRUCTING MEMBRANE FROM CRISTA TERMINALIS'}</text>
+
+        <rect x="20" y="130" width="500" height="74" rx="12" fill="var(--card)" stroke="var(--bd)" stroke-width="1.4"/>
+        <text class="ntxt" x="270" y="158">${isRu ? 'Дистальное ПП: Ушко ПП (RAA) + Трикуспидальный клапан (ТК)' : 'Trabecular RA Appendage (RAA) + Tricuspid Valve Vestibule'}</text>
+        <text class="nsub" x="270" y="180">${isRu ? 'Часто сочетается со стенозом/атрезией ЛА, гипоплазией ПЖ и ТК' : 'Associated with Pulmonary Stenosis/Atresia, Hypoplastic RV, TV Atresia'}</text>
+
+        <rect x="550" y="16" width="250" height="188" rx="12" fill="var(--card)" stroke="${hasAsd?'var(--amb)':'var(--bd)'}" stroke-width="${hasAsd?2:1.4}"/>
+        <text class="ntxt" x="675" y="54">${isRu ? 'Левое предсердие (ЛП)' : 'Left Atrium (LA)'}</text>
+        <text class="nsub" x="675" y="88">${hasAsd ? (isRu ? 'ДМПП / Овальная ямка' : 'ASD / Fossa Ovalis Open') : (isRu ? 'Интактная МПП' : 'Intact Atrial Septum')}</text>
+        <text class="nsub" x="675" y="116" style="fill:${hasAsd?'var(--amb)':'var(--red)'};font-weight:700">${hasAsd ? (isRu ? 'П→Л сброс НПВ → Цианоз' : 'IVC Blood Shunted R→L → Cyanosis') : (isRu ? 'Рост ЦВД / Правожелуд. СН' : 'Elevated CVP / Right Heart Failure')}</text>
+      `;
+    }
+
+    document.getElementById('i-ass-t').textContent = isRu ? 'Сопутствующие аномалии и эмбриология' : 'Associated Lesions & Embryology';
+    document.getElementById('i-ass-b').innerHTML = isSin
+      ? (isRu
+        ? '• <b>Сопутствуют в &gt; 50%:</b> <b>ЧАДЛВ / ТАДЛВ, ДМЖП, АВК, тетрада Фалло, КоА</b> (стеноз ЛА — <u>НЕ</u> для sinister!).<br>• <b>ЛВПВ:</b> часта; исключить <b>безкрыший коронарный синус</b>.<br>• <b>Эмбриогенез (Van Praagh):</b> ущемление общей ЛВ на <b>5-й неделе</b> тканью правого рога венозного синуса.'
+        : '• <b>Associated in &gt; 50%:</b> <b>PAPVC / TAPVC, VSD, AVSD, Tetralogy of Fallot, CoA</b> (Pulmonary stenosis = <u>Dexter</u>, NOT Sinister!).<br>• <b>LSVC frequent:</b> always rule out partially/totally <b>unroofed coronary sinus</b>.<br>• <b>Embryology (Van Praagh):</b> entrapment of common PV at <b>5th week</b> by right sinus venosus horn.')
+      : (isRu
+        ? '• <b>Сопутствуют:</b> <b>стеноз или атрезия клапана ЛА</b>, <b>гипоплазия ПЖ</b>, <b>стеноз или атрезия ТК</b>.<br>• <b>Отличие:</b> истинный dexter исходит строго от <b>crista terminalis</b> (отличать от крупных евстахиевых/тебезиевых клапанов).'
+        : '• <b>Associated:</b> <b>pulmonary valve stenosis/atresia</b>, <b>hypoplastic RV</b>, <b>tricuspid stenosis/atresia</b>.<br>• <b>Key distinction:</b> membrane originates from <b>crista terminalis</b> (must distinguish from prominent Eustachian/Thebesian valves).');
+
+    let cls = 'bad', rt = '', rb = '', kpis = [];
+    if (isSin && state.sept === 'rest_int') {
+      cls = 'bad';
+      rt = isRu ? 'Критическая ЛВ-гипертензия (имитация обструктивного ТАДЛВ)' : 'Severe Pulmonary Venous Hypertension (Mimics Obstructed TAPVC)';
+      rb = isRu ? 'Отверстие ≤ 3 мм при интактной МПП вызывает резкую обструкцию оттока ЛВ: малый сердечный выброс, бледность, тахипноэ, слабый пульс; 75% нелеченных погибают на 1-м году. Показана экстренная коррекция из правопредсердного доступа.' : 'Orifice ≤ 3 mm with intact atrial septum causes severe pulmonary venous obstruction: low CO, pallor, tachypnea, weak pulses; 75% die in infancy untreated. Prompt surgery recommended.';
+      kpis = [
+        { l:isRu?'Вариант':'Variant', v:'Sinister (0.1–0.4%)', c:'bad' },
+        { l:isRu?'Отверстие':'Fenestration', v:'≤ 3 mm (Intact IAS)', c:'bad' },
+        { l:isRu?'1-г. летал. (без оп.)':'Untreated 1y Mort.', v:'75%', c:'bad' },
+        { l:isRu?'Доступ':'Approach', v:isRu?'Правое предс. (Рис. 80-8)':'RA Approach (Fig. 80-8)', c:'ac' }
+      ];
+    } else if (isSin && state.sept === 'asd') {
+      cls = 'warn';
+      rt = isRu ? 'Гиперволемия малого круга через ДМПП' : 'Pulmonary Overcirculation via Large ASD (CPVC → RA)';
+      rb = isRu ? 'Крупный ДМПП (или неограниченный АДЛВ) разгружает общую лёгочно-венозную камеру в ПП: лево-правый сброс снижает венозный застой в лёгких, но ведёт к ХСН и частым респираторным инфекциям.' : 'A large ASD between common pulmonary venous chamber and RA creates L→R shunting that relieves pulmonary venous hypertension while driving pulmonary overcirculation, recurrent respiratory infections, and CHF.';
+      kpis = [
+        { l:isRu?'Вариант':'Variant', v:'Sinister + Large ASD', c:'warn' },
+        { l:isRu?'Сброс':'Shunt', v:'L → R (CPVC → RA)', c:'warn' },
+        { l:isRu?'Диагностика':'Modality', v:'TTE / TEE / MRI', c:'ac' },
+        { l:isRu?'Доступ':'Approach', v:isRu?'RA или LA + пластика':'RA or LA Patch', c:'ok' }
+      ];
+    } else if (isSin) {
+      cls = 'ok';
+      rt = isRu ? 'Незначимая обструкция / Хроническое течение' : 'Unrestrictive Communication / Delayed Presentation';
+      rb = isRu ? 'При крупной фенестрации (~1 см) симптомы проявляются позже у старших детей/молодых взрослых. При появлении хронических симптомов показана срочная хирургическая коррекция (доступ через ЛП или ПП).' : 'Larger orifices (~1 cm) may present later in childhood or young adulthood with variable pulmonary venous hypertension; urgent repair is still indicated once chronic symptoms develop.';
+      kpis = [
+        { l:isRu?'Вариант':'Variant', v:'Sinister (~1 cm)', c:'ok' },
+        { l:isRu?'Возраст':'Presentation', v:isRu?'Дети / Взрослые':'Older Child / Adult', c:'ac' },
+        { l:isRu?'Отдалённо':'Restenosis', v:isRu?'Крайне редко':'Exceedingly Rare', c:'ok' },
+        { l:isRu?'Доступ':'Approach', v:isRu?'Левое предс. (Рис. 80-9)':'LA Approach (Fig. 80-9)', c:'ok' }
+      ];
+    } else if (state.sept === 'asd') {
+      cls = 'pur';
+      rt = isRu ? 'Dexter + ДМПП: Цианоз за счёт сброса из НПВ в ЛП' : 'Dexter + ASD: Cyanosis via IVC → LA Preferential Shunting';
+      rb = isRu ? 'Выраженная мембрана в ПП направляет венозную кровь из НПВ через ДМПП (овальную ямку) в ЛП (Рис. 80-3). Часто хорошо переносится до взрослого возраста, тяжёлая неонатальная гипоксемия редка.' : 'A severely obstructive right atrial membrane directs IVC blood across an ASD/fossa ovalis into the LA (Fig. 80-3), producing cyanosis that is often well tolerated into adulthood.';
+      kpis = [
+        { l:isRu?'Вариант':'Variant', v:'Dexter + ASD', c:'pur' },
+        { l:isRu?'Ведущий знак':'Hallmark', v:isRu?'Цианоз (НПВ→ЛП)':'Cyanosis (IVC→LA)', c:'pur' },
+        { l:isRu?'Источник':'Origin', v:'Crista Terminalis', c:'ac' },
+        { l:isRu?'Лечение':'Therapy', v:isRu?'Иссечение / Катетер*':'Resection / Cath*', c:'ok' }
+      ];
+    } else {
+      cls = 'warn';
+      rt = isRu ? 'Dexter + Интактная МПП: Правожелудочковая СН / рост ЦВД' : 'Dexter + Intact Septum: Elevated CVP & Right Heart Failure';
+      rb = isRu ? 'При интактной МПП и тяжёлой обструкции (или сопутствующем стенозе ТК/ВОПЖ) развиваются венозный застой и высокое ЦВД. Минимальная обструкция обычно бессимптомна.' : 'When the atrial septum is intact and obstruction involves tricuspid/RVOT inflow or outflow, systemic venous hypertension and right-sided heart failure develop (mild lesions remain asymptomatic).';
+      kpis = [
+        { l:isRu?'Вариант':'Variant', v:'Dexter (Intact IAS)', c:'warn' },
+        { l:isRu?'Клиника':'Presentation', v:isRu?'↑ ЦВД / ПЖ СН':'↑ CVP / RHF', c:'warn' },
+        { l:isRu?'Сопутств.':'Check', v:'PS / PA / TV Atresia', c:'bad' },
+        { l:isRu?'ИК':'CPB Mode', v:isRu?'Нормотерм. б/с*':'Beating Heart CPB*', c:'ok' }
+      ];
+    }
+
+    document.getElementById('h-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+    const hbox = document.getElementById('h-rec');
+    hbox.className = 'rec ' + cls;
+    document.getElementById('h-rec-t').textContent = rt;
+    document.getElementById('h-rec-b').textContent = rb;
+    postHeight();
+  }
+
+  function renderSurg() {
+    const isRu = lang === 'ru';
+    const a = state.app;
+    const rec = document.getElementById('s-rec');
+    let cls = 'ok', t = '', b = '';
+
+    if (a === 'ra_inf') {
+      cls = 'ok';
+      t = isRu ? 'Правопредсердный чрессептальный доступ (Рис. 80-8)' : 'Right Atrial Trans-Septal Approach (Fig. 80-8)';
+      b = isRu
+        ? '<b>Показан:</b> младенцам и маленьким детям (особенно при крупной общей лёгочно-венозной камере).<br><b>Техника:</b> продольная атриотомия ПП параллельно АВ-борозде → продольный разрез МПП через <b>овальную ямку</b> до стенки ПП (одновременный обзор обеих камер и митрального клапана) → полное иссечение мембраны без травмы створок МК → <b>пластика МПП заплатой из перикарда</b>.'
+        : '<b>Best for:</b> infants and small children, especially with an enlarged common pulmonary venous chamber.<br><b>Steps:</b> Longitudinal RA incision parallel to AV groove → longitudinal septal incision through fossa ovalis toward RA wall → optimal simultaneous visualization of both chambers &amp; MV → complete membrane excision preserving MV → <b>pericardial patch atrial septal reconstruction</b>.';
+    } else if (a === 'la_old') {
+      cls = 'warn';
+      t = isRu ? 'Левопредсердный доступ кзади от межпредсердной борозды (Рис. 80-9)' : 'Left Atrial Approach Posterior to Interatrial Groove (Fig. 80-9)';
+      b = isRu
+        ? '<b>Показан:</b> старшим детям и взрослым (и при сложных сочетанных пороках).<br><b>Техника и риски:</b> продольный разрез общей лёгочно-венозной камеры кзади от межпредсердной борозды и ретракция МПП кпереди/вверх; сложнее исходная визуализация отношения мембраны к МК и технически труднее закрытие овальной ямки / пластика МПП.'
+        : '<b>Best for:</b> older children and adults (also usable with complex associated anomalies).<br><b>Steps &amp; Pitfalls:</b> Longitudinal CPVC incision just posterior to interatrial groove with superior/anterior atrial septal retraction. Initial assessment of membrane-to-MV relationship and fossa ovalis closure/patch reconstruction can be technically more demanding.';
+    } else {
+      cls = 'pur';
+      t = isRu ? 'Тактика при разделённом ПП (Dexter)' : 'Management of Subdivided Right Atrium (Dexter)';
+      b = isRu
+        ? '<b>Метод выбора:</b> хирургическое иссечение обструктивной мембраны (при простых формах без ДМПП — возможно на <b>работающем сердце в условиях нормотермического ИК</b> с бикавальной канюляцией под контролем ЧПЭхоКГ).<br><b>Альтернатива:</b> чрескожное катетерное разрушение мембраны в отобранных случаях без сопутствующих ВПС.'
+        : '<b>Treatment of choice:</b> surgical membrane resection (simple cases without septal defects may be repaired on <b>normothermic beating-heart CPB</b> with bicaval cannulation and TEE guidance).<br><b>Alternative:</b> percutaneous catheter disruption in selected patients without associated lesions.';
+    }
+    rec.className = 'rec ' + cls;
+    document.getElementById('s-rec-t').textContent = t;
+    document.getElementById('s-rec-b').innerHTML = b;
+
+    document.getElementById('s-safe').innerHTML = isRu
+      ? `• <b>Дооперационная ревизия:</b> подтвердить впадение всех системных и лёгочных вен; при наличии <b>ЛВПВ</b> обязательно исключить <b>безкрыший коронарный синус</b>.<br>• <b>Защита и ИК:</b> стандартно — бикавальная канюляция, нормотермия/умеренная гипотермия, холодовая кровяная кардиоплегия; <b>ГЦО (DHCA) — только при сложных сочетанных пороках</b>.<br>• <b>После ИК:</b> у младенцев с тяжёлой лёгочной гипертензией эффективны <b>MUF</b> (модифицированная ультрафильтрация) и <b>ингаляционный NO (iNO)</b>.<br>• <b>Исходы:</b> историческая госпитальная летальность у тяжёлых младенцев <b>33–60%</b>; у старших детей и при своевременной коррекции изолированного порока продолжительность жизни близка к общей популяции, а рестенозы (стеноз ЛВ или неполное иссечение) крайне редки.`
+      : `• <b>Preoperative Vascular Audit:</b> ascertain all pulmonary and systemic venous connections; with an <b>LSVC</b>, rule out partially or totally <b>unroofed coronary sinus</b>.<br>• <b>CPB &amp; Arrest:</b> bicaval cannulation with moderate hypothermia or normothermia + antegrade cold blood cardioplegia; reserve <b>DHCA strictly for complex associated lesions</b>.<br>• <b>Post-CPB Adjuncts:</b> <b>MUF</b> and <b>inhaled nitric oxide (iNO)</b> assist infants with severe pulmonary hypertension.<br>• <b>Outcomes:</b> historical high-risk hospital mortality <b>33–60%</b> (driven by sick infants &lt; 1 yr or complex CHD); low mortality in older patients, near-normal life expectancy after isolated infant repair, and exceedingly rare late restenosis.`;
+    postHeight();
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    const isRu = lang === 'ru';
+    document.getElementById('lnk-back').textContent = isRu ? '← К главе 80' : '← Ch. 80 Reader';
+    document.getElementById('nav-title').textContent = isRu ? 'Cor Triatriatum: Sinister vs Dexter и выбор доступа (Гл. 80)' : 'Cor Triatriatum: Sinister vs Dexter Hemodynamics & Repair (Ch. 80)';
+    document.getElementById('hdr-title').textContent = isRu ? 'Cor Triatriatum: гемодинамика Sinister/Dexter и выбор хирургического доступа' : 'Cor Triatriatum: Sinister vs Dexter Pathophysiology & Surgical Approach';
+    document.getElementById('hdr-sub').textContent = isRu ? 'Интерактивный модуль к гл. 80 Johns Hopkins Textbook of Cardiothoracic Surgery (2-е изд.)' : 'Interactive decision module based on Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 80 (Crupi)';
+    document.getElementById('tab-hem-btn').textContent = isRu ? '1. Морфология и гемодинамика (Sinister vs Dexter)' : '1. Morphology & Hemodynamics (Sinister vs Dexter)';
+    document.getElementById('tab-surg-btn').textContent = isRu ? '2. Хирургические доступы и исходы (Рис. 80-8 / 80-9)' : '2. Surgical Approach & Outcomes (Figs. 80-8 / 80-9)';
+    document.getElementById('c1-hdr').textContent = isRu ? 'Анатомический профиль и перегородка' : 'Anatomic & Septal Profile';
+    document.getElementById('l-side').textContent = isRu ? 'Поражённое предсердие' : 'Atrial Side Involved';
+    document.getElementById('l-morph').textContent = isRu ? 'Морфология Sinister (Рис. 80-2)' : 'Sinister Variant (Fig. 80-2)';
+    document.getElementById('l-sept').textContent = isRu ? 'Отверстие и состояние МПП' : 'Orifice / Atrial Septum Status';
+    document.getElementById('d1-hdr').textContent = isRu ? 'Интерактивная схема камер и сбросов' : 'Interactive Chamber & Flow Schematic';
+    document.getElementById('s1-hdr').textContent = isRu ? 'Выбор доступа (Sinister vs Dexter)' : 'Approach Selection (Sinister vs Dexter)';
+    document.getElementById('s2-hdr').textContent = isRu ? 'Периоперационная тактика и исходы' : 'Perioperative Safeguards & Outcomes';
+    document.getElementById('btn-lang').textContent = isRu ? 'EN' : 'RU';
+    document.getElementById('btn-lang-hdr').textContent = isRu ? 'EN' : 'RU';
+    document.getElementById('btn-theme').textContent = isRu ? 'Тема' : 'Theme';
+    document.getElementById('btn-theme-hdr').textContent = isRu ? 'Тема' : 'Theme';
+
+    syncSegs(); renderHem(); renderSurg();
+  }
+
+  ['side','morph','sept','app'].forEach(k => {
+    const el = document.getElementById('seg-' + k);
+    if (!el) return;
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      state[k] = b.dataset.v;
+      syncSegs();
+      if (k === 'app') renderSurg(); else renderHem();
+    });
+  });
+
+  function setTheme(t) {
+    curTheme = themes.includes(t) ? t : 'dark';
+    document.documentElement.className = curTheme === 'dark' ? '' : curTheme;
+  }
+  function cycleTheme() { setTheme(themes[(themes.indexOf(curTheme)+1)%themes.length]); }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try { window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'cor-triatriatum-simulator' }, '*'); } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['hem','surg'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-hem-btn').onclick = () => activateTab('hem');
+  document.getElementById('tab-surg-btn').onclick = () => activateTab('surg');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['hem','surg'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

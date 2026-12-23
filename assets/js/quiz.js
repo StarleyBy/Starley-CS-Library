@@ -324,7 +324,7 @@ const ALL_MANIFESTS_REGISTRY = [
     { num: 20, id: 'quiz-cardiac-mcq', icon: '🫀', titleRu: 'Тесты по кардиохирургии (MCQ)', titleEn: 'Cardiac Surgery MCQs', totalQ: 156, file: 'books/work/examen/quiz/quiz-cardiac-mcq.json' },
     { num: 21, id: 'quiz-raja-sba', icon: '📖', titleRu: 'SBA в кардиоторакальной хирургии (Шахзад Раджа)', titleEn: 'SBA in Cardiothoracic Surgery (Shahzad Raja)', totalQ: 303, file: 'books/work/examen/quiz/quiz-raja-sba.json' },
     { num: 22, id: 'quiz-kirklin5', icon: '🏛️', titleRu: 'Кардиохирургия по Кирклину (5-е изд.)', titleEn: 'Kirklin/Barratt-Boyes Cardiac Surgery (5th ed.)', totalQ: 150, file: 'books/cardiac-surgery/Kirklin5/quiz/quiz-kirklin5.json' },
-    { num: 23, id: 'quiz-johns-hopkins', icon: '📘', titleRu: 'Johns Hopkins Кардиоторакальная хирургия (2-е изд.)', titleEn: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.)', totalQ: 214, file: 'books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json' }
+    { num: 23, id: 'quiz-johns-hopkins', icon: '📘', titleRu: 'Johns Hopkins Кардиоторакальная хирургия (2-е изд.)', titleEn: 'Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.)', totalQ: 237, file: 'books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json' }
 ];
 window.ALL_MANIFESTS_REGISTRY = ALL_MANIFESTS_REGISTRY;
 
