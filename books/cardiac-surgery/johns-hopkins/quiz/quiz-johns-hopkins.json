@@ -50,9 +50,14 @@
       "chapter-78",
       "chapter-79",
       "chapter-80",
-      "chapter-82"
+      "chapter-82",
+      "chapter-83",
+      "chapter-84",
+      "chapter-85",
+      "chapter-87",
+      "chapter-88"
     ],
-    "totalQuestions": 237
+    "totalQuestions": 262
   },
   "questions": [
     {
@@ -7820,6 +7825,854 @@
         "david_valve_sparing_root_reimplantation",
         "marfan_syndrome",
         "vascular_ehlers_danlos_syndrome"
+      ]
+    },
+    {
+      "id": 238,
+      "questionEn": "Which is correct regarding anomalous origin of a coronary artery from the pulmonary artery (ALCAPA)?",
+      "questionRu": "Какое утверждение относительно аномального отхождения коронарной артерии от легочной артерии (ALCAPA) верно?",
+      "optionsEn": {
+        "A": "The most common form is the right coronary artery arising from the pulmonary artery",
+        "B": "It is the most common cause of myocardial infarction in childhood",
+        "C": "An anomalous left main coronary artery typically arises from the anterior sinus of the main pulmonary artery",
+        "D": "Diagnosis is usually evident at birth",
+        "E": "A shunt will develop, resulting in coronary-pulmonary steal"
+      },
+      "optionsRu": {
+        "A": "Наиболее частая форма — отхождение правой коронарной артерии от легочной артерии",
+        "B": "Это самая частая причина инфаркта миокарда в детском возрасте",
+        "C": "Аномальная левая главная коронарная артерия обычно отходит от переднего синуса ствола ЛА",
+        "D": "Диагноз обычно очевиден сразу при рождении",
+        "E": "Развивается сброс, приводящий к коронаро-лёгочному обкрадыванию [в источнике: coronary-pulmonary steal]"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: It is the most common cause of myocardial infarction in childhood</b>.</p><h3>🔬 Why It Is Correct</h3><p><b>ALCAPA (Bland–White–Garland syndrome)</b> occurs in 1 in 30,000–300,000 individuals and is <span style=\"color:#3498db\"><b>the most common cause of myocardial infarction in childhood</b></span>, carrying a <b>90% mortality rate by age 1 year</b> if untreated.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Anomalous <b>LMCA</b> from the PA (ALCAPA) is the most common form; isolated RCA from the PA (ARCAPA) is much less frequent.</li><li><b>C:</b> The anomalous LMCA most commonly originates from the <b>posterior (facing) sinus</b> of the MPA (most often rightward aspect), only rarely from the anterior nonfacing sinus.</li><li><b>D:</b> Because PA pressure equals systemic pressure before ductal closure, diagnosis in the first days of life is rare; infants typically present at <b>4–6 weeks</b> (or 2–3 months) after PVR falls.</li><li><b>E:</b> When collaterals develop from RCA to LCA and PVR falls, retrograde flow from LCA into the MPA produces a <b>pulmonary–coronary steal</b> (distinguished verbatim in Board Answer #1).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ALCAPA: #1 Cause of Pediatric MI | 90% 1-Yr Untreated Mortality | Posterior Facing Sinus of MPA | ECG: I, aVL, V4–V6 Q Waves + ↑ST | Enlarged RCA + Retrograde LMCA→MPA.</span></p><h3>✅ Take-home Message</h3><p>ALCAPA is the most common cause of childhood myocardial infarction and typically arises from the posterior facing sinus, unmasking after ductal closure and fall in pulmonary vascular resistance.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Это самая частая причина инфаркта миокарда в детском возрасте</b>.</p><h3>🔬 Почему это верно</h3><p><b>ALCAPA (синдром Бланда–Уайта–Гарленда)</b> встречается с частотой 1:30 000–1:300 000 и является <span style=\"color:#3498db\"><b>наиболее частой причиной инфаркта миокарда у детей</b></span> (летальность без лечения достигает <b>90% к 1 году жизни</b>).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Наиболее частая форма — отхождение <b>ЛКА</b> (ALCAPA); изолированная ПКА от ЛА встречается значительно реже.</li><li><b>C:</b> Аномальная ЛКА обычно отходит от <b>заднего (прилежащего) синуса</b> ствола ЛА (чаще от правой его половины), крайне редко — от переднего неприлежащего.</li><li><b>D:</b> До закрытия ОАП высокое давление в ЛА сохраняет перфузию, поэтому клинический дебют наступает обычно в <b>4–6 недель</b> (или 2–3 мес) после падения ЛСС.</li><li><b>E:</b> При развитых коллатералях ПКА→ЛКА и снижении ЛСС возникает ретроградный сброс из ЛКА в ствол ЛА — авторы учебника определяют его как <b>pulmonary–coronary steal</b> (лёгочно-коронарное обкрадывание).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ALCAPA: №1 причина ИМ у детей | 90% летальности к 1 г. | Задний синус ЛА | ЭКГ: Q и ↑ST в I, aVL, V4–V6 | Крупная ПКА + ретроградный поток в ЛА.</span></p><h3>✅ Итог</h3><p>Любой младенец или ребёнок с картиной ДКМП требует исключения ALCAPA — главной причины детского инфаркта миокарда.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_coronaries"
+      ],
+      "tags": [
+        "alcapa",
+        "sudden_cardiac_death_in_the_young"
+      ]
+    },
+    {
+      "id": 239,
+      "questionEn": "Which is true for surgical repair of ALCAPA?",
+      "questionRu": "Какое утверждение относительно хирургической коррекции ALCAPA верно?",
+      "optionsEn": {
+        "A": "Surgery should be delayed for 4-6 weeks to allow for myocardial recovery",
+        "B": "Infants with severe LV dysfunction and mitral insufficiency should be considered for cardiac transplantation",
+        "C": "Mitral valve repair with or without LV aneurysmectomy is indicated for concomitant severe mitral insufficiency",
+        "D": "Left internal mammary artery bypass grafting is the gold standard for children",
+        "E": "The classic Takeuchi operation uses a portion of the anterior wall of the pulmonary artery for coronary baffling"
+      },
+      "optionsRu": {
+        "A": "Операцию следует отложить на 4–6 недель для восстановления миокарда",
+        "B": "Младенцев с тяжёлой дисфункцией ЛЖ и митральной недостаточностью следует направлять на трансплантацию сердца",
+        "C": "При сопутствующей тяжёлой митральной недостаточности показана пластика митрального клапана с аневризмэктомией ЛЖ или без неё",
+        "D": "Шунтирование левой внутренней грудной артерией является золотым стандартом у детей",
+        "E": "Классическая операция Такеучи использует участок передней стенки легочной артерии для формирования коронарного тоннеля"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: The classic Takeuchi operation uses a portion of the anterior wall of the pulmonary artery for coronary baffling</b>.</p><h3>🔬 Why It Is Correct</h3><p>Takeuchi and associates (1979) originally described creating an aortopulmonary window and <span style=\"color:#3498db\"><b>fashioning an intrapulmonary baffle using a flap of the anterior pulmonary artery wall</b></span> to direct aortic blood into the anomalous left coronary ostium (whereas the <i>modified</i> Takeuchi uses a split 4-mm PTFE patch).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Surgery must be performed <b>promptly after diagnosis</b> (delay ≥ 24 hr only if severe CHF requires initial stabilization with ventilation, inotropes, and vasodilators).</li><li><b>B &amp; C:</b> Because dramatic myocardial recovery occurs once dual-coronary perfusion is restored (with LVAD/ECMO backup if critical), infants with severe LV dysfunction and severe MR must <b>NOT</b> be excluded from revascularization, and <b>concomitant MV repair or LV aneurysmectomy is rarely indicated initially</b>.</li><li><b>D:</b> <b>Direct aortic reimplantation</b> is the procedure of choice in children; LIMA bypass is preferred in surviving <b>adults</b> (rarely used in children unless reimplantation fails/prior ligation).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ALCAPA Repair: Direct Reimplantation = #1 in Kids | Classic Takeuchi = Ant. PA Wall Flap (Mod. = 4-mm PTFE) | Prompt Surgery + Defer MV Repair | Adults = LIMA + Ligation.</span></p><h3>✅ Take-home Message</h3><p>The classic Takeuchi repair constructs an intrapulmonary baffle from the anterior pulmonary artery wall; prompt dual-coronary reimplantation is primary in children and allows LV and mitral recovery.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Классическая операция Такеучи использует участок передней стенки легочной артерии для формирования коронарного тоннеля</b>.</p><h3>🔬 Почему это верно</h3><p>Такеучи с соавт. (1979) предложили создание аортолёгочного окна и <span style=\"color:#3498db\"><b>внутрилёгочного тоннеля из лоскута передней стенки легочной артерии</b></span> для направления крови из аорты к устью ЛКА (тогда как в <i>модифицированной</i> операции Такеучи для баффла применяют заплату из 4-мм ПТФЭ).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Операцию выполняют <b>в кратчайшие сроки после диагностики</b> (задержка ≥ 24 ч допустима только для начальной стабилизации при тяжёлой СН).</li><li><b>B и C:</b> После реваскуляризации (при необходимости под прикрытием LVAD/ЭКМО) происходит выраженное восстановление миокарда, поэтому <b>тяжёлая дисфункция ЛЖ не является поводом для отказа от реимплантации в пользу трансплантации</b>, а <b>первичная пластика МК или аневризмэктомия ЛЖ обычно не показаны</b>.</li><li><b>D:</b> У детей золотым стандартом стала <b>прямая реимплантация в аорту</b>; ЛВГА применяют преимущественно у взрослых.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ALCAPA: Прямая реимплантация = выбор №1 | Классич. Такеучи = стенка ЛА (мод. = 4-мм PTFE) | Не откладывать на недели и не трогать МК на первом этапе!</span></p><h3>✅ Итог</h3><p>Классическая методика Такеучи формирует тоннель из передней стенки ЛА; у детей приоритетна ранняя прямая реимплантация без первичного вмешательства на МК.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_coronaries"
+      ],
+      "tags": [
+        "alcapa",
+        "takeuchi_procedure",
+        "coronary_artery_reimplantation",
+        "ischemic_mitral_regurgitation"
+      ]
+    },
+    {
+      "id": 240,
+      "questionEn": "Which is true regarding outcomes after surgical repair of ALCAPA?",
+      "questionRu": "Какое утверждение об исходах хирургического лечения ALCAPA верно?",
+      "optionsEn": {
+        "A": "Coronary ligation is associated with a 25% late mortality rate",
+        "B": "Left ventricular function is normal in 75% of patients after coronary transfer",
+        "C": "Over 50% of patients will have moderate or greater mitral insufficiency at late follow-up",
+        "D": "In adults, the preferred technique has become direct coronary reimplantation",
+        "E": "Early surgical repair of mitral insufficiency is generally necessary, as late repair is more difficult and less likely to be successful in a child"
+      },
+      "optionsRu": {
+        "A": "Перевязка аномальной коронарной артерии ассоциирована с 25% поздней летальности",
+        "B": "Функция левого желудочка нормализуется у 75% пациентов после переноса коронарной артерии",
+        "C": "Более 50% пациентов имеют умеренную или тяжёлую митральную недостаточность в отдалённом периоде",
+        "D": "У взрослых предпочтительным методом стала прямая реимплантация коронарной артерии",
+        "E": "Ранняя пластика митральной недостаточности обычно необходима, так как поздняя коррекция у ребёнка технически сложнее и менее успешна"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Coronary ligation is associated with a 25% late mortality rate</b>.</p><h3>🔬 Why It Is Correct</h3><p>In Bunton et al. (1987), simple coronary ligation or ostial closure carried <span style=\"color:#3498db\"><b>27% early mortality and 25% late mortality</b></span> over a mean 10.5-year follow-up (versus 0 deaths in dual-coronary Takeuchi repair), underscoring why a two-coronary system must always be restored.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Long-term normal LV function is achieved in <b>95%</b> (Lange et al.) to <b>100%</b> (Vouhe et al. &gt;1 yr survivors) of patients (~90% cited in Board Answer #3), not 75%.</li><li><b>C:</b> At late follow-up (Lange et al.), <b>84%</b> (~85%) have only <b>mild or no mitral insufficiency</b>.</li><li><b>D:</b> In adults presenting late with ALCAPA, <b>LIMA coronary artery bypass grafting + proximal vessel ligation</b> is the preferred low-risk approach.</li><li><b>E:</b> Early MV repair in infancy is <b>generally unnecessary</b>; if persistent severe MR ever requires late repair, it is <b>technically easier and more likely to succeed in an older child</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ALCAPA Outcomes: Simple Ligation = 27% Early + 25% Late Mort | Dual-Coronary = 95–100% Normal LV + ~84% Mild/No MR | Defer MV Repair.</span></p><h3>✅ Take-home Message</h3><p>Simple ligation of ALCAPA causes unacceptable early (27%) and late (25%) mortality, whereas dual-coronary repair yields ~95% normal LV recovery and ~84% regression to mild or no MR.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Перевязка аномальной коронарной артерии ассоциирована с 25% поздней летальности</b>.</p><h3>🔬 Почему это верно</h3><p>По данным Bunton et al. (1987), простая перевязка или закрытие устья приводили к <span style=\"color:#3498db\"><b>27% ранней и 25% поздней летальности</b></span> за 10,5 лет наблюдения (против 0 смертей при создании двухкоронарной системы), поэтому перевязка без реваскуляризации недопустима.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> После восстановления двухкоронарного кровотока нормальная функция ЛЖ сохраняется у <b>95%</b> (Lange) — <b>100%</b> (Vouhe) пациентов (в ответе экзамена указано ~90%), а не у 75%.</li><li><b>C:</b> Поздняя частота лёгкой или отсутствующей МР достигает <b>~84–85%</b> (лишь меньшинство имеют ≥ умеренную МР).</li><li><b>D:</b> У взрослых методом выбора является <b>МКШ левой ВГА + перевязка проксимального сегмента</b>.</li><li><b>E:</b> Ранняя пластика МК, напротив, <b>обычно не нужна</b>, а отсроченная коррекция у подросшего ребёнка <b>технически проще и эффективнее</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы ALCAPA: Перевязка = 27% ранняя + 25% поздняя лет. | Реваскуляризация = 95–100% норма ЛЖ и ~84% лёгкая/нет МР.</span></p><h3>✅ Итог</h3><p>Перевязка устья даёт 25% поздней летальности; создание двухкоронарной системы обеспечивает стойкое восстановление функции ЛЖ и регресс МР.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_coronaries"
+      ],
+      "tags": [
+        "alcapa",
+        "coronary_artery_reimplantation",
+        "ischemic_mitral_regurgitation"
+      ]
+    },
+    {
+      "id": 241,
+      "questionEn": "Which of the following is not an appropriate operation for anomalous coronary artery between the aorta and pulmonary artery diagnosed in a child?",
+      "questionRu": "Какая из перечисленных операций НЕ подходит для ребёнка с аномальной коронарной артерией, проходящей между аортой и легочной артерией?",
+      "optionsEn": {
+        "A": "Unroofing procedure",
+        "B": "Creation of a neo-ostium",
+        "C": "Coronary artery translocation",
+        "D": "Pulmonary artery translocation",
+        "E": "Coronary artery bypass grafting"
+      },
+      "optionsRu": {
+        "A": "Процедура рассечения крыши (Unroofing)",
+        "B": "Формирование нео-устья",
+        "C": "Транслокация коронарной артерии",
+        "D": "Транслокация легочной артерии",
+        "E": "Коронарное шунтирование (КШ)"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Coronary artery bypass grafting</b>.</p><h3>🔬 Why It Is Correct</h3><p>Although CABG (SVG or IMA) may be appropriate in older adults with atherosclerotic disease, <span style=\"color:#3498db\"><b>CABG is generally NOT indicated in children or young adults</b></span> with anomalous aortic origin of a coronary artery because of unsatisfactory long-term graft patency (and competitive flow risk).</p><h3>❌ Why the Other Options Are Appropriate</h3><ul><li><b>A:</b> <b>Unroofing</b> is the procedure of choice for intramural interarterial courses (with commissure takedown/resuspension if adjacent).</li><li><b>B:</b> <b>Neo-ostium creation</b> is ideal when the intramural segment passes <b>below the aortic valve commissure</b> (avoiding commissure takedown).</li><li><b>C &amp; D:</b> When two separate ostia course interarterially <b>without</b> an intramural segment, <b>coronary artery translocation/reimplantation</b> or <b>pulmonary artery translocation (MPA → LPA)</b> are established alternatives.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">AAOCA Pediatric Surgery: Intramural = Unroofing (or Neo-Ostium if below commissure) | Non-Intramural = Coronary or PA Translocation | Avoid CABG in Children!</span></p><h3>✅ Take-home Message</h3><p>Coronary artery bypass grafting is generally inappropriate in children with interarterial AAOCA due to poor long-term patency; unroofing, neo-ostium creation, or translocation are preferred.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Коронарное шунтирование (КШ)</b>.</p><h3>🔬 Почему это верно</h3><p>В отличие от пожилых взрослых с атеросклерозом, <span style=\"color:#3498db\"><b>коронарное шунтирование у детей и молодых взрослых при AAOCA обычно НЕ применяется</b></span> ввиду неудовлетворительной отдалённой проходимости шунтов.</p><h3>❌ Почему остальные операции применимы</h3><ul><li><b>A:</b> <b>Unroofing</b> — операция выбора при интрамуральном ходе (при необходимости с отсечением и ресуспензией комиссуры).</li><li><b>B:</b> <b>Формирование нео-устья</b> применяется, когда интрамуральный сегмент проходит ниже комиссуры АК (позволяет не трогать клапан).</li><li><b>C и D:</b> При межартериальном ходе без интрамурального участка применяются <b>транслокация (реимплантация) коронарной артерии</b> или <b>транслокация ствола ЛА к левой ЛА</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">AAOCA у детей: Интрамуральный ход = Unroofing / нео-устье | Без интрамур. = транслокация КА или ЛА | Избегать КШ!</span></p><h3>✅ Итог</h3><p>Детям при межартериальном ходе коронарной артерии выполняют unroofing, нео-устье или транслокацию, избегая КШ из-за низкой долгосрочной проходимости шунтов.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_coronaries"
+      ],
+      "tags": [
+        "anomalous_aortic_origin_of_the_left_coronary_artery",
+        "anomalous_aortic_origin_of_the_right_coronary_artery",
+        "unroofing_of_intramural_coronary_segment",
+        "coronary_artery_reimplantation"
+      ]
+    },
+    {
+      "id": 242,
+      "questionEn": "Which is true regarding coronary artery fistulas?",
+      "questionRu": "Какое утверждение относительно коронарных фистул верно?",
+      "optionsEn": {
+        "A": "The majority arise from a diseased artery",
+        "B": "The coronary artery will be dilated and elongated distal to the fistula",
+        "C": "The left ventricle and the right atrium are the most common termination sites",
+        "D": "A coronary fistula can cause either a right-to-left or a left-to-right shunt",
+        "E": "The most common presentation is angina"
+      },
+      "optionsRu": {
+        "A": "Большинство фистул отходят от атеросклеротически/патологически изменённой коронарной артерии",
+        "B": "Коронарная артерия расширена и удлинена дистальнее фистулы",
+        "C": "Левый желудочек и правое предсердие являются самыми частыми местами впадения",
+        "D": "Коронарная фистула может вызывать сброс справа-налево или слева-направо [см. прим. о лево-левом сбросе]",
+        "E": "Самым частым клиническим проявлением является стенокардия"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: A coronary fistula can cause either a right-to-left or a left-to-right shunt</b> <i>(Board Review key verbatim; chapter text describes L→R vs L→L aortic-runoff physiology depending on drainage chamber)</i>.</p><h3>🔬 Why It Is Correct</h3><p>Shunt direction and hemodynamic burden depend directly on the drainage site: <span style=\"color:#3498db\"><b>fistulas draining into right-sided structures (RV, RA, PA) create a left-to-right shunt</b></span>, whereas those draining into left-sided chambers (LA/LV) produce left-to-left aortic runoff mimicking aortic regurgitation (note Board Answer #5 prints &ldquo;right-to-left or left-to-right&rdquo;).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The majority arise from an <b>otherwise normal</b> coronary artery.</li><li><b>B:</b> The coronary artery is dilated and elongated <b>PROXIMAL</b> to the fistula (proportional to shunt), while returning to <b>normal caliber distal</b> to it.</li><li><b>C:</b> The <b>right ventricle (39%)</b> and <b>right atrium (33%)</b> are the most common termination sites (PA 20%, LA/LV only 8%; <i>note Board Answer #5 contains a misprint stating &ldquo;right ventricle and left atrium&rdquo;</i>).</li><li><b>E:</b> Most patients are <b>asymptomatic</b> on presentation (detected via continuous murmur); <b>angina is rare</b> even when coronary steal is present.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Coronary Fistula: Normal Vessel | Dilated PROXIMALLY | Drains RV (39%) &gt; RA (33%) &gt; PA (20%) &gt; LA/LV (8%) | Asymptomatic Murmur Lower Than PDA | Surgery Favored.</span></p><h3>✅ Take-home Message</h3><p>Coronary fistulas typically arise from normal arteries, dilate proximally, drain into right heart chambers (RV/RA), present with an asymptomatic murmur, and behave hemodynamically according to their drainage site.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ по ключу экзамена — <b>D: Коронарная фистула может вызывать сброс в зависимости от места впадения</b> <i>(в ответе экзамена напечатано «right-to-left or left-to-right», в тексте главы — Л→П сброс в правые отделы vs Л→Л аортальный сброс при впадении в ЛП/ЛЖ)</i>.</p><h3>🔬 Почему это верно</h3><p>Гемодинамика фистулы определяется зоной дренажа: <span style=\"color:#3498db\"><b>при впадении в правые отделы (ПЖ, ПП, ЛА) возникает лево-правый сброс</b></span>, а при впадении в левые камеры — объёмный сброс по типу аортальной регургитации.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Большинство фистул отходят от исходно <b>нормальной</b> коронарной артерии.</li><li><b>B:</b> Артерия расширена и удлинена <b>ПРОКСИМАЛЬНЕЕ</b> фистулы, а дистальнее возвращается к обычному калибру.</li><li><b>C:</b> Наиболее частые зоны дренажа — <b>правый желудочек (39%)</b> и <b>правое предсердие (33%)</b>, тогда как в ЛП/ЛЖ впадают лишь 8% (в ответе учебника №5 допущена опечатка «left atrium»).</li><li><b>E:</b> Большинство детей <b>бессимптомны</b> (случайно выслушивается непрерывный шум ниже зоны ОАП); <b>стенокардия редка</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Фистулы: нормальная КА | Расширена проксимально | Дренаж ПЖ 39% &gt; ПП 33% &gt; ЛА 20% | Шум ниже точки ОАП | Стенокардия редка.</span></p><h3>✅ Итог</h3><p>Тип шунтирования при коронарной фистуле зависит от камеры впадения (чаще ПЖ/ПП), при этом проксимальный сегмент артерии расширен, а клиника обычно ограничивается шумом.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_coronaries"
+      ],
+      "tags": [
+        "coronary_artery_fistula",
+        "coronary_fistula_closure"
+      ]
+    },
+    {
+      "id": 243,
+      "questionEn": "Which of the following is an incomplete ring?",
+      "questionRu": "Какая из перечисленных аномалий является НЕПОЛНЫМ (или не замкнутым) сосудистым кольцом?",
+      "optionsEn": {
+        "A": "Double aortic arch, right dominant",
+        "B": "Right arch with retroesophageal left subclavian artery",
+        "C": "Right arch with mirror imaging branching",
+        "D": "Double aortic arch, left dominant",
+        "E": "Left arch with aberrant right subclavian artery"
+      },
+      "optionsRu": {
+        "A": "Двойная дуга аорты с доминантной правой дугой",
+        "B": "Правая дуга аорты с ретроэзофагеальной левой подключичной артерией (и левой связкой)",
+        "C": "Правая дуга аорты с зеркальным ветвлением (и левой связкой от нисходящей аорты)",
+        "D": "Двойная дуга аорты с доминантной левой дугой",
+        "E": "Левая дуга аорты с аберрантной правой подключичной артерией"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Left arch with aberrant right subclavian artery</b>.</p><h3>🔬 Why It Is Correct</h3><p>A <span style=\"color:#3498db\"><b>left aortic arch with an aberrant (retroesophageal) right subclavian artery</b></span> (0.5% prevalence, most common arch variant) <b>does NOT form a complete vascular ring</b> around the trachea and esophagus, rarely causes dysphagia (&ldquo;dysphagia lusoria&rdquo; = true, true, and unrelated), and does not require surgery unless complicated by a Kommerell diverticulum in older adults.</p><h3>❌ Why the Other Options Form Complete Rings</h3><ul><li><b>A &amp; D:</b> <b>Double aortic arch</b> (whether right-dominant [75%], left-dominant [18%], or balanced [7%]) always encircles both trachea and esophagus as a complete ring.</li><li><b>B &amp; C:</b> <b>Right aortic arch with left ligamentum</b> (either retroesophageal LSCA [66%] or mirror-image with ligamentum from the descending aorta [34%]) completes an anatomical ring (RAA + PA + ligamentum). <i>(Note: only when the ligamentum arises anteriorly from the left innominate artery is no ring formed.)</i></li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Complete Rings: DAA &amp; RAA+Left Ligamentum | Incomplete: PAS &amp; Innominate Compression | Non-Ring: LAA + Aberrant RSCA (0.5%, Dysphagia Lusoria).</span></p><h3>✅ Take-home Message</h3><p>A left aortic arch with an aberrant right subclavian artery does not complete a vascular ring, whereas double aortic arch and right arch with descending-aorta left ligamentum form true complete rings.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Левая дуга аорты с аберрантной правой подключичной артерией</b>.</p><h3>🔬 Почему это верно</h3><p><span style=\"color:#3498db\"><b>Левая дуга аорты с аберрантной ретроэзофагеальной ППА</b></span> (0,5% населения — самая частая аномалия дуги) <b>НЕ замыкает полное сосудистое кольцо</b> вокруг трахеи и пищевода и практически никогда не вызывает истинной дисфагии (<i>dysphagia lusoria</i>).</p><h3>❌ Почему остальные варианты образуют полные кольца</h3><ul><li><b>A и D:</b> <b>Двойная дуга аорты</b> (с доминантной правой [75%] или левой [18%] дугой) всегда полностью охватывает трахею и пищевод.</li><li><b>B и C:</b> <b>Правая дуга аорты с левой связкой от нисходящей аорты</b> (как с ретроэзофагеальной ЛПА [66%], так и при зеркальном ветвлении [34%]) образует полное кольцо (ПДА + ЛА + связка).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Полные кольца: ДДА и ПДА+левая связка | Неполные: Петля ЛА и компрессия плечеголовным | Не кольцо: ЛДА + аберр. ППА (0,5%).</span></p><h3>✅ Итог</h3><p>Левая дуга с аберрантной ППА не формирует замкнутое сосудистое кольцо.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "vascular_rings",
+        "aberrant_right_subclavian_artery",
+        "double_aortic_arch",
+        "right_aortic_arch"
+      ]
+    },
+    {
+      "id": 244,
+      "questionEn": "Which is correct regarding clinical presentation and diagnosis of vascular anomalies?",
+      "questionRu": "Какое утверждение о клинической картине и диагностике сосудистых аномалий дуги/ЛА верно?",
+      "optionsEn": {
+        "A": "Neonates usually present with esophageal compression.",
+        "B": "Patients with a double aortic arch present later in life.",
+        "C": "Pulmonary artery sling usually presents during the first year of life.",
+        "D": "The \"four artery sign\" is seen in innominate artery compression.",
+        "E": "MRI easily detects the ligamentous segment."
+      },
+      "optionsRu": {
+        "A": "У новорождённых клиника обычно обусловлена сдавлением пищевода.",
+        "B": "Пациенты с двойной дугой аорты манифестируют в более позднем возрасте.",
+        "C": "Петля легочной артерии (PAS) обычно проявляется на первом году жизни.",
+        "D": "Симптом «четырёх артерий» характерен для компрессии плечеголовным стволом.",
+        "E": "МРТ легко выявляет артериальную связку (ligamentum arteriosum)."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Pulmonary artery sling usually presents during the first year of life</b>.</p><h3>🔬 Why It Is Correct</h3><p>While <b>pulmonary artery sling (PAS)</b> can occasionally be recognized up to adulthood, <span style=\"color:#3498db\"><b>it most commonly presents during the first year of life</b></span> with respiratory distress, stridor, or apnea (without dysphagia) and shows an anterior esophageal indentation on barium swallow alongside frequent complete tracheal rings.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> <b>Neonates</b> present primarily with <b>tracheal compression</b> (barky cough, stridor, wheezing, apnea); dysphagia emerges later when transitioning to solid foods.</li><li><b>B:</b> Patients with <b>double aortic arch</b> have the tightest ring and therefore present <b>earlier in life</b> than those with RAA + left ligamentum.</li><li><b>D:</b> The CT <b>&ldquo;four-artery&rdquo; sign</b> (symmetrical dorsal subclavian &amp; ventral carotid vessels around the trachea) is classic for <b>complete vascular rings</b> (DAA or RAA + left ligamentum), not innominate artery compression.</li><li><b>E:</b> A key limitation of both <b>CT and MRI</b> is their <b>inability to detect the ligamentous segment or nonpatent atretic arches</b>.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ring Presentation: Neonate = Tracheal (DAA earliest; PAS &lt; 1 yr) | Solids = Dysphagia (NOT PAS/Innominate!) | CT 4-Artery Sign = Complete Rings | CT/MRI Miss Ligamentum/Atretic Arch.</span></p><h3>✅ Take-home Message</h3><p>PAS typically presents in the first year of life; neonates present with airway symptoms, DAA presents earliest with the four-artery sign on CT, and MRI/CT cannot visualize nonpatent ligamenta or atretic arches.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Петля легочной артерии (PAS) обычно проявляется на первом году жизни</b>.</p><h3>🔬 Почему это верно</h3><p>Хотя <b>петля легочной артерии (PAS)</b> изредка выявляется у старших детей и взрослых, <span style=\"color:#3498db\"><b>в большинстве случаев она манифестирует на 1-м году жизни</b></span> респираторными симптомами (стридор, апноэ; без дисфагии) и часто сочетается с полными кольцами трахеи.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> У новорождённых доминирует <b>компрессия трахеи</b> (лающий кашель, стридор, апноэ); дисфагия появляется позже при введении твёрдой пищи.</li><li><b>B:</b> При <b>двойной дуге аорты</b> кольцо самое тугое, поэтому она проявляется <b>раньше других колец</b>.</li><li><b>D:</b> КТ-симптом <b>«четырёх артерий»</b> (две подключичные сзади и две сонные спереди вокруг трахеи) типичен для <b>полных колец</b> (ДДА, ПДА + левая связка), а не для компрессии плечеголовным стволом.</li><li><b>E:</b> Ограничение <b>КТ и МРТ</b> — <b>неспособность визуализировать артериальную связку и атрезированные дуги</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Клиника/диагноз: Новорождённый = трахея (ДДА раньше всех; PAS &lt; 1 г.) | Симптом «4 артерий» = полные кольца | КТ/МРТ не видят связку и атрезию дуги.</span></p><h3>✅ Итог</h3><p>Петля ЛА преимущественно дебютирует на 1-м году жизни; при полных кольцах на КТ определяется симптом «четырёх артерий», но связка не видна ни на КТ, ни на МРТ.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "pulmonary_artery_sling",
+        "double_aortic_arch",
+        "vascular_rings"
+      ]
+    },
+    {
+      "id": 245,
+      "questionEn": "Which is correct regarding operative technique for vascular anomalies?",
+      "questionRu": "Какое утверждение о хирургической технике при аномалиях сосудистых колец верно?",
+      "optionsEn": {
+        "A": "The usual approach for double aortic arch repair is on the same side as the dominant arch.",
+        "B": "A balanced double arch and left descending aorta should be approached through a right thoracotomy.",
+        "C": "A left thoracotomy is preferred for the patient with situs inversus and a left arch with a right ligamentum.",
+        "D": "For repair of a Kommerell diverticulum and vascular ring, the left subclavian artery should be transferred to the left carotid artery.",
+        "E": "Circulatory arrest is the preferred strategy for pulmonary artery sling."
+      },
+      "optionsRu": {
+        "A": "Обычный доступ при двойной дуге аорты выполняется на стороне доминантной дуги.",
+        "B": "При сбалансированной двойной дуге и левой нисходящей аорте показана правая торакотомия.",
+        "C": "При situs inversus с левой дугой аорты и правой связкой предпочтительна левая торакотомия.",
+        "D": "Для коррекции дивертикула Коммерелля и сосудистого кольца левую подключичную артерию следует переместить в левую общую сонную артерию.",
+        "E": "Глубокая гипотермическая остановка кровообращения — предпочтительная стратегия при петле ЛА."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: For repair of a Kommerell diverticulum and vascular ring, the left subclavian artery should be transferred to the left carotid artery</b>.</p><h3>🔬 Why It Is Correct</h3><p>Via a left thoracotomy, a <b>Kommerell diverticulum</b> (aneurysmal left 4th arch remnant at the retroesophageal LSCA origin) is <span style=\"color:#3498db\"><b>excised at its descending aortic base (primary closure or PTFE patch) and the left subclavian artery is transferred/implanted onto the side of the left common carotid artery</b></span>—both for recurrent compression after simple ligamentum division and as primary surgery when large.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Double aortic arch is approached via thoracotomy on the side <b>OPPOSITE</b> the dominant arch (75% right-dominant → <b>left thoracotomy</b>; 18% left-dominant → <b>right thoracotomy</b>).</li><li><b>B:</b> A balanced double arch with a left descending aorta is approached via a <b>left thoracotomy</b> (with upper and lower extremity arterial lines).</li><li><b>C:</b> In the rare patient with <b>situs inversus</b>, left aortic arch, and right ligamentum, a <b>right thoracotomy</b> is preferred.</li><li><b>E:</b> Since 1985, PAS is repaired via <b>median sternotomy with normothermic beating-heart CPB</b> (not circulatory arrest).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Approaches: Opp. Dominant Arch (75% R-dom → Left Thor) | Balanced+L Desc → Left Thor | Situs Inv LAA+R-Lig → Right Thor | PAS → Sternotomy Beating CPB | Kommerell → Resect + LSA→LCA.</span></p><h3>✅ Take-home Message</h3><p>Kommerell diverticulum is managed via left thoracotomy with diverticulum excision and LSCA-to-LCA transfer; DAA is approached opposite the dominant arch, and PAS is repaired on beating-heart normothermic CPB.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Для коррекции дивертикула Коммерелля и сосудистого кольца левую подключичную артерию следует переместить в левую общую сонную артерию</b>.</p><h3>🔬 Почему это верно</h3><p>При <b>дивертикуле Коммерелля</b> (аневризма основания левой подключичной артерии при ПДА) через левую торакотомию <span style=\"color:#3498db\"><b>дивертикул полностью иссекают с ушиванием/пластикой устья аорты, а ЛПА вшивают в бок левой общей сонной артерии</b></span> (как при рецидиве после рассечения связки, так и первично при крупном дивертикуле).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Доступ при ДДА выполняют со стороны, <b>ПРОТИВОПОЛОЖНОЙ</b> доминантной дуге (75% правая → левая торакотомия; 18% левая → правая).</li><li><b>B:</b> Сбалансированная ДДА при левой нисходящей аорте оперируется через <b>левую торакотомию</b> (с артериальными линиями сверху и снизу).</li><li><b>C:</b> При <i>situs inversus</i> с левой дугой и правой связкой показана <b>правая торакотомия</b>.</li><li><b>E:</b> При петле ЛА с 1985 г. стандарт — срединная стернотомия с <b>нормотермическим ИК на работающем сердце</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Доступы: ДДА → сторона слабой дуги | Situs inv.+пр. связка → правая торакотомия | PAS → стернотомия + ИК на бьющемся сердце | Коммерелль → иссечение + ЛПА→ЛОСА.</span></p><h3>✅ Итог</h3><p>Резекция дивертикула Коммерелля сочетается с реимплантацией левой подключичной артерии в левую общую сонную артерию.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "kommerell_diverticulum",
+        "double_aortic_arch",
+        "right_aortic_arch",
+        "pulmonary_artery_sling"
+      ]
+    },
+    {
+      "id": 246,
+      "questionEn": "Which of the following would not be a suitable solution for a patient with tracheobronchial malacia?",
+      "questionRu": "Какой из перечисленных методов НЕ подходит для лечения трахеобронхомаляции после разделения сосудистого кольца?",
+      "optionsEn": {
+        "A": "Internal stenting",
+        "B": "Aortopexy",
+        "C": "External splinting",
+        "D": "Tracheal resection",
+        "E": "Tracheostomy"
+      },
+      "optionsRu": {
+        "A": "Внутреннее стентирование трахеи/бронхов",
+        "B": "Аортопексия",
+        "C": "Внешнее шинирование",
+        "D": "Резекция трахеи",
+        "E": "Трахеостомия"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Tracheal resection</b>.</p><h3>🔬 Why It Is Correct</h3><p>For postoperative <b>tracheobronchomalacia</b> (after CT confirms no residual ring remains) that fails conservative therapy, <span style=\"color:#3498db\"><b>tracheal resection is NOT indicated</b></span>—malacia reflects dynamic airway wall collapse lacking cartilaginous rigidity rather than a fixed short-segment congenital complete-ring stenosis (whereas &lt;6 complete rings in PAS use tracheal resection).</p><h3>❌ Why the Other Options Are Used</h3><ul><li><b>B:</b> <b>Aortopexy</b> is the authors&rsquo; preferred surgical procedure for externally stenting/suspending the collapsing airway (required in 2% [4/209] of patients).</li><li><b>A, C &amp; E:</b> <b>Tracheostomy</b> (positive-pressure support), <b>external splinting</b>, and <b>internal stenting</b> (silicone or expandable metallic stents—limited by mucus plugging, migration, granulation, and need for eventual removal) are all recognized options for refractory malacia.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Airway Distinction: Complete Cartilage Rings (&lt;6 = Tracheal Resection; Long = Slide Tracheoplasty) vs Tracheomalacia (Conservative → Aortopexy #1 / Splint / Stent / Tracheostomy — NEVER Tracheal Resection!).</span></p><h3>✅ Take-home Message</h3><p>Tracheal resection treats short-segment complete cartilaginous rings, not tracheobronchomalacia, which is managed conservatively or via aortopexy, splinting, stenting, or tracheostomy.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Резекция трахеи</b>.</p><h3>🔬 Почему это верно</h3><p>При персистирующей <b>трахеобронхомаляции</b> (динамическом коллапсе стенки трахеи при отсутствии остаточного кольца по КТ), резистентной к консервативному лечению, <span style=\"color:#3498db\"><b>резекция трахеи НЕ показана</b></span> (в отличие от короткого врождённого стеноза &lt; 6 полных хрящевых колец при петле ЛА).</p><h3>❌ Почему остальные методы применяются</h3><ul><li><b>B:</b> <b>Аортопексия</b> — метод выбора авторов для наружной фиксации трахеи (потребовалась 2% пациентов).</li><li><b>A, C и E:</b> <b>Трахеостомия</b> (поддержка положительным давлением), <b>наружное шинирование</b> и <b>внутренние стенты</b> (силиконовые/металлические с риском грануляций и миграции) применяются при тяжёлой маляции.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Различие: Полные хрящевые кольца (&lt;6 = резекция трахеи; длинный = скользящая пластика) vs Маляция (аортопексия/шинирование/стент/трахеостома — БЕЗ резекции!).</span></p><h3>✅ Итог</h3><p>Резекция трахеи при изолированной трахеобронхомаляции не выполняется; операцией выбора при неэффективности консервативной терапии служит аортопексия.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "tracheobronchomalacia",
+        "vascular_rings",
+        "slide_tracheoplasty",
+        "complete_tracheal_rings"
+      ]
+    },
+    {
+      "id": 247,
+      "questionEn": "Which of the following is true for outcomes after surgery for vascular anomalies?",
+      "questionRu": "Какое утверждение об исходах хирургического лечения врождённых сосудистых аномалий дуги/ЛА верно?",
+      "optionsEn": {
+        "A": "Mean length of stay is 5 days.",
+        "B": "Surgery for tracheobronchial malacia is required in 5 to 10 percent of patients.",
+        "C": "Mortality for repair of pulmonary artery sling is zero.",
+        "D": "10 to 20 percent of patients with vascular rings have severe tracheobronchial malacia.",
+        "E": "Video-assisted techniques are ideally suited for the patient with a double aortic arch."
+      },
+      "optionsRu": {
+        "A": "Средняя длительность госпитализации составляет 5 дней.",
+        "B": "Хирургическое лечение трахеобронхомаляции требуется 5–10% пациентов.",
+        "C": "Текущая операционная летальность при коррекции петли легочной артерии (PAS) равна нулю.",
+        "D": "От 10 до 20% пациентов с сосудистыми кольцами имеют тяжёлую трахеобронхомаляцию.",
+        "E": "Видеоассистированная торакоскопия (VATS) идеально подходит пациентам с двойной дугой аорты."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Mortality for repair of pulmonary artery sling is zero</b> <i>(reflecting the authors&rsquo; expanded 34-patient CPB series reporting 0 operative mortality)</i>.</p><h3>🔬 Why It Is Correct</h3><p>In Backer and colleagues&rsquo; institutional series using median sternotomy and normothermic beating-heart CPB since 1985, <span style=\"color:#3498db\"><b>34 consecutive patients underwent PAS repair with zero operative mortality</b></span> (and zero hospital deaths occurred across 209 vascular ring operations since 1959).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Mean hospital length of stay for vascular ring repair decreased to <b>3 days</b> (not 5 days).</li><li><b>B &amp; D:</b> Severe tracheobronchomalacia is present in <b>5% to 10%</b> of patients (not 10–20%), and surgery for persistent malacia (aortopexy) was required in only <b>2%</b> (4/209, i.e., <b>&lt; 5%</b>).</li><li><b>E:</b> <b>VATS</b> is ideally reserved for <b>nonpatent/atretic arches or a ligamentum</b>—not a patent double aortic arch—due to the risk of catastrophic hemorrhage from a slipped clip.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Backer Series Outcomes: 0 Hospital Deaths (post-1959, n=209) | 0 Op Mort in 34 CPB PAS | LOS = 3 Days | Severe TBM = 5–10% (Aortopexy = 2%) | VATS = Atretic/Ligamentum Only.</span></p><h3>✅ Take-home Message</h3><p>Modern operative mortality for CPB PAS repair and post-1959 vascular ring division is 0%, mean LOS is 3 days, severe TBM occurs in 5–10% (aortopexy in 2%), and VATS is suited only for nonpatent rings/ligamenta.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Текущая операционная летальность при коррекции петли легочной артерии (PAS) равна нулю</b> <i>(по данным расширенной серии авторов из 34 операций на ИК с нулевой операционной летальностью)</i>.</p><h3>🔬 Почему это верно</h3><p>В серии Backer et al. при использовании срединной стернотомии и нормотермического ИК на работающем сердце <span style=\"color:#3498db\"><b>все 34 пациента с петлёй ЛА перенесли коррекцию с нулевой операционной летальностью</b></span> (а при разделении 209 сосудистых колец с 1959 г. не было ни одной госпитальной смерти).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Средняя длительность госпитализации снизилась до <b>3 дней</b> (не 5).</li><li><b>B и D:</b> Тяжёлая трахеобронхомаляция встречается у <b>5–10%</b> пациентов (а не у 10–20%), при этом операция (аортопексия) потребовалась лишь <b>2%</b> (4 из 209, т.е. <b>&lt; 5%</b>).</li><li><b>E:</b> <b>VATS</b> подходит только для <b>атрезированной непроходимой дуги или связки</b>, но не для проходимой ДДА из-за риска катастрофического кровотечения при соскальзывании клипсы.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы Backer: 0 смертей с 1959 (n=209) | 0% летальность PAS на ИК (n=34) | Койко-день = 3 дня | Тяж. ТБМ 5–10% (аортопексия 2%) | VATS лишь при атрезии/связке.</span></p><h3>✅ Итог</h3><p>Современная операционная летальность при коррекции PAS на ИК составляет 0%, средний срок госпитализации — 3 дня, аортопексия при ТБМ требуется лишь в 2% случаев.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "chd_obstructive"
+      ],
+      "tags": [
+        "pulmonary_artery_sling",
+        "vascular_rings",
+        "tracheobronchomalacia",
+        "vats"
+      ]
+    },
+    {
+      "id": 248,
+      "questionEn": "Which is correct regarding morphology of Ebstein's anomaly?",
+      "questionRu": "Какое утверждение о морфологии аномалии Эбштейна верно?",
+      "optionsEn": {
+        "A": "The anterior and posterior leaflets are displaced toward the apex of the right ventricle.",
+        "B": "The redundant anterior leaflet has an abnormal attachment to the tricuspid annulus.",
+        "C": "There is a thin-walled atrialized component of the right ventricle.",
+        "D": "The functional component of the right ventricle consists of the apical and inlet portions.",
+        "E": "The outlet portion is small or even nonexistent."
+      },
+      "optionsRu": {
+        "A": "Передняя и задняя створки смещены к верхушке правого желудочка.",
+        "B": "Избыточная передняя створка имеет аномальное прикрепление к фиброзному кольцу трикуспидального клапана.",
+        "C": "Имеется тонкостенный атриализованный компонент правого желудочка.",
+        "D": "Функциональный компонент правого желудочка состоит из верхушечного и приточного отделов.",
+        "E": "Выводной отдел мал или вовсе отсутствует."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: There is a thin-walled atrialized component of the right ventricle</b>.</p><h3>🔬 Why It Is Correct</h3><p>Failure of spiral delamination creates a bipartite right ventricle: a <span style=\"color:#3498db\"><b>thin-walled &ldquo;atrialized&rdquo; RV segment</b></span> extending from the true tricuspid annulus down to the displaced insertion of the posterior/septal leaflets, and a thick-walled <b>functional RV</b> with reduced myocytes and increased fibrosis.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> The <b>septal and posterior leaflets</b> (not the anterior leaflet) are displaced apically toward the RV apex.</li><li><b>B:</b> The sail-like redundant <b>anterior leaflet</b> develops earlier (months 3&ndash;4 of gestation) and maintains a <b>normal annular attachment</b> (though it may have chordal or linear ventricular wall tethering).</li><li><b>D &amp; E:</b> The functional RV consists of the <b>apical and outlet portions</b>, whereas the <b>inlet portion</b> is small or even nonexistent.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ebstein Morphology: Displaced Septal + Posterior | Normal Annulus on Sail-like Anterior | Thin Atrialized RV | Functional RV = Apical + Outlet (Small/Absent Inlet).</span></p><h3>✅ Take-home Message</h3><p>Ebstein&rsquo;s anomaly features a thin-walled atrialized RV segment, apically displaced septal/posterior leaflets, a normally hinged redundant anterior leaflet, and a functional RV composed of apical and outlet portions.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Имеется тонкостенный атриализованный компонент правого желудочка</b>.</p><h3>🔬 Почему это верно</h3><p>Нарушение спиральной деламинации створок делит правый желудочек на две части: <span style=\"color:#3498db\"><b>тонкостенный «атриализованный» сегмент ПЖ</b></span> от истинного трикуспидального кольца до смещённой линии крепления створок и толстостенный <b>функциональный ПЖ</b> с уменьшенным числом миоцитов и фиброзом.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> К верхушке ПЖ смещены <b>септальная и задняя створки</b> (а не передняя).</li><li><b>B:</b> Избыточная парусовидная <b>передняя створка</b> закладывается раньше и сохраняет <b>нормальное прикрепление к истинному фиброзному кольцу</b>.</li><li><b>D и E:</b> Функциональный ПЖ образован <b>верхушечным и выводным отделами</b>, тогда как мал или отсутствует именно <b>приточный отдел</b>.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Морфология Эбштейна: смещены SL + PL | AL крепится к истинному кольцу | Тонкий АПЖ | Функциональный ПЖ = верхушка + ВОПЖ (приточный мал/отсутствует).</span></p><h3>✅ Итог</h3><p>Аномалия Эбштейна характеризуется наличием тонкостенного атриализованного сегмента правого желудочка при сохранном прикреплении передней створки к истинному кольцу.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein"
+      ],
+      "tags": [
+        "ebstein_anomaly",
+        "tricuspid_valve_complex"
+      ]
+    },
+    {
+      "id": 249,
+      "questionEn": "Which is true regarding surgical management of subdivided atrium?",
+      "questionRu": "Какое утверждение относительно хирургического лечения разделённого предсердия (cor triatriatum) верно?",
+      "optionsEn": {
+        "A": "Fifty percent of patients born with subdivided left atrium die in infancy without treatment.",
+        "B": "Urgent repair is indicated in older patients with chronic symptoms.",
+        "C": "Hypothermic circulatory arrest is used in all patients with subdivided left atrium.",
+        "D": "A left atrial approach is recommended for repair of subdivided left atrium in infants.",
+        "E": "Percutaneous disruption of the obstructive membrane is the preferred approach in patients with subdivided right atrium."
+      },
+      "optionsRu": {
+        "A": "Пятьдесят процентов пациентов, рождённых с разделённым левым предсердием, умирают в младенчестве без лечения.",
+        "B": "Пациентам старшего возраста с хроническими симптомами показана срочная операция.",
+        "C": "Гипотермическая остановка кровообращения применяется у всех пациентов с разделённым левым предсердием.",
+        "D": "Для коррекции разделённого левого предсердия у младенцев рекомендуется доступ через левое предсердие.",
+        "E": "Чрескожное разрушение обструктивной мембраны является предпочтительным методом при разделённом правом предсердии."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Urgent repair is indicated in older patients with chronic symptoms</b> <i>(Editorial note: the textbook Board Review section of Ch. 85 accidentally printed this Cor Triatriatum / Subdivided Atrium question from Ch. 80 under Chapter 85)</i>.</p><h3>🔬 Why It Is Correct</h3><p>In subdivided left atrium (cor triatriatum sinister), patients who survive infancy with chronic pulmonary venous obstruction remain at ongoing risk of sudden deterioration, pulmonary hypertension, or atrial arrhythmias; therefore, <span style=\"color:#3498db\"><b>urgent surgical excision of the obstructing fibromuscular diaphragm is indicated</b></span> in symptomatic older patients.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Up to <b>75%</b> (not 50%) of patients born with subdivided left atrium die during infancy without treatment.</li><li><b>C:</b> <b>Hypothermic circulatory arrest</b> is typically reserved only for patients with complex associated anomalies, not all patients.</li><li><b>D:</b> A <b>right atrial approach</b> (transseptal across the interatrial septum) is recommended in infants with subdivided left atrium for optimal visualization of pulmonary veins and associated ASD/TAPVC.</li><li><b>E:</b> <b>Surgical repair</b> remains the preferred approach for patients with subdivided right atrium (cor triatriatum dexter).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Subdivided Atrium (Cor Triatriatum): 75% Infant Mortality Untreated | Right Atrial Transseptal Approach in Infants | Urgent Repair in Symptomatic Older Patients.</span></p><h3>✅ Take-home Message</h3><p>Urgent surgical resection is indicated in older patients with chronic symptoms from subdivided left atrium, while infant repair uses a right atrial approach and untreated mortality approaches 75%.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Пациентам старшего возраста с хроническими симптомами показана срочная операция</b> <i>(Примечание ред.: издатели учебника поместили этот вопрос по cor triatriatum / разделённому предсердию из гл. 80 в раздел тестов гл. 85)</i>.</p><h3>🔬 Почему это верно</h3><p>При разделённом левом предсердии (<i>cor triatriatum sinister</i>) у больных старшего возраста с хронической симптоматикой сохраняется риск декомпенсации и лёгочной гипертензии, поэтому показана <span style=\"color:#3498db\"><b>срочная хирургическая коррекция</b></span> (иссечение мембраны).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Без лечения на первом году жизни погибают до <b>75%</b> младенцев (а не 50%).</li><li><b>C:</b> <b>Гипотермическая остановка кровообращения</b> обычно используется лишь при сочетании со сложными сопутствующими пороками.</li><li><b>D:</b> У младенцев при разделённом левом предсердии предпочтителен <b>правопредсердный транссептальный доступ</b>.</li><li><b>E:</b> При разделённом правом предсердии методом выбора остаётся <b>хирургическая коррекция</b>, а не чрескожная перфорация мембраны.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Разделённое предсердие: до 75% летальности в младенчестве без лечения | У младенцев — доступ через ПП | У симптомных старших больных — срочная операция.</span></p><h3>✅ Итог</h3><p>При хронических симптомах разделённого левого предсердия у пациентов старшего возраста показана срочная хирургическая коррекция.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "congenital_veins"
+      ],
+      "tags": [
+        "cor_triatriatum"
+      ]
+    },
+    {
+      "id": 250,
+      "questionEn": "Which is true regarding pathophysiology of Ebstein's anomaly?",
+      "questionRu": "Какое утверждение о патофизиологии аномалии Эбштейна верно?",
+      "optionsEn": {
+        "A": "RV dilation can compromise LV function.",
+        "B": "Mild displacement of the tricuspid leaflets can obstruct pulmonary blood flow.",
+        "C": "Ductal flow increases RV afterload and has a positive impact on tricuspid valve function.",
+        "D": "Severe leaflet displacement results in functional tricuspid stenosis.",
+        "E": "Arrhythmias occur in 5 to 10 percent of patients."
+      },
+      "optionsRu": {
+        "A": "Дилатация правого желудочка может ухудшать функцию левого желудочка.",
+        "B": "Лёгкое смещение створок трикуспидального клапана способно обтурировать лёгочный кровоток.",
+        "C": "Кровоток через артериальный проток повышает постнагрузку ПЖ и положительно влияет на функцию трикуспидального клапана.",
+        "D": "Тяжёлое смещение створок приводит к функциональному трикуспидальному стенозу.",
+        "E": "Аритмии наблюдаются у 5–10% пациентов."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: RV dilation can compromise LV function</b>.</p><h3>🔬 Why It Is Correct</h3><p>Massive dilation of the right atrium and right ventricle shifts the interventricular septum leftward (the <span style=\"color:#3498db\"><b>&ldquo;pancake effect&rdquo; / ventricular interdependence</b></span>), compressing the left ventricular cavity and impairing LV diastolic filling and systolic output.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> <b>Mild displacement</b> preserves normal postnatal pulmonary blood flow; severe anterior leaflet tethering/attachments to the RVOT (in ~10% of infants) are what obstruct pulmonary outflow.</li><li><b>C:</b> When the RVOT is patent, ductal flow raises RV afterload and exerts a <b>negative impact</b> on tricuspid valve function.</li><li><b>D:</b> Severe leaflet displacement produces <b>severe tricuspid regurgitation/insufficiency</b> (whereas an unfenestrated sail-like anterior leaflet with linear attachments can mimic tricuspid stenosis/atresia).</li><li><b>E:</b> Arrhythmias occur in <b>20% to 30%</b> of patients per the chapter text (Answer 3 prints 15% to 20%); 3% to 10% refers specifically to sudden cardiac death from rapid conduction/VT.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Ebstein Pathophysiology: RV Dilation → Leftward Septal Bowing (&ldquo;Pancake Effect&rdquo;) → Impaired LV Function | PDA Raises RV Afterload &amp; Worsens TR.</span></p><h3>✅ Take-home Message</h3><p>Right ventricular dilation compromises left ventricular geometry and function via leftward septal shift (ventricular interdependence), whereas ductal flow worsens RV afterload and tricuspid regurgitation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Дилатация правого желудочка может ухудшать функцию левого желудочка</b>.</p><h3>🔬 Почему это верно</h3><p>Выраженная дилатация правых отделов сердца вызывает смещение и выбухание межжелудочковой перегородки влево (<span style=\"color:#3498db\"><b>желудочковая взаимозависимость / «эффект блина»</b></span>), сдавливая полость ЛЖ и ухудшая его диастолическое наполнение и насосную функцию.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> При <b>лёгком смещении</b> антеградный лёгочный кровоток сохранён; обструкция ВОПЖ возникает при сращениях передней створки в тяжёлых формах.</li><li><b>C:</b> При проходимом ВОПЖ поток через открытый проток повышает постнагрузку ПЖ и оказывает <b>отрицательное влияние</b> на функцию трикуспидального клапана.</li><li><b>D:</b> Тяжёлое смещение створок ведёт к <b>тяжёлой трикуспидальной недостаточности</b> (а не стенозу).</li><li><b>E:</b> Аритмии возникают у <b>20–30%</b> больных по основному тексту главы (в ответе учебника указано 15–20%), а 3–10% — это частота внезапной смерти.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Патофизиология Эбштейна: дилатация ПЖ → выбухание МЖП влево («эффект блина») → снижение функции ЛЖ | ОАП усиливает ТР.</span></p><h3>✅ Итог</h3><p>Дилатация правого желудочка компрометирует функцию левого желудочка за счёт смещения межжелудочковой перегородки влево.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein"
+      ],
+      "tags": [
+        "ebstein_anomaly",
+        "tricuspid_regurgitation"
+      ]
+    },
+    {
+      "id": 251,
+      "questionEn": "Which is not a component of surgical repair of Ebstein's anomaly?",
+      "questionRu": "Какой этап НЕ входит в хирургическую коррекцию аномалии Эбштейна?",
+      "optionsEn": {
+        "A": "Reconstruction of the tricuspid valve",
+        "B": "Plication of the atrialized right ventricle",
+        "C": "Enlargement of the interatrial septal defect",
+        "D": "Arrhythmia procedures",
+        "E": "Atrial reduction"
+      },
+      "optionsRu": {
+        "A": "Реконструкция трикуспидального клапана",
+        "B": "Пликация атриализованного правого желудочка",
+        "C": "Расширение дефекта межпредсердной перегородки",
+        "D": "Антиаритмические вмешательства",
+        "E": "Редукция правого предсердия"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Enlargement of the interatrial septal defect</b>.</p><h3>🔬 Why It Is Correct</h3><p>During biventricular repair of Ebstein&rsquo;s anomaly, the interatrial communication (ASD/PFO) is <span style=\"color:#3498db\"><b>closed</b></span> (directly, as a flap valve, or with a calibrated 3&ndash;4 mm fenestrated patch in high-risk neonates to unload the RV), <b>never enlarged</b>.</p><h3>❌ Why the Other Options Are Standard Components</h3><ul><li><b>A:</b> <b>Tricuspid valve reconstruction</b> (cone reconstruction or monoleaflet repair) is the primary goal of repair.</li><li><b>B:</b> <b>Plication or resection of the atrialized right ventricle</b> (longitudinal in cone/Carpentier or transverse in Danielson; omitted in Sebening&ndash;Dearani) excludes the noncontractile chamber while avoiding RCA injury.</li><li><b>D:</b> <b>Arrhythmia surgery</b> (accessory pathway ablation for WPW / Maze + isthmus cryoablation) treats documented tachyarrhythmias.</li><li><b>E:</b> <b>Right reduction atrioplasty</b> excises redundant right atrial wall along the atriotomy.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">5 Pillars of Ebstein Repair: (1) TV Plasty | (2) ARV Plication/Resection | (3) ASD Closure (NOT Enlargement!) | (4) Arrhythmia Ablation | (5) Right Reduction Atrioplasty.</span></p><h3>✅ Take-home Message</h3><p>Surgical repair of Ebstein&rsquo;s anomaly closes (or leaves a small flap-valve/3&ndash;4 mm fenestration in) the atrial septal defect rather than enlarging it.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Расширение дефекта межпредсердной перегородки</b>.</p><h3>🔬 Почему это верно</h3><p>При радикальной коррекции аномалии Эбштейна межпредсердное сообщение (ДМПП/ООО) <span style=\"color:#3498db\"><b>закрывают</b></span> (полностью, по типу клапана <i>flap valve</i> или с фенестрацией 3–4 мм у новорождённых), но <b>не расширяют</b>.</p><h3>❌ Почему остальные пункты входят в коррекцию</h3><ul><li><b>A:</b> <b>Реконструкция трикуспидального клапана</b> (конусная или одностворчатая пластика) — основной этап вмешательства.</li><li><b>B:</b> <b>Пликация или резекция АПЖ</b> (продольная при конусной пластике и операции Карпантье либо поперечная по Даниельсону) исключает тонкостенный сегмент.</li><li><b>D:</b> <b>Хирургическое лечение аритмий</b> (абляция ДПП при WPW, операция Maze/криоабляция перешейка).</li><li><b>E:</b> <b>Редукционная правая атриопластика</b> уменьшает гигантски расширенное ПП.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">5 компонентов коррекции Эбштейна: (1) пластика ТК | (2) пликация/резекция АПЖ | (3) закрытие ДМПП (НЕ расширение!) | (4) антиаритмический этап | (5) редукция ПП.</span></p><h3>✅ Итог</h3><p>При коррекции аномалии Эбштейна ДМПП закрывается (либо ушивается клапанно/с малой фенестрацией), а не расширяется.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein"
+      ],
+      "tags": [
+        "ebstein_anomaly",
+        "cone_reconstruction_of_tricuspid_valve",
+        "tricuspid_valve_repair"
+      ]
+    },
+    {
+      "id": 252,
+      "questionEn": "Which is correct regarding outcomes after surgical repair of Ebstein's anomaly?",
+      "questionRu": "Какое утверждение об отдалённых исходах после хирургической коррекции аномалии Эбштейна верно?",
+      "optionsEn": {
+        "A": "Freedom from reoperation is less than 50 percent at 20 years after Danielson repair.",
+        "B": "Freedom from tricuspid insufficiency is 80 percent at 20 years after Carpentier repair.",
+        "C": "Freedom from reoperation is 70 percent at 20 years after Augustin repair.",
+        "D": "The right ventricular size does not decrease after the cone repair.",
+        "E": "Tricuspid insufficiency is mild or less in 50 percent of patients after one and one-half ventricle repair."
+      },
+      "optionsRu": {
+        "A": "Свобода от повторной операции через 20 лет после пластики Даниельсона составляет менее 50%.",
+        "B": "Свобода от трикуспидальной недостаточности через 20 лет после пластики Карпантье составляет 80%.",
+        "C": "Свобода от повторной операции через 20 лет после пластики Августина составляет 70%.",
+        "D": "Размеры правого желудочка не уменьшаются после конусной реконструкции.",
+        "E": "Трикуспидальная недостаточность остаётся лёгкой или отсутствует у 50% больных после полуторажелудочковой коррекции."
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Freedom from tricuspid insufficiency is 80 percent at 20 years after Carpentier repair</b>.</p><h3>🔬 Why It Is Correct</h3><p>In Chauvaud&rsquo;s 269-patient Carpentier-repair series (mean age 25 yr; 98% reconstruction), <span style=\"color:#3498db\"><b>tricuspid insufficiency was nonexistent or trivial in 80% of patients</b></span>, 20-year actuarial survival was 80% (82% in Table 85-1), 84% were NYHA class I&ndash;II, and reoperation was required in only 9%.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> After Danielson/Dearani repair (Brown et al., n=539), 20-year freedom from reoperation was <b>64%</b> (quoted as 60% in the chapter answer key; 59% after replacement), not &lt;50%.</li><li><b>C:</b> After Sebening/Augustin repair (Badiu et al., n=122), 20-year freedom from reoperation was <b>61.9%</b> (60% in the answer key; 79.9% at 10 yr, 58.0% at 25 yr), not 70%.</li><li><b>D:</b> Cone reconstruction (da Silva; Wu n=34) <b>significantly reduces RV size</b> and restores RV geometry, with complete disappearance of the atrialized segment in Wu&rsquo;s series.</li><li><b>E:</b> After modified 1.5-ventricle repair with bidirectional Glenn (Malhotra et al., n=57), tricuspid regurgitation was mild or less in <b>86%</b> (49/57; &gt;85% in the answer key), not 50%.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Chapter 85 Outcomes: Carpentier 80% Nonexistent/Trivial TR | Danielson 64% (20-yr Reop-Free) | Augustin/Badiu 61.9% (20-yr Reop-Free) | 1.5V Glenn 86% ≤Mild TR.</span></p><h3>✅ Take-home Message</h3><p>Chauvaud&rsquo;s Carpentier series achieved 80% freedom from significant tricuspid insufficiency and 80&ndash;82% 20-year survival, while 20-year freedom from reoperation exceeds 60% after both Danielson and Sebening/Augustin repairs.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Свобода от трикуспидальной недостаточности через 20 лет после пластики Карпантье составляет 80%</b>.</p><h3>🔬 Почему это верно</h3><p>В серии Chauvaud (269 больных после пластики по Карпантье, 98% реконструкций) <span style=\"color:#3498db\"><b>трикуспидальная недостаточность отсутствовала или была минимальной у 80% пациентов</b></span>, 20-летняя выживаемость составила 80% (82% в табл. 85-1), 84% находились в I–II ФК NYHA, а повторная операция потребовалась лишь в 9% случаев.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> После пластики Даниельсона (Brown et al.) 20-летняя свобода от реоперации составила <b>64%</b> (в ключе учебника указано 60%), а не &lt; 50%.</li><li><b>C:</b> После операций по Зебенингу/Августину (Badiu et al.) 20-летняя свобода от реоперации составила <b>61,9%</b> (60% в ключе; 79,9% через 10 лет и 58,0% через 25 лет), а не 70%.</li><li><b>D:</b> Конусная реконструкция <b>достоверно уменьшает размеры ПЖ</b> вплоть до полного исчезновения атриализованного сегмента (серия Wu, n=34).</li><li><b>E:</b> После полуторажелудочковой коррекции с анастомозом Гленна (Malhotra, n=57) ТР была лёгкой или отсутствовала у <b>86%</b> пациентов (&gt; 85%), а не у 50%.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Исходы Эбштейна: Карпантье 80% без значимой ТР | Даниельсон 64% и Августин 61,9% без реоп. к 20 г. | 1,5Ж Гленн 86% ≤ лёгкой ТР.</span></p><h3>✅ Итог</h3><p>После пластики по Карпантье в серии Chauvaud у 80% больных отсутствует значимая трикуспидальная недостаточность при 20-летней выживаемости 80–82%.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "truncus_ebstein"
+      ],
+      "tags": [
+        "ebstein_anomaly",
+        "cone_reconstruction_of_tricuspid_valve",
+        "bidirectional_glenn"
+      ]
+    },
+    {
+      "id": 253,
+      "questionEn": "Which is not a risk factor for mortality on VA-ECMO?",
+      "questionRu": "Какой фактор НЕ является предиктором летальности при проведении ВА-ЭКМО?",
+      "optionsEn": {
+        "A": "Age less than 1 month",
+        "B": "Male gender",
+        "C": "Duration of mechanical ventilation prior to initiation of support",
+        "D": "Single ventricle physiology",
+        "E": "Hepatic dysfunction"
+      },
+      "optionsRu": {
+        "A": "Возраст менее 1 месяца",
+        "B": "Мужской пол",
+        "C": "Длительность ИВЛ до начала механической поддержки",
+        "D": "Физиология единственного желудочка сердца",
+        "E": "Печёночная дисфункция"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Single ventricle physiology</b>.</p><h3>🔬 Why It Is Correct</h3><p>In the landmark Children&rsquo;s Hospital of Philadelphia (CHOP) analysis of 137 pediatric cardiac ECMO patients (Morris et al.), <span style=\"color:#3498db\"><b>single ventricle physiology was NOT significantly associated with increased mortality</b></span> (nor was failure to separate from CPB)—overcoming historical bias against supporting univentricular patients on VA-ECMO.</p><h3>❌ Why the Other Options Are Confirmed Risk Factors</h3><ul><li><b>A, B &amp; C:</b> <b>Age &lt; 1 month</b>, <b>male gender</b>, and longer <b>duration of mechanical ventilation before ECMO</b> were all significant predictors of mortality in the post-surgery subset.</li><li><b>E:</b> Development of <b>hepatic or renal dysfunction on ECMO</b> independently predicted mortality across pediatric cardiac ECMO series.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CHOP VA-ECMO Mortality Risk Factors: Age &lt;1 mo | Male Sex | Pre-ECMO Vent Duration | Renal/Hepatic Dysfunction (Single Ventricle &amp; CPB Failure ≠ Predictors!).</span></p><h3>✅ Take-home Message</h3><p>Single ventricle physiology does not independently predict mortality on pediatric cardiac VA-ECMO, whereas neonatal age (&lt; 1 month), male sex, prolonged pre-ECMO ventilation, and renal/hepatic failure do.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Физиология единственного желудочка сердца</b>.</p><h3>🔬 Почему это верно</h3><p>В крупном исследовании CHOP (Morris et al., 137 детей на кардиальной ЭКМО) <span style=\"color:#3498db\"><b>наличие физиологии единственного желудочка НЕ ассоциировалось с повышением летальности</b></span> (равно как и неспособность отлучиться от ИК), опровергнув прежний скепсис в отношении ЭКМО при одножелудочковых пороках.</p><h3>❌ Почему остальные факторы повышают риск</h3><ul><li><b>A, B и C:</b> <b>Возраст &lt; 1 месяца</b>, <b>мужской пол</b> и <b>длительность ИВЛ до старта ЭКМО</b> стали достоверными факторами риска смерти.</li><li><b>E:</b> <b>Печёночная и почечная дисфункция</b> на фоне ЭКМО стабильно повышают госпитальную летальность.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Факторы риска на ВА-ЭКМО (CHOP): возраст &lt;1 мес | мужской пол | длительная ИВЛ до ЭКМО | почечная/печёночная недостаточность (ЕЖС — НЕ фактор риска!).</span></p><h3>✅ Итог</h3><p>Физиология единственного желудочка не является предиктором летальности на ВА-ЭКМО в отличие от возраста &lt; 1 мес, длительной предшествующей ИВЛ и полиорганной дисфункции.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "ecmo_mcs"
+      ],
+      "tags": [
+        "pediatric_ecmo",
+        "venoarterial_ecmo"
+      ]
+    },
+    {
+      "id": 254,
+      "questionEn": "Which is true for VA-ECMO as bridge to transplantation?",
+      "questionRu": "Какое утверждение относительно применения ВА-ЭКМО как моста к трансплантации сердца верно?",
+      "optionsEn": {
+        "A": "Mortality approaches 50 percent.",
+        "B": "There is lower survival compared to recipients not requiring VA-ECMO.",
+        "C": "Overall survival to discharge is 70 percent combining transplant recipients and patients bridged to recovery.",
+        "D": "Pre-ECMO cardiac arrest is not associated with poorer outcome.",
+        "E": "Mortality with the Berlin Heart EXCOR is about 10 percent."
+      },
+      "optionsRu": {
+        "A": "Летальность приближается к 50%.",
+        "B": "Отдалённая выживаемость ниже по сравнению с реципиентами, не требовавшими ВА-ЭКМО.",
+        "C": "Общая выживаемость до выписки составляет 70% при суммировании трансплантированных больных и пациентов, отлучённых к восстановлению.",
+        "D": "Остановка сердца до начала ЭКМО не ассоциируется с худшим исходом.",
+        "E": "Летальность при использовании Berlin Heart EXCOR составляет около 10%."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Mortality approaches 50 percent</b>.</p><h3>🔬 Why It Is Correct</h3><p>Pediatric VA-ECMO as a bridge to cardiac transplantation carries high attrition: the Arkansas Children&rsquo;s series (Imamura et al., n=21) reported <span style=\"color:#3498db\"><b>43% mortality</b></span> and the ELSO Registry reported <span style=\"color:#3498db\"><b>51% mortality</b></span> (40&ndash;50% overall).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> Long-term survival after transplantation is <b>equivalent</b> between recipients bridged on VA-ECMO and those who did not require pre-transplant ECMO (CHOP series, n=31).</li><li><b>C:</b> Combining patients bridged to recovery (6/31) and transplanted (12/31) in the CHOP series yielded <b>48%</b> (15/31, ~50%) survival to discharge, not 70%.</li><li><b>D:</b> The textbook answer key states that <b>pre-ECMO cardiac arrest IS associated with poorer outcome</b>. <i>(Editorial note: in the CHOP body text on p. 1335, however, the authors actually wrote &ldquo;pre-ECMO cardiac arrest was not associated with poorer outcome&rdquo;; Option A remains the unambiguously true primary answer per the key.)</i></li><li><b>E:</b> Overall mortality in the multicenter North American Berlin Heart EXCOR cohort (Morales et al., n=73) was <b>24%</b> (~25%), not 10%.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Bridge-to-Transplant VA-ECMO: 43–51% Mortality (~50%) | 48% Overall Discharge Survival (CHOP) | Equivalent Post-Tx Long-Term Survival | EXCOR Mortality ~24%.</span></p><h3>✅ Take-home Message</h3><p>Mortality on pediatric VA-ECMO as a bridge to heart transplantation approaches 50% (43% Arkansas, 51% ELSO), while post-transplant long-term survival matches non-ECMO recipients.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Летальность приближается к 50%</b>.</p><h3>🔬 Почему это верно</h3><p>При использовании педиатрической ВА-ЭКМО как моста к трансплантации сердца летальность составляет <span style=\"color:#3498db\"><b>43%</b></span> по данным Арканзаса (Imamura et al., n=21) и <span style=\"color:#3498db\"><b>51%</b></span> по данным регистра ELSO (в среднем 40–50%).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Отдалённая посттрансплантационная выживаемость реципиентов после ЭКМО <b>эквивалентна</b> таковой у пациентов без ЭКМО (серия CHOP, n=31).</li><li><b>C:</b> В серии CHOP суммарная выживаемость до выписки (6 отлучены к восстановлению + 12 трансплантированы) составила <b>48%</b> (15 из 31, около 50%), а не 70%.</li><li><b>D:</b> В авторском разборе ответа учебника указано, что <b>остановка сердца до ЭКМО ухудшает исход</b>. <i>(Примечание ред.: однако в самом тексте главы на стр. 1335 авторы пишут противоположное — «pre-ECMO cardiac arrest was not associated with poorer outcome»; в любом случае утверждение A — ключевой верный ответ.)</i></li><li><b>E:</b> Общая летальность в многоцентровом исследовании Berlin Heart EXCOR (Morales et al., n=73) составила <b>24%</b> (около 25%), а не 10%.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ВА-ЭКМО как мост к трансплантации: летальность 43–51% (~50%) | Общая выживаемость CHOP 48% | Выживаемость после Тх не снижена | EXCOR ~24%.</span></p><h3>✅ Итог</h3><p>При применении ВА-ЭКМО в качестве моста к трансплантации сердца летальность достигает 43–51%, а долгосрочная выживаемость после пересадки не отличается от группы без ЭКМО.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "ecmo_mcs"
+      ],
+      "tags": [
+        "pediatric_ecmo",
+        "venoarterial_ecmo"
+      ]
+    },
+    {
+      "id": 255,
+      "questionEn": "Which is correct regarding surgical technique for ECMO?",
+      "questionRu": "Какое утверждение относительно хирургической техники подключения ЭКМО верно?",
+      "optionsEn": {
+        "A": "The right common carotid artery is the preferred site for arterial cannulation in neonates and infants.",
+        "B": "The tip of the arterial cannula should lie in the ascending aorta.",
+        "C": "Carotid reconstruction has been shown to improve long-term neurologic function.",
+        "D": "If the femoral artery is used, the tip of the cannula should lie in the iliac artery.",
+        "E": "The tip of the venous cannula should lie well into the right atrium."
+      },
+      "optionsRu": {
+        "A": "Правая общая сонная артерия является предпочтительным местом артериальной канюляции у новорождённых и младенцев.",
+        "B": "Кончик шейной артериальной канюли должен располагаться в восходящей аорте.",
+        "C": "Доказано, что реконструкция сонной артерии при деканюляции улучшает отдалённую неврологическую функцию.",
+        "D": "При использовании бедренной артерии кончик канюли должен находиться в подвздошной артерии.",
+        "E": "Кончик яремной венозной канюли должен глубоко входить в правое предсердие."
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: The right common carotid artery is the preferred site for arterial cannulation in neonates and infants</b>.</p><h3>🔬 Why It Is Correct</h3><p>In neonates and young infants, the <span style=\"color:#3498db\"><b>right common carotid artery (RCCA)</b></span> offers ideal vessel caliber and direct anatomic proximity to the right internal jugular vein (RIJV for venous drainage), making cervical cannulation the preferred peripheral VA-ECMO strategy.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> The cervical arterial cannula tip should terminate at the <b>base of the innominate artery</b>&mdash;advancing it into the ascending aorta causes arch obstruction or retrograde stress on the aortic valve leaflets.</li><li><b>C:</b> Although carotid reconstruction yields good patency, <b>no data prove an advantage in long-term neurologic function</b> compared with ligation.</li><li><b>D:</b> When femoral arterial cannulation is used in larger children, the cannula tip is advanced into the <b>descending aorta</b> (not stopped in the iliac artery).</li><li><b>E:</b> For VA-ECMO jugular venous cannulation, the tip should sit at the <b>cavoatrial junction</b> (whereas femoral venous cannulae advance to the right atrium).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ECMO Cannula Tips: Infant = RCCA (Base of Innominate) + RIJV (Cavoatrial Junction) | Femoral Art. = Descending Ao | Carotid Repair: Patent, Neuro Benefit Unproven.</span></p><h3>✅ Take-home Message</h3><p>The right common carotid artery is the preferred peripheral arterial cannulation site in neonates/infants, with its tip positioned at the innominate base and the RIJV venous tip at the cavoatrial junction.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Правая общая сонная артерия является предпочтительным местом артериальной канюляции у новорождённых и младенцев</b>.</p><h3>🔬 Почему это верно</h3><p>У новорождённых и младенцев <span style=\"color:#3498db\"><b>правая общая сонная артерия (ПОСА)</b></span> оптимальна по диаметру и анатомическому соседству с правой внутренней яремной веной, являясь основным местом периферической артериальной канюляции при ВА-ЭКМО.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Кончик шейной артериальной канюли должен стоять <b>у основания брахиоцефального ствола</b> (продвижение в восходящую аорту вызывает обструкцию дуги и травмирует аортальный клапан).</li><li><b>C:</b> Несмотря на хорошую проходимость сонной артерии после пластики, <b>доказательств улучшения отдалённых неврологических исходов нет</b>.</li><li><b>D:</b> Бедренную артериальную канюлю проводят до <b>нисходящей грудной/брюшной аорты</b>, а не оставляют в подвздошной артерии.</li><li><b>E:</b> Кончик яремной венозной канюли располагают на уровне <b>кавоатриального соустья</b> (тогда как бедренную венозную канюлю доводят до правого предсердия).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Позиция канюль ЭКМО: младенцы = ПОСА (у основания БЦС) + ПВЯВ (кавоатриальное соустье) | Бедренная артерия → нисходящая аорта.</span></p><h3>✅ Итог</h3><p>У новорождённых и детей грудного возраста предпочтительна канюляция правой общей сонной артерии с установкой кончика у основания брахиоцефального ствола.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "ecmo_mcs"
+      ],
+      "tags": [
+        "pediatric_ecmo",
+        "central_versus_peripheral_ecmo_cannulation",
+        "venoarterial_ecmo"
+      ]
+    },
+    {
+      "id": 256,
+      "questionEn": "Which is true for VV-ECMO?",
+      "questionRu": "Какое утверждение относительно вено-венозной ЭКМО (ВВ-ЭКМО) верно?",
+      "optionsEn": {
+        "A": "Two cannulae are preferred.",
+        "B": "Physiologic pulsatile flow is eliminated.",
+        "C": "The pulmonary vascular bed is perfused with oxygen-rich blood.",
+        "D": "The myocardium can be at risk for poor oxygenation.",
+        "E": "The lungs are collapsed."
+      },
+      "optionsRu": {
+        "A": "Предпочтительна установка двух отдельных канюль.",
+        "B": "Физиологический пульсирующий кровоток утрачивается.",
+        "C": "Лёгочное сосудистое русло перфузируется кровью, богатой кислородом.",
+        "D": "Миокард подвергается риску недостаточной оксигенации.",
+        "E": "Лёгкие поддерживаются в спавшемся состоянии."
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: The pulmonary vascular bed is perfused with oxygen-rich blood</b>.</p><h3>🔬 Why It Is Correct</h3><p>VV-ECMO returns oxygenated blood directly to the right atrium, which enters the right ventricle and perfuses the <span style=\"color:#3498db\"><b>pulmonary vascular bed with oxygen-rich blood</b></span>—reversing respiratory acidosis, rapidly lowering elevated pulmonary vascular resistance (PVR), reducing RV strain, and augmenting LV preload and cardiac output.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> A <b>single dual-lumen venous cannula</b> in the right internal jugular vein is preferred, sparing arterial vessels.</li><li><b>B:</b> Unlike continuous-flow VA-ECMO, <b>physiologic pulsatile flow is maintained</b> on VV-ECMO.</li><li><b>D:</b> The <b>myocardium is also perfused with oxygen-rich blood</b> returned into the systemic circulation via the heart.</li><li><b>E:</b> Lungs are maintained gently inflated at <b>functional residual capacity (FRC)</b> via lung-protective ventilation, because both atelectasis and overdistention increase PVR.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">4 Advantages of VV-ECMO: (1) Single Venous Cannula | (2) Pulsatile Flow Preserved | (3) O2-Rich Pulmonary Perfusion (Drops PVR) | (4) O2-Rich Myocardial Perfusion.</span></p><h3>✅ Take-home Message</h3><p>VV-ECMO preserves pulsatile flow using a single venous cannula and delivers oxygen-rich blood to both the pulmonary vasculature (lowering PVR) and the myocardium while maintaining lung inflation at FRC.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Лёгочное сосудистое русло перфузируется кровью, богатой кислородом</b>.</p><h3>🔬 Почему это верно</h3><p>При ВВ-ЭКМО оксигенированная кровь возвращается в правое предсердие и естественным путём поступает в правый желудочек и <span style=\"color:#3498db\"><b>лёгочное сосудистое русло</b></span>, устраняя респираторный ацидоз, снижая лёгочное сосудистое сопротивление (ЛСС), разгружая ПЖ и улучшая наполнение ЛЖ.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Предпочтительна <b>одна двухпросветная (бикавальная) венозная канюля</b> через ПВЯВ без повреждения артерий.</li><li><b>B:</b> На ВВ-ЭКМО <b>сохраняется физиологический пульсирующий кровоток</b>.</li><li><b>D:</b> <b>Миокард также перфузируется высокооксигенированной кровью</b>.</li><li><b>E:</b> Лёгкие вентилируют в щадящем режиме на уровне <b>функциональной остаточной ёмкости (ФОЕ)</b>, где ЛСС минимально (ателектаз повышает ЛСС).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">4 плюса ВВ-ЭКМО: (1) одна венозная канюля | (2) пульсирующий поток | (3) оксигенированная перфузия лёгких (↓ ЛСС) | (4) оксигенированная перфузия миокарда.</span></p><h3>✅ Итог</h3><p>ВВ-ЭКМО сохраняет пульсирующий кровоток, использует одну венозную канюлю и обеспечивает доставку богатой кислородом крови в лёгкие и миокард.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "ecmo_mcs"
+      ],
+      "tags": [
+        "pediatric_ecmo",
+        "venovenous_ecmo"
+      ]
+    },
+    {
+      "id": 257,
+      "questionEn": "Which is true regarding anticoagulation for ECMO?",
+      "questionRu": "Какое утверждение об антикоагуляции при проведении ЭКМО верно?",
+      "optionsEn": {
+        "A": "Heparin inhibits the generation of thrombin.",
+        "B": "The ACT is maintained between 250 and 300 s.",
+        "C": "Heparin-bonded circuits delay activation of the coagulation system for up to 48 h.",
+        "D": "Amicar decreases the incidence of intracranial hemorrhage.",
+        "E": "Nafamostat does not reduce heparin requirements."
+      },
+      "optionsRu": {
+        "A": "Гепарин ингибирует синтез/образование тромбина.",
+        "B": "Целевое время свёртывания крови (ACT) поддерживается на уровне 250–300 с.",
+        "C": "Контуры с гепариновым покрытием отсрочивают активацию системы свёртывания на срок до 48 ч.",
+        "D": "Аминокапроновая кислота (Amicar) снижает частоту внутричерепных кровоизлияний.",
+        "E": "Нафамостат не снижает потребность в гепарине."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Amicar decreases the incidence of intracranial hemorrhage</b>.</p><h3>🔬 Why It Is Correct</h3><p>Antifibrinolytic protease inhibition with aminocaproic acid (<span style=\"color:#3498db\"><b>Amicar</b></span>) significantly decreases blood-product requirements and lowers the incidence of <span style=\"color:#e74c3c\"><b>intracranial hemorrhage and hemorrhagic complications</b></span> on ECMO (though with the important caveat that Amicar shortens ECMO circuit lifespan).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Heparin inhibits thrombin and factor Xa <i>activity</i> via antithrombin, but <b>does NOT inhibit platelet activation or the generation of thrombin</b>.</li><li><b>B:</b> Most ECMO centers maintain the activated clotting time (<b>ACT</b>) between <b>180 and 220 s</b> (not 250&ndash;300 s), often targeting the lower end during the first 24&ndash;48 h post-op.</li><li><b>C:</b> In Urlesberger et al., heparin-bonded circuits delayed coagulation activation only briefly: <b>no difference existed after 6 h</b>, and markers returned near baseline by <b>24 h</b> (not 48 h).</li><li><b>E:</b> <b>Nafamostat mesylate</b> (broad-spectrum protease inhibitor) <b>reduces heparin requirements</b>, lowered patient blood ACT by 27 s below circuit ACT, and controlled bleeding in 66% of newborns.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ECMO Anticoagulation: ACT 180–220 s (75–100 U/kg Bolus) | Amicar ↓ ICH (Shortens Circuit!) | Nafamostat ↓ Heparin Need | Carmeda Diff Gone by 6–24 h | Argatroban for HIT.</span></p><h3>✅ Take-home Message</h3><p>Aminocaproic acid (Amicar) reduces intracranial and postoperative bleeding on ECMO at the cost of shorter circuit longevity, while standard ACT is kept at 180&ndash;220 s and nafamostat reduces heparin demand.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Аминокапроновая кислота (Amicar) снижает частоту внутричерепных кровоизлияний</b>.</p><h3>🔬 Почему это верно</h3><p>Ингибитор фибринолиза аминокапроновая кислота (<span style=\"color:#3498db\"><b>Amicar</b></span>) уменьшает потребность в компонентах крови и снижает частоту <span style=\"color:#e74c3c\"><b>внутричерепных кровоизлияний и других геморрагических осложнений</b></span> при ЭКМО (однако сокращает срок службы самого контура).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Гепарин блокирует активность уже образовавшегося тромбина и фактора Xa, но <b>НЕ подавляет образование нового тромбина</b> и не блокирует тромбоциты.</li><li><b>B:</b> Целевой диапазон <b>ACT при ЭКМО — 180–220 с</b> (после болюса 75–100 ЕД/кг), а не 250–300 с.</li><li><b>C:</b> В исследовании Urlesberger преимущества контуров с гепариновым покрытием нивелировались уже <b>через 6–24 ч</b> (а не через 48 ч).</li><li><b>E:</b> <b>Нафамостата мезилат</b> подавляет контактную активацию, <b>снижает потребность в гепарине</b> и уменьшил ACT пациента на 27 с по сравнению с контуром.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Антикоагуляция ЭКМО: ACT 180–220 с | Amicar ↓ ВЖК (укорачивает контур!) | Нафамостат ↓ гепарин | Аргатробан при ГИТ | Покрытие выравнивается к 6–24 ч.</span></p><h3>✅ Итог</h3><p>Amicar снижает частоту внутричерепных кровоизлияний на ЭКМО (укорачивая ресурс контура), целевое ACT составляет 180–220 с, а нафамостат уменьшает дозу гепарина.</p>",
+      "disciplines": [
+        "congenital",
+        "icu_critical"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "ecmo_mcs"
+      ],
+      "tags": [
+        "pediatric_ecmo",
+        "anticoagulation_on_ecmo",
+        "ecmo_bleeding"
+      ]
+    },
+    {
+      "id": 258,
+      "questionEn": "A 3-year-old patient develops desaturations to 82 percent in the PICU after placement of a Berlin Heart LVAD. CXR shows good position of the ETT and no mediastinal widening. On 50 percent FIO2, the ABG is 7.29/57/74/23. The SBP is 78/40 on a moderate dose milrinone infusion. Which of the following is not appropriate therapy?",
+      "questionRu": "У 3-летнего пациента в ОРИТ после имплантации Berlin Heart LVAD развилась десатурация до 82%. На рентгенограмме органов грудной клетки положение ЭТТ правильное, расширения средостения нет. При FiO2 50% КЩС: pH 7.29 / PaCO2 57 / PaO2 74 / HCO3 23. АД 78/40 мм рт. ст. на фоне инфузии милринона в умеренной дозе. Какая из перечисленных мер НЕ является целесообразной?",
+      "optionsEn": {
+        "A": "Temporarily increase FIO2 to 100 percent",
+        "B": "Initiate nitric oxide therapy",
+        "C": "Increase ventilatory rate",
+        "D": "Increase LVAD rate",
+        "E": "Obtain an echocardiogram"
+      },
+      "optionsRu": {
+        "A": "Временно увеличить FiO2 до 100%",
+        "B": "Начать ингаляцию оксида азота (NO)",
+        "C": "Увеличить частоту аппаратного дыхания (ИВЛ)",
+        "D": "Увеличить частоту работы LVAD",
+        "E": "Выполнить эхокардиографию"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Increase LVAD rate</b>.</p><h3>🔬 Why It Is Correct</h3><p>This patient is experiencing an acute <span style=\"color:#e74c3c\"><b>pulmonary hypertensive crisis</b></span> (precipitated/aggravated by hypercarbic acidosis, PaCO2 57 mmHg, pH 7.29), such that the <span style=\"color:#3498db\"><b>LVAD is underfilled due to inadequate forward flow from the right heart</b></span>. Simply increasing the LVAD rate will have little effect because the pump cannot eject blood it does not receive.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, C:</b> Pharmacologic and ventilatory relaxation of reactive pulmonary vasculature requires temporarily raising <b>FiO2 to 100%</b>, starting inhaled <b>nitric oxide (NO)</b> alongside milrinone, and increasing <b>ventilatory rate</b> to correct hypercarbia (plus volume resuscitation/BP stabilization initially).</li><li><b>E:</b> <b>Echocardiography</b> rapidly assesses RV function and rules out <b>cardiac tamponade</b>, another major cause of poor LVAD filling.</li></ul><iframe src=\"../../assets/interactive/pediatric-vad-simulator.html?embed=1&lang=en&tab=cri\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Post-LVAD Desaturation + Hypercarbia (pH 7.29 / PaCO2 57) = Pulmonary Hypertensive Crisis: treat with 100% O2 + iNO + hyperventilation + Echo (NOT higher LVAD rate).</span></p><h3>✅ Take-home Message</h3><p>Increasing LVAD rate does not solve an underfilled LVAD during a pulmonary hypertensive crisis; treat PVR elevation and obtain echocardiography to exclude tamponade.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Увеличить частоту работы LVAD</b>.</p><h3>🔬 Почему это верно</h3><p>У ребёнка развился острый <span style=\"color:#e74c3c\"><b>криз лёгочной гипертензии</b></span> (на фоне гиперкапнического ацидоза: pH 7.29, PaCO2 57), вследствие чего <span style=\"color:#3498db\"><b>LVAD не наполняется из-за отсутствия антеградного выброса из правых отделов</b></span>. Простое увеличение частоты насоса LVAD неэффективно при дефиците притока.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, C:</b> Релаксация реактивного лёгочного сосудистого русла требует временного повышения <b>FiO2 до 100%</b>, назначения ингаляционного <b>NO</b> (в дополнение к милринону) и <b>увеличения частоты ИВЛ</b> для коррекции PaCO2 (а также волемической поддержки и стабилизации АД).</li><li><b>E:</b> Срочная <b>ЭхоКГ</b> позволяет быстро исключить <b>тампонаду сердца</b> — ещё одну частую причину недостаточного наполнения LVAD.</li></ul><iframe src=\"../../assets/interactive/pediatric-vad-simulator.html?embed=1&lang=ru&tab=cri\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Десатурация + гиперкапния после LVAD = ЛГ-криз: 100% FiO2 + iNO + коррекция PaCO2 + ЭхоКГ (повышение частоты LVAD бесполезно!).</span></p><h3>✅ Итог</h3><p>При лёгочно-гипертензионном кризе после имплантации LVAD необходимо снижать ЛСС и исключать тампонаду, а не наращивать частоту насоса.</p>",
+      "disciplines": [
+        "congenital",
+        "transplant_mcs",
+        "pulmonology_ph"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "lvad_management",
+        "pulmonary_hypertension"
+      ],
+      "tags": [
+        "berlin_heart_excor",
+        "pulmonary_hypertensive_crisis",
+        "right_heart_failure_after_lvad"
+      ]
+    },
+    {
+      "id": 259,
+      "questionEn": "A 14-year-old patient is on postoperative day 2 after HeartMate II LVAD placement. She remains intubated with renal and liver dysfunction. She is receiving a heparin infusion for a left common femoral vein thrombus, and the platelet count has declined from 125,000 to 42,000. Which alternative anticoagulation therapy is most appropriate?",
+      "questionRu": "Пациентка 14 лет на 2-е сутки после имплантации LVAD HeartMate II остаётся на ИВЛ, сохраняются явления почечной и печёночной дисфункции. Получает инфузию гепарина по поводу тромбоза левой общей бедренной вены; число тромбоцитов снизилось со 125 000 до 42 000. Какой альтернативный антикоагулянт наиболее целесообразен?",
+      "optionsEn": {
+        "A": "Bivalirudin",
+        "B": "Lepirudin",
+        "C": "Argatroban",
+        "D": "Warfarin",
+        "E": "Enoxaparin"
+      },
+      "optionsRu": {
+        "A": "Бивалирудин",
+        "B": "Лепирудин",
+        "C": "Аргатробан",
+        "D": "Варфарин",
+        "E": "Эноксапарин"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: Bivalirudin</b>.</p><h3>🔬 Why It Is Correct</h3><p>A sharp platelet drop (&gt; 50%, from 125,000 to 42,000) on heparin with thrombosis raises strong concern for <span style=\"color:#e74c3c\"><b>heparin-induced thrombocytopenia (HIT)</b></span>, mandating immediate transition to a parenteral non-heparin anticoagulant. <span style=\"color:#3498db\"><b>Bivalirudin</b></span> is cleared via combined renal excretion and <span style=\"color:#3498db\"><b>proteolytic cleavage</b></span>, making it safest in combined hepatic and renal dysfunction.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> <b>Lepirudin</b> is cleared primarily by the kidney and carries higher toxicity in renal dysfunction.</li><li><b>C:</b> <b>Argatroban</b> undergoes primarily <b>hepatic metabolism</b> and accumulates in liver dysfunction.</li><li><b>D:</b> <b>Warfarin</b> has a delayed onset and is inappropriate on POD 2 in an unstable patient (and risks venous limb gangrene in acute HIT).</li><li><b>E:</b> <b>Enoxaparin</b> is a low-molecular-weight heparin that cross-reacts and can also cause/worsen HIT.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">HIT + Combined Renal &amp; Hepatic Dysfunction = Bivalirudin (proteolytic + renal clearance; less renal toxicity than lepirudin, avoids hepatic clearance of argatroban).</span></p><h3>✅ Take-home Message</h3><p>Bivalirudin is the preferred non-heparin anticoagulant for suspected HIT when both renal and hepatic dysfunction coexist.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Бивалирудин</b>.</p><h3>🔬 Почему это верно</h3><p>Резкое падение тромбоцитов (со 125 000 до 42 000) на инфузии гепарина свидетельствует в пользу <span style=\"color:#e74c3c\"><b>гепарин-индуцированной тромбоцитопении (ГИТ)</b></span>, требующей немедленного перехода на негепариновый антикоагулянт. <span style=\"color:#3498db\"><b>Бивалирудин</b></span> метаболизируется путём <span style=\"color:#3498db\"><b>протеолитического расщепления и почечной экскреции</b></span> и менее токсичен для почек при сочетанной печёночно-почечной недостаточности.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> <b>Лепирудин</b> выводится преимущественно почками и более нефротоксичен.</li><li><b>C:</b> <b>Аргатробан</b> метаболизируется главным образом в <b>печени</b> (опасен при печёночной дисфункции).</li><li><b>D:</b> <b>Варфарин</b> действует отсроченно и не подходит в острые ранние послеоперационные сутки.</li><li><b>E:</b> <b>Эноксапарин</b> — низкомолекулярный гепарин, который также способен вызывать и поддерживать ГИТ.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ГИТ + почечная и печёночная дисфункция = Бивалирудин (протеолиз + почки; аргатробан — печёночный клиренс, лепирудин — чисто почечный).</span></p><h3>✅ Итог</h3><p>При подозрении на ГИТ на фоне почечно-печёночной дисфункции препаратом выбора является бивалирудин.</p>",
+      "disciplines": [
+        "transplant_mcs",
+        "icu_critical",
+        "pharmacology"
+      ],
+      "topics": [
+        "lvad_management",
+        "ecmo_mcs",
+        "antithrombotic_drugs"
+      ],
+      "tags": [
+        "heparin_induced_thrombocytopenia",
+        "bivalirudin",
+        "lvad_anticoagulation"
+      ]
+    },
+    {
+      "id": 260,
+      "questionEn": "A 9-month-old patient with dilated cardiomyopathy is admitted for worsening heart failure. Echocardiography reveals an EF of 10 percent with no pericardial effusion and severe biventricular failure. Which support device is most suitable for this patient as a bridge to transplant?",
+      "questionRu": "Ребёнок 9 месяцев с дилатационной кардиомиопатией госпитализирован по поводу декомпенсации сердечной недостаточности. По данным ЭхоКГ: ФВ 10%, перикардиального выпота нет, тяжёлая бивентрикулярная недостаточность. Какое устройство поддержки наиболее подходит в качестве моста к трансплантации?",
+      "optionsEn": {
+        "A": "HeartMate II",
+        "B": "HeartWare",
+        "C": "IABP",
+        "D": "Berlin Heart",
+        "E": "Total artificial heart"
+      },
+      "optionsRu": {
+        "A": "HeartMate II",
+        "B": "HeartWare",
+        "C": "ВАБК (IABP)",
+        "D": "Berlin Heart",
+        "E": "Полностью искусственное сердце (TAH)"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Berlin Heart</b>.</p><h3>🔬 Why It Is Correct</h3><p>With severe biventricular end-organ-threatening failure in a 9-month-old infant (who may wait &ge; 6 months for heart transplantation), the pneumatically driven paracorporeal <span style=\"color:#3498db\"><b>Berlin Heart EXCOR</b></span> is the only long-term FDA-approved pediatric VAD accommodating neonatal/infant sizes (stroke volumes down to <b>10 mL</b>, univentricular or biventricular).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B:</b> No continuous-flow devices (such as <b>HeartMate II</b> or <b>HeartWare</b>, generally for BSA &gt; 1.2 m²) are FDA-approved for infants in the US (miniaturized infant devices remain under NIH PumpKIN investigation).</li><li><b>C:</b> <b>IABP</b> has minimal pediatric efficacy (tachycardia, insertion difficulty, compliant aorta) and is not a long-term bridge to transplant.</li><li><b>E:</b> <b>Total artificial heart (TAH)</b> requires BSA &gt; 1.7 m² and cannot fit an infant chest.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Infant / Small Child (&lt; 1.5 m² BSA) Bridge to Transplant = Berlin Heart EXCOR (10-mL stroke volume available; Uni/BiVAD; wait times often &gt; 4–6 months).</span></p><h3>✅ Take-home Message</h3><p>For infants and young children requiring durable bridge-to-transplant support, the Berlin Heart EXCOR is the most suitable device.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Berlin Heart</b>.</p><h3>🔬 Почему это верно</h3><p>Дети до 1 года нередко ожидают трансплантацию сердца 6 месяцев и дольше. При тяжёлой бивентрикулярной СН у 9-месячного младенца оптимальным и единственным одобренным FDA длительным мостом является паракорпоральный пульсирующий <span style=\"color:#3498db\"><b>Berlin Heart EXCOR</b></span> (ударный объём камер от <b>10 мл</b>, возможна как одно-, так и бивентрикулярная поддержка).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B:</b> Насосы непрерывного потока (<b>HeartMate II</b>, <b>HeartWare</b>, BSA &gt; 1.2 м²) не одобрены FDA для грудных детей (миниатюрные модели проходят испытания в рамках NIH PumpKIN).</li><li><b>C:</b> <b>ВАБК</b> не подходит для длительной поддержки у младенцев.</li><li><b>E:</b> <b>Полностью искусственное сердце (TAH)</b> требует ППТ &gt; 1.7 м².</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Младенец (ФВ 10%, БиЖН, мост к трансплантации) = Berlin Heart EXCOR (камеры от 10 мл, одобрен до BSA 1.5 м²).</span></p><h3>✅ Итог</h3><p>У младенца с дилатационной кардиомиопатией и бивентрикулярной недостаточностью методом выбора для моста к трансплантации является Berlin Heart EXCOR.</p>",
+      "disciplines": [
+        "congenital",
+        "transplant_mcs"
+      ],
+      "topics": [
+        "chd_acquired_pediatric",
+        "lvad_management"
+      ],
+      "tags": [
+        "pediatric_cardiomyopathy",
+        "dilated_cardiomyopathy",
+        "berlin_heart_excor",
+        "pediatric_mechanical_circulatory_support"
+      ]
+    },
+    {
+      "id": 261,
+      "questionEn": "You have just inserted a Berlin Heart LVAD in a 4-year-old patient with dilated cardiomyopathy. Upon weaning from bypass, the patient's saturations decrease to 79 percent, systemic BP decreases to 60/30, and CVP increases to 22. Which of the following could explain these events?",
+      "questionRu": "Вы только что имплантировали Berlin Heart LVAD 4-летнему ребёнку с дилатационной кардиомиопатией. При попытке отлучения от ИК сатурация падает до 79%, системное АД снижается до 60/30 мм рт. ст., а ЦВД возрастает до 22 мм рт. ст. Что из перечисленного может объяснить данную ситуацию?",
+      "optionsEn": {
+        "A": "Inadequate LV decompression",
+        "B": "Outflow graft obstruction",
+        "C": "Tamponade",
+        "D": "Right heart dysfunction",
+        "E": "All of the above"
+      },
+      "optionsRu": {
+        "A": "Неадекватная декомпрессия ЛЖ",
+        "B": "Обструкция отточного протеза (канюли)",
+        "C": "Тампонада сердца",
+        "D": "Дисфункция правых отделов сердца",
+        "E": "Всё перечисленное"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: All of the above</b>.</p><h3>🔬 Why It Is Correct</h3><p>This acute triad (<span style=\"color:#e74c3c\"><b>desaturation 79%, hypotension 60/30, CVP 22</b></span>) during CPB weaning after LVAD placement can arise from every listed mechanism:</p><ul><li><b>A &amp; B (Inadequate LV decompression / Outflow graft obstruction):</b> Failure to unload the LV causes severe LV distention and high LA pressure, triggering flash pulmonary edema (hypoxemia) and retrograde RV pressure overload.</li><li><b>C &amp; D (Tamponade / Right heart dysfunction):</b> Either pericardial compression or acute RV failure independently starves LVAD inflow while driving CVP to 22 mmHg and collapsing systemic pressure.</li></ul><iframe src=\"../../assets/interactive/pediatric-vad-simulator.html?embed=1&lang=en&tab=cri\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">LVAD Wean Collapse (Desat + BP 60/30 + CVP 22): check ALL 4 — LV decompression, outflow graft patency, tamponade, and RV function immediately by TEE.</span></p><h3>✅ Take-home Message</h3><p>Inadequate LV decompression, outflow graft obstruction, cardiac tamponade, and right ventricular dysfunction can all produce hypoxia, hypotension, and elevated CVP upon weaning after LVAD implantation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Всё перечисленное</b>.</p><h3>🔬 Почему это верно</h3><p>Острая триада при отлучении от ИК (<span style=\"color:#e74c3c\"><b>SpO2 79%, АД 60/30, ЦВД 22</b></span>) объясняется любым из указанных осложнений:</p><ul><li><b>A и B (Неадекватная декомпрессия ЛЖ / Обструкция отточной канюли):</b> приводят к перерастяжению ЛЖ, резкому росту давления в ЛП, отёку лёгких (десатурация) и перегрузке ПЖ.</li><li><b>C и D (Тампонада сердца / Дисфункция ПЖ):</b> независимо нарушают наполнение ЛП и LVAD, вызывая системную гипотензию при высоком ЦВД.</li></ul><iframe src=\"../../assets/interactive/pediatric-vad-simulator.html?embed=1&lang=ru&tab=cri\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Коллапс при отлучении от ИК с LVAD (SpO2↓, АД↓, ЦВД 22): по ЧПЭхоКГ проверяйте ВСЕ 4 причины — разгрузку ЛЖ, проходимость оттока, тампонаду и функцию ПЖ.</span></p><h3>✅ Итог</h3><p>Все четыре перечисленные причины способны вызвать гипоксемию, гипотензию и подъём ЦВД при отлучении от ИК после установки LVAD.</p>",
+      "disciplines": [
+        "congenital",
+        "transplant_mcs"
+      ],
+      "topics": [
+        "chd_perioperative_icu",
+        "lvad_management"
+      ],
+      "tags": [
+        "berlin_heart_excor",
+        "right_heart_failure_after_lvad",
+        "cardiac_tamponade",
+        "lvad_alarms_and_low_flow"
+      ]
+    },
+    {
+      "id": 262,
+      "questionEn": "Of the following, the clinical condition least likely to be managed successfully with an LVAD is:",
+      "questionRu": "Какое из следующих клинических состояний НАИМЕНЕЕ вероятно поддаётся успешному ведению с помощью изолированного LVAD?",
+      "optionsEn": {
+        "A": "Dilated cardiomyopathy",
+        "B": "Postcardiotomy failure",
+        "C": "Cardiogenic shock from myocarditis",
+        "D": "Failing Fontan",
+        "E": "Cardiac arrest after Norwood reconstruction"
+      },
+      "optionsRu": {
+        "A": "Дилатационная кардиомиопатия",
+        "B": "Посткардиотомная сердечная недостаточность",
+        "C": "Кардиогенный шок при миокардите",
+        "D": "Несостоятельный Фонтен (failing Fontan)",
+        "E": "Остановка сердца после реконструкции Норвуда"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Failing Fontan</b>.</p><h3>🔬 Why It Is Correct</h3><p><span style=\"color:#e74c3c\"><b>Failing Fontan physiology</b></span> is least likely to be managed successfully with an isolated LVAD because without a subpulmonary ventricle, pulmonary blood flow is passive and it is very difficult to maintain adequate transpulmonary flow and LVAD preload.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, C, E:</b> <b>Dilated cardiomyopathy</b> (the single most common indication for pediatric VAD), <b>postcardiotomy failure</b>, <b>cardiogenic shock from myocarditis</b> (often bridged to recovery), and post-<b>Norwood</b> ventricular dysfunction are all established indications for ventricular assist device support.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Isolated LVAD fails when pulmonary blood flow cannot reach the LA — Failing Fontan is the classic exception among pediatric VAD indications.</span></p><h3>✅ Take-home Message</h3><p>Failing Fontan physiology is the clinical condition least amenable to isolated LVAD support because passive pulmonary circulation limits adequate VAD filling.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Несостоятельный Фонтен (failing Fontan)</b>.</p><h3>🔬 Почему это верно</h3><p>При <span style=\"color:#e74c3c\"><b>физиологии Фонтена</b></span> отсутствует субпульмональный желудочек, и лёгочный кровоток носит пассивный характер; поэтому с помощью изолированного <b>LVAD</b> крайне трудно обеспечить достаточный лёгочный кровоток и адекватное наполнение насоса.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, C, E:</b> <b>Дилатационная кардиомиопатия</b> (самое частое показание у детей), <b>посткардиотомная недостаточность</b>, <b>кардиогенный шок при миокардите</b> и дисфункция после <b>операции Норвуда</b> являются признанными показаниями к УВК.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Несостоятельный Фонтен — состояние с наихудшим ответом на изолированный LVAD из-за пассивного транслегочного кровотока.</span></p><h3>✅ Итог</h3><p>Физиология несостоятельного Фонтена хуже всего поддаётся коррекции изолированным LVAD среди всех перечисленных состояний.</p>",
+      "disciplines": [
+        "congenital",
+        "transplant_mcs"
+      ],
+      "topics": [
+        "chd_physiology",
+        "lvad_management"
+      ],
+      "tags": [
+        "failing_fontan",
+        "fontan_physiology",
+        "pediatric_mechanical_circulatory_support"
       ]
     }
   ]

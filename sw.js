@@ -19,8 +19,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
 } else {
 
-  const CACHE_STATIC = 'static-v42';
-  const CACHE_DYNAMIC = 'dynamic-v42';
+  const CACHE_STATIC = 'static-v43';
+  const CACHE_DYNAMIC = 'dynamic-v43';
 
   const APP_SHELL = [
     './',
@@ -101,6 +101,12 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   './assets/interactive/cor-triatriatum-simulator.html',
   './assets/interactive/pediatric-valvular-simulator.html',
   './assets/interactive/connective-aortopathy-pediatric-simulator.html',
+  './assets/interactive/congenital-coronary-anomalies-simulator.html',
+  './assets/interactive/vascular-rings-pas-simulator.html',
+  './assets/interactive/ebstein-anomaly-simulator.html',
+  './assets/interactive/sov-alvt-simulator.html',
+  './assets/interactive/pediatric-cardiac-ecmo-simulator.html',
+  './assets/interactive/pediatric-vad-simulator.html',
     './slides.html',
     './assets/css/slides.css',
     './assets/js/slides.js',

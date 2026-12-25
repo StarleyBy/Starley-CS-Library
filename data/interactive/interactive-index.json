@@ -845,5 +845,195 @@
         "titleEn": "Interactive Clinical Module: Pediatric Connective Tissue Aortopathy Selector & David AVSRR Protocol"
       }
     ]
+  },
+  {
+    "id": "congenital-coronary-anomalies-simulator",
+    "titleRu": "Интерактивный модуль врождённых аномалий коронарных артерий: ALCAPA, AAOCA и фистулы (гл. 83)",
+    "titleEn": "Congenital Coronary Artery Anomalies Simulator: ALCAPA, AAOCA & Fistulas (Ch. 83)",
+    "descriptionRu": "Интерактивный клинический модуль к главе 83: патофизиология ALCAPA по фазам (предуктальный/ОАП, падение ЛСС, синдром обкрадывания, взрослое течение) и выбор операции (прямая реимплантация, трубка из ЛА, мод. Такеучи 4-мм ПТФЭ, запрет простой перевязки и отсрочка пластики МК); межартериальный ход AAOCA (Табл. 83-1, unroofing vs нео-устье vs транслокация, ограничения стресс-проб 1/9 по Brothers); коронарные фистулы (ПЖ 39% / ПП 33% / ЛА 20%, перевязка без ИК vs на ИК) и сводка исходов.",
+    "descriptionEn": "Interactive clinical module for Ch. 83: ALCAPA physiology (pre-ductal/PDA/VSD mask, PVR drop, RCA→LCA→MPA steal, adult LIMA) and repair choice (direct reimplantation, PA-wall extension tube, modified Takeuchi 4-mm PTFE, prohibition on simple ligation, deferring MV repair); interarterial AAOCA (Table 83-1, unroofing vs neo-ostium below commissure vs translocation, single stress-test 1/9 caveat); coronary fistulas (RV 39% / RA 33% / PA 20%, off-pump vs on-pump repair) and benchmark outcomes.",
+    "path": "assets/interactive/congenital-coronary-anomalies-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "alcapa",
+      "anomalous_aortic_origin_of_the_left_coronary_artery",
+      "anomalous_aortic_origin_of_the_right_coronary_artery",
+      "coronary_artery_fistula"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 83 (Surgery for Congenital Coronary Artery Anomalies, Table 83-1, Figs. 83-1–83-20; Julie A. Brothers & J. William Gaynor)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-83",
+        "section": "SURGICAL TECHNIQUES",
+        "titleRu": "Интерактивный клинический модуль: тактика при ALCAPA, межартериальных аномалиях и коронарных фистулах",
+        "titleEn": "Interactive Clinical Module: Congenital Coronary Anomalies (ALCAPA, AAOCA, CAF) Selector"
+      }
+    ]
+  },
+  {
+    "id": "vascular-rings-pas-simulator",
+    "titleRu": "Интерактивный модуль сосудистых колец, петли ЛА (PAS) и трахеобронхомаляции (гл. 84)",
+    "titleEn": "Vascular Rings & Pulmonary Artery Sling Simulator (Fig. 84-25)",
+    "descriptionRu": "Интерактивный клинический модуль к главе 84: выбор хирургического доступа и тактики по алгоритму Рис. 84-25 (ДДА с доминантной правой 75%, левой 18% и равной 7% дугой, ПДА с левой связкой, situs inversus, петля ЛА на нормотермическом ИК, пексия плечеголовного ствола, аберрантная ППА), протокол по трахее (< 6 колец vs скользящая трахеопластика, дивертикул Коммерелля, трахеобронхомаляция 5–10% / аортопексия 2%) и исходы (0 смертей с 1959 г., койко-день 3 дня).",
+    "descriptionEn": "Interactive clinical module for Ch. 84: approach and division selector mirroring Fig. 84-25 (right-dominant 75%, left-dominant 18%, balanced 7% DAA; RAA + left ligamentum; situs inversus; beating-heart CPB for PAS; innominate arteriopexy; aberrant RSCA), airway & Kommerell diverticulum protocols (< 6 rings resection vs slide tracheoplasty; tracheobronchomalacia workup without tracheal resection), and outcomes (0 post-1959 ring deaths, 3-day LOS, 0/34 PAS op mortality).",
+    "path": "assets/interactive/vascular-rings-pas-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "vascular_rings",
+      "double_aortic_arch",
+      "right_aortic_arch",
+      "pulmonary_artery_sling",
+      "tracheobronchomalacia"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 84 (Vascular Rings and Pulmonary Artery Sling, Figs. 84-1–84-25; Carl Lewis Backer, Michael C. Monge, Hyde M. Russell)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-84",
+        "section": "SURGICAL APPROACHES",
+        "titleRu": "Интерактивный клинический модуль: алгоритм выбора доступа и тактики при сосудистых кольцах и петле ЛА",
+        "titleEn": "Interactive Clinical Module: Vascular Rings & Pulmonary Artery Sling Selector"
+      }
+    ]
+  },
+  {
+    "id": "ebstein-anomaly-simulator",
+    "titleRu": "Интерактивный симулятор аномалии Эбштейна: спектр смещения, конусная пластика и исходы (гл. 85)",
+    "titleEn": "Ebstein's Anomaly Hemodynamics & Surgical Repair Simulator (Ch. 85)",
+    "descriptionRu": "Интерактивный клинический модуль к главе 85: спектр апикального смещения створок ТК (лёгкое, умеренное с ОАП, тяжёлое с функциональной атрезией ЛА и «эффектом блина» на ЛЖ, подростки/взрослые с WPW 10% и аритмиями 20–30%), поэтапная конусная реконструкция по да Силве (Рис. 85-4–85-7), сравнение с одностворчатыми методиками (Даниельсон, Карпантье, Зебенинг–Августин–Диарани), исключение ПЖ по Старнсу (фенестрация 4 мм), 1,5-желудочковая коррекция с Гленном, протезирование ТК, показания к операции и исходы Таблицы 85-1.",
+    "descriptionEn": "Interactive clinical module for Ch. 85: Ebstein leaflet displacement spectrum (mild, moderate with PDA/PVR, severe with functional pulmonary atresia and LV pancake effect, adolescent/adult with 10% WPW and 20–30% arrhythmias), 4-step Cone reconstruction (da Silva, Figs. 85-4–85-7) vs monoleaflet repairs (Danielson transverse, Carpentier longitudinal, Sebening-Augustin-Dearani without ARV plication), neonatal Starnes 4-mm fenestrated RV exclusion, 1.5-ventricle Glenn, TVR, surgical thresholds, and Table 85-1 outcomes.",
+    "path": "assets/interactive/ebstein-anomaly-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "ebstein_anomaly",
+      "cone_reconstruction_of_tricuspid_valve",
+      "starnes_procedure",
+      "bidirectional_glenn",
+      "wpw_in_ebstein_anomaly"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 85 (Ebstein's Anomaly, Table 85-1, Figs. 85-1–85-8; Viktor Hraška, Boulos Asfour, Joachim Photiadis)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-85",
+        "section": "SURGICAL TECHNIQUES",
+        "titleRu": "Интерактивный симулятор гемодинамики и реконструкции при аномалии Эбштейна",
+        "titleEn": "Interactive Ebstein's Anomaly Hemodynamics & Surgical Repair Simulator"
+      }
+    ]
+  },
+  {
+    "id": "sov-alvt-simulator",
+    "titleRu": "Интерактивный симулятор аномалий синусов Вальсальвы и аорто-левожелудочкового тоннеля (гл. 86)",
+    "titleEn": "Sinus of Valsalva Aneurysm & Aortico-LV Tunnel Simulator (Ch. 86)",
+    "descriptionRu": "Интерактивный клинический модуль к главе 86: локализация аневризм синусов Вальсальвы (ПКС→ПП/ВОПЖ, НКС→ПП/ЛП, редкая приобретённая ЛКС→ЛП, трёхсинусное расширение при ДСТ), сопутствующий ДМЖП до 50%, риск АН (30–50%) и ПАК (50–80%), классификация Hovaguimian типов I–IV для аорто-левожелудочкового тоннеля (0,001% ВПС), признак «выпадения» МЖП на ТТЭхоКГ, закрытие обоих отверстий заплатами через аортотомию или просвет тоннеля (Рис. 86-4–86-5) и исходы (Au 83% 15-летн., Johns Hopkins 85%/60%, АЛТ <10% летальность).",
+    "descriptionEn": "Interactive clinical module for Ch. 86: Sinus of Valsalva aneurysm origin & rupture trajectories (RCS→RA/RVOT, NCS→RA/LA, rare acquired LCS→LA, 3-sinus root in CTDs), concomitant VSD up to 50%, AR incidence (30–50%) & AVR (50–80%), Hovaguimian Type I–IV classification of aortico-left ventricular tunnel (0.001% of CHD), classic TTE IVS drop-out below RCS, dual-orifice patch closure via aortotomy or intra-tunnel access (Figs. 86-4–86-5), and outcomes (Au 83% 15-yr, JHH 85%/60%, ALVT <10% op mortality).",
+    "path": "assets/interactive/sov-alvt-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital_surgery",
+    "tags": [
+      "sinus_of_valsalva_aneurysm",
+      "aortic_root_aneurysm",
+      "aortic_regurgitation",
+      "ross_procedure"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 86 (Congenital Anomalies of the Sinuses of Valsalva and Aortico-Left Ventricular Tunnel, Figs. 86-1–86-5; Fitton, Sciortino & Vricella)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-86",
+        "section": "AORTICO-LEFT VENTRICULAR TUNNEL",
+        "titleRu": "Интерактивный симулятор аномалий синусов Вальсальвы и аорто-левожелудочкового тоннеля",
+        "titleEn": "Interactive Sinus of Valsalva Aneurysm & ALVT Repair Simulator"
+      }
+    ]
+  },
+  {
+    "id": "pediatric-cardiac-ecmo-simulator",
+    "titleRu": "Интерактивный симулятор педиатрической кардиальной ЭКМО и безопасности контура (гл. 87)",
+    "titleEn": "Pediatric Cardiac ECMO & Circuit Safety Simulator (Ch. 87)",
+    "descriptionRu": "Интерактивный клинический модуль к главе 87: выбор режима (ВА-ЭКМО, ВВ-ЭКМО, eCPR), ведение системно-лёгочных шунтов (мБТШ на ВВ-ЭКМО, Сано на ВА-ЭКМО), разгрузка ЛЖ при депрессии миокарда и противопоказание при тяжёлой АН (рециркуляция), калькулятор преоксигенаторного давления (> 400 / > 500 / > 600 мм рт. ст.), роликовый против центрифужного насоса, антикоагуляция (гепарин ACT 180–220 с, аргатробан при ГИТ, нафамостат -27 с, Amicar), питание ASPEN (100–120 ккал/кг/сут, отдельные жировые эмульсии) и сравнение исходов (GOSH 64% vs 29%, Boston eCPR 51%, Imamura 95%).",
+    "descriptionEn": "Interactive clinical module for Ch. 87: mode selection (VA-ECMO, VV-ECMO, rapid eCPR), systemic-to-pulmonary shunts (mBTS on VV-ECMO, Sano preferred on VA-ECMO), LV decompression & contraindication in severe AI (recirculation), interactive preoxygenator pressure monitor (>400 / >500 / >600 mm Hg disruption risk), roller vs centrifugal pumps, anticoagulation (heparin ACT 180–220 s, argatroban for HIT, nafamostat -27 s, Amicar), ASPEN feeding (100–120 kcal/kg/d, separate IV lipids), and published survival benchmarks.",
+    "path": "assets/interactive/pediatric-cardiac-ecmo-simulator.html",
+    "badge": "🎛️",
+    "category": "icu_cardiac",
+    "tags": [
+      "pediatric_ecmo",
+      "ecpr_in_children",
+      "venoarterial_ecmo",
+      "venovenous_ecmo",
+      "anticoagulation_on_ecmo"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 87 (Extracorporeal Membrane Oxygenation in Pediatric Cardiac Care, Figs. 87-1–87-7; Karamlou, McMullan, Baden, Jeffries & Cohen)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-87",
+        "section": "EQUIPMENT",
+        "titleRu": "Интерактивный симулятор детской кардиальной ЭКМО и безопасности контура",
+        "titleEn": "Interactive Pediatric Cardiac ECMO & Circuit Safety Simulator"
+      }
+    ]
+  },
+  {
+    "id": "pediatric-vad-simulator",
+    "titleRu": "Интерактивный симулятор выбора педиатрического УВК, антикоагуляции и осложнений",
+    "titleEn": "Pediatric VAD Selection, Anticoagulation & Complications Simulator",
+    "descriptionRu": "Подбор устройств вспомогательного кровообращения у детей по ППТ и остроте (Рис. 88-1, Табл. 88-3–88-6), протоколы антикоагуляции (EXCOR, Thoratec, HeartMate II, HVAD), исходы NEJM и дифференциальная диагностика кризисов после имплантации.",
+    "descriptionEn": "Pediatric VAD selection by BSA and acuity (Fig. 88-1, Tables 88-3–88-6), anticoagulation protocols (EXCOR, Thoratec, HeartMate II, HVAD), NEJM outcomes, and post-implant PICU crisis troubleshooting.",
+    "path": "assets/interactive/pediatric-vad-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital",
+    "tags": [
+      "pediatric_mechanical_circulatory_support",
+      "berlin_heart_excor",
+      "lvad",
+      "right_heart_failure_after_lvad",
+      "lvad_anticoagulation"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 88: Ventricular Assist Devices in Children (Nelson K, Vricella LA)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-88",
+        "section": "CLINICAL ISSUES",
+        "titleRu": "Интерактивный симулятор выбора педиатрического УВК, антикоагуляции и осложнений",
+        "titleEn": "Pediatric VAD Selection, Anticoagulation & Complications Simulator"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 258,
+        "defaultParams": "embed=1&lang=ru&tab=cri"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 261,
+        "defaultParams": "embed=1&lang=ru&tab=cri"
+      }
+    ]
   }
 ]

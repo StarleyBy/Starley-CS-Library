@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vascular Rings &amp; Pulmonary Artery Sling Simulator (Ch. 84)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:95px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:610px}
+.ntxt{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.4px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;flex-direction:column;gap:4px}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.bar-track{height:10px;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=books/cardiac-surgery/johns-hopkins&amp;chapter=chapter-84.md" id="nav-back">← К главе</a>
+    <div class="nm-t" id="nav-title">Johns Hopkins Гл. 84 · Сосудистые кольца и петля ЛА</div>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">Тема</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Сосудистые кольца и петля легочной артерии: доступы и трахеобронхомаляция</h1>
+      <p id="hdr-sub">Интерактивный клинический модуль по главе 84 (Backer, Monge, Russell · Рис. 84-1–84-25)</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">Тема</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-ring-btn">1. Варианты колец и выбор доступа (Рис. 84-25)</button>
+    <button class="tab-btn" id="tab-air-btn">2. Трахея, Коммерелль и трахеобронхомаляция</button>
+    <button class="tab-btn" id="tab-out-btn">3. Эпидемиология и исходы (n=209 / PAS n=34)</button>
+  </div>
+
+  <div class="tab-pane on" id="pane-ring">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="ring-cfg-h">Анатомический вариант и ВПС</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-type">Анатомия дуги / кольца</div>
+          <div class="seg" data-k="ring">
+            <button data-v="daa_r" class="on">ДДА (правая доминантна · 75%)</button>
+            <button data-v="daa_l" class="warn">ДДА (левая доминантна · 18%)</button>
+            <button data-v="daa_bal">ДДА равные (7%)</button>
+            <button data-v="raa_lig">ПДА + левая связка</button>
+            <button data-v="situs">Situs inv. ЛДА + правая связка</button>
+            <button data-v="pas" class="pur">Петля ЛА (PAS)</button>
+            <button data-v="innom" class="warn">Компрессия плечеголовн. стволом</button>
+            <button data-v="abr" class="ok">Аберрантная ППА (левая дуга)</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-chd">Сочетанный внутрисердечный ВПС (12%)</div>
+          <div class="seg" data-k="chd">
+            <button data-v="none" class="ok on">Изолированное кольцо</button>
+            <button data-v="yes" class="bad">Есть ВПС (ДМЖП/ТФ · риск 22q11)</button>
+          </div>
+        </div>
+        <div class="insp" id="ring-diag-box"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="ring-res-h">Классификация, клиника и хирургический доступ</h2>
+        <div class="kpis" id="ring-kpis"></div>
+        <div class="svg-wrap" id="ring-svg"></div>
+        <div class="rec" id="ring-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="pane-air">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="air-cfg-h">Клинический сценарий дыхательных путей</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-scen">Специальная ситуация</div>
+          <div class="seg" data-k="air">
+            <button data-v="pas_short" class="on">PAS + короткий стеноз (&lt; 6 колец)</button>
+            <button data-v="pas_long" class="pur">PAS + длинный стеноз трахеи</button>
+            <button data-v="kom" class="warn">Дивертикул Коммерелля (ПДА)</button>
+            <button data-v="tbm_early">Шумное дыхание &lt; 2–3 нед после опер.</button>
+            <button data-v="tbm_late" class="bad">Нет улучшения &gt; 2–3 нед / респир. дистресс</button>
+          </div>
+        </div>
+        <div class="insp" id="air-rules-box"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="air-res-h">Решение по дыхательным путям и технике</h2>
+        <div class="kpis" id="air-kpis"></div>
+        <div class="svg-wrap" id="air-svg"></div>
+        <div class="rec" id="air-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="out-b-h">Ключевые показатели и статистика (гл. 84)</h2>
+        <div class="bars" id="out-bars"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="out-c-h">Клинические ориентиры и диагностика</h2>
+        <div id="out-cards" style="display:flex;flex-direction:column;gap:9px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(window.location.search);
+  let lang = Q.get('lang') === 'en' ? 'en' : 'ru';
+  const themes = ['dark','light','oled'];
+  let curTheme = themes.includes(Q.get('theme')) ? Q.get('theme') : 'dark';
+
+  const st = {
+    ring: 'daa_r',
+    chd: 'none',
+    air: 'pas_short'
+  };
+
+  const RING_INFO = {
+    daa_r: {
+      clsRu:'Полное кольцо (75%)', clsEn:'Complete Ring (75%)',
+      appRu:'Левая торакотомия (4 м/р)', appEn:'Left Thoracotomy (4th ICS)',
+      symRu:'Ранний стридор + дисфагия', symEn:'Early Stridor + Dysphagia',
+      vatsRu:'НЕТ при проходим. (да при атр. 34%)', vatsEn:'NO if patent (atretic 34%)',
+      cls:'ok',
+      recTitleRu:'ДДА с доминантной правой дугой: левая торакотомия (Рис. 84-17)',
+      recTitleEn:'Right-Dominant DAA: Left Thoracotomy (Fig. 84-17)',
+      recRu:'Подход со стороны, противоположной доминантной дуге. Выделить меньшую/переднюю левую дугу (в 34% атрезирована у впадения), выполнить пробное пережатие (пульс на руках и сонных), пересечь между зажимами Поттса + ушить в 2 слоя 5-0/6-0 проленом И ОБЯЗАТЕЛЬНО пересечь левую связку (иначе превратится в ПДА + левая связка!). Плевру не ушивать.',
+      recEn:'Approach opposite the dominant arch. Divide the smaller anterior left arch (atretic in 34%) after test occlusion between Potts clamps and oversew in 2 layers of 5-0/6-0 Prolene—AND divide the left ligamentum to avoid converting into RAA + left ligamentum. Leave pleura open.'
+    },
+    daa_l: {
+      clsRu:'Полное кольцо (18%)', clsEn:'Complete Ring (18%)',
+      appRu:'Правая торакотомия', appEn:'Right Thoracotomy',
+      symRu:'Ранний стридор + дисфагия', symEn:'Early Stridor + Dysphagia',
+      vatsRu:'Только при атрезии дуги', vatsEn:'Only if arch atretic',
+      cls:'warn',
+      recTitleRu:'ДДА с доминантной левой дугой: правая торакотомия',
+      recTitleEn:'Left-Dominant DAA: Right Thoracotomy',
+      recRu:'Доминантная передняя левая дуга — через правую торакотомию выделяют, пробным пережатием проверяют кровоток и пересекают меньшую правую дугу с ушиванием проленом.',
+      recEn:'When the anterior left arch is dominant (18%), perform a right thoracotomy and divide the smaller right arch after test occlusion.'
+    },
+    daa_bal: {
+      clsRu:'Полное кольцо (7%)', clsEn:'Complete Ring (7%)',
+      appRu:'Левая торакотомия + А-линии', appEn:'Left Thoracotomy + A-lines',
+      symRu:'Стридор / дисфагия', symEn:'Stridor / Dysphagia',
+      vatsRu:'НЕТ (риск клипсы)', vatsEn:'NO (Slipped Clip Risk)',
+      cls:'ok',
+      recTitleRu:'Сбалансированная ДДА с левой нисходящей аортой: левая торакотомия',
+      recTitleEn:'Balanced DAA with Left Descending Aorta: Left Thoracotomy',
+      recRu:'При равных калибрах обеих дуг и левой нисходящей аорте используют левую торакотомию; ОБЯЗАТЕЛЕН инвазивный мониторинг АД (верхние и нижние конечности).',
+      recEn:'For equal-sized arches with a left descending aorta, approach via left thoracotomy with mandatory upper and lower extremity arterial line monitoring.'
+    },
+    raa_lig: {
+      clsRu:'Полное кольцо (ПДА)', clsEn:'Complete Ring (RAA)',
+      appRu:'Левая торакотомия', appEn:'Left Thoracotomy',
+      symRu:'Позднее ДДА · симпт. 4 арт.', symEn:'Later than DAA · 4-Artery',
+      vatsRu:'Подходит при связке', vatsEn:'Suitable for Ligamentum',
+      cls:'ok',
+      recTitleRu:'Правая дуга аорты + левая связка (66% ЛПА сзади / 34% зеркальн.)',
+      recTitleEn:'RAA + Left Ligamentum (66% Retroesoph. LSCA / 34% Mirror)',
+      recRu:'Пересечение и ушивание левой артериальной связки через левую торакотомию (Рис. 84-18). Обязательно исключить скрытую переднюю атрезированную левую дугу (не видна на КТ/МРТ!) и дивертикул Коммерелля. При зеркальном ветвлении со связкой от плечеголовного ствола (Рис. 84-6, ТФ/ОАС) кольца нет!',
+      recEn:'Divide/oversew left ligamentum via left thoracotomy (Fig. 84-18). Always rule out an occult anterior atretic left arch (invisible on CT/MRI!) or Kommerell diverticulum. Note: mirror-image with ligamentum from left innominate (Fig. 84-6) does NOT form a ring!'
+    },
+    situs: {
+      clsRu:'Полное кольцо (Situs Inv.)', clsEn:'Complete Ring (Situs Inv.)',
+      appRu:'Правая торакотомия', appEn:'Right Thoracotomy',
+      symRu:'Стридор / дисфагия', symEn:'Stridor / Dysphagia',
+      vatsRu:'Осторожно (связка)', vatsEn:'Ligamentum only',
+      cls:'warn',
+      recTitleRu:'Situs Inversus + левая дуга + правая связка: правая торакотомия',
+      recTitleEn:'Situs Inversus + Left Arch + Right Ligamentum: Right Thoracotomy',
+      recRu:'Зеркальное исключение: при situs inversus с левой дугой и правой артериальной связкой предпочтительна правосторонняя торакотомия.',
+      recEn:'In the unusual patient with situs inversus, left aortic arch, and right ligamentum, a right thoracotomy is the preferred approach.'
+    },
+    pas: {
+      clsRu:'Неполное кольцо (0.006%)', clsEn:'Incomplete Ring (0.006%)',
+      appRu:'Стернотомия + норм. ИК', appEn:'Sternotomy + Beating CPB',
+      symRu:'Апноэ / стридор (НЕТ дисфагии)', symEn:'Apnea / Stridor (NO Dysphagia)',
+      vatsRu:'НЕТ (требуется ИК)', vatsEn:'NO (Needs CPB)',
+      cls:'pur',
+      recTitleRu:'Петля легочной артерии (PAS): стернотомия + нормотермическое ИК',
+      recTitleEn:'Pulmonary Artery Sling: Median Sternotomy + Normothermic Beating CPB',
+      recRu:'ЛЛА отходит от задней ПЛА, сдавливает ПГБ и трахею сзади (переднее вдавление пищевода на барии, но ДИСФАГИИ НЕТ; часто полные кольца трахеи!). С 1985 г. стандарт — стернотомия, нормотермическое ИК на работающем сердце, отсечение ЛЛА от ПЛА и реимплантация кпереди в МЛА (Рис. 84-22, 84-23).',
+      recEn:'LPA arises from posterior RPA passing between trachea and esophagus (NO dysphagia; anterior esophageal indentation on barium; strongly linked to complete tracheal rings!). Standard since 1985: sternotomy + normothermic beating-heart CPB + LPA reimplantation anteriorly into MPA (Figs. 84-22, 84-23).'
+    },
+    innom: {
+      clsRu:'Неполное кольцо (3–6 мес)', clsEn:'Incomplete Ring (3–6 mo)',
+      appRu:'Правая пер. мини-торакот.', appEn:'Right Ant. Minithoracotomy',
+      symRu:'Стридор / апноэ (НЕТ дисфагии)', symEn:'Stridor / Apnea (NO Dysphagia)',
+      vatsRu:'НЕТ', vatsEn:'NO',
+      cls:'warn',
+      recTitleRu:'Компрессия плечеголовным стволом: артериопексия к грудине (Рис. 84-24)',
+      recTitleEn:'Innominate Artery Compression: Sternopexy / Arteriopexy (Fig. 84-24)',
+      recRu:'Правая передняя мини-торакотомия, удаление правой доли тимуса, фиксация 3 П-образными швами на прокладках к задней грудине под контролем АД/SpO₂ на правой руке и интраоперационной бронхоскопии. При бессимптомном/лёгком течении возможно наблюдение.',
+      recEn:'Right anterior minithoracotomy, right thymic lobe excision, 3 pledgetted mattress sutures suspending innominate/aorta to posterior sternum under right-arm BP/pulse-ox + intraoperative bronchoscopy. Mild/asymptomatic cases may be observed.'
+    },
+    abr: {
+      clsRu:'Не кольцо (0.5% норма)', clsEn:'Non-Ring (0.5% pop.)',
+      appRu:'Операция НЕ показана', appEn:'No Surgery Needed',
+      symRu:'Бессимптомно (ложная дисфагия)', symEn:'Asymptomatic (True/Unrelated)',
+      vatsRu:'Не требуется', vatsEn:'Not Required',
+      cls:'ok',
+      recTitleRu:'Аберрантная ППА при левой дуге: хирургия не показана (кроме Коммерелля)',
+      recTitleEn:'Aberrant RSCA + Left Arch ("Dysphagia Lusoria"): Observe Unless Kommerell',
+      recRu:'Самая частая аномалия дуги (0.5%), не образует кольца; симптомы глотания и эта находка («dysphagia lusoria») обычно не связаны (в центре авторов не оперировалась с 1973 г.). Исключение — аневризма основания у пожилых (дивертикул Коммерелля → резекция + реимплантация ППА).',
+      recEn:'Most common arch variant (0.5%), not a ring; dysphagia and aberrant RSCA are "true, true, and unrelated" (no surgery at authors’ center since 1973). Exception: Kommerell diverticulum aneurysm in older adults (resection + RSCA reimplantation).'
+    }
+  };
+
+  function renderRing() {
+    const ru = lang === 'ru';
+    const d = RING_INFO[st.ring];
+    const needStern = st.chd === 'yes' && st.ring !== 'abr';
+    const appFinal = needStern ? (ru ? 'Стернотомия (ВПС + кольцо)' : 'Median Sternotomy (CHD+Ring)') : (ru ? d.appRu : d.appEn);
+
+    const kpis = [
+      { l: ru?'Тип кольца':'Classification', v: ru?d.clsRu:d.clsEn, c:d.cls==='pur'?'pur':(d.cls==='warn'?'warn':'ac') },
+      { l: ru?'Симптомы':'Presentation', v: ru?d.symRu:d.symEn, c:'warn' },
+      { l: ru?'Доступ':'Approach', v: appFinal, c:needStern?'bad':'ok' },
+      { l: 'VATS', v: ru?d.vatsRu:d.vatsEn, c:'ac' }
+    ];
+    document.getElementById('ring-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    document.getElementById('ring-rec').className = 'rec ' + (needStern ? 'bad' : d.cls);
+    document.getElementById('ring-rec').innerHTML = `<h3>${ru ? d.recTitleRu : d.recTitleEn}</h3><div>${ru ? d.recRu : d.recEn}${needStern ? (ru ? '<br><b>ВПС:</b> При сочетанном пороке сердца (12%; риск 22q11 15–20%) показана срединная стернотомия для одномоментной коррекции.' : '<br><b>Associated CHD:</b> Median sternotomy is preferred when concomitant intracardiac anomalies (12%; 15–20% 22q11) require repair.') : ''}</div>`;
+
+    document.getElementById('ring-diag-box').innerHTML = `
+      <div class="insp-t">${ru ? 'Протокол диагностики и мониторинга' : 'Diagnostic & Monitoring Protocol'}</div>
+      <div>${ru
+        ? '• <b>КТ (30 с)</b> предпочтительнее МРТ (30–45 мин): даёт 3D-план, признак <b>«четырёх артерий»</b> (полные кольца), но <b>НЕ видит связку и атрезированную дугу</b>.<br>• <b>ЭхоКГ</b> всем (ВПС у 12%; исключение PAS) + <b>интраопер. бронхоскопия</b> всем.<br>• <b>Мониторинг:</b> манжеты АД и пульсоксиметрия на руках и ногах (А-линии — при сбалансированной ДДА).'
+        : '• <b>CT (30 s)</b> preferred over MRI (30–45 min): gives 3D roadmap &amp; <b>&ldquo;four-artery&rdquo; sign</b>, yet <b>cannot visualize ligamenta or atretic arches</b>.<br>• <b>Echo</b> for all (12% CHD; diagnoses PAS) + <b>routine intraop bronchoscopy</b>.<br>• <b>Monitoring:</b> upper/lower limb BP cuffs &amp; SpO₂ (add upper/lower A-lines for balanced DAA).'}</div>
+    `;
+
+    const cBox = needStern ? '#f87171' : '#4ade80';
+    document.getElementById('ring-svg').innerHTML = `
+      <svg viewBox="0 0 680 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="14" y="20" width="195" height="60" rx="9" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="111" y="44" class="ntxt">${ru?'1. КТ / МРТ + ЭхоКГ':'1. CT / MRI + Echo'}</text>
+        <text x="111" y="61" class="nsub">${ru?'3D-карта дуги + искл. ВПС':'3D arch map + rule out CHD'}</text>
+        <line x1="209" y1="50" x2="241" y2="50" stroke="#64748b" stroke-width="2"/>
+        <polygon points="241,50 233,45 233,55" fill="#64748b"/>
+
+        <rect x="241" y="20" width="195" height="60" rx="9" fill="rgba(251,191,36,.08)" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="338" y="44" class="ntxt">${ru?'2. Старт: Бронхоскопия':'2. Start: Bronchoscopy'}</text>
+        <text x="338" y="61" class="nsub">${ru?'Оценка маляции и полных колец':'Rule out TBM &amp; complete rings'}</text>
+        <line x1="436" y1="50" x2="468" y2="50" stroke="#64748b" stroke-width="2"/>
+        <polygon points="468,50 460,45 460,55" fill="#64748b"/>
+
+        <rect x="468" y="20" width="198" height="60" rx="9" fill="rgba(74,222,128,.09)" stroke="${cBox}" stroke-width="1.7"/>
+        <text x="567" y="44" class="ntxt" style="fill:${cBox}">${appFinal}</text>
+        <text x="567" y="61" class="nsub">${ru?'Плевру НЕ ушивать!':'Leave mediastinal pleura open!'}</text>
+
+        <rect x="14" y="100" width="652" height="50" rx="9" fill="rgba(167,139,250,.08)" stroke="#a78bfa" stroke-width="1.3"/>
+        <text x="340" y="122" class="ntxt" style="fill:#a78bfa">${ru?'Симптоматика и прогноз (Рис. 84-25)':'Symptomatology &amp; Recovery Note (Fig. 84-25)'}</text>
+        <text x="340" y="138" class="nsub">${ru?'Дыхательное восстановление может занимать до 1 года · Средний койко-день: 3 дня':'Full respiratory symptom resolution can take up to 1 year · Mean LOS: 3 days'}</text>
+      </svg>`;
+  }
+
+  function renderAir() {
+    const ru = lang === 'ru';
+    const A = {
+      pas_short: {
+        k1: ru?'PAS (< 6 колец)':'PAS (< 6 Rings)',
+        k2: ru?'Резекция трахеи':'Tracheal Resection',
+        k3: ru?'Сначала сердце → трахея':'Heart First → Airway',
+        k4: ru?'Клипсы на шов':'Clips for CXR',
+        cls:'ok',
+        titleRu:'Короткий стеноз с полными кольцами (< 6 колец) при PAS: резекция трахеи',
+        titleEn:'Short-Segment Tracheal Stenosis (< 6 Rings) in PAS: Tracheal Resection',
+        bodyRu:'При сочетании петли ЛА с коротким (< 6 колец) стенозом: сначала выполняют всю внутрисердечную и сосудистую коррекцию (профилактика инфицирования!), затем подтягивают ЭТТ к голосовым связкам, мобилизуют трахею с сохранением латерального кровоснабжения, резецируют стеноз с клипсами на анастомоз и низводят ЭТТ.',
+        bodyEn:'Complete all intracardiac & PA sling repair first to avoid airway contamination, withdraw ETT to vocal cords, perform tension-free tracheal resection (< 6 rings) preserving lateral blood supply, advance ETT, and mark anastomosis with clips for post-op CXR.'
+      },
+      pas_long: {
+        k1: ru?'PAS (длинный сегмент)':'PAS (Long Segment)',
+        k2: ru?'Скользящая трахеопласт.':'Slide Tracheoplasty',
+        k3: ru?'Сначала сердце → трахея':'Heart First → Airway',
+        k4: ru?'Клипсы на анастомоз':'Mark w/ Clips',
+        cls:'pur',
+        titleRu:'Протяжённый стеноз с полными хрящевыми кольцами: скользящая трахеопластика',
+        titleEn:'Long-Segment Complete Tracheal Ring Stenosis: Slide Tracheoplasty',
+        bodyRu:'При длинном сегменте стеноза трахеи у пациента с PAS методом выбора является скользящая трахеопластика (обширная мобилизация, сохранение боковых сосудов, анастомоз без натяжения после завершения сердечного этапа).',
+        bodyEn:'Long-segment tracheal stenosis associated with complete cartilaginous rings ("ring–sling complex") is treated with slide tracheoplasty after vascular/intracardiac repair is completed.'
+      },
+      kom: {
+        k1: ru?'ПДА + аневр. ЛПА':'RAA + LSCA Aneurysm',
+        k2: ru?'Резекция + ЛПА→ЛОСА':'Excise + LSA→LCA',
+        k3: ru?'Левая торакотомия':'Left Thoracotomy',
+        k4: ru?'Первично / ПТФЭ заплата':'Primary / PTFE Patch',
+        cls:'warn',
+        titleRu:'Дивертикул Коммерелля: резекция и пересадка ЛПА в ОСА (Рис. 84-20, 84-21)',
+        titleEn:'Kommerell Diverticulum: Resection & LSCA-to-LCA Transfer (Figs. 84-20, 84-21)',
+        bodyRu:'Остаток левой 4-й дуги самостоятельно сдавливает трахею/пищевод (часто после простого пересечения связки, либо первично при крупном дивертикуле). Через левую торакотомию иссекают дивертикул под боковым зажимом, ушивают основание (или заплатой PTFE) и вшивают ЛПА в бок левой ОСА.',
+        bodyEn:'Embryologic remnant of the left 4th arch causes persistent/recurrent compression. Via left thoracotomy, excise the diverticulum (primary closure or PTFE patch) and transfer the LSCA onto the side of the left common carotid artery (both redo & primary large).'
+      },
+      tbm_early: {
+        k1: ru?'Ранний шум < 2–3 нед':'Early Noise < 2–3 Wk',
+        k2: ru?'Наблюдение / динамика':'Watch Progress',
+        k3: ru?'До 1 года разрешения':'Up to 1 Yr Recovery',
+        k4: ru?'Бронхоск. при дистрессе':'Bronch if FTT/WOB',
+        cls:'ok',
+        titleRu:'Раннее шумное дыхание при клиническом улучшении: допустимо наблюдение',
+        titleEn:'Early Residual Noisy Breathing With Clinical Improvement: Expected Course',
+        bodyRu:'Нет фиксированного срока исчезновения симптомов — полное стихание может занять до 1 года. Если ребёнок стабильно улучшается, достаточно наблюдения. Повторная бронхоскопия нужна раньше при высокой работе дыхания или отставании в росте после экстубации.',
+        bodyEn:'No fixed timeframe exists for symptom disappearance (up to 1 year). Steady clinical improvement warrants expectant observation; repeat bronchoscopy earlier only if persistent excessive work of breathing or failure to grow.'
+      },
+      tbm_late: {
+        k1: ru?'ТБМ (> 2–3 нед)':'Severe TBM (5–10%)',
+        k2: ru?'КТ → Консерв. → Аортопексия':'CT → Conserv. → Aortopexy',
+        k3: ru?'Резекция НЕ показана!':'NO Tracheal Resection!',
+        k4: ru?'2% (4/209) аортопексий':'2% (4/209) Aortopexy',
+        cls:'bad',
+        titleRu:'Персистирующий стридор > 2–3 нед: исключить остаточное кольцо, затем лечить ТБМ',
+        titleEn:'Persistent Symptoms > 2–3 Wk: CT Rule-Out Residual Ring, Then Treat TBM',
+        bodyRu:'1) Повторная бронхоскопия подтверждает маляцию; 2) КТ исключает непересечённый фрагмент кольца (напр., скрытую атрезированную дугу); 3) Начинают с консервативной терапии; 4) При резистентной ТБМ — <b>аортопексия</b> (предпочтение авторов; 2% в серии 209), трахеостомия, внешнее шинирование или стенты (риск грануляций/миграции/закупорки; удаляются). <b>Резекция трахеи НЕ показана!</b>',
+        bodyEn:'1) Repeat bronchoscopy; 2) CT to confirm complete ring division (rule out hidden atretic arch); 3) Conservative management first; 4) Surgery options: <b>aortopexy</b> (authors’ preference; 2% of 209), tracheostomy, external splinting, or temporary stents (granulation/plugging/migration). <b>Tracheal resection is NOT indicated!</b>'
+      }
+    }[st.air];
+
+    const kpis = [
+      { l: ru?'Сценарий':'Scenario', v:A.k1, c:'ac' },
+      { l: ru?'Решение':'Action', v:A.k2, c:A.cls==='bad'?'bad':'ok' },
+      { l: ru?'Порядок / запрет':'Sequence / Rule', v:A.k3, c:A.cls==='bad'?'bad':'warn' },
+      { l: ru?'Ориентир гл. 84':'Ch. 84 Note', v:A.k4, c:'pur' }
+    ];
+    document.getElementById('air-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    document.getElementById('air-rec').className = 'rec ' + A.cls;
+    document.getElementById('air-rec').innerHTML = `<h3>${ru?A.titleRu:A.titleEn}</h3><div>${ru?A.bodyRu:A.bodyEn}</div>`;
+
+    document.getElementById('air-rules-box').innerHTML = `
+      <div class="insp-t">${ru ? 'Опасные ловушки по гл. 84' : 'Key Ch. 84 Pitfalls'}</div>
+      <div>${ru
+        ? '• <b>ПДА + левая связка:</b> перед простой перевязкой исключайте мелкую переднюю атрезированную левую дугу (скрытую ДДА, которую НЕ видит КТ/МРТ!).<br>• <b>Трахеобронхомаляция (5–10%):</b> резекция трахеи при изолированной маляции <b>НЕ показана</b> (варианты: аортопексия, трахеостомия, шинирование, стенты).'
+        : '• <b>RAA + Left Ligamentum:</b> rule out a tiny anterior atretic left arch (hidden DAA invisible on CT/MRI) causing residual symptoms!<br>• <b>Tracheobronchomalacia (5–10%):</b> <b>tracheal resection is NOT indicated</b> (options: aortopexy, tracheostomy, external splint, internal stents).'}</div>
+    `;
+
+    document.getElementById('air-svg').innerHTML = `
+      <svg viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="20" width="200" height="62" rx="9" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="116" y="44" class="ntxt">${A.k1}</text>
+        <text x="116" y="61" class="nsub">${ru?'Оценка КТ + бронхоскопия':'CT + Bronchoscopy Assessment'}</text>
+        <line x1="216" y1="51" x2="248" y2="51" stroke="#64748b" stroke-width="2"/>
+        <polygon points="248,51 240,46 240,56" fill="#64748b"/>
+
+        <rect x="248" y="20" width="200" height="62" rx="9" fill="rgba(74,222,128,.09)" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="348" y="44" class="ntxt" style="fill:#4ade80">${A.k2}</text>
+        <text x="348" y="61" class="nsub">${A.k3}</text>
+        <line x1="448" y1="51" x2="480" y2="51" stroke="#64748b" stroke-width="2"/>
+        <polygon points="480,51 472,46 472,56" fill="#64748b"/>
+
+        <rect x="480" y="20" width="184" height="62" rx="9" fill="rgba(167,139,250,.09)" stroke="#a78bfa" stroke-width="1.5"/>
+        <text x="572" y="44" class="ntxt" style="fill:#a78bfa">${A.k4}</text>
+        <text x="572" y="61" class="nsub">${ru?'Контроль восстановления':'Recovery Monitoring'}</text>
+
+        <rect x="16" y="102" width="648" height="46" rx="9" fill="rgba(251,191,36,.08)" stroke="#fbbf24" stroke-width="1.2"/>
+        <text x="340" y="129" class="nsub" style="fill:var(--tx);font-weight:700">${ru?'Правило трахеи и сердца: внутрисердечный этап ВСЕГДА до реконструкции трахеи · При маляции резекция не проводится':'Heart–Airway Rule: Intracardiac repair ALWAYS precedes airway repair · Never resect isolated malacia'}</text>
+      </svg>`;
+  }
+
+  function renderOut() {
+    const ru = lang === 'ru';
+    const bars = ru ? [
+      { l:'ДДА: правая (задняя) дуга доминантна (75% vs 18% лев. / 7% равн.)', v:75, t:'75%', c:'var(--ac)' },
+      { l:'ПДА + левая связка: ретроэзофагеальная ЛПА (vs 34% зеркальное)', v:66, t:'66%', c:'var(--grn)' },
+      { l:'ДДА: атрезия дистальной левой дуги у впадения в нисх. аорту', v:34, t:'34%', c:'var(--amb)' },
+      { l:'Делеция 22q11 среди пациентов с сочетанным ВПС (ВПС в 12%)', v:20, t:'15–20%', c:'var(--pur)' },
+      { l:'Тяжёлая трахеобронхомаляция (хирургия/аортопексия у 2% [4/209])', v:10, t:'5–10% (2% оп.)', c:'var(--red)' },
+      { l:'Госпитальная летальность: кольца (с 1959 г., n=209) и PAS на ИК (n=34)', v:2, t:'0%', c:'var(--grn)' }
+    ] : [
+      { l:'DAA: Right (Posterior) Arch Dominant (vs 18% Left / 7% Equal)', v:75, t:'75%', c:'var(--ac)' },
+      { l:'RAA + Left Ligamentum: Retroesophageal LSCA (vs 34% Mirror)', v:66, t:'66%', c:'var(--grn)' },
+      { l:'DAA: Atretic Distal Left Arch at Descending Ao Insertion', v:34, t:'34%', c:'var(--amb)' },
+      { l:'22q11 Deletion Among Vascular Ring Patients w/ CHD (12% CHD)', v:20, t:'15–20%', c:'var(--pur)' },
+      { l:'Severe Tracheobronchomalacia (Aortopexy in 2% [4/209], <5%)', v:10, t:'5–10% (2% op)', c:'var(--red)' },
+      { l:'Hospital Mortality: Rings (post-1959, n=209) & PAS on CPB (n=34)', v:2, t:'0%', c:'var(--grn)' }
+    ];
+    document.getElementById('out-bars').innerHTML = bars.map(b =>
+      `<div class="bar-row"><div class="bar-top"><span>${b.l}</span><span style="color:${b.c};font-family:var(--mono)">${b.t}</span></div><div class="bar-track"><div class="bar-fill" style="width:${b.v}%;background:${b.c}"></div></div></div>`
+    ).join('');
+
+    const cards = ru ? [
+      { cls:'ok', h:'Опыт Backer et al. (209 колец, 1946–2003)', b:'После 1959 г. госпитальная летальность равна 0. Средняя длительность госпитализации снизилась до 3 дней. Только 4 пациентам (2%) потребовалась аортопексия через 2 мес – 4 года.' },
+      { cls:'pur', h:'Петля ЛА (PAS) на ИК (34 пациента)', b:'Срединная стернотомия с нормотермическим ИК на работающем сердце с 1985 г. дала 0% операционной летальности (в серии 1999 г. из 16 больных была 1 поздняя смерть от осложнений трахеальной хирургии).' },
+      { cls:'warn', h:'КТ (30 с) против МРТ (30–45 мин)', b:'КТ выполняется за 30 секунд без длительной седации, лучше оценивает трахею и паренхиму лёгких, но ни КТ, ни МРТ не визуализируют атрезированные дуги и артериальную связку.' },
+      { cls:'bad', h:'Мифы диагностики (барий и dysphagia lusoria)', b:'Рентгеноскопия с барием в основном оставлена (хотя норма исключает ДДА и ПДА+левая связка; PAS даёт уникальное переднее вдавление). Аберрантная ППА при левой дуге (0.5%) почти никогда не вызывает дисфагию.' }
+    ] : [
+      { cls:'ok', h:'Backer et al. Series (n = 209 Rings, 1946–2003)', b:'Zero hospital deaths since 1959. Mean length of stay dropped to 3 days. Only 4 patients (2%) required aortopexy 2 months to 4 years postoperatively.' },
+      { cls:'pur', h:'Pulmonary Artery Sling on CPB (n = 34)', b:'Median sternotomy with normothermic beating-heart CPB since 1985 yielded 0% operative mortality (initial 1999 report of 16 patients had 0 operative deaths and 1 late tracheal-reconstruction death).' },
+      { cls:'warn', h:'CT (30 s) vs MRI (30–45 min)', b:'Multislice CT takes ~30 s without prolonged sedation and better visualizes airways/lungs, yet neither CT nor MRI detects nonpatent atretic arches or the ligamentum.' },
+      { cls:'bad', h:'Diagnostic Caveats (Barium & Dysphagia Lusoria)', b:'Barium swallow is largely abandoned (though normal excludes DAA and RAA+left ligamentum; PAS uniquely indents the anterior esophagus). Aberrant RSCA + left arch (0.5%) rarely if ever causes dysphagia.' }
+    ];
+    document.getElementById('out-cards').innerHTML = cards.map(c =>
+      `<div class="rec ${c.cls}"><h3>${c.h}</h3><div>${c.b}</div></div>`
+    ).join('');
+  }
+
+  function applyLang() {
+    const ru = lang === 'ru';
+    document.getElementById('nav-back').textContent = ru ? '← К главе' : '← Back to Chapter';
+    document.getElementById('nav-title').textContent = ru ? 'Johns Hopkins Гл. 84 · Сосудистые кольца и петля ЛА' : 'Johns Hopkins Ch. 84 · Vascular Rings & PA Sling';
+    document.getElementById('btn-theme').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('btn-theme-hdr').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('hdr-title').textContent = ru ? 'Сосудистые кольца и петля легочной артерии: доступы и трахеобронхомаляция' : 'Vascular Rings & Pulmonary Artery Sling: Approaches & Tracheobronchomalacia';
+    document.getElementById('hdr-sub').textContent = ru
+      ? 'Интерактивный клинический модуль по главе 84 (Backer, Monge, Russell · Рис. 84-1–84-25)'
+      : 'Interactive clinical module for Ch. 84 (Backer, Monge, Russell · Figs. 84-1–84-25)';
+    document.getElementById('tab-ring-btn').textContent = ru ? '1. Варианты колец и выбор доступа (Рис. 84-25)' : '1. Ring Variants & Approach (Fig. 84-25)';
+    document.getElementById('tab-air-btn').textContent = ru ? '2. Трахея, Коммерелль и трахеобронхомаляция' : '2. Trachea, Kommerell & Malacia';
+    document.getElementById('tab-out-btn').textContent = ru ? '3. Эпидемиология и исходы (n=209 / PAS n=34)' : '3. Epidemiology & Outcomes (n=209 / PAS n=34)';
+    document.getElementById('ring-cfg-h').textContent = ru ? 'Анатомический вариант и ВПС' : 'Anatomic Variant & CHD';
+    document.getElementById('lbl-type').textContent = ru ? 'Анатомия дуги / кольца' : 'Arch / Ring Anatomy';
+    document.getElementById('lbl-chd').textContent = ru ? 'Сочетанный внутрисердечный ВПС (12%)' : 'Concomitant Intracardiac CHD (12%)';
+    document.getElementById('ring-res-h').textContent = ru ? 'Классификация, клиника и хирургический доступ' : 'Classification, Presentation & Approach';
+    document.getElementById('air-cfg-h').textContent = ru ? 'Клинический сценарий дыхательных путей' : 'Airway & Complex Scenario';
+    document.getElementById('lbl-scen').textContent = ru ? 'Специальная ситуация' : 'Clinical Scenario';
+    document.getElementById('air-res-h').textContent = ru ? 'Решение по дыхательным путям и технике' : 'Airway & Operative Decision';
+    document.getElementById('out-b-h').textContent = ru ? 'Ключевые показатели и статистика (гл. 84)' : 'Key Quantitative Benchmarks (Ch. 84)';
+    document.getElementById('out-c-h').textContent = ru ? 'Клинические ориентиры и диагностика' : 'Clinical & Imaging Takeaways';
+
+    const labels = {
+      ring: {
+        daa_r:[ru?'ДДА (правая доминантна · 75%)':'DAA (Right Dominant · 75%)'],
+        daa_l:[ru?'ДДА (левая доминантна · 18%)':'DAA (Left Dominant · 18%)'],
+        daa_bal:[ru?'ДДА равные (7%)':'Balanced DAA (7%)'],
+        raa_lig:[ru?'ПДА + левая связка':'RAA + Left Ligamentum'],
+        situs:[ru?'Situs inv. ЛДА + правая связка':'Situs Inv. LAA + Right Lig.'],
+        pas:[ru?'Петля ЛА (PAS)':'PA Sling (PAS)'],
+        innom:[ru?'Компрессия плечеголовн. стволом':'Innominate Artery Compression'],
+        abr:[ru?'Аберрантная ППА (левая дуга)':'Aberrant RSCA (Left Arch)']
+      },
+      chd: {
+        none:[ru?'Изолированное кольцо':'Isolated Ring'],
+        yes:[ru?'Есть ВПС (ДМЖП/ТФ · риск 22q11)':'CHD Present (VSD/TOF · 22q11)']
+      },
+      air: {
+        pas_short:[ru?'PAS + короткий стеноз (< 6 колец)':'PAS + Short Stenosis (< 6 Rings)'],
+        pas_long:[ru?'PAS + длинный стеноз трахеи':'PAS + Long-Segment Stenosis'],
+        kom:[ru?'Дивертикул Коммерелля (ПДА)':'Kommerell Diverticulum (RAA)'],
+        tbm_early:[ru?'Шумное дыхание < 2–3 нед после опер.':'Early Noisy Breathing (< 2–3 Wk)'],
+        tbm_late:[ru?'Нет улучшения > 2–3 нед / дистресс':'Persistent > 2–3 Wk / Distress']
+      }
+    };
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      if (!labels[k]) return;
+      g.querySelectorAll('button').forEach(b => {
+        if (labels[k][b.dataset.v]) b.textContent = labels[k][b.dataset.v][0];
+      });
+    });
+
+    renderRing();
+    renderAir();
+    renderOut();
+    postHeight();
+  }
+
+  function syncSegs() {
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      g.querySelectorAll('button').forEach(b => b.classList.toggle('on', st[k] === b.dataset.v));
+    });
+  }
+
+  document.querySelectorAll('.seg').forEach(g => {
+    const k = g.dataset.k;
+    g.querySelectorAll('button').forEach(b => b.onclick = () => {
+      st[k] = b.dataset.v;
+      syncSegs();
+      if (k === 'air') renderAir(); else renderRing();
+      postHeight();
+    });
+  });
+
+  function setTheme(t) {
+    curTheme = themes.includes(t) ? t : 'dark';
+    document.documentElement.className = curTheme === 'dark' ? '' : curTheme;
+  }
+  function cycleTheme() { setTheme(themes[(themes.indexOf(curTheme)+1)%themes.length]); }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try { window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'vascular-rings-pas-simulator' }, '*'); } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['ring','air','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-ring-btn').onclick = () => activateTab('ring');
+  document.getElementById('tab-air-btn').onclick = () => activateTab('air');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['ring','air','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

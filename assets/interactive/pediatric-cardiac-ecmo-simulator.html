@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pediatric Cardiac ECMO &amp; Circuit Safety Simulator (Ch. 87)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.grid{display:grid;grid-template-columns:340px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:105px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:7px 9px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.rng{width:100%;accent-color:var(--ac);cursor:pointer}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:12.5px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec.ac{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.07)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:580px}
+.ntxt{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.4px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;flex-direction:column;gap:4px}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;gap:8px;flex-wrap:wrap}
+.bar-track{height:10px;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+@media(pointer:coarse){.bt,.tab-btn,.seg button{min-height:44px}}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=books/cardiac-surgery/johns-hopkins&amp;chapter=chapter-87.md" id="nav-back">← К главе</a>
+    <div class="nm-t" id="nav-title">Johns Hopkins Гл. 87 · ЭКМО в детской кардиохирургии</div>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">Тема</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Педиатрическая кардиальная ЭКМО: выбор режима, шунты и безопасность контура</h1>
+      <p id="hdr-sub">Интерактивный клинический модуль по главе 87 (Karamlou, McMullan, Baden, Jeffries, Cohen · Рис. 87-1–87-7)</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">Тема</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-mode-btn">1. Выбор режима (VA / VV / eCPR), шунты и разгрузка ЛЖ</button>
+    <button class="tab-btn" id="tab-circ-btn">2. Насосы, давление оксигенатора, антикоагуляция и питание</button>
+    <button class="tab-btn" id="tab-out-btn">3. Противопоказания, неврология и исходы</button>
+  </div>
+
+  <!-- TAB 1: MODE, SHUNTS, LV VENT -->
+  <div class="tab-pane on" id="pane-mode">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p1-h2">Клинический сценарий подключения</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-scen">Выберите клиническую ситуацию</div>
+          <div class="seg" data-k="mode">
+            <button class="on ac" data-v="postop" id="m-postop">Посткардиотомный СМВ</button>
+            <button class="bad" data-v="ecpr" id="m-ecpr">Экстренная eCPR</button>
+            <button class="pur" data-v="mbt_hyp" id="m-mbt">мБТШ + гипоксемия</button>
+            <button class="warn" data-v="sano" id="m-sano">Норвуд + СМВ (Сано)</button>
+            <button class="ok" data-v="vv_phtn" id="m-vv">ВВ-ЭКМО (ЛГ / вирус)</button>
+            <button class="bad" data-v="severe_ai" id="m-ai">Тяжёлая АН + дилатация ЛЖ</button>
+          </div>
+        </div>
+        <div class="insp" id="mode-cann"></div>
+      </div>
+      <div class="pnl">
+        <div class="kpis" id="mode-kpis"></div>
+        <div class="svg-wrap" id="mode-svg"></div>
+        <div class="rec" id="mode-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CIRCUIT SAFETY, PUMPS, ANTICOAG, FEEDING -->
+  <div class="tab-pane" id="pane-circ">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p2-h2">Контур, насосы, антикоагуляция и питание</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-press">Преоксигенаторное давление (мм рт. ст.): <span id="press-val" style="color:var(--ac)">280</span></div>
+          <input class="rng" type="range" id="rng-press" min="150" max="650" step="10" value="280">
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-pump">Тип насоса и контур</div>
+          <div class="seg" data-k="pump">
+            <button class="on ac" data-v="centrif" id="pm-cent">Центрифужный + Quadrox</button>
+            <button class="warn" data-v="roller" id="pm-roll">Роликовый + резервуар</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-ac">Антикоагуляция / питание</div>
+          <div class="seg" data-k="ac">
+            <button class="on ok" data-v="hep" id="ac-hep">Гепарин (ACT 180–220 с)</button>
+            <button class="warn" data-v="hit" id="ac-hit">ГИТ → Аргатробан</button>
+            <button class="pur" data-v="bleed" id="ac-bld">Кровотечение (Amicar/Nafamostat)</button>
+            <button class="ac" data-v="feed" id="ac-feed">Питание ASPEN и липиды</button>
+          </div>
+        </div>
+      </div>
+      <div class="pnl">
+        <div class="kpis" id="circ-kpis"></div>
+        <div class="rec" id="press-rec"></div>
+        <div class="rec" id="ac-rec"></div>
+        <div class="insp" id="circ-bridge"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: CONTRAINDICATIONS & OUTCOMES -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="p3-out-h2">Выживаемость по сериям (Глава 87)</h2>
+        <div class="bars" id="out-bars"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="p3-lim-h2">Противопоказания, риск-факторы и неврология</h2>
+        <div class="rec bad" id="out-contra"></div>
+        <div class="insp" id="out-risks"></div>
+        <div class="insp" id="out-neuro"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'en' ? 'en' : 'ru';
+  const themes = ['dark','light','oled'];
+  let curTheme = 'dark';
+  const st = { mode:'postop', press:280, pump:'centrif', ac:'hep' };
+
+  const MODES = {
+    postop: {
+      cls:'ac', modRu:'ВА-ЭКМО (открытая/шейная)', modEn:'VA-ECMO (Central / Cervical)',
+      flowRu:'100–150 мл/кг/мин', flowEn:'100–150 mL/kg/min',
+      ventRu:'ИВЛ FiO2 ~ 40% (коронары!)', ventEn:'Vent FiO2 ~40% (Coronaries!)',
+      keyRu:'Срочная ЧПЭхо до старта', keyEn:'Mandatory Pre-ECMO TEE',
+      titRu:'Послеоперационный СМВ: исключить резидуальный дефект + ранняя ВА-ЭКМО',
+      titEn:'Postoperative LCOS: Rule Out Residual Lesion + Timely VA-ECMO',
+      bodyRu:'До подключения ВА-ЭКМО обязательна ЧПЭхоКГ для исключения резидуального порока (относительное противопоказание — коррекция в операционной/рентгеноперационной). Подключение в операционной даёт более высокую выживаемость (64% против 29% в ОРИТ, GOSH). Поддерживайте FiO2 на ИВЛ ~ 40%, так как коронарные артерии питаются преимущественно из выброса ЛЖ при неполном обходе.',
+      bodyEn:'Always perform TEE prior to VA-ECMO to rule out residual structural lesions (correctable in OR/cath lab). OR cannulation outperforms ICU cannulation (64% vs 29% survival, GOSH). Keep ventilator FiO2 ~40% because coronary blood flow derives predominantly from native LV ejection whenever partial LV output persists.',
+      cannRu:'<b>Аорта (открытая гр. клетка):</b> выше синотубулярного гребня, избегая створок АК; оценка тампонады/массажа сердца.<br><b>Периферия (младенец):</b> ПОСА (кончик у основания БЦС) + ПВЯВ (кавоатриальное соустье).<br><b>Бедро (крупные дети):</b> кончик в нисходящей аорте; боковой протез 5 мм (14F) / 8 мм (22F).',
+      cannEn:'<b>Ascending Ao (open chest):</b> above STJ, directed away from valve; allows tamponade check & direct massage.<br><b>Cervical (infants):</b> RCCA (tip at innominate base) + RIJV (cavoatrial junction).<br><b>Femoral (larger pts):</b> descending Ao tip; 5-mm (14F) or 8-mm (22F) side graft if small vessel.',
+      hasArterial:true, lvVent:true, shuntLabel:null
+    },
+    ecpr: {
+      cls:'bad', modRu:'Экстренная ВА-ЭКМО (eCPR)', modEn:'Rapid-Deployment VA-ECMO (eCPR)',
+      flowRu:'Развёртывание < 15 мин (< 5 мин сборка)', flowEn:'Deploy <15 min (<5 min prime)',
+      ventRu:'Гипотермия 34°C × 48 ч', ventEn:'Cool to 34°C for 48 Hours',
+      keyRu:'Boston: 51% · Toronto (≤95 мин): 30%', keyEn:'Boston: 51% · Toronto (≤95m): 30%',
+      titRu:'eCPR при остановке кровообращения: старт через 10 мин СЛР / 2 цикла препаратов',
+      titEn:'Resuscitative eCPR: Activate After 10 Min CPR or 2 Rounds Code Drugs',
+      bodyRu:'Контур быстрого развёртывания (~ 250 мл заполнения: покрытие Carmeda, центрифужный насос, Quadrox/Minimax, Bio-Probe, BioTrend) собирается и заполняется менее чем за 5 мин. Больных активно охлаждают до 34°C на 48 ч для нейропротекции. Центры eCPR обязаны иметь трансплантацию и VAD (до 11% требуют выхода).',
+      bodyEn:'Rapid-deployment circuit (~250 mL prime: Carmeda heparin-coated surface, centrifugal pump, Quadrox/Minimax hollow-fiber oxygenator, Bio-Probe, BioTrend) assembles/primes in <5 min. Actively cool to 34°C for 48 h for CNS protection. Centers need transplant/VAD exit options (required in up to 11%).',
+      cannRu:'<b>Длительность СЛР:</b> Kane (n=172) показал 51% выживаемость (75% POPC/PCPC ≤ 2) независимо от длительности, но Sivarajan выявил снижение выживаемости при ≥ 30 мин; лактат и низкий pH отражают риск.',
+      cannEn:'<b>CPR Duration:</b> Kane (n=172) achieved 51% survival (75% POPC/PCPC ≤2) regardless of CPR time, though Sivarajan showed disadvantage at ≥30 min; high lactate/low pH mark hypoperfusion.',
+      hasArterial:true, lvVent:true, shuntLabel:null
+    },
+    mbt_hyp: {
+      cls:'pur', modRu:'ВВ-ЭКМО (одна канюля в ПВЯВ)', modEn:'VV-ECMO (Single RIJV Cannula)',
+      flowRu:'Кровоток по мБТШ сохранён', flowEn:'mBT Shunt Flow Preserved',
+      ventRu:'ИВЛ в зоне ФОЕ (Рис. 87-3)', ventEn:'Lung-Protective at FRC (Fig. 87-3)',
+      keyRu:'Оставлять все шунты открытыми!', keyEn:'Leave All Shunts Open!',
+      titRu:'Модифицированный БТ-шунт (мБТШ) с гипоксемией / гиперреактивным ЛСС',
+      titEn:'Modified Blalock-Taussig Shunt with Hypoxemia or Reactive PVR',
+      bodyRu:'При гипоксемии или гиперреактивном лёгочном русле у пациента с мБТШ авторы оставляют шунт открытым и выбирают ВВ-ЭКМО через одну канюлю в внутренней яремной вене — присутствие венозной канюли не нарушает кровоток по шунту и не жертвует сонной артерией.',
+      bodyEn:'For hypoxemia or hyperactive pulmonary vasculature with an mBT shunt (or low saturations in palliated HLHS), keep all shunts open and choose single-cannula VV-ECMO via the internal jugular vein—preserving shunt hemodynamics and arterial vessels.',
+      cannRu:'<b>Двухпросветная бикавальная канюля:</b> кончик в/вблизи НПВ под Эхо-наведением, боковой порт возврата в ПП; модели < 5 кг снижают рециркуляцию.',
+      cannEn:'<b>Dual-Lumen Bicaval Cannula:</b> echo-guided RIJV placement with SVC/IVC drainage and atrial reinfusion port (<5 kg wire-reinforced models emerging).',
+      hasArterial:false, lvVent:false, shuntLabel:'mBTS'
+    },
+    sano: {
+      cls:'warn', modRu:'Шейная ВА-ЭКМО (предпочт. Сано)', modEn:'Cervical VA-ECMO (Sano Preferred)',
+      flowRu:'Высокий расход (паралл. круги)', flowEn:'Higher Flow (Parallel Circ.)',
+      ventRu:'FiO2 ~ 40%; шунт открыт', ventEn:'FiO2 ~40%; Shunt Left Open',
+      keyRu:'Шунт Сано не зависит от шеи', keyEn:'Sano Unchanged by Neck Cannula',
+      titRu:'Синдром малого выброса после Норвуда (СГЛОС): ВА-ЭКМО + открытый шунт',
+      titEn:'Post-Norwood HLHS Low Cardiac Output: Cervical VA-ECMO + Sano Shunt',
+      bodyRu:'При СМВ после операции Норвуда необходима ВА-ЭКМО с оставлением системно-лёгочного шунта открытым (расход выше стандартных 100–150 мл/кг/мин из-за параллельного кровотока). Авторы предпочитают шунт Сано (бесклапанный кондуит ПЖ–ЛА), на который артериальная шейная канюля не влияет. При рутинном переводе в VAD в операционной (Shen, n=23) госпитальная выживаемость составила 87%.',
+      bodyEn:'Post-Norwood LCOS requires VA-ECMO (leave shunt open; higher flows >100–150 mL/kg/min needed for parallel circulation). Authors favor the valveless RV-to-PA "Sano shunt", which is unaffected by cervical arterial cannulation. Routine OR CPB→VAD conversion (Shen, n=23) yielded 87% hospital survival.',
+      cannRu:'<b>Уязвимость мозга при гипоксемии:</b> у всех пациентов после Норвуда снижение системного выброса резко ухудшает доставку O2 в мозг.',
+      cannEn:'<b>Hypoxemic Brain Vulnerability:</b> in Norwood anatomy, any drop in systemic output sharply compromises cerebral oxygen delivery.',
+      hasArterial:true, lvVent:false, shuntLabel:'Sano'
+    },
+    vv_phtn: {
+      cls:'ok', modRu:'ВВ-ЭКМО (одна канюля)', modEn:'VV-ECMO (Single Venous Cannula)',
+      flowRu:'Не меняет АД напрямую', flowEn:'Does Not Directly Alter BP',
+      ventRu:'ФОЕ = минимум ЛСС (Рис. 87-3)', ventEn:'FRC = Nadir of PVR (Fig. 87-3)',
+      keyRu:'Imamura: 95% выживаемость', keyEn:'Imamura: 95% Survival',
+      titRu:'Лёгочная гипертензия и вирусная пневмония при синих ВПС: 4 плюса ВВ-ЭКМО',
+      titEn:'Pulmonary Hypertension & Viral Pneumonia in Cyanotic CHD: VV-ECMO',
+      bodyRu:'Преимущества ВВ-ЭКМО: (1) одна венозная канюля (без жертвы артериями), (2) сохранён физиологический пульсирующий кровоток, (3) лёгочное русло и (4) миокард перфузируются богатой O2 кровью. Это устраняет респираторный ацидоз, снижает ЛСС и быстро уменьшает потребность в инотропах. В серии Imamura (10 пневмоний + 8 снижений ЛК) выживаемость 95%.',
+      bodyEn:'Four VV-ECMO advantages: (1) single venous cannula sparing arteries, (2) preserved pulsatile flow, (3) O2-rich pulmonary vascular perfusion, and (4) O2-rich myocardial perfusion—reversing acidosis, dropping PVR, and cutting inotropes (Imamura: 95% survival in 18 patients).',
+      cannRu:'<b>Отлучение от ВВ-ЭКМО:</b> при улучшении R-ОГК, механики лёгких, ЛСС и функции ПЖ перекрывают подачу газа (cap trial); полезны iNO и иФДЭ-5.',
+      cannEn:'<b>Weaning VV-ECMO:</b> cap gas source once CXR, mechanics, PVR, and RV function improve; iNO or PDE-5 inhibitors aid transition.',
+      hasArterial:false, lvVent:false, shuntLabel:null
+    },
+    severe_ai: {
+      cls:'bad', modRu:'ОСТОРОЖНО: рециркуляция при АН!', modEn:'CAUTION: Severe AI Recirculation!',
+      flowRu:'Вент ЛЖ бесполезен при АН', flowEn:'LV Vent Fails in Severe AI',
+      ventRu:'Приоритет — пластика/ПАК', ventEn:'Prioritize AV Repair / Replacement',
+      keyRu:'Не дренировать при выраж. АН!', keyEn:'Avoid LV Vent in Severe AI!',
+      titRu:'Дилатация ЛЖ при депрессии миокарда против выраженной аортальной недостаточности',
+      titEn:'LV Decompression (Fig. 87-2) vs Contraindication in Severe Aortic Insufficiency',
+      bodyRu:'При тяжёлой дисфункции ЛЖ без АН ранняя разгрузка ЛЖ (баллонная/лезвийная септостомия при закрытой груди, канюля в ЛП/ушко/правые ЛВ или септэктомия при открытой груди, чрескожный вент Cheung) предотвращает отёк лёгких и защищает коронарный кровоток. НО при тяжёлой аортальной недостаточности дренаж ЛЖ создаёт замкнутый круг «рециркуляции» — ЭКМО может быть противопоказана в пользу коррекции/протезирования АК.',
+      bodyEn:'For severe LV depression without AI, prompt LV decompression (bedside PFO balloon / blade septostomy, percutaneous vent, or surgical LA vent/septectomy) prevents fulminant pulmonary edema and protects coronary oxygenation. However, in severe AI, LV decompression creates a futile "recirculation" circuit—favor AVR/repair over ECMO.',
+      cannRu:'<b>Риск воздушной эмболии:</b> линии декомпрессии ЛЖ требуют бдительности персонала, так как могут подсасывать воздух в венозную магистраль ЭКМО.',
+      cannEn:'<b>Air Risk:</b> LV decompression lines can introduce air into the venous limb; ECMO specialists must monitor closely.',
+      hasArterial:true, lvVent:true, shuntLabel:'AI!'
+    }
+  };
+
+  function drawModeSVG(d) {
+    const ru = lang === 'ru';
+    return `<svg viewBox="0 0 620 215" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="mB" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#38bdf8"/></marker>
+        <marker id="mR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#f87171"/></marker>
+      </defs>
+      <!-- Patient box -->
+      <rect x="20" y="34" width="145" height="145" rx="12" fill="rgba(56,189,248,0.08)" stroke="#283952"/>
+      <text class="ntxt" x="92" y="58">${ru?'Пациент':'Patient'}</text>
+      <text class="nsub" x="92" y="80">${d.hasArterial?(ru?'Венозный забор: ПВЯВ/ПП':'Venous: RIJV / RA'):(ru?'Бикавальная ПВЯВ':'Dual-Lumen RIJV')}</text>
+      <text class="nsub" style="fill:${d.hasArterial?'#f87171':'#4ade80'};font-weight:700" x="92" y="102">${d.hasArterial?(ru?'Артерия: ПОСА / Ао':'Arterial: RCCA / Ao'):(ru?'Возврат в ПП (пульс сохр.)':'Return to RA (Pulsatile)')}</text>
+      ${d.shuntLabel ? `<rect x="44" y="118" width="96" height="22" rx="6" fill="rgba(251,191,36,0.18)" stroke="#fbbf24"/><text class="nsub" style="fill:#fbbf24;font-weight:700" x="92" y="133">${d.shuntLabel==='AI!'?(ru?'Тяж. АН → рецирк.!':'Severe AI Recirc.!'):(ru?'Шунт открыт: ':'Shunt Open: ')+d.shuntLabel}</text>` : ''}
+      ${d.lvVent ? `<rect x="44" y="146" width="96" height="22" rx="6" fill="rgba(167,139,250,0.16)" stroke="#a78bfa"/><text class="nsub" style="fill:#a78bfa;font-weight:700" x="92" y="161">${d.shuntLabel==='AI!'?(ru?'Вент ЛЖ ОПАСЕН':'LV Vent Avoid'):(ru?'Декомпр. ЛЖ/ЛП':'LV / LA Vent')}</text>` : ''}
+
+      <!-- Venous line to Bladder & Pump -->
+      <line x1="165" y1="68" x2="225" y2="68" stroke="#38bdf8" stroke-width="3" marker-end="url(#mB)"/>
+      <rect x="228" y="42" width="110" height="52" rx="9" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"/>
+      <text class="ntxt" x="283" y="64">${ru?'Резервуар + Насос':'Bladder + Pump'}</text>
+      <text class="nsub" x="283" y="80">${ru?'Ролик vs Центриф.':'Roller vs Centrifugal'}</text>
+
+      <!-- Pump to Oxygenator -->
+      <line x1="338" y1="68" x2="388" y2="68" stroke="#38bdf8" stroke-width="3" marker-end="url(#mB)"/>
+      <rect x="392" y="42" width="110" height="52" rx="9" fill="rgba(74,222,128,0.12)" stroke="#4ade80"/>
+      <text class="ntxt" x="447" y="64">${ru?'Оксигенатор':'Oxygenator'}</text>
+      <text class="nsub" x="447" y="80">${ru?'Quadrox / ~250 мл':'Quadrox / ~250 mL'}</text>
+
+      <!-- Heat Exchanger & Arterial Return -->
+      <path d="M447,94 L447,125 L392,148" fill="none" stroke="#f87171" stroke-width="2.5"/>
+      <rect x="275" y="124" width="116" height="48" rx="9" fill="rgba(248,113,113,0.12)" stroke="#f87171"/>
+      <text class="ntxt" x="333" y="145">${ru?'Теплообменник':'Heat Exchanger'}</text>
+      <text class="nsub" x="333" y="161">${ru?'+ детектор пузырьков':'+ Bubble Detector'}</text>
+      <line x1="275" y1="148" x2="167" y2="148" stroke="${d.hasArterial?'#f87171':'#4ade80'}" stroke-width="3" marker-end="url(#mR)"/>
+
+      <!-- Bridge -->
+      <line x1="210" y1="68" x2="210" y2="148" stroke="#fbbf24" stroke-width="2.4" stroke-dasharray="4,3"/>
+      <text class="nsub" style="fill:#fbbf24;font-weight:700" x="210" y="112">${ru?'Мостик':'Bridge'}</text>
+
+      <!-- Right note box -->
+      <rect x="514" y="34" width="96" height="145" rx="9" fill="rgba(15,23,42,0.55)" stroke="#283952"/>
+      <text class="ntxt" x="562" y="56">${ru?'Пороги':'Targets'}</text>
+      <text class="nsub" x="562" y="80">ACT 180–220 s</text>
+      <text class="nsub" x="562" y="102">${ru?'ПреОкс < 400':'PreOx < 400'}</text>
+      <text class="nsub" x="562" y="124">${ru?'Мостик 20–30 м':'Flash 20–30m'}</text>
+      <text class="nsub" x="562" y="146">${ru?'ИВЛ FiO2 40%':'Vent FiO2 40%'}</text>
+      <text class="nsub" x="562" y="168">${ru?'Питание 100–120':'100–120 kcal'}</text>
+    </svg>`;
+  }
+
+  function renderMode() {
+    const d = MODES[st.mode]; const ru = lang==='ru';
+    document.getElementById('mode-kpis').innerHTML = [
+      { l: ru?'Режим':'Support Mode', v: ru?d.modRu:d.modEn, c:d.cls },
+      { l: ru?'Перфузия / старт':'Flow / Deploy', v: ru?d.flowRu:d.flowEn, c:'ac' },
+      { l: ru?'ИВЛ / защита':'Vent / Protection', v: ru?d.ventRu:d.ventEn, c:d.cls==='bad'?'warn':'ok' },
+      { l: ru?'Ключевое правило':'Key Rule', v: ru?d.keyRu:d.keyEn, c:d.cls }
+    ].map(x=>`<div class="kpi"><div class="kpi-l">${x.l}</div><div class="kpi-v ${x.c}">${x.v}</div></div>`).join('');
+    document.getElementById('mode-svg').innerHTML = drawModeSVG(d);
+    document.getElementById('mode-rec').className = 'rec ' + d.cls;
+    document.getElementById('mode-rec').innerHTML = `<h3>${ru?d.titRu:d.titEn}</h3><p>${ru?d.bodyRu:d.bodyEn}</p>`;
+    document.getElementById('mode-cann').innerHTML = `<div class="insp-t">${ru?'Доступ и тактика':'Cannulation & Practical Notes'}</div><div>${ru?d.cannRu:d.cannEn}</div>`;
+  }
+
+  function renderCirc() {
+    const ru = lang==='ru'; const p = st.press;
+    document.getElementById('press-val').textContent = p;
+    let pCls = 'ok', pTitRu = 'Безопасная зона (< 400 мм рт. ст.)', pTitEn = 'Safe Preoxygenator Zone (< 400 mm Hg)';
+    let pBodyRu = 'Изолированный рост преоксигенаторного давления при нормальном постоксигенаторном указывает на тромбоз оксигенатора или перегиб магистрали.', pBodyEn = 'Isolated preoxygenator pressure rise with normal postoxygenator pressure indicates oxygenator thrombosis or line kinking.';
+    if (p > 600) { pCls='bad'; pTitRu='НЕМИНУЕМЫЙ РАЗРЫВ КОНТУРА (> 600 мм рт. ст.)!'; pTitEn='IMMINENT CIRCUIT DISRUPTION (> 600 mm Hg)!'; }
+    else if (p > 500) { pCls='bad'; pTitRu='ВЕРОЯТНЫЙ РАЗРЫВ КОНТУРА (> 500 мм рт. ст.)!'; pTitEn='PROBABLE CIRCUIT DISRUPTION (> 500 mm Hg)!'; }
+    else if (p > 400) { pCls='warn'; pTitRu='ПОВЫШЕННЫЙ РИСК РАЗРЫВА (> 400 мм рт. ст.)'; pTitEn='GREATER RISK OF DISRUPTION (> 400 mm Hg)'; }
+
+    const isCent = st.pump === 'centrif';
+    document.getElementById('circ-kpis').innerHTML = [
+      { l: ru?'ПреОкс. давление':'PreOx Pressure', v: p + (ru?' мм рт. ст.':' mm Hg'), c: pCls },
+      { l: ru?'Насос':'Pump', v: isCent ? (ru?'Центрифужный':'Centrifugal') : (ru?'Роликовый':'Roller'), c: isCent ? 'ac' : 'warn' },
+      { l: ru?'Ресурс / трасса':'Lifespan / Raceway', v: isCent ? (ru?'5–7 сут (фибрин)':'5–7 d (Fibrin)') : 'Super Tygon S-65 HL', c:'pur' },
+      { l: ru?'Заполнение (неон.)':'Prime (Neonate)', v: ru?'~ 2× ОЦК (0,5× взр.)':'~2× Blood Vol. (0.5× Ad.)', c:'ok' }
+    ].map(x=>`<div class="kpi"><div class="kpi-l">${x.l}</div><div class="kpi-v ${x.c}">${x.v}</div></div>`).join('');
+
+    const pumpNoteRu = isCent
+      ? '<b>Центрифужный насос</b> не зависит от гравитации, меньше травмирует кровь и останавливается при массивном воздухе, но чувствителен к пред/постнагрузке.'
+      : '<b>Роликовый насос</b> зависит от гравитационного дренажа, требует серворегуляции резервуара (92% центров США), но при отказе способен дать массивную воздушную эмболию и износ трубок (spallation).';
+    const pumpNoteEn = isCent
+      ? '<b>Centrifugal pump</b> is gravity-independent, causes less blood trauma, and stops on massive air, though sensitive to preload/afterload and negative-pressure hemolysis.'
+      : '<b>Roller pump</b> relies on gravity drainage and bladder servoregulation (92% US centers), but risks spallation and massive air embolism.';
+    document.getElementById('press-rec').className = 'rec ' + pCls;
+    document.getElementById('press-rec').innerHTML = `<h3>${ru?pTitRu:pTitEn}</h3><p>${ru?pBodyRu:pBodyEn} ${ru?pumpNoteRu:pumpNoteEn}</p>`;
+
+    const AC_MAP = {
+      hep: { c:'ok', tRu:'Нефракционированный гепарин и мониторинг ACT', tEn:'Unfractionated Heparin & ACT Titration',
+        bRu:'Болюс перед канюляцией <b>75–100 ЕД/кг</b>, затем инфузия с целевым <b>ACT 180–220 с</b>. В первые <b>24–48 ч</b> после операции держат нижнюю границу (или почти без гепарина) для гемостаза. > 50% гепарина инактивируется кровью/контуром; нейтрализуется протамином, но не блокирует тромбоциты (GPIIb/IIIa) и синтез тромбина. Контуры Carmeda / Duraflo II снижают дозу гепарина, но к 6–24 ч активация свёртывания выравнивается.',
+        bEn:'Initial bolus <b>75–100 U/kg</b>, then infusion keeping <b>ACT 180–220 s</b> (lower end or minimal heparin in first <b>24–48 h</b> post-op). >50% eliminated by blood/circuit; reversible by protamine but does not inhibit platelets or thrombin generation. Heparin-bonded circuits (Carmeda/Duraflo II) delay activation early (<6–24 h) and cut heparin needs.' },
+      hit: { c:'warn', tRu:'Гепарин-индуцированная тромбоцитопения (ГИТ) → Аргатробан', tEn:'Heparin-Induced Thrombocytopenia (HIT) → Argatroban',
+        bRu:'Обратимый прямой ингибитор тромбина: устраняет инициацию тромба и снижает образование тромбина; успешно применяется при вероятной ГИТ на ЭКМО (OHSU) и при ИК у сенсибилизированных младенцев.',
+        bEn:'Potent reversible direct thrombin inhibitor eliminating clot initiation and thrombin generation; used successfully in probable HIT on ECMO (OHSU) and during infant CPB.' },
+      bleed: { c:'pur', tRu:'Геморрагические осложнения: Amicar и Нафамостат', tEn:'Bleeding Control: Amicar (Aminocaproic Acid) & Nafamostat',
+        bRu:'<b>Аминокапроновая кислота (Amicar):</b> ингибирует фибринолиз, снижает частоту внутричерепных кровоизлияний и кровотечений, но <b>сокращает срок службы контура ЭКМО</b>.<br><b>Нафамостата мезилат:</b> снижает ACT пациента на <b>27 с</b> ниже контура (контроль кровотечения у <b>66%</b> из 12 новорождённых).',
+        bEn:'<b>Amicar:</b> lowers ICH and hemorrhagic complications on ECMO, with the caveat that it <b>shortens ECMO circuit lifespan</b>.<br><b>Nafamostat mesylate:</b> reduced patient ACT by <b>27 s</b> vs circuit and controlled bleeding in <b>66%</b> (12 newborns).' },
+      feed: { c:'ac', tRu:'Питание по ASPEN и правило отдельных жировых эмульсий', tEn:'ASPEN Nutrition & Separate Lipid Infusion Rule',
+        bRu:'Целевые нормы ASPEN для новорождённых: <b>100–120 ккал/кг/сут</b> и <b>3 г/кг/сут белка</b>. Энтеральное питание безопасно после стабилизации (67/77 новорождённых, даже при инфузии допамина 7–20 мкг/кг/мин). <b>Критично:</b> жировые эмульсии (3 мл/ч) за 24 ч расслаиваются, агглютинируют и оседают в контуре/оксигенаторе — вводить через <b>отдельный венозный доступ</b>!',
+        bEn:'ASPEN targets: <b>100–120 kcal/kg/day</b> and <b>3 g/kg/day protein</b>. Enteral feeds are well tolerated once stabilized (67/77 VA-ECMO neonates even on dopamine 7–20 µg/kg/min). <b>Critical:</b> IV fat emulsions (3 mL/h) layer and agglutinate in circuits by 24 h and worsen plasma leakage—<b>infuse via separate IV sites</b>!' }
+    }[st.ac];
+    document.getElementById('ac-rec').className = 'rec ' + AC_MAP.c;
+    document.getElementById('ac-rec').innerHTML = `<h3>${ru?AC_MAP.tRu:AC_MAP.tEn}</h3><p>${ru?AC_MAP.bRu:AC_MAP.bEn}</p>`;
+    document.getElementById('circ-bridge').innerHTML = ru
+      ? '<div class="insp-t">Мостик (The Bridge), теплообменник и детекторы</div><div>При штатной работе мостик пережат и промывается (<b>flashing</b>) каждые <b>20–30 мин</b>; АВ-сброс снижает мозговую доставку O2 (риск реперфузионного повреждения). Поломки теплообменников — <b>1–2%</b> (утечка воды на коннекторах). Супер-тайгон S-65 HL в ролике и Carmeda CBAS снижают spallation и вымывание DEHP.</div>'
+      : '<div class="insp-t">Bridge Flushing, Heat Exchanger & Safety</div><div>Keep bridge clamped and flash every <b>20–30 min</b> to prevent stasis thrombosis (AV shunt transiently drops MAP/cerebral O2 delivery → reperfusion risk). Heat exchanger failure occurs in <b>1–2%</b>. Super Tygon S-65 HL in roller raceway and Carmeda CBAS reduce spallation & DEHP leakage.</div>';
+  }
+
+  function renderOutcomes() {
+    const ru = lang==='ru';
+    const OUT = [
+      { nRu:'Imamura (ВВ-ЭКМО, n = 18)', nEn:'Imamura (VV-ECMO, n = 18)', v:95, col:'#4ade80', tRu:'95% выжив. (пневмония / малый ЛК)', tEn:'95% survival (pneumonia / low PBF)' },
+      { nRu:'Shen (Норвуд VAD в операц., n = 23)', nEn:'Shen (Norwood OR VAD, n = 23)', v:87, col:'#34d399', tRu:'87% госп. выживаемость', tEn:'87% hospital survival' },
+      { nRu:'Duncan (Миокардит на ЭКМО, n = 12)', nEn:'Duncan (Myocarditis ECMO, n = 12)', v:83, col:'#38bdf8', tRu:'83% выжив. (47% восст., 33% перес.)', tEn:'83% survival (47% rec., 33% Tx)' },
+      { nRu:'Marx (Нехирург. ЭКМО)', nEn:'Marx (Non-Surgical ECMO)', v:67, col:'#a78bfa', tRu:'67% миокардит · 62% кардиомиопатия', tEn:'67% myocarditis · 62% CMP' },
+      { nRu:'GOSH Лондон (2Ж, n = 81)', nEn:'GOSH London (2V, n = 81)', v:64, col:'#38bdf8', tRu:'64% Опер. vs 29% ОРИТ (общ. 49%)', tEn:'64% OR vs 29% ICU (49% overall)' },
+      { nRu:'Kane eCPR Бостон (n = 172)', nEn:'Kane eCPR Boston (n = 172)', v:51, col:'#fbbf24', tRu:'51% выжив. (75% POPC/PCPC ≤ 2)', tEn:'51% survival (75% POPC/PCPC ≤2)' },
+      { nRu:'CHOP мост к Тх (n = 31) / Мельбурн', nEn:'CHOP Bridge-to-Tx (n=31) / Melbourne', v:48, col:'#fbbf24', tRu:'48% выжив. (до 1 126 ч) · Мельб. 33%→48%', tEn:'48% surv. (to 1,126h) · Melb. 33%→48%' },
+      { nRu:'CHOP общая (n = 137) / Toronto eCPR', nEn:'CHOP Overall (n=137) / Toronto eCPR', v:39, col:'#f87171', tRu:'39% общая (40% ПО) · Toronto ≤95м: 30%', tEn:'39% overall (40% post-op) · Tor ≤95m: 30%' }
+    ];
+    document.getElementById('out-bars').innerHTML = OUT.map(s=>`
+      <div class="bar-row">
+        <div class="bar-top">
+          <span>${ru?s.nRu:s.nEn}</span>
+          <span style="color:${s.col}">${ru?s.tRu:s.tEn}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${s.v}%;background:${s.col}"></div></div>
+      </div>`).join('');
+
+    document.getElementById('out-contra').innerHTML = ru
+      ? '<h3>Абсолютные противопоказания (ВА-ЭКМО)</h3><p>• Инкурабельное злокачественное заболевание;<br>• Далеко зашедшая полиорганная недостаточность;<br>• Экстремальная недоношенность;<br>• Тяжёлое поражение головного мозга / ЦНС (и ВЖК у респираторных новорождённых).</p>'
+      : '<h3>Absolute Contraindications (VA-ECMO)</h3><p>• Incurable malignancy;<br>• Advanced multisystem organ failure;<br>• Extreme prematurity;<br>• Severe neurologic / CNS damage (and preexisting ICH in respiratory neonates).</p>';
+
+    document.getElementById('out-risks').innerHTML = ru
+      ? '<div class="insp-t">Предикторы летальности (CHOP / GOSH)</div><div>Возраст <b>&lt; 1 мес</b>, мужской пол, длительность ИВЛ до ЭКМО и <b>почечная/печёночная дисфункция</b>. Наличие <b>единственного желудочка</b> и невозможность отхода от ИК в CHOP <i>не</i> предсказывали смерть. Дексаметазон (Griffin, n=59) улучшил лёгочный балл к 3-му дню без влияния на длительность (143,5 vs 160 ч).</div>'
+      : '<div class="insp-t">Mortality Risk Factors (CHOP / GOSH)</div><div>Age <b>&lt;1 month</b>, male gender, pre-ECMO ventilation duration, and <b>renal/hepatic dysfunction</b>. <b>Single-ventricle physiology</b> and CPB weaning failure did NOT predict mortality in CHOP. Dexamethasone RCT (Griffin, n=59) improved day-3 lung score without changing outcome (143.5 vs 160 h).</div>';
+
+    document.getElementById('out-neuro').innerHTML = ru
+      ? '<div class="insp-t">Неврологические исходы</div><div>Мичиган: судороги <b>14%</b>, очаги ЦНС <b>7%</b>. Hamrick (11 лет): полностью неврологически сохранны лишь <b>7 из 14</b> обследованных выживших (<b>13%</b> от 53 больных). Внедряются БИС и NIRS-нейромониторинг; УЗИ мозга выявляет лишь крупные кровоизлияния/инфаркты.</div>'
+      : '<div class="insp-t">Neurologic Sequelae</div><div>UMich: <b>14%</b> seizures, <b>7%</b> radiographic CNS injury. Hamrick (11 yr): only <b>7 of 14</b> evaluated survivors (<b>13%</b> of 53 patients) neurologically intact. BIS and NIRS monitoring are transitioning to ICU; cranial US misses subtle microvascular injury.</div>';
+  }
+
+  function applyLang() {
+    const ru = lang === 'ru';
+    document.getElementById('nav-back').textContent = ru ? '← К главе' : '← Back to Chapter';
+    document.getElementById('nav-title').textContent = ru ? 'Johns Hopkins Гл. 87 · ЭКМО в детской кардиохирургии' : 'Johns Hopkins Ch. 87 · Pediatric Cardiac ECMO';
+    document.getElementById('hdr-title').textContent = ru ? 'Педиатрическая кардиальная ЭКМО: выбор режима, шунты и безопасность контура' : 'Pediatric Cardiac ECMO: Mode Selection, Shunts & Circuit Safety';
+    document.getElementById('hdr-sub').textContent = ru ? 'Интерактивный клинический модуль по главе 87 (Karamlou, McMullan, Baden, Jeffries, Cohen · Рис. 87-1–87-7)' : 'Interactive clinical module for Ch. 87 (Karamlou, McMullan, Baden, Jeffries, Cohen · Figs. 87-1–87-7)';
+    document.getElementById('tab-mode-btn').textContent = ru ? '1. Выбор режима (VA / VV / eCPR), шунты и разгрузка ЛЖ' : '1. VA / VV / eCPR, Shunts & LV Vent';
+    document.getElementById('tab-circ-btn').textContent = ru ? '2. Насосы, давление оксигенатора, антикоагуляция и питание' : '2. Pumps, Pressures, Anticoagulation & Feeding';
+    document.getElementById('tab-out-btn').textContent = ru ? '3. Противопоказания, неврология и исходы' : '3. Contraindications, Neurology & Outcomes';
+    document.getElementById('p1-h2').textContent = ru ? 'Клинический сценарий подключения' : 'Clinical Initiation Scenario';
+    document.getElementById('lbl-scen').textContent = ru ? 'Выберите клиническую ситуацию' : 'Select Clinical Scenario';
+    document.getElementById('m-postop').textContent = ru ? 'Посткардиотомный СМВ' : 'Post-op LCOS';
+    document.getElementById('m-ecpr').textContent = ru ? 'Экстренная eCPR' : 'Rapid eCPR';
+    document.getElementById('m-mbt').textContent = ru ? 'мБТШ + гипоксемия' : 'mBT Shunt + Hypoxemia';
+    document.getElementById('m-sano').textContent = ru ? 'Норвуд + СМВ (Сано)' : 'Post-Norwood (Sano)';
+    document.getElementById('m-vv').textContent = ru ? 'ВВ-ЭКМО (ЛГ / вирус)' : 'VV-ECMO (PHTN / Viral)';
+    document.getElementById('m-ai').textContent = ru ? 'Тяжёлая АН + дилатация ЛЖ' : 'Severe AI + LV Distention';
+    document.getElementById('p2-h2').textContent = ru ? 'Контур, насосы, антикоагуляция и питание' : 'Circuit, Pumps, Anticoagulation & Nutrition';
+    document.getElementById('lbl-press').innerHTML = (ru ? 'Преоксигенаторное давление (мм рт. ст.): ' : 'Preoxygenator Pressure (mm Hg): ') + '<span id="press-val" style="color:var(--ac)">' + st.press + '</span>';
+    document.getElementById('lbl-pump').textContent = ru ? 'Тип насоса и контур' : 'Pump Type & Circuit';
+    document.getElementById('pm-cent').textContent = ru ? 'Центрифужный + Quadrox' : 'Centrifugal + Quadrox';
+    document.getElementById('pm-roll').textContent = ru ? 'Роликовый + резервуар' : 'Roller + Bladder Reservoir';
+    document.getElementById('lbl-ac').textContent = ru ? 'Антикоагуляция / питание' : 'Anticoagulation / Nutrition';
+    document.getElementById('ac-hep').textContent = ru ? 'Гепарин (ACT 180–220 с)' : 'Heparin (ACT 180–220 s)';
+    document.getElementById('ac-hit').textContent = ru ? 'ГИТ → Аргатробан' : 'HIT → Argatroban';
+    document.getElementById('ac-bld').textContent = ru ? 'Кровотечение (Amicar/Nafam.)' : 'Bleeding (Amicar/Nafam.)';
+    document.getElementById('ac-feed').textContent = ru ? 'Питание ASPEN и липиды' : 'ASPEN Feeding & Lipids';
+    document.getElementById('p3-out-h2').textContent = ru ? 'Выживаемость по сериям (Глава 87)' : 'Series Survival Benchmarks (Ch. 87)';
+    document.getElementById('p3-lim-h2').textContent = ru ? 'Противопоказания, риск-факторы и неврология' : 'Contraindications, Risk Factors & Neurology';
+    document.getElementById('btn-theme').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('btn-theme-hdr').textContent = ru ? 'Тема' : 'Theme';
+    renderMode();
+    renderCirc();
+    renderOutcomes();
+    postHeight();
+  }
+
+  function syncSegs() {
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      g.querySelectorAll('button').forEach(b => b.classList.toggle('on', st[k] === b.dataset.v));
+    });
+  }
+
+  document.querySelectorAll('.seg').forEach(g => {
+    const k = g.dataset.k;
+    g.querySelectorAll('button').forEach(b => b.onclick = () => {
+      st[k] = b.dataset.v;
+      syncSegs();
+      if (k === 'mode') renderMode(); else renderCirc();
+      postHeight();
+    });
+  });
+
+  document.getElementById('rng-press').oninput = e => {
+    st.press = parseInt(e.target.value, 10);
+    renderCirc();
+    postHeight();
+  };
+
+  function setTheme(t) {
+    curTheme = themes.includes(t) ? t : 'dark';
+    document.documentElement.className = curTheme === 'dark' ? '' : curTheme;
+  }
+  function cycleTheme() { setTheme(themes[(themes.indexOf(curTheme)+1)%themes.length]); }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try { window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'pediatric-cardiac-ecmo-simulator' }, '*'); } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['mode','circ','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-mode-btn').onclick = () => activateTab('mode');
+  document.getElementById('tab-circ-btn').onclick = () => activateTab('circ');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['mode','circ','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

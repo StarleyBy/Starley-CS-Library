@@ -697,6 +697,60 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-83.md",
+            "title": "83. Surgery for Congenital Coronary Artery Anomalies",
+            "russian": "83. Хирургия врождённых аномалий коронарных артерий",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-84.md",
+            "title": "84. Vascular Rings and Pulmonary Artery Sling",
+            "russian": "84. Сосудистые кольца и петля легочной артерии",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-85.md",
+            "title": "85. Ebstein's Anomaly",
+            "russian": "85. Аномалия Эбштейна",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-86.md",
+            "title": "86. Congenital Anomalies of the Sinuses of Valsalva and Aortico-Left Ventricular Tunnel",
+            "russian": "86. Врождённые аномалии синусов Вальсальвы и аорто-левожелудочковый тоннель",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-87.md",
+            "title": "87. Extracorporeal Membrane Oxygenation in Pediatric Cardiac Care",
+            "russian": "87. Экстракорпоральная мембранная оксигенация в детской кардиохирургии",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-88.md",
+            "title": "88. Ventricular Assist Devices in Children",
+            "russian": "88. Устройства вспомогательного кровообращения у детей",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       }

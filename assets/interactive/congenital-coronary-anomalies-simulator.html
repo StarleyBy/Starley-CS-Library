@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Congenital Coronary Artery Anomalies Simulator: ALCAPA, AAOCA &amp; Fistulas (Ch. 83)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.grid{display:grid;grid-template-columns:360px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:95px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:6px 8px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:13px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:610px}
+.ntxt{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.4px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;flex-direction:column;gap:3px}
+.bar-top{display:flex;justify-content:space-between;font-size:11.8px;font-weight:700}
+.bar-track{height:9px;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=books/cardiac-surgery/johns-hopkins&amp;chapter=chapter-83.md" id="nav-back">← К главе</a>
+    <div class="nm-t" id="nav-title">Johns Hopkins Гл. 83 · Аномалии коронарных артерий</div>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">Тема</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Врождённые аномалии коронарных артерий: ALCAPA, AAOCA и фистулы</h1>
+      <p id="hdr-sub">Интерактивный клинический модуль по главе 83 (Brothers &amp; Gaynor · Табл. 83-1, Рис. 83-1–83-20)</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">Тема</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-al-btn">1. ALCAPA: гемодинамика и операции</button>
+    <button class="tab-btn" id="tab-aa-btn">2. Межартериальный ход (AAOCA)</button>
+    <button class="tab-btn" id="tab-caf-btn">3. Коронарные фистулы и исходы</button>
+  </div>
+
+  <div class="tab-pane on" id="pane-al">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="al-cfg-h">Сценарий ALCAPA</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-hem">Возраст / давление ЛА / коллатерали</div>
+          <div class="seg" data-k="alHem">
+            <button data-v="ductal" class="ok on">Предуктальный / высокий ДЛА (ОАП/ДМЖП)</button>
+            <button data-v="poor" class="bad">Постдукт. падение ЛСС (мало коллатералей)</button>
+            <button data-v="rich" class="warn">Развитые коллатерали ПКА→ЛКА</button>
+            <button data-v="adult" class="pur">Позднее выявление у взрослого</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-sin">Анатомия устья в ЛА (Рис. 83-2)</div>
+          <div class="seg" data-k="alSin">
+            <button data-v="post_r" class="on">Правая часть заднего синуса</button>
+            <button data-v="post_l">Левая часть заднего синуса</button>
+            <button data-v="nonfac" class="warn">Передний неприлежащий / ветвь ЛА</button>
+          </div>
+        </div>
+        <div class="insp" id="al-mv-box"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="al-res-h">Кровоток, ЭКГ и выбор коррекции</h2>
+        <div class="kpis" id="al-kpis"></div>
+        <div class="svg-wrap" id="al-svg"></div>
+        <div class="rec" id="al-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="pane-aa">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="aa-cfg-h">Вариант аномального отхождения</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-aav">Сосуд и синус отхождения (Рис. 83-11)</div>
+          <div class="seg" data-k="aaVes">
+            <button data-v="lmca" class="bad on">Аномальная ЛКА из правого синуса</button>
+            <button data-v="rca" class="warn">Аномальная ПКА из левого синуса</button>
+            <button data-v="benign" class="ok">Кзади от Ао / кпереди от ЛА (Табл. 83-1)</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-aac">Ход стенки и клиника</div>
+          <div class="seg" data-k="aaCourse">
+            <button data-v="intra_sym" class="bad on">Интрамуральный + симптомы / аритмия</button>
+            <button data-v="intra_asym" class="warn">Интрамуральный, бессимптомный</button>
+            <button data-v="below_comm" class="ok">Интрамуральный НИЖЕ комиссуры АК</button>
+            <button data-v="non_intra">Межартериальный БЕЗ интрамурального хода</button>
+          </div>
+        </div>
+        <div class="insp" id="aa-diag-box"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="aa-res-h">Риск ВСС и хирургический выбор</h2>
+        <div class="kpis" id="aa-kpis"></div>
+        <div class="svg-wrap" id="aa-svg"></div>
+        <div class="rec" id="aa-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="pane-caf">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="caf-cfg-h">Анатомия коронарной фистулы</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-caf">Локализация и размер фистулы</div>
+          <div class="seg" data-k="cafType">
+            <button data-v="small" class="ok on">Очень мелкая бессимптомная</button>
+            <button data-v="dist_end">Дистальный конец (без миокарда ниже)</button>
+            <button data-v="mid_lad" class="warn">Средняя треть коронарной артерии</button>
+            <button data-v="chamb" class="pur">Дренаж в полость (ПЖ 39% / ПП 33%)</button>
+          </div>
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-drain">Направление сброса</div>
+          <div class="seg" data-k="cafDrain">
+            <button data-v="lr" class="on">Правые отделы (ПЖ/ПП/ЛА · Л→П, 92%)</button>
+            <button data-v="ll" class="warn">Левые отделы (ЛП/ЛЖ · Л→Л, 8%)</button>
+          </div>
+        </div>
+        <div class="insp" id="caf-out-bars"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="caf-res-h">Гемодинамика и методика закрытия</h2>
+        <div class="kpis" id="caf-kpis"></div>
+        <div class="svg-wrap" id="caf-svg"></div>
+        <div class="rec" id="caf-rec"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const Q = new URLSearchParams(window.location.search);
+  let lang = Q.get('lang') === 'en' ? 'en' : 'ru';
+  const themes = ['dark','light','oled'];
+  let curTheme = themes.includes(Q.get('theme')) ? Q.get('theme') : 'dark';
+
+  const st = {
+    alHem: 'ductal',
+    alSin: 'post_r',
+    aaVes: 'lmca',
+    aaCourse: 'intra_sym',
+    cafType: 'small',
+    cafDrain: 'lr'
+  };
+
+  function renderAl() {
+    const ru = lang === 'ru';
+    const H = {
+      ductal: {
+        flowRu:'Антеградная (ДЛА≈систем.)', flowEn:'Antegrade (High PA P)',
+        ecgRu:'Может быть в норме', ecgEn:'May appear normal',
+        urgRu:'Ранняя плановая / до закрытия', urgEn:'Before PDA/VSD closure',
+        cls:'warn',
+        titleRu:'Маскировка высоким давлением ЛА (ОАП / ДМЖП)',
+        titleEn:'Masked by Elevated PA Pressure (PDA / VSD)',
+        bodyRu:'До закрытия ОАП и падения ЛСС миокард ЛЖ перфузируется под высоким давлением ЛА. Опаснейшая ловушка: закрытие ОАП или ДМЖП без диагностики ALCAPA приводит к острой фатальной ишемии!',
+        bodyEn:'Before ductal closure or with PDA/VSD, elevated PA pressure maintains LV perfusion. Critical pitfall: closing the PDA/VSD without diagnosing ALCAPA causes fatal postoperative ischemia!'
+      },
+      poor: {
+        flowRu:'Низкое ДЛА + десатурация', flowEn:'Low-P Desaturated',
+        ecgRu:'Q и ↑ST I, aVL, V4–V6', ecgEn:'Q + ↑ST I, aVL, V4–V6',
+        urgRu:'СРОЧНО (стабил. ≥24 ч)', urgEn:'URGENT (stab ≥24 h)',
+        cls:'bad',
+        titleRu:'Дебют в 4–6 нед: инфаркт и тяжёлая СН (90% смерть к 1 г. без леч.)',
+        titleEn:'4–6 Wk Crisis: Infarction & CHF (90% 1-yr Untreated Mortality)',
+        bodyRu:'После падения ЛСС при слабых коллатералях развивается инфаркт переднебоковой стенки, СН и потливость при кормлении. При тяжёлой СН стабилизируют ≥ 24 ч (ИВЛ, инотропы, вазодилататоры) с готовностью LVAD/ЭКМО; затем срочная реимплантация.',
+        bodyEn:'When PVR drops without collaterals, desaturated low-pressure perfusion triggers anterolateral MI, feeding discomfort/diaphoresis, and CHF. Stabilize ≥ 24 hr (ventilation, inotropes, vasodilators; LVAD/ECMO ready), then perform prompt repair.'
+      },
+      rich: {
+        flowRu:'Обкрадывание ПКА→ЛКА→ЛА', flowEn:'RCA→LCA→MPA Steal',
+        ecgRu:'Гипертр./ИМ (I, aVL, V4–V6)', ecgEn:'Lateral MI / Dilation',
+        urgRu:'Своевременная (двухкорон.)', urgEn:'Prompt Dual-Coronary',
+        cls:'ok',
+        titleRu:'Лёгочно-коронарный синдром обкрадывания (увеличенная ПКА)',
+        titleEn:'Pulmonary–Coronary Steal (Dilated RCA + Retrograde Flow)',
+        bodyRu:'Развитые коллатерали поддерживают перфузию временно, но падение ЛСС создаёт ретроградный сброс в ствол ЛА и дилатацию ПКА, прогрессирующую дисфункцию ЛЖ и тяжёлую МР. Метод выбора — прямая реимплантация (7-0 Prolene).',
+        bodyEn:'Rich RCA→LCA collaterals sustain flow transiently, then low PVR creates retrograde LMCA→MPA steal, dilated RCA, progressive LV dysfunction, and severe MR. Direct aortic reimplantation (7-0 Prolene) is favored.'
+      },
+      adult: {
+        flowRu:'Коллатерали + обкрадывание', flowEn:'Collaterals + Steal',
+        ecgRu:'Боковые/нагрузочные', ecgEn:'Exertional / Lateral',
+        urgRu:'Планово (КШ ЛВГА)', urgEn:'Elective (LIMA + Ligation)',
+        cls:'pur',
+        titleRu:'Позднее выявление у взрослого: шунтирование ЛВГА + перевязка устья',
+        titleEn:'Adult Late Presentation: LIMA Bypass + Proximal Ligation',
+        bodyRu:'У редких взрослых с мощными коллатералями методом выбора является шунтирование левой внутренней грудной артерией (ЛВГА/LIMA) с лигированием проксимальной ЛКА у ЛА (низкий риск).',
+        bodyEn:'In rare surviving adults with extensive collaterals, elective LIMA bypass grafting combined with ligation of the proximal anomalous vessel is the low-risk procedure of choice.'
+      }
+    }[st.alHem];
+
+    let opKpi, opDetail;
+    if (st.alHem === 'adult') {
+      opKpi = ru ? 'ЛВГА + лигатура' : 'LIMA + Ligation';
+      opDetail = ru ? 'Шунтирование ЛВГА + перевязка устья' : 'LIMA CABG + proximal vessel ligation';
+    } else if (st.alSin === 'post_r') {
+      opKpi = ru ? 'Прямая реимпл. (Рис.83-3)' : 'Direct Reimpl. (Fig.83-3)';
+      opDetail = ru ? 'Широкая площадка ЛА → левый задний синус Ао (7-0 Prolene)' : 'Generous PA button → left posterior aortic sinus (7-0 Prolene)';
+    } else if (st.alSin === 'post_l') {
+      opKpi = ru ? 'Реимпл. / Такеучи' : 'Reimpl. / Takeuchi';
+      opDetail = ru ? 'Широкая площадка или удлинение стенкой ЛА; альтернатива — мод. Такеучи (4-мм PTFE)' : 'Large button or PA-wall tube extension; alt: Mod. Takeuchi (4-mm PTFE)';
+    } else {
+      opKpi = ru ? 'Трубка ЛА / Такеучи' : 'PA Tube / Takeuchi';
+      opDetail = ru ? 'Удлиняющая трубка из стенки ЛА (Рис. 83-4) или мод. Такеучи (5-мм АП-окно + 4-мм PTFE)' : 'PA-wall extension tube (Fig. 83-4) or Mod. Takeuchi (5-mm AP window + 4-mm PTFE)';
+    }
+
+    const kpis = [
+      { l: ru?'Кровоток ЛКА':'LMCA Flow', v: ru?H.flowRu:H.flowEn, c:H.cls==='bad'?'bad':'ac' },
+      { l: ru?'ЭКГ-подсказка':'ECG Clue', v: ru?H.ecgRu:H.ecgEn, c:'warn' },
+      { l: ru?'Срочность':'Timing', v: ru?H.urgRu:H.urgEn, c:H.cls==='bad'?'bad':'ok' },
+      { l: ru?'Операция':'Repair Choice', v: opKpi, c:'ok' }
+    ];
+    document.getElementById('al-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    document.getElementById('al-rec').className = 'rec ' + H.cls;
+    document.getElementById('al-rec').innerHTML = `<h3>${ru ? H.titleRu : H.titleEn}</h3><div>${ru ? H.bodyRu : H.bodyEn}<br><b>${ru?'Техника:':'Technique:'}</b> ${opDetail}.</div>`;
+
+    document.getElementById('al-mv-box').innerHTML = `
+      <div class="insp-t">${ru ? 'Митральная регургитация и запрет перевязки' : 'Mitral Valve Policy & Prohibition on Simple Ligation'}</div>
+      <div>${ru
+        ? '• <b>Первичная пластика МК обычно НЕ нужна:</b> после реваскуляризации в серии Lange норма ЛЖ у <b>95%</b>, МР ≤ лёгкой у <b>84%</b> (Vouhe: 100% норма ЛЖ >1 г., у 5/7 тяжёлая МР снизилась до лёгкой/отсутств.). При сохранении тяжёлой МР поздно — искать ишемию!<br>• <b>Простую перевязку НЕ выполнять:</b> летальность по Bunton <b>27% ранняя / 25% поздняя</b> (vs <b>0%</b> при двухкоронарной коррекции).'
+        : '• <b>Initial MV repair is generally NOT required:</b> after revascularization, Lange reported <b>95%</b> normal LV and <b>84%</b> only mild MR (Vouhe: 100% normal LV >1 yr, 5/7 severe MR improved). Late severe MR mandates ruling out ischemia!<br>• <b>NEVER perform simple ligation:</b> Bunton showed <b>27% early / 25% late mortality</b> vs <b>0%</b> with dual-coronary repair.'}</div>
+    `;
+
+    const stealCol = st.alHem==='poor'||st.alHem==='rich' ? '#f87171' : '#38bdf8';
+    document.getElementById('al-svg').innerHTML = `
+      <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="20" width="150" height="58" rx="9" fill="rgba(248,113,113,.09)" stroke="#f87171" stroke-width="1.5"/>
+        <text x="91" y="44" class="ntxt">${ru?'Аорта + ПКА':'Aorta + RCA'}</text>
+        <text x="91" y="61" class="nsub">${st.alHem==='rich'||st.alHem==='adult' ? (ru?'Расширена (коллатерали)':'Dilated (collaterals)') : (ru?'Системное давление':'Systemic pressure')}</text>
+        <line x1="166" y1="49" x2="206" y2="49" stroke="${stealCol}" stroke-width="2"/>
+        <polygon points="206,49 198,44 198,54" fill="${stealCol}"/>
+
+        <rect x="206" y="20" width="190" height="58" rx="9" fill="rgba(255,255,255,.03)" stroke="${stealCol}" stroke-width="1.7"/>
+        <text x="301" y="44" class="ntxt">${ru?'ЛКА / Миокард ЛЖ':'LMCA / LV Myocardium'}</text>
+        <text x="301" y="61" class="nsub">${ru?H.flowRu:H.flowEn}</text>
+        <line x1="396" y1="49" x2="436" y2="49" stroke="${stealCol}" stroke-width="2"/>
+        <polygon points="436,49 428,44 428,54" fill="${stealCol}"/>
+
+        <rect x="436" y="20" width="228" height="58" rx="9" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="550" y="44" class="ntxt">${ru?'Ствол ЛА (устье ЛКА)':'MPA (LMCA Origin)'}</text>
+        <text x="550" y="61" class="nsub">${st.alSin==='post_r'?(ru?'Правый задний синус (чаще)':'Rightward posterior facing'):(st.alSin==='post_l'?(ru?'Левый задний синус':'Leftward posterior facing'):(ru?'Передний / ветвь ЛА':'Nonfacing / Branch PA'))}</text>
+
+        <rect x="16" y="100" width="648" height="56" rx="9" fill="rgba(74,222,128,.08)" stroke="#4ade80" stroke-width="1.4"/>
+        <text x="340" y="123" class="ntxt" style="fill:#4ade80">${ru?'Итог тактики':'Surgical Target'}: ${opKpi}</text>
+        <text x="340" y="141" class="nsub">${opDetail} · ${ru?'Такеучи риски: лик/окклюзия баффла, надкл. стеноз ЛА':'Takeuchi risks: baffle leak/occlusion, supravalvar PA stenosis'}</text>
+      </svg>`;
+  }
+
+  function renderAa() {
+    const ru = lang === 'ru';
+    const isBenign = st.aaVes === 'benign';
+    let riskLabel, indicLabel, procKpi, recCls, recTitle, recBody;
+
+    if (isBenign) {
+      riskLabel = ru ? 'Низкий / Доброкач.' : 'Low / Benign';
+      indicLabel = ru ? 'Наблюдение' : 'Observe';
+      procKpi = ru ? 'Операция не нужна' : 'No Surgery Needed';
+      recCls = 'ok';
+      recTitle = ru ? 'Доброкачественный вариант (Табл. 83-1)' : 'Benign Course (Table 83-1)';
+      recBody = ru
+        ? 'Отхождение обеих артерий от одного синуса с ходом кзади от аорты или кпереди от легочной артерии обычно является доброкачественным и не сопровождается межартериальным сдавлением.'
+        : 'Single-sinus origin coursing posterior to the aorta or anterior to the pulmonary artery is generally benign without interarterial compression.';
+    } else {
+      const highLmca = st.aaVes === 'lmca';
+      riskLabel = highLmca ? (ru ? 'ВЫСОКИЙ (ВСС)' : 'HIGH (SCD)') : (ru ? 'Умеренный–выс.' : 'Significant');
+      if (st.aaCourse === 'intra_sym') {
+        indicLabel = ru ? 'ПОКАЗАНА ВСЕМ' : 'INDICATED (ALL)';
+        procKpi = ru ? 'Unroofing (8-0 Prolene)' : 'Unroofing (8-0 Prolene)';
+        recCls = 'bad';
+        recTitle = ru ? 'Абсолютное показание: симптоматичная интрамуральная аномалия' : 'Clear Indication: Symptomatic Interarterial/Intramural';
+        recBody = ru
+          ? `У пациента с симптомами ишемии или желудочковыми аритмиями операция показана независимо от сосуда. Метод выбора — <b>unroofing</b> (иссечение общей стенки + швы 8-0 Prolene; при близости к комиссуре АК — отсечение и ресуспензия с прокладкой, Рис. 83-12–83-14).`
+          : `Surgery is indicated for any patient with ischemia or ventricular arrhythmias. <b>Unroofing</b> is the procedure of choice (excise common wall, 8-0 Prolene intimal tack; takedown/pledgeted commissure resuspension if adjacent, Figs. 83-12–83-14).`;
+      } else if (st.aaCourse === 'intra_asym') {
+        indicLabel = highLmca ? (ru ? 'ПОКАЗАНА (ЛКА)' : 'INDICATED (LMCA)') : (ru ? 'ДИСКУТАБЕЛЬНО (ПКА)' : 'CONTROVERSIAL (RCA)');
+        procKpi = ru ? 'Unroofing (если опер.)' : 'Unroofing (if op)';
+        recCls = highLmca ? 'warn' : 'pur';
+        recTitle = highLmca
+          ? (ru ? 'Бессимптомная аномальная ЛКА из правого синуса: операция рекомендована' : 'Asymptomatic Anomalous LMCA: Surgery Agreed by Most')
+          : (ru ? 'Бессимптомная аномальная ПКА из левого синуса: тактика спорна' : 'Asymptomatic Anomalous RCA: Management Controversial');
+        recBody = highLmca
+          ? (ru ? 'Из-за высокого риска ВСС у детей и молодых атлетов большинство авторов рекомендуют <b>unroofing</b> даже при отсутствии симптомов. Помните: нормальный нагрузочный тест не гарантирует безопасность!' : 'Given the high SCD risk with anomalous LMCA, most advocate <b>unroofing</b> even when asymptomatic. A normal stress test does NOT guarantee safety!')
+          : (ru ? 'Тактика при бессимптомной ПКА остаётся спорной. Следует учитывать, что после unroofing по данным Brothers субклиническая ишемия сохранялась у <b>1/2</b> пациентов с ПКА (vs 1/8 с ЛКА).' : 'Asymptomatic anomalous RCA remains controversial. Note Brothers found post-unroofing subclinical ischemia in <b>1/2</b> of RCA patients vs 1/8 of LCA despite patent ostia.');
+      } else if (st.aaCourse === 'below_comm') {
+        indicLabel = highLmca ? (ru ? 'Показана (ЛКА)/симпт.' : 'Indicated (LMCA/Symp)') : (ru ? 'По симптомам' : 'By Symptoms');
+        procKpi = ru ? 'Нео-устье (без комиссуры)' : 'Neo-Ostium (No Takedown)';
+        recCls = 'ok';
+        recTitle = ru ? 'Ход НИЖЕ комиссуры АК: формирование нео-устья' : 'Course BELOW Valve Commissure: Neo-Ostium Creation';
+        recBody = ru
+          ? 'Когда интрамуральный сегмент проходит ниже комиссуры аортального клапана, по зонду вскрывают артерию на выходе в правильный синус и подшивают интиму — это <b>позволяет избежать отсечения и ресуспензии комиссуры</b>.'
+          : 'When the intramural segment passes below the aortic commissure, pass a probe into the correct sinus, open the artery at its exit, and suture intima directly—<b>avoiding commissure takedown and resuspension</b>.';
+      } else {
+        indicLabel = highLmca ? (ru ? 'Показана (ЛКА)/симпт.' : 'Indicated (LMCA/Symp)') : (ru ? 'По симптомам' : 'By Symptoms');
+        procKpi = ru ? 'Транслокация коронары / ЛА' : 'Coronary / PA Transloc.';
+        recCls = 'warn';
+        recTitle = ru ? 'Межартериальный БЕЗ интрамурального хода: транслокация (не КШ!)' : 'Non-Intramural Interarterial: Translocation (Avoid Pediatric CABG!)';
+        recBody = ru
+          ? 'При раздельных устьях без интрамурального сегмента используют <b>транслокацию (реимплантацию) коронарной кнопки</b> выше комиссуры либо при сближенных устьях — <b>транслокацию ствола ЛА к левой ЛА</b> (± заплата из перикарда). <b>КШ у детей не применяют</b> из-за плохой отдалённой проходимости.'
+          : 'Without an intramural course, options include <b>coronary button translocation/reimplantation</b> above the commissure or <b>MPA-to-LPA translocation</b> (± pericardial patch) for closely spaced ostia. <b>CABG is avoided in children</b> due to poor patency.';
+      }
+    }
+
+    const kpis = [
+      { l: ru?'Частота (AAOCA)':'Prevalence', v:'0.1–0.3%', c:'ac' },
+      { l: ru?'Риск ВСС':'SCD Risk', v: riskLabel, c:isBenign?'ok':'bad' },
+      { l: ru?'Показания':'Indication', v: indicLabel, c:isBenign?'ok':(st.aaCourse==='intra_sym'?'bad':'warn') },
+      { l: ru?'Операция':'Technique', v: procKpi, c:'ok' }
+    ];
+    document.getElementById('aa-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    document.getElementById('aa-rec').className = 'rec ' + recCls;
+    document.getElementById('aa-rec').innerHTML = `<h3>${recTitle}</h3><div>${recBody}</div>`;
+
+    document.getElementById('aa-diag-box').innerHTML = `
+      <div class="insp-t">${ru ? 'Диагностическая ловушка и наблюдение' : 'Diagnostic Pitfall & Follow-Up'}</div>
+      <div>${ru
+        ? '• <b>Одиночный стресс-тест НЕ исключает риск:</b> ишемия носит интермиттирующий характер; в исследовании Brothers лишь <b>1 из 9</b> симптоматичных детей имел патологическую пробу, и описана ВСС после отрицательных тестов.<br>• <b>Скрининг:</b> ТТЭхоКГ с цветным Допплером (направление тока в стенке Ао) + МРТ/КТ; ЭхоКГ-скрининг родственников 1-й линии.<br>• <b>После unroofing:</b> субклиническая ишемия по Brothers у <b>1/2 ПКА</b> и <b>1/8 ЛКА</b> несмотря на проходимые устья.'
+        : '• <b>Single stress test is unreliable:</b> ischemia is intermittent; in Brothers et al. only <b>1 of 9</b> symptomatic children had an abnormal maximal exercise test, and SCD occurs after negative stress tests.<br>• <b>Imaging & Screening:</b> TTE color Doppler (intramural aortic-wall flow direction) + MRI/CT; suggest Echo screening of 1st-degree relatives.<br>• <b>Post-unroofing:</b> Brothers found subclinical ischemia in <b>1/2 RCA</b> &amp; <b>1/8 LCA</b> despite echo-patent ostia.'}</div>
+    `;
+
+    document.getElementById('aa-svg').innerHTML = `
+      <svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="20" width="200" height="60" rx="9" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="116" y="44" class="ntxt">${isBenign ? (ru?'Не-межартериальный ход':'Non-Interarterial') : (st.aaVes==='lmca' ? (ru?'Аномальная ЛКА':'Anomalous LMCA') : (ru?'Аномальная ПКА':'Anomalous RCA'))}</text>
+        <text x="116" y="61" class="nsub">${isBenign ? (ru?'За Ао / перед ЛА':'Post. Ao / Ant. PA') : (ru?'Щелевидное устье + острый угол':'Slit ostium + acute takeoff')}</text>
+        <line x1="216" y1="50" x2="250" y2="50" stroke="#64748b" stroke-width="2"/>
+        <polygon points="250,50 242,45 242,55" fill="#64748b"/>
+
+        <rect x="250" y="20" width="190" height="60" rx="9" fill="rgba(255,255,255,.03)" stroke="${isBenign?'#4ade80':'#f87171'}" stroke-width="1.6"/>
+        <text x="345" y="44" class="ntxt">${ru?'Гемодинамика нагрузки':'Exertional Physiology'}</text>
+        <text x="345" y="61" class="nsub">${isBenign ? (ru?'Компрессии нет':'No compression') : (ru?'Сист. боковое сдавление → ВСС':'Systolic compression → SCD')}</text>
+        <line x1="440" y1="50" x2="474" y2="50" stroke="#64748b" stroke-width="2"/>
+        <polygon points="474,50 466,45 466,55" fill="#64748b"/>
+
+        <rect x="474" y="20" width="190" height="60" rx="9" fill="rgba(74,222,128,.09)" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="569" y="44" class="ntxt">${procKpi}</text>
+        <text x="569" y="61" class="nsub">${ru?'Избегать КШ у детей!':'Avoid CABG in children!'}</text>
+
+        <rect x="16" y="100" width="648" height="54" rx="9" fill="rgba(251,191,36,.08)" stroke="#fbbf24" stroke-width="1.3"/>
+        <text x="340" y="123" class="ntxt" style="fill:#fbbf24">${ru?'Предупреждение по нагрузочной пробе (Brothers et al.)':'Exercise Stress Test Caveat (Brothers et al.)'}</text>
+        <text x="340" y="140" class="nsub">${ru?'Лишь 1 из 9 симптоматичных детей имел положительную пробу · Отрицательный тест не исключает операцию при ЛКА!':'Only 1/9 symptomatic children had an abnormal stress test · Negative test never excludes risk!'}</text>
+      </svg>`;
+  }
+
+  function renderCaf() {
+    const ru = lang === 'ru';
+    const isLr = st.cafDrain === 'lr';
+    let indKpi, methKpi, cpbKpi, recCls, recTitle, recBody;
+
+    if (st.cafType === 'small') {
+      indKpi = ru ? 'Наблюдение' : 'Observe Closely';
+      methKpi = ru ? 'Тенденция к росту' : 'Serial Follow-Up';
+      cpbKpi = ru ? 'Не требуется' : 'Not Required';
+      recCls = 'ok';
+      recTitle = ru ? 'Очень мелкая бессимптомная фистула: наблюдение (Рис. 83-16)' : 'Very Small Asymptomatic Fistula: Close Follow-Up (Fig. 83-16)';
+      recBody = ru
+        ? 'Операция показана всем <b>симптоматичным</b> и бессимптомным с <b>умеренно-крупными</b> фистулами. Очень мелкие могут закрыться спонтанно, но чаще постепенно увеличиваются. Взрослые показания к спиралям у детей пока не определены.'
+        : 'Close all <b>symptomatic</b> and asymptomatic <b>moderate-to-large</b> fistulas. Tiny fistulas may close spontaneously yet typically enlarge slowly. Surgical closure remains preferred over coil embolization in most children.';
+    } else if (st.cafType === 'dist_end') {
+      indKpi = ru ? 'Плановое закрытие' : 'Elective Closure';
+      methKpi = ru ? 'Перевязка без ИК' : 'Off-Pump Ligation';
+      cpbKpi = ru ? 'ИК наготове' : 'CPB Standby';
+      recCls = 'ok';
+      recTitle = ru ? 'Дистальная концевая фистула: перевязка без ИК (Рис. 83-17)' : 'Distal End-Artery Fistula: Off-Pump Ligation (Fig. 83-17)';
+      recBody = ru
+        ? 'При отсутствии жизнеспособного миокарда дистальнее фистулы накладывают временную лигатуру сразу проксимальнее входа, оценивают ЭКГ и сердце на ишемию, затем завязывают и дублируют 2-й шов-лигатурой (контроль ЧПЭхоКГ; ИК в резерве).'
+        : 'When no viable myocardium lies distal to the fistula, place a temporary proximal ligature, monitor heart/ECG for ischemia, tie permanently + add a second suture ligature (TEE verification; keep CPB standby).';
+    } else if (st.cafType === 'mid_lad') {
+      indKpi = ru ? 'Показана (ИК)' : 'Indicated (CPB)';
+      methKpi = ru ? 'Под сосудом / изнутри' : 'Sub-LAD / Tangential';
+      cpbKpi = ru ? 'ДА (пережать при КП)' : 'YES (Compress w/ CP)';
+      recCls = 'warn';
+      recTitle = ru ? 'Средняя треть коронарной артерии: закрытие на ИК (Рис. 83-17, 83-18)' : 'Mid-Coronary Origin/Termination: On-Pump Repair (Figs. 83-17, 83-18)';
+      recBody = ru
+        ? 'На ИК (пережимать фистулу при антеградной КП или вводить ретроградную КП!): при впадении в области средней ПМЖВ накладывают <b>множественные П-швы на прокладках под артерией</b>; при отхождении от средней трети расширенную артерию вскрывают продольно, <b>ушивают устье изнутри</b> и закрывают сосуд первично (± КШ при нарушении дистального кровотока).'
+        : 'On CPB (compress fistula during antegrade cardioplegia or use retrograde CP): place <b>multiple pledgeted mattress sutures beneath mid-LAD</b> to preserve distal flow, OR perform <b>longitudinal epicardial arteriotomy</b>, oversew fistula origin inside lumen, and close artery primarily (± CABG if distal flow compromised).';
+    } else {
+      indKpi = ru ? 'Показана (ИК)' : 'Indicated (CPB)';
+      methKpi = ru ? 'Из ПП/ПЖ (Рис.83-20)' : 'Intracameral (Fig.83-20)';
+      cpbKpi = ru ? 'ДА (атриотомия ПП)' : 'YES (Right Atriotomy)';
+      recCls = 'pur';
+      recTitle = ru ? 'Впадение в полость сердца: транскамерное закрытие (Рис. 83-19, 83-20)' : 'Intracameral Termination: Right Atriotomy Closure (Figs. 83-19, 83-20)';
+      recBody = ru
+        ? 'После начала ИК и кардиоплегии (помогает локализовать устье) выполняют правую атриотомию и закрывают устье фистулы со стороны камеры <b>первичным швом или заплатой из перикарда</b>.'
+        : 'On CPB with cardioplegia (aids orifice localization), perform right atriotomy and close the fistulous termination directly <b>primarily or with a pericardial patch</b>.';
+    }
+
+    const kpis = [
+      { l: ru?'Гемодинамика':'Shunt Physiology', v: isLr?(ru?'Л→П (правые 92%)':'L→R (Right 92%)'):(ru?'Л→Л (как АН, 8%)':'L→L (AR-like 8%)'), c:isLr?'ac':'warn' },
+      { l: ru?'Тактика':'Strategy', v: indKpi, c:st.cafType==='small'?'ok':'warn' },
+      { l: ru?'Методика':'Approach', v: methKpi, c:'ok' },
+      { l: ru?'ИК / Защита':'CPB Requirement', v: cpbKpi, c:st.cafType==='small'||st.cafType==='dist_end'?'ok':'pur' }
+    ];
+    document.getElementById('caf-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k.l}</div><div class="kpi-v ${k.c}">${k.v}</div></div>`
+    ).join('');
+
+    document.getElementById('caf-rec').className = 'rec ' + recCls;
+    document.getElementById('caf-rec').innerHTML = `<h3>${recTitle}</h3><div>${recBody}<br><b>${ru?'Клиника:':'Clue:'}</b> ${isLr ? (ru?'непрерывный шум ниже точки ОАП (проксим. артерия расширена, дист. — норма)':'continuous murmur lower on sternal border than PDA (proximal vessel dilated, distal normal)') : (ru?'сброс в ЛП/ЛЖ → широкое пульсовое давление, имитирующее АН':'aortic runoff into LA/LV → wide pulse pressure mimicking AR')}.</div>`;
+
+    const drainBars = ru ? [
+      { l:'Впадение в ПЖ (Lowe n=286)', v:39, t:'39%', c:'var(--ac)' },
+      { l:'Впадение в ПП (риск ФП у взрослых)', v:33, t:'33%', c:'var(--grn)' },
+      { l:'Впадение в легочную артерию', v:20, t:'20%', c:'var(--amb)' },
+      { l:'Впадение в левые отделы (ЛП / ЛЖ)', v:8, t:'8% (Л→Л)', c:'var(--pur)' },
+      { l:'Летальность закрытия (Lowe 22 / Fernandes 56 / Mavroudis 17)', v:4, t:'0% смертей', c:'var(--grn)' }
+    ] : [
+      { l:'Right Ventricle Drainage (Lowe n=286)', v:39, t:'39%', c:'var(--ac)' },
+      { l:'Right Atrium Drainage (Adult AF risk)', v:33, t:'33%', c:'var(--grn)' },
+      { l:'Pulmonary Artery Drainage', v:20, t:'20%', c:'var(--amb)' },
+      { l:'Left Atrium / Ventricle Drainage', v:8, t:'8% (L→L)', c:'var(--pur)' },
+      { l:'Surgical Mortality (Lowe 22 / Fernandes 56 / Mavroudis 17)', v:4, t:'0% deaths', c:'var(--grn)' }
+    ];
+    document.getElementById('caf-out-bars').innerHTML = `
+      <div class="insp-t">${ru?'Частота локализаций (Lowe) и исходы':'Drainage Distribution (Lowe) & Surgical Results'}</div>
+      <div class="bars">${drainBars.map(b => `<div class="bar-row"><div class="bar-top"><span>${b.l}</span><span style="color:${b.c};font-family:var(--mono)">${b.t}</span></div><div class="bar-track"><div class="bar-fill" style="width:${b.v}%;background:${b.c}"></div></div></div>`).join('')}</div>
+    `;
+
+    document.getElementById('caf-svg').innerHTML = `
+      <svg viewBox="0 0 680 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="16" y="20" width="195" height="60" rx="9" fill="rgba(56,189,248,.1)" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="113" y="44" class="ntxt">${ru?'Проксимальная артерия':'Proximal Coronary'}</text>
+        <text x="113" y="61" class="nsub">${ru?'Расширена и удлинена (~1/2 ПКА)':'Dilated & elongated (~1/2 RCA)'}</text>
+        <line x1="211" y1="50" x2="246" y2="50" stroke="#64748b" stroke-width="2"/>
+        <polygon points="246,50 238,45 238,55" fill="#64748b"/>
+
+        <rect x="246" y="20" width="190" height="60" rx="9" fill="rgba(255,255,255,.03)" stroke="${isLr?'#4ade80':'#fbbf24'}" stroke-width="1.6"/>
+        <text x="341" y="44" class="ntxt">${ru?'Фистула и сброс':'Fistula & Shunt'}</text>
+        <text x="341" y="61" class="nsub">${isLr?(ru?'Артериовенозная (ПЖ/ПП/ЛА)':'Arteriovenous (RV/RA/PA)'):(ru?'Артериоартериальная (ЛП/ЛЖ)':'Arterioarterial (LA/LV)')}</text>
+        <line x1="436" y1="50" x2="471" y2="50" stroke="#64748b" stroke-width="2"/>
+        <polygon points="471,50 463,45 463,55" fill="#64748b"/>
+
+        <rect x="471" y="20" width="193" height="60" rx="9" fill="rgba(74,222,128,.09)" stroke="#4ade80" stroke-width="1.5"/>
+        <text x="567" y="44" class="ntxt">${methKpi}</text>
+        <text x="567" y="61" class="nsub">${ru?'Дистальное русло нормальное':'Distal vessel normal caliber'}</text>
+
+        <rect x="16" y="98" width="648" height="52" rx="9" fill="rgba(167,139,250,.08)" stroke="#a78bfa" stroke-width="1.3"/>
+        <text x="340" y="120" class="ntxt" style="fill:#a78bfa">${ru?'Правило перфузии и исходы':'Cardioplegia & Benchmark Rule'}</text>
+        <text x="340" y="137" class="nsub">${ru?'При ИК сжимать фистулу во время кардиоплегии · Эндоваскулярные спирали у детей не стандартизированы (предпочтительна хирургия)':'Compress fistula during cardioplegia on CPB · Pediatric coil criteria poorly defined (surgery favored)'}</text>
+      </svg>`;
+  }
+
+  function applyLang() {
+    const ru = lang === 'ru';
+    document.getElementById('nav-back').textContent = ru ? '← К главе' : '← Back to Chapter';
+    document.getElementById('nav-title').textContent = ru ? 'Johns Hopkins Гл. 83 · Аномалии коронарных артерий' : 'Johns Hopkins Ch. 83 · Coronary Artery Anomalies';
+    document.getElementById('btn-theme').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('btn-theme-hdr').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('hdr-title').textContent = ru ? 'Врождённые аномалии коронарных артерий: ALCAPA, AAOCA и фистулы' : 'Congenital Coronary Artery Anomalies: ALCAPA, AAOCA & Fistulas';
+    document.getElementById('hdr-sub').textContent = ru
+      ? 'Интерактивный клинический модуль по главе 83 (Brothers & Gaynor · Табл. 83-1, Рис. 83-1–83-20)'
+      : 'Interactive clinical module for Ch. 83 (Brothers & Gaynor · Table 83-1, Figs. 83-1–83-20)';
+    document.getElementById('tab-al-btn').textContent = ru ? '1. ALCAPA: гемодинамика и операции' : '1. ALCAPA: Physiology & Repair';
+    document.getElementById('tab-aa-btn').textContent = ru ? '2. Межартериальный ход (AAOCA)' : '2. Interarterial Course (AAOCA)';
+    document.getElementById('tab-caf-btn').textContent = ru ? '3. Коронарные фистулы и исходы' : '3. Coronary Fistulas & Outcomes';
+    document.getElementById('al-cfg-h').textContent = ru ? 'Сценарий ALCAPA' : 'ALCAPA Scenario';
+    document.getElementById('lbl-hem').textContent = ru ? 'Возраст / давление ЛА / коллатерали' : 'Age / PA Pressure / Collaterals';
+    document.getElementById('lbl-sin').textContent = ru ? 'Анатомия устья в ЛА (Рис. 83-2)' : 'MPA Ostial Location (Fig. 83-2)';
+    document.getElementById('al-res-h').textContent = ru ? 'Кровоток, ЭКГ и выбор коррекции' : 'Flow, ECG & Repair Choice';
+    document.getElementById('aa-cfg-h').textContent = ru ? 'Вариант аномального отхождения' : 'Anomalous Origin Variant';
+    document.getElementById('lbl-aav').textContent = ru ? 'Сосуд и синус отхождения (Рис. 83-11)' : 'Vessel & Sinus Origin (Fig. 83-11)';
+    document.getElementById('lbl-aac').textContent = ru ? 'Ход стенки и клиника' : 'Course & Clinical Status';
+    document.getElementById('aa-res-h').textContent = ru ? 'Риск ВСС и хирургический выбор' : 'SCD Risk & Surgical Choice';
+    document.getElementById('caf-cfg-h').textContent = ru ? 'Анатомия коронарной фистулы' : 'Coronary Fistula Anatomy';
+    document.getElementById('lbl-caf').textContent = ru ? 'Локализация и размер фистулы' : 'Fistula Location & Size';
+    document.getElementById('lbl-drain').textContent = ru ? 'Направление сброса' : 'Drainage / Shunt Direction';
+    document.getElementById('caf-res-h').textContent = ru ? 'Гемодинамика и методика закрытия' : 'Hemodynamics & Closure Technique';
+
+    const labels = {
+      alHem: {
+        ductal:[ru?'Предуктальный / высокий ДЛА (ОАП/ДМЖП)':'Pre-Ductal / High PA P (PDA/VSD)'],
+        poor:[ru?'Постдукт. падение ЛСС (мало коллатералей)':'Post-Ductal PVR Drop (Poor Collaterals)'],
+        rich:[ru?'Развитые коллатерали ПКА→ЛКА':'Rich RCA→LCA Collaterals'],
+        adult:[ru?'Позднее выявление у взрослого':'Adult Late Presentation']
+      },
+      alSin: {
+        post_r:[ru?'Правая часть заднего синуса':'Rightward Posterior Facing Sinus'],
+        post_l:[ru?'Левая часть заднего синуса':'Leftward Posterior Facing Sinus'],
+        nonfac:[ru?'Передний неприлежащий / ветвь ЛА':'Anterior Nonfacing / Branch PA']
+      },
+      aaVes: {
+        lmca:[ru?'Аномальная ЛКА из правого синуса':'Anomalous LMCA (Right Sinus)'],
+        rca:[ru?'Аномальная ПКА из левого синуса':'Anomalous RCA (Left Sinus)'],
+        benign:[ru?'Кзади от Ао / кпереди от ЛА (Табл. 83-1)':'Posterior Ao / Anterior PA (Table 83-1)']
+      },
+      aaCourse: {
+        intra_sym:[ru?'Интрамуральный + симптомы / аритмия':'Intramural + Symptoms / Arrhythmia'],
+        intra_asym:[ru?'Интрамуральный, бессимптомный':'Intramural, Asymptomatic'],
+        below_comm:[ru?'Интрамуральный НИЖЕ комиссуры АК':'Intramural BELOW Valve Commissure'],
+        non_intra:[ru?'Межартериальный БЕЗ интрамурального хода':'Interarterial (Non-Intramural)']
+      },
+      cafType: {
+        small:[ru?'Очень мелкая бессимптомная':'Tiny Asymptomatic'],
+        dist_end:[ru?'Дистальный конец (без миокарда ниже)':'Distal End-Artery (No Distal Myocardium)'],
+        mid_lad:[ru?'Средняя треть коронарной артерии':'Mid-Coronary Origin / Mid-LAD'],
+        chamb:[ru?'Дренаж в полость (ПЖ 39% / ПП 33%)':'Intracameral (RV 39% / RA 33%)']
+      },
+      cafDrain: {
+        lr:[ru?'Правые отделы (ПЖ/ПП/ЛА · Л→П, 92%)':'Right-Sided (RV/RA/PA · L→R, 92%)'],
+        ll:[ru?'Левые отделы (ЛП/ЛЖ · Л→Л, 8%)':'Left-Sided (LA/LV · L→L, 8%)']
+      }
+    };
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      if (!labels[k]) return;
+      g.querySelectorAll('button').forEach(b => {
+        if (labels[k][b.dataset.v]) b.textContent = labels[k][b.dataset.v][0];
+      });
+    });
+
+    renderAl();
+    renderAa();
+    renderCaf();
+    postHeight();
+  }
+
+  function syncSegs() {
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      g.querySelectorAll('button').forEach(b => b.classList.toggle('on', st[k] === b.dataset.v));
+    });
+  }
+
+  document.querySelectorAll('.seg').forEach(g => {
+    const k = g.dataset.k;
+    g.querySelectorAll('button').forEach(b => b.onclick = () => {
+      st[k] = b.dataset.v;
+      syncSegs();
+      if (k.startsWith('al')) renderAl();
+      else if (k.startsWith('aa')) renderAa();
+      else renderCaf();
+      postHeight();
+    });
+  });
+
+  function setTheme(t) {
+    curTheme = themes.includes(t) ? t : 'dark';
+    document.documentElement.className = curTheme === 'dark' ? '' : curTheme;
+  }
+  function cycleTheme() { setTheme(themes[(themes.indexOf(curTheme)+1)%themes.length]); }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try { window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'congenital-coronary-anomalies-simulator' }, '*'); } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['al','aa','caf'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-al-btn').onclick = () => activateTab('al');
+  document.getElementById('tab-aa-btn').onclick = () => activateTab('aa');
+  document.getElementById('tab-caf-btn').onclick = () => activateTab('caf');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['al','aa','caf'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>

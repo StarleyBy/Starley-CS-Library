@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ebstein's Anomaly Hemodynamics &amp; Surgical Repair Simulator (Ch. 85)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.grid{display:grid;grid-template-columns:340px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2)}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:95px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:7px 9px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:12.5px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.insp{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5}
+.insp-t{font-weight:700;color:var(--ac);margin-bottom:3px;font-size:12.5px}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:600px}
+.ntxt{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.4px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;flex-direction:column;gap:4px}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;gap:8px;flex-wrap:wrap}
+.bar-track{height:10px;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:860px){.cards2{grid-template-columns:1fr}}
+@media(pointer:coarse){.bt,.tab-btn,.seg button{min-height:44px}}
+</style>
+</head>
+<body>
+<nav class="nm">
+  <div class="nm-l">
+    <a class="bk" href="../../reader.html?book=books/cardiac-surgery/johns-hopkins&amp;chapter=chapter-85.md" id="nav-back">← К главе</a>
+    <div class="nm-t" id="nav-title">Johns Hopkins Гл. 85 · Аномалия Эбштейна</div>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">Тема</button>
+  </div>
+</nav>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">Аномалия Эбштейна: гемодинамика смещения створок и выбор хирургической коррекции</h1>
+      <p id="hdr-sub">Интерактивный клинический модуль по главе 85 (Hraška, Asfour, Photiadis · Рис. 85-1–85-8 · Таблица 85-1)</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU / EN</button>
+      <button class="bt" id="btn-theme-hdr">Тема</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-morph-btn">1. Спектр смещения и постнатальная гемодинамика</button>
+    <button class="tab-btn" id="tab-tech-btn">2. Конусная реконструкция и техники пластики</button>
+    <button class="tab-btn" id="tab-out-btn">3. Показания к операции и исходы (Таблица 85-1)</button>
+  </div>
+
+  <!-- TAB 1: MORPHOLOGY & HEMODYNAMICS -->
+  <div class="tab-pane on" id="pane-morph">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p1-h2">Степень смещения створок и клинический профиль</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-sev">Выберите фенотип аномалии Эбштейна</div>
+          <div class="seg" data-k="sev">
+            <button class="on ok" data-v="mild" id="s-mild">Лёгкое смещение</button>
+            <button class="warn" data-v="moderate" id="s-moderate">Умеренное + ОАП</button>
+            <button class="bad" data-v="severe" id="s-severe">Тяжёлое (функц. атрезия ЛА)</button>
+            <button class="pur" data-v="adult" id="s-adult">Подросток / взрослый (WPW)</button>
+          </div>
+        </div>
+        <div class="insp" id="morph-facts"></div>
+      </div>
+      <div class="pnl">
+        <div class="kpis" id="morph-kpis"></div>
+        <div class="svg-wrap" id="morph-svg"></div>
+        <div class="rec" id="morph-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SURGICAL TECHNIQUES -->
+  <div class="tab-pane" id="pane-tech">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="p2-h2">Выбор операции при аномалии Эбштейна</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-tech">Методика коррекции / паллиации</div>
+          <div class="seg" data-k="tech">
+            <button class="on ok" data-v="cone" id="t-cone">Конусная пластика (da Silva)</button>
+            <button data-v="danielson" id="t-danielson">Даниельсон (поперечная)</button>
+            <button data-v="carpentier" id="t-carpentier">Карпантье (продольная)</button>
+            <button class="pur" data-v="sebening" id="t-sebening">Зебенинг–Августин–Диарани</button>
+            <button class="bad" data-v="starnes" id="t-starnes">Исключение ПЖ (Starnes)</button>
+            <button class="warn" data-v="glenn" id="t-glenn">1,5-желудочковая + Гленн</button>
+            <button data-v="tvr" id="t-tvr">Протезирование ТК (TVR)</button>
+          </div>
+        </div>
+        <div class="insp" id="tech-safety"></div>
+      </div>
+      <div class="pnl">
+        <div class="kpis" id="tech-kpis"></div>
+        <div class="svg-wrap" id="tech-svg"></div>
+        <div class="rec" id="tech-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: INDICATIONS & OUTCOMES -->
+  <div class="tab-pane" id="pane-out">
+    <div class="cards2">
+      <div class="pnl">
+        <h2 id="p3-ind-h2">Показания к операции и антиаритмическая тактика</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl" id="lbl-ind">Клинический сценарий</div>
+          <div class="seg" data-k="ind">
+            <button class="on bad" data-v="neonate" id="i-neonate">Новорождённый (PGE1 / ИВЛ)</button>
+            <button class="warn" data-v="child" id="i-child">Ребёнок/взрослый (КТИ > 0,6)</button>
+            <button class="ok" data-v="asympt" id="i-asympt">Бессимптомный / ранний этап</button>
+            <button class="pur" data-v="arrh" id="i-arrh">Аритмии (WPW / ФП / ЭКС)</button>
+          </div>
+        </div>
+        <div class="rec" id="ind-rec"></div>
+        <div class="insp" id="ind-pitfalls"></div>
+      </div>
+      <div class="pnl">
+        <h2 id="p3-out-h2">Сравнение хирургических серий (Таблица 85-1 и др.)</h2>
+        <div class="bars" id="out-bars"></div>
+        <div class="insp" id="out-summary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const Q = new URLSearchParams(location.search);
+  let lang = Q.get('lang') === 'en' ? 'en' : 'ru';
+  const themes = ['dark','light','oled'];
+  let curTheme = 'dark';
+  const st = { sev:'mild', tech:'cone', ind:'neonate' };
+
+  const SEV = {
+    mild: {
+      cls:'ok', dispRu:'Лёгкое апикальное смещение', dispEn:'Mild Apical Displacement',
+      shuntRu:'Антеградный кровоток достаточен', shuntEn:'Sufficient Antegrade Flow',
+      lvRu:'МЖП не смещена', lvEn:'Septum Preserved',
+      riskRu:'Наблюдение / поздний дебют', riskEn:'Observation / Late Presentation',
+      titRu:'Лёгкая форма: нормальная постнатальная гемодинамика',
+      titEn:'Mild Displacement: Preserved Postnatal Circulation',
+      bodyRu:'При небольшом смещении задней и септальной створок и сохранной функции ПЖ лёгочное кровообращение остаётся нормальным. Определяются лишь лёгкая трикуспидальная регургитация и достаточный антеградный выброс в лёгочную артерию. Лёгкие формы нередко остаются бессимптомными вплоть до взрослого возраста.',
+      bodyEn:'With mild posterior and septal leaflet displacement and good RV function, postnatal circulation stays normal with only mild tricuspid regurgitation and sufficient antegrade pulmonary blood flow. Mild forms often remain asymptomatic until adult life.',
+      factsRu:'<b>Эпидемиология:</b> 1% всех ВПС (0,3–0,8% диагностированных до 1 года).<br><b>Эмбриогенез:</b> передняя створка закладывается на 3–4-м месяце гестации (раньше септальной и задней), поэтому крепится к истинному кольцу.<br><b>Этиология:</b> преимущественно спорадическая; тератогенный эффект лития повышает риск ВПС в 2–3 раза.',
+      factsEn:'<b>Epidemiology:</b> 1% of all CHD (0.3–0.8% in year 1 of life).<br><b>Embryology:</b> anterior leaflet forms earlier (months 3–4 gestation) and retains true annular attachment.<br><b>Etiology:</b> mostly sporadic; gestational lithium increases risk 2–3×.',
+      shift: 18, lvShift: 0, shuntDir: 'none', pda: false
+    },
+    moderate: {
+      cls:'warn', dispRu:'Умеренное смещение + ↑ АПЖ', dispEn:'Moderate Displacement + ARV',
+      shuntRu:'П→Л сброс (ДМПП/ООО ~ 90%)', shuntEn:'Atrial R→L Shunt (ASD/PFO ~90%)',
+      lvRu:'Умеренная дилатация ПП/ПЖ', lvEn:'Moderate RA/RV Dilation',
+      riskRu:'ОАП ↑ постнагрузку на ПЖ', riskEn:'PDA Raises RV Afterload',
+      titRu:'Умеренное смещение: влияние ЛСС и артериального протока (ОАП)',
+      titEn:'Moderate Displacement: PVR & Ductal Flow Interaction',
+      bodyRu:'Высокое постнатальное ЛСС усиливает трикуспидальную регургитацию, а давление в ПП вызывает право-левый сброс через ДМПП/ООО и цианоз. Если ВОПЖ проходим, поток через ОАП увеличивает постнагрузку на ПЖ и ухудшает работу ТК. Переносимое закрытие ОАП при сохранном антеградном кровотоке — благоприятный прогностический признак. На этапе отмены PGE1 могут быть полезны лёгочные вазодилататоры.',
+      bodyEn:'Postnatally elevated PVR amplifies TR, raising RA pressure and driving atrial R→L shunting and cyanosis. If the RVOT is patent, ductal flow increases RV afterload and impairs TV function. Tolerated ductal closure with adequate antegrade pulmonary flow is a favorable prognostic sign.',
+      factsRu:'<b>Кинетика АПЖ:</b> в систолу предсердий АПЖ выбухает кнаружи (снижая наполнение фПЖ), а в систолу желудочков сокращается и толкает кровь назад в ПП.<br><b>Медикаментозный мост:</b> ИВЛ, седация, миорелаксация, коррекция ацидоза, PGE1 до падения ЛСС, затем отмена PGE1 для оценки антеградного выброса ПЖ.',
+      factsEn:'<b>ARV Kinetics:</b> balloons out during atrial systole (cutting forward flow) and contracts backward into RA during ventricular systole.<br><b>Medical Bridge:</b> ventilation, sedation/paralysis, acidosis correction, PGE1 until PVR falls, then trial ductal constriction.',
+      shift: 48, lvShift: 12, shuntDir: 'RL', pda: true
+    },
+    severe: {
+      cls:'bad', dispRu:'Экстремальный АПЖ + малый фПЖ', dispEn:'Massive ARV + Small Functional RV',
+      shuntRu:'Облигатный П→Л шунт; ОАП-зависимость', shuntEn:'Obligate R→L Shunt; Duct-Dependent',
+      lvRu:'Компрессия ЛЖ («эффект блина»)', lvEn:'Severe LV Compression ("Pancake")',
+      riskRu:'~ 10% анат./функц. атрезия ЛА', riskEn:'~10% Anatomical/Functional PA',
+      titRu:'Тяжёлое смещение: функциональная атрезия ЛА и кардиомегалия плода/новорождённого',
+      titEn:'Severe Displacement: Functional Pulmonary Atresia & Ventricular Interdependence',
+      bodyRu:'Массивная ТР и огромный атриализованный сегмент лишают ПЖ возможности открыть клапан ЛА при открытом ОАП (функциональная атрезия ЛА; физиология атрезии ТК/ЛА). В то же время линейные или хордальные прикрепления передней створки могут анатомически блокировать ВОПЖ (~ 10% младенцев). Прогрессирующая кардиомегалия у плода вызывает гипоплазию лёгких и водянку, а выбухание МЖП влево сдавливает ЛЖ («эффект блина»).',
+      bodyEn:'Severe TR and a massive ARV prevent the RV from opening the pulmonary valve while the PDA is patent (mimicking pulmonary atresia), while anterior leaflet attachments to the RVOT can cause true pulmonary atresia (~10%). Extreme cardiomegaly causes fetal lung hypoplasia and severe leftward septal bowing ("pancake effect") impairing LV filling.',
+      factsRu:'<b>Гистология фПЖ:</b> содержит меньше кардиомиоцитов и больше фиброзной ткани; приточный отдел мал или отсутствует.<br><b>Порог экстренной операции:</b> ИВЛ-зависимость, тяжёлая СН, PGE1-зависимость, выраженная кардиомегалия.',
+      factsEn:'<b>Functional RV Histology:</b> fewer myocytes and more fibrous tissue; small/absent inlet.<br><b>Urgent Neonatal Triggers:</b> ventilator dependence, severe HF, prostaglandin dependence, gross cardiomegaly.',
+      shift: 78, lvShift: 28, shuntDir: 'RL', pda: true
+    },
+    adult: {
+      cls:'pur', dispRu:'Умеренный АПЖ + шунт/аритмия', dispEn:'Adult / Adolescent Phenotype',
+      shuntRu:'Л→П или П→Л при нагрузке', shuntEn:'L→R at Rest or R→L on Exertion',
+      lvRu:'Некомпактность ЛЖ (скрининг Эхо)', lvEn:'Assess LV Noncompaction on Echo',
+      riskRu:'20–30% аритмий · 3–10% внез. смерть', riskEn:'20–30% Arrhythmias · 3–10% SCD',
+      titRu:'Подростки и взрослые: роль Л→П сброса, цианоза нагрузки и аритмий',
+      titEn:'Beyond Infancy: Volume Overload, Exertional Cyanosis & Arrhythmia Burden',
+      bodyRu:'У детей с небольшой ТР лево-правый сброс на ДМПП создаёт объёмную перегрузку ПЖ и ускоряет прогрессирование ТР; позже при нагрузке возникает цианоз. С возрастом ведущими становятся одышка, сердцебиения и предсердные/желудочковые аритмии (ФП, ТП, АВУРТ, фокусная ПТ, WPW у ~ 10%). Быстрое проведение по ДПП или ЖТ обусловливают 3–10% внезапной сердечной смерти.',
+      bodyEn:'Beyond infancy, atrial L→R shunting volume-loads the RV and accelerates TR, later producing exertional cyanosis. Adolescents and adults typically present with exercise intolerance and arrhythmias (AF, AFL, AVNRT, WPW in ~10%). Rapid conduction or VT accounts for 3–10% of sudden death.',
+      factsRu:'<b>ЭКГ и мониторинг:</b> БПНПГ, высокие зубцы P, удлинение PR (АВ-блокада I ст.), WPW. Повторный Холтер обязателен.<br><b>Перед операцией:</b> КАГ лицам > 40 лет или с факторами риска; ЭФИ + абляция при предвозбуждении/СВТ/синкопе; антикоагуляция при ФП/ТП.',
+      factsEn:'<b>ECG:</b> RBBB, tall P waves, 1st-degree AV block, WPW; repeat Holter required.<br><b>Pre-op Workup:</b> selective cath/coronary angiogram if >40 yr or CAD risk; EP study + ablation for preexcitation, recurrent SVT, wide-complex VT, or syncope.',
+      shift: 36, lvShift: 6, shuntDir: 'LR', pda: false
+    }
+  };
+
+  const TECH = {
+    cone: {
+      cls:'ok', goalRu:'360° анатомический конус на истинном кольце', goalEn:'360° Anatomical Cone at True Annulus',
+      flowRu:'Центральный диастолический поток', flowEn:'Central Diastolic Flow',
+      arvRu:'Продольная пликация / резекция АПЖ', arvEn:'Longitudinal ARV Plication/Resection',
+      keyRu:'da Silva 2.5% · Wu 0% смертность', keyEn:'da Silva 2.5% · Wu 0% Early Mort.',
+      titRu:'Конусная реконструкция (da Silva) — анатомический золотой стандарт (Рис. 85-4–85-7)',
+      titEn:'Cone Reconstruction (da Silva) — Anatomical Standard (Figs. 85-4–85-7)',
+      bodyRu:'<b>4 ключевых этапа:</b> (1) <i>Хирургическая деламинация (Рис. 85-4):</i> единым блоком мобилизуют переднюю и заднюю створки, рассекая сращения <b>тела створки</b> с миокардом при полном сохранении хорд/сращений <b>ведущего края</b> (линейные сращения фенестрируют как «неохорды»); (2) <i>Формирование конуса (Рис. 85-5):</i> ротация по часовой стрелке на 360° к септальной створке (или аутоперикарду); (3) <i>Исключение АПЖ (Рис. 85-6):</i> продольная пликация или резекция АПЖ; (4) <i>Фиксация к кольцу (Рис. 85-7):</i> пликация кольца + увод шва <b>краниальнее мембранозной перегородки/АВ-узла</b>, ДМПП закрывают как клапанный лоскут (flap valve), редукционная атриопластика.',
+      bodyEn:'<b>4 Operative Steps:</b> (1) <i>Surgical delamination (Fig. 85-4):</i> detach/mobilize anterior & posterior leaflets en bloc by incising <b>body</b> attachments while preserving <b>leading-edge</b> chordae/attachments intact (fenestrate linear attachments as "neochordae"); (2) <i>Create cone (Fig. 85-5):</i> rotate clockwise 360° to mobilized septal leaflet (or autologous pericardium); (3) <i>ARV exclusion (Fig. 85-6):</i> longitudinal plication/excision; (4) <i>Annular attachment (Fig. 85-7):</i> plicate true annulus and divert suture line <b>cephalad</b> to membranous septum/AV node; flap-valve ASD closure + RA reduction.',
+      safetyRu:'<b>Защита структур:</b> беречь острые краевые ветви <b>ПКА</b> при продольной пликации АПЖ; отвод шва краниальнее АВ-узла (0% блокад в серии da Silva из 40 больных).<br><b>Риск:</b> потенциальный стеноз ТК минимизируется включением септальной и ротацией лишённой хорд задней створки.'
+      ,safetyEn:'<b>Critical Safety:</b> spare acute marginal <b>RCA</b> branches during longitudinal ARV plication; divert annular suture cephalad to AV node (0 heart block in da Silva n=40).<br><b>Concern:</b> TV stenosis mitigated by septal incorporation & chordless posterior leaflet rotation.',
+      mode:'cone'
+    },
+    danielson: {
+      cls:'warn', goalRu:'Одностворчатый клапан (передняя створка)', goalEn:'Monoleaflet Valve (Anterior Leaflet)',
+      flowRu:'Эксцентричный диастолический поток', flowEn:'Off-Center Diastolic Flow',
+      arvRu:'Поперечная (верхушка→основание) пликация', arvEn:'Transverse Apex-to-Base Plication',
+      keyRu:'Требуется ≥ 50% деламинации передней', keyEn:'Requires ≥ 50% AL Delamination',
+      titRu:'Одностворчатая пластика с поперечной пликацией АПЖ (метод Даниельсона)',
+      titEn:'Monoleaflet Repair with Transverse ARV Plication (Danielson Technique)',
+      bodyRu:'Поперечная пликация АПЖ П-образными швами на прокладках с более широким шагом у кольца подтягивает смещённую клапанную плоскость к истинному кольцу, приподнимает папиллярную мышцу (облегчая смыкание передней створки с МЖП) и сужает фиброзное кольцо, дополняясь задней аннулопластикой.',
+      bodyEn:'Internal transverse (apex-to-base) pledgeted plication approximates the displaced posterior/septal plane to the true annulus with wider spacing at the annulus, elevating the papillary muscle to meet the septum, plus posterior annuloplasty.',
+      safetyRu:'<b>Ограничение:</b> НЕ улучшает объём и геометрию ПЖ; риск ишемии и дисфункции ПЖ из-за <b>торсии ПКА</b>. Условие любой моностворки: свободный ведущий край и ≥ 50% деламинации передней створки.',
+      safetyEn:'<b>Drawbacks:</b> does NOT normalize RV volume/geometry; risk of myocardial ischemia from <b>RCA torsion</b>. All monoleaflet repairs require free leading edge and ≥ 50% anterior leaflet delamination.',
+      mode:'mono_t'
+    },
+    carpentier: {
+      cls:'ac', goalRu:'Одностворчатый клапан + ротация AL', goalEn:'Monoleaflet + Rotated Anterior Leaflet',
+      flowRu:'Улучшенная геометрия ПЖ', flowEn:'Restored RV Volume & Geometry',
+      arvRu:'Продольная пликация АПЖ', arvEn:'Longitudinal ARV Plication',
+      keyRu:'Кольцо у взрослых (у детей — без кольца)', keyEn:'Prosthetic Ring in Adults Only',
+      titRu:'Одностворчатая пластика с продольной пликацией АПЖ (метод Карпантье)',
+      titEn:'Monoleaflet Repair with Longitudinal ARV Plication (Carpentier Technique)',
+      bodyRu:'Передняя створка частично отсекается; АПЖ плицируется <b>продольно</b>, после чего передняя створка ротируется к септальной зоне и фиксируется на истинном уровне кольца. У взрослых устанавливается жёсткое опорное кольцо; у детей отказ от постоянного кольца сохраняет рост и гибкость фиброзного кольца.',
+      bodyEn:'Partial detachment of the anterior leaflet, <b>longitudinal ARV plication</b>, and clockwise rotation of the anterior leaflet to the septal annulus. Adults receive a prosthetic remodeling ring; avoiding permanent ring fixation in children preserves annular growth and flexibility.',
+      safetyRu:'<b>Техника швов ПКА:</b> швы продольной пликации обязаны быть <b>строго эндокардиальными</b> (без сквозного прошивания миокарда), чтобы исключить перегиб/перевязку ветвей ПКА и желудочковые аритмии.',
+      safetyEn:'<b>RCA Protection:</b> longitudinal plication sutures must stay <b>strictly endocardial</b> without penetrating myocardium to prevent coronary arterial interruption or RCA kinking.',
+      mode:'mono_l'
+    },
+    sebening: {
+      cls:'pur', goalRu:'Репозиция папиллярной мышцы к МЖП', goalEn:'Papillary Muscle Relocation to Septum',
+      flowRu:'Шов Зебенинга + задн. пластика ± Де Вега', flowEn:'Sebening Stitch + Post. Plasty ± De Vega',
+      arvRu:'БЕЗ пликации АПЖ (нет риска ПКА)', arvEn:'NO ARV Plication (Zero RCA Risk)',
+      keyRu:'Badiu 1,5% ранняя · 85,1% (20 лет)', keyEn:'Badiu 1.5% Early · 85.1% (20-yr)',
+      titRu:'Одностворчатая пластика без пликации АПЖ (Зебенинг, Августин, Диарани; Рис. 85-8)',
+      titEn:'Monoleaflet Without ARV Plication (Sebening, Augustin & Dearani; Fig. 85-8)',
+      bodyRu:'Горизонтальные П-образные швы на прокладках (<b>шов Зебенинга</b>) подтягивают доминантную папиллярную мышцу передней створки к МЖП (Рис. 85-8 B–C). Затем выполняют пликацию заднего угла кольца (D), заднюю аннулопластику (E, при необходимости на тефлоновой полоске) и при широкой передней полуокружности — переднюю кисетную аннулопластику по Де Вега (F–G).',
+      bodyEn:'Pledgeted horizontal mattress sutures (<b>Sebening stitch</b>) relocate the anterior leaflet papillary muscle base to the ventricular septum (Fig. 85-8 B–C), followed by posterior angle plication (D), posterior annuloplasty ± Teflon strip (E), and De Vega anterior purse-string annuloplasty when dilated (F–G).',
+      safetyRu:'<b>Плюс/минус отказа от пликации:</b> нулевой риск повреждения ПКА, а часть тонкостенного АПЖ сохраняет сократимость; но акинетичный/дискинетичный сегмент и геометрия ПЖ остаются неизменёнными.',
+      safetyEn:'<b>Trade-off:</b> zero risk to RCA arterial supply and preserved contractility in select ARVs; however, akinetic/dyskinetic ARV wall and abnormal RV volume remain unaltered.',
+      mode:'sebening'
+    },
+    starnes: {
+      cls:'bad', goalRu:'Одножелудочковая паллиация (новорожд.)', goalEn:'Single-Ventricle Palliation (Neonatal)',
+      flowRu:'Заплата на ТК с фенестрацией 4 мм', flowEn:'4-mm Fenestrated TV Pericardial Patch',
+      arvRu:'Пликация / резекция ПЖ при сжатии ЛЖ', arvEn:'RV Plication/Resection if LV Compressed',
+      keyRu:'Крайний вариант при непригодном ТК/фПЖ', keyEn:'For Unguarded/Irreparable Neonatal RV',
+      titRu:'Исключение правого желудочка по Старнсу (Starnes) у критических новорождённых',
+      titEn:'Neonatal RV Exclusion (Starnes Procedure) & Univentricular Pathway',
+      bodyRu:'При непластикабельном ТК, «незащищённом» отверстии, неадекватном фПЖ или неустранимой обструкции ВОПЖ: (1) вшивают заплату из фиксированного глутаральдегидом аутоперикарда с <b>фенестрацией 4 мм (∅)</b> на анатомическом уровне кольца, <b>оставляя коронарный синус на стороне ПП</b>; (2) резекция МПП + редукционная атриопластика; (3) при регургитации ЛА перевязывают ствол ЛА; (4) мБТШ. Альтернатива при адекватном ТК/фПЖ: неонатальная бивентрикулярная пластика (фенестрация ДМПП 3–4 мм, при атрезии ЛА — трансаннулярная заплата или кондуит).',
+      bodyEn:'Indicated for unrepairable/unguarded TV, inadequate functional RV, or uncorrectable RVOT obstruction: (1) <b>4-mm (∅) fenestrated</b> glutaraldehyde-fixed autologous pericardial patch at anatomic TV annulus leaving coronary sinus on RA side; (2) atrial septectomy + reduction right atrioplasty; (3) MPA ligation if PR present; (4) modified BT shunt. Contrasts with neonatal biventricular repair (3–4 mm ASD fenestration; transannular patch or valved conduit for PA).',
+      safetyRu:'<b>Внимание:</b> процедура Старнса навсегда переводит пациента на путь одножелудочковой коррекции (Фонтен). При сдавлении ЛЖ добавляют пликацию/резекцию стенки ПЖ, оберегая ПКА.',
+      safetyEn:'<b>Commitment:</b> commits patient permanently to the single-ventricle Fontan pathway; decompresses right heart to restore LV preload.',
+      mode:'starnes'
+    },
+    glenn: {
+      cls:'warn', goalRu:'Разгрузка дисфункционального ПЖ', goalEn:'Unload Failing Myopathic RV',
+      flowRu:'Двунаправленный Гленн + пластика ТК', flowEn:'Bidirectional Glenn + TV Repair',
+      arvRu:'Устранение «эффекта блина» на ЛЖ', arvEn:'Relieves LV "Pancake Effect"',
+      keyRu:'Malhotra n = 57: 0% смертность (86% ≤ легк. ТР)', keyEn:'Malhotra n=57: 0% Mort. (86% ≤ Mild TR)',
+      titRu:'Полуторажелудочковая коррекция («1½ желудочка») — показания и гемодинамика',
+      titEn:'"One and One-Half" Ventricle Repair — Adjunctive Bidirectional Glenn',
+      bodyRu:'Двунаправленный кавопульмональный анастомоз (Гленн) добавляют к любой пластике ТК при сниженной функции ПЖ либо при формировании слишком узкого отверстия ТК после пластики. Отведение кровотока ВПВ снижает преднагрузку ПЖ, улучшает коаптацию ТК, повышает податливость ЛЖ (снимая «эффект блина») и снижает летальность от ПЖ-недостаточности и аритмии.',
+      bodyEn:'Adding a bidirectional Glenn cavopulmonary anastomosis to TV repair unloads a dilated, myopathic RV or compensates for a small post-repair tricuspid orifice—improving leaflet coaptation, LV diastolic compliance (relieving the "pancake effect"), survival, and arrhythmia control.',
+      safetyRu:'<b>Предоперационное условие:</b> единственное показание к рутинной диагностической катетеризации сердца — оценка ЛСС перед планируемым анастомозом Гленна. В серии Chauvaud добавление 1½Ж снизило летальность с 9% до 7%.',
+      safetyEn:'<b>Cath Requirement:</b> diagnostic cardiac catheterization is reserved specifically to measure pulmonary vascular resistance before a planned bidirectional Glenn.',
+      mode:'glenn'
+    },
+    tvr: {
+      cls:'ac', goalRu:'Старшие дети и взрослые (резерв)', goalEn:'Older Children & Adults (Reserve)',
+      flowRu:'Свиной биопротез (предпочтительнее)', flowEn:'Porcine Bioprosthesis Preferred',
+      arvRu:'Шов краниальнее кольца/АВ-узла', arvEn:'Suture Cephalad to AV Node / CS',
+      keyRu:'КС дренируется НИЖЕ протеза', keyEn:'Coronary Sinus Below Prosthesis',
+      titRu:'Протезирование трикуспидального клапана (TVR) — технические нюансы',
+      titEn:'Tricuspid Valve Replacement (TVR) — Conduction & Thrombosis Considerations',
+      bodyRu:'Патологическую ткань створок в ВОПЖ иссекают для исключения обструкции. В области мембранозной перегородки, АВ-узла и коронарного синуса шов смещают <b>краниальнее кольца</b>, оставляя коронарный синус дренироваться ниже протеза. Предпочитают <b>свиные биопротезы</b> (долговечность, не нужна антикоагуляция, возможна катетеризация); механический клапан — только при иных показаниях к антикоагуляции.',
+      bodyEn:'Excise RVOT leaflet tissue to prevent obstruction. Divert the suture line <b>cephalad</b> to the true annulus near the membranous septum, AV node, and coronary sinus—leaving the coronary sinus below the prosthesis. <b>Porcine bioprostheses</b> are preferred (good durability, no anticoagulation, catheter access); mechanical valves carry high thrombosis risk in dysfunctional RVs.',
+      safetyRu:'<b>Недостатки:</b> у детей приоритет — пластика и бивентрикулярная коррекция. При биопротезе неизбежна реоперация из-за структурной дегенерации; даже при адекватной антикоагуляции на фоне дисфункции ПЖ риск тромбоза механического протеза повышен.',
+      safetyEn:'<b>Caveat:</b> valvuloplasty takes strict preference over TVR in children; bioprosthetic structural valve degeneration makes reoperation inevitable.',
+      mode:'tvr'
+    }
+  };
+
+  const IND = {
+    neonate: {
+      cls:'bad',
+      titRu:'Новорождённые и дети раннего грудного возраста',
+      titEn:'Neonates & Young Infants: Urgent Indications & Medical Bridge',
+      bodyRu:'<b>Показания к операции:</b><br>• Зависимость от ИВЛ;<br>• Тяжёлая сердечная недостаточность;<br>• Простагландин-зависимое кровообращение при выраженной трикуспидальной недостаточности;<br>• Выраженная кардиомегалия.<br><br><b>Тактика выбора:</b> бивентрикулярная пластика (фенестрация ДМПП 3–4 мм; трансаннулярная заплата или кондуит при атрезии ЛА) vs исключение ПЖ по Старнсу (4-мм фенестрация + мБТШ).<br><b>Трансплантация сердца:</b> метод 1-й линии лишь при тяжёлой <b>бивентрикулярной дисфункции</b> или у плодов/новорождённых с атрезией/стенозом ЛА и тонкостенным гипоконтрактильным ПЖ.',
+      bodyEn:'<b>Surgical Indications:</b><br>• Ventilator dependence;<br>• Severe cardiac failure;<br>• Prostaglandin-dependent circulation with severe tricuspid insufficiency;<br>• Gross cardiomegaly.<br><br><b>Pathway:</b> neonatal biventricular repair (3–4 mm ASD fenestration; transannular patch or valved conduit for PA) vs Starnes RV exclusion (4-mm fenestrated patch + mBT shunt).<br><b>Heart Transplant:</b> 1st-line only for severe <b>biventricular dysfunction</b> or PA/PS with a thin-walled, poorly contractile RV (list early/in utero).',
+      pitRu:'<b>Диагностическая ловушка (ЭхоКГ):</b> тяжесть ТР часто недооценивается! Важно оценить обструкцию ВОПЖ передней створкой, близость ТК к клапану ЛА, некомпактность ЛЖ и реальный объём ПЖ ниже зоны коаптации.',
+      pitEn:'<b>Echocardiographic Pitfalls:</b> TR severity is frequently underestimated (leading to delayed surgery). Must evaluate RVOT obstruction by anterior leaflet, proximity to PV, LV noncompaction, and functional RV capacity.'
+    },
+    child: {
+      cls:'warn',
+      titRu:'Дети старшего возраста и взрослые: стандартные пороги вмешательства',
+      titEn:'Older Children & Adults: Clinical & Hemodynamic Triggers',
+      bodyRu:'<b>Показания к плановой операции (≥ 1 критерия):</b><br>• Отставание в росте, одышка или снижение толерантности к нагрузкам (<b>NYHA III–IV</b>);<br>• Цианоз (<b>сатурация O2 &lt; 90%</b>) или парадоксальные эмболии;<br>• Прогрессирующая кардиомегалия (<b>КТИ &gt; 0,6</b>);<br>• Снижение функции левого желудочка;<br>• Тахиаритмии, не контролируемые лекарственно или катетерно;<br>• Значимые сопутствующие пороки (ДМПП, ДМЖП, лёгочный стеноз).',
+      bodyEn:'<b>Standard Indications (≥1 criterion):</b><br>• Poor growth, dyspnea, or exercise intolerance (<b>NYHA III–IV</b>);<br>• Cyanosis (<b>SpO2 &lt; 90%</b>) or paradoxical embolism;<br>• Progressive cardiomegaly (<b>CTR &gt; 0.6</b>);<br>• Reduced LV function;<br>• Medically/catheter-refractory tachyarrhythmias;<br>• Significant associated lesions (ASD, VSD, PS).',
+      pitRu:'<b>Факторы риска по Badiu (n = 122):</b> класс <b>NYHA &gt; II</b> и <b>КТИ &gt; 0,6</b> достоверно повышают летальность; возраст <b>&lt; 12 лет</b> и <b>КТИ &gt; 0,6</b> — независимые предикторы реоперации.',
+      pitEn:'<b>Risk Predictors (Badiu, n=122):</b> <b>NYHA class &gt; II</b> and <b>CTR &gt; 0.6</b> significantly predict mortality; age <b>&lt; 12 yr</b> and <b>CTR &gt; 0.6</b> predict reoperation.'
+    },
+    asympt: {
+      cls:'ok',
+      titRu:'Бессимптомные / малосимптомные пациенты: аргументы за своевременную пластику',
+      titEn:'Asymptomatic & Mildly Symptomatic Patients: Rationale for Timely Repair',
+      bodyRu:'<b>Почему нельзя затягивать до поздней стадии:</b><br>1. Естественное течение у неоперированных больных неблагоприятно.<br>2. Хирургическая летальность при поздних осложнениях резко возрастает.<br><br><b>Современный подход:</b> операцию рассматривают при нижней границе нормы толерантности к нагрузкам, отсутствии право-левого шунтирования и умеренной кардиомегалии (<b>КТИ ≤ 0,6</b>), а также у детей со слабыми симптомами, но значительным увеличением ПП при массивной ТР (высокий риск ранних аритмий).',
+      bodyEn:'<b>Rationale for Timely Surgery:</b><br>1. Unoperated natural history is poor.<br>2. Surgical mortality rises sharply with late-stage complications.<br><br><b>Current Consideration:</b> timely repair can be considered in asymptomatic patients with low-normal exercise tolerance, no R→L shunt, and mild cardiomegaly (<b>CTR ≤ 0.6</b>), or mildly symptomatic children with marked RA dilation from massive TR due to high early arrhythmia risk.',
+      pitRu:'<b>Нагрузочное тестирование:</b> применяется рутинно до и после операции для объективизации снижения резерва и определения сроков операции.',
+      pitEn:'<b>Exercise Testing:</b> routinely performed pre- and post-op to guide surgical timing.'
+    },
+    arrh: {
+      cls:'pur',
+      titRu:'Аритмии: предоперационное ЭФИ, интраоперационная абляция и ЭКС',
+      titEn:'Arrhythmia Surgery: Pre-op EP Study, Intraoperative Ablation & Pacing',
+      bodyRu:'<b>Тактика до операции:</b> ЭФИ с катетерной абляцией показано всем пациентам с предвозбуждением на ЭКГ (WPW), рецидивирующей СВТ, неуточнённой тахикардией с широкими комплексами или синкопе.<br><b>Интраоперационно (при неэффективности ЧК-абляции):</b><br>• Хирургическая абляция ДПП при WPW и АВУРТ: <b>~ 100% свобода от рецидивов</b>;<br>• Сопутствующая процедура Maze + криоабляция перешейка ПП при ТП/ФП: <b>75% свобода от рецидивов</b>.<br><b>ЭКС:</b> требуется <b>&lt; 5%</b> больных (чаще АВ-блокада, реже СССУ) — предпочтительны <b>эпикардиальные электроды</b> (берегут ТК!).',
+      bodyEn:'<b>Pre-op Protocol:</b> invasive EP study + ablation for ECG preexcitation, recurrent SVT, undefined wide-complex tachycardia, or syncope.<br><b>Intraoperative Ablation (if percutaneous fails):</b><br>• Surgical ablation for WPW accessory pathways / AVNRT: <b>~100% freedom</b>;<br>• Concomitant Maze + atrial isthmus cryoablation for AF/AFL: <b>75% freedom</b>.<br><b>Pacemaker:</b> permanent pacing required in <b>&lt;5%</b> (mainly AV block); <b>epicardial leads preferred</b> to preserve TV function.',
+      pitRu:'<b>Антикоагуляция:</b> при пароксизмальной или хронической фибрилляции/трепетании предсердий следует рассмотреть назначение пероральных антикоагулянтов.',
+      pitEn:'<b>Anticoagulation:</b> consider oral anticoagulation for paroxysmal or chronic atrial fibrillation or flutter.'
+    }
+  };
+
+  const SERIES = [
+    { nameRu:'Brown et al. 2008 (Danielson/Dearani)', nameEn:'Brown et al. 2008 (Danielson/Dearani)', n:539, mortRu:'5,9% (2,1% >2001)', mortEn:'5.9% (2.1% >2001)', surv20Ru:'71,2% (71% табл.)', surv20En:'71.2% (71% Table)', plasty:'34%', val:71.2, col:'#38bdf8',
+      noteRu:'182 пластики / 337 замен; свобода от реоп. 20 л: 64% (пласт.) vs 59% (прот.); остаточная ТР: 33% vs 1%.',
+      noteEn:'182 repairs / 337 TVR; 20-yr reop-free 64% vs 59%; residual TR 33% (repair) vs 1% (TVR).' },
+    { nameRu:'Chauvaud et al. 2007 (Carpentier + 1,5Ж)', nameEn:'Chauvaud et al. 2007 (Carpentier + 1.5V)', n:269, mortRu:'9% (7% при 1,5Ж)', mortEn:'9% (7% with 1.5V)', surv20Ru:'80% (82% табл.)', surv20En:'80% (82% Table)', plasty:'98%', val:82, col:'#a78bfa',
+      noteRu:'Гленн у 107 больных; NYHA I–II у 84%; ТР нет/след у 80%; реоп. 9%.',
+      noteEn:'1.5V Glenn in 107; NYHA I–II 84%; no/trivial TR 80%; reoperation 9%.' },
+    { nameRu:'Badiu et al. 2010 (Sebening & Augustin)', nameEn:'Badiu et al. 2010 (Sebening & Augustin)', n:122, mortRu:'1,5%', mortEn:'1.5%', surv20Ru:'85,1% (25 л: 81,2%)', surv20En:'85.1% (25y: 81.2%)', plasty:'90,2% (90% табл.)', plastyEn:'90.2% (90% Table)', val:85.1, col:'#4ade80',
+      noteRu:'Свобода от реоп.: 79,9% (10 л), 61,9% (20 л), 58,0% (25 л). Риск: NYHA > II, КТИ > 0,6, возраст < 12 л.',
+      noteEn:'Reop-free 79.9% (10y), 61.9% (20y), 58.0% (25y). Risk: NYHA>II, CTR>0.6, age<12.' },
+    { nameRu:'da Silva et al. 2007 (Конусная пластика)', nameEn:'da Silva et al. 2007 (Cone Repair)', n:40, mortRu:'2,5%', mortEn:'2.5%', surv20Ru:'4 г: 0 АВ-блокад', surv20En:'4 yr: 0 Heart Block', plasty:'100%', val:97.5, col:'#34d399',
+      noteRu:'Средн. возраст 16,8 г; 1 поздняя смерть и 2 репластики за 4 г; переносимость нагрузок выросла у всех.',
+      noteEn:'Mean age 16.8 yr; 1 late death & 2 late re-repairs at 4-yr follow-up; exercise tolerance improved in all.' },
+    { nameRu:'Wu 2004 (Модиф. конусная пластика)', nameEn:'Wu 2004 (Modified Cone Repair)', n:34, mortRu:'0% (ран./позд.)', mortEn:'0% (Early/Late)', surv20Ru:'Исчезновение АПЖ', surv20En:'ARV Disappeared', plasty:'100%', val:100, col:'#2dd4bf',
+      noteRu:'Средн. возраст 17 л; 0% смертность; у 29 нет значимой ТР, у 5 лёгкая ТР; ПЖ уменьшился.',
+      noteEn:'Mean age 17 yr; 0% mortality; 29 no significant TR, 5 mild TR; RV size decreased significantly.' },
+    { nameRu:'Malhotra 2009 (Модиф. 1,5Ж Гленн)', nameEn:'Malhotra 2009 (Modified 1.5V Glenn)', n:57, mortRu:'0% (ран./позд.)', mortEn:'0% (Early/Late)', surv20Ru:'Среднеотд. 100%', surv20En:'Midterm 100%', plasty:'95% (54/57)', val:100, col:'#fbbf24',
+      noteRu:'Все без цианоза в NYHA I; ТР ≤ лёгкая у 86% (49/57), умеренная у 11% (6/57); реоп. 4 больных.',
+      noteEn:'All acyanotic & NYHA I; TR ≤ mild 86% (49), moderate 11% (6); 4 reoperations.' },
+    { nameRu:'Knott-Craig 2007 (Неонатальная 2Ж-коррекция)', nameEn:'Knott-Craig 2007 (Neonatal 2V Repair)', n:27, mortRu:'26% госп. (выж. 74%)', mortEn:'26% Hosp. (74% Surv.)', surv20Ru:'5,4 г: 0 позд. см.', surv20En:'5.4 yr: 0 Late Death', plasty:'85% (23/27)', val:74, col:'#f87171',
+      noteRu:'22 новорожд. + 5 грудных (23 пластики, 2 TVR, 2 шунта); в отдалённом периоде 3 TVR, все NYHA I.',
+      noteEn:'22 neonates + 5 infants (23 repair, 2 TVR, 2 shunt); late follow-up 5.4 yr: 0 late deaths, all NYHA I.' }
+  ];
+
+  function drawMorphSVG(d) {
+    const ru = lang === 'ru';
+    const sh = d.shift; // 18..78 displacement px down RV
+    const lv = d.lvShift; // septal bow into LV
+    const t = {
+      ra: ru ? 'ПП (RA)' : 'RA',
+      arv: ru ? 'АПЖ (ARV)' : 'ARV (Atrialized)',
+      frv: ru ? 'фПЖ' : 'Functional RV',
+      lv: ru ? 'ЛЖ (LV)' : 'LV',
+      al: ru ? 'Передняя створка (AL)' : 'Anterior Leaflet (AL)',
+      sl: ru ? 'Смещ. септальная (SL)' : 'Displaced SL / PL',
+      rvot: ru ? 'ВОПЖ → ЛА' : 'RVOT → PA',
+      asd: d.shuntDir === 'RL' ? (ru ? 'ДМПП/ООО П→Л' : 'ASD R→L') : d.shuntDir === 'LR' ? (ru ? 'ДМПП Л→П' : 'ASD L→R') : (ru ? 'ООО' : 'PFO'),
+      pda: d.pda ? (ru ? 'ОАП открыт' : 'Patent PDA') : (ru ? 'ОАП закрыт' : 'PDA Closed'),
+      pancake: lv >= 20 ? (ru ? '«Эффект блина» на ЛЖ' : 'LV "Pancake" Compression') : ''
+    };
+    const slY = 128 + sh;
+    const sepX = 330 + lv;
+    return `<svg viewBox="0 0 640 285" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arrR" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#f87171"/></marker>
+        <marker id="arrB" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#38bdf8"/></marker>
+        <marker id="arrG" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#4ade80"/></marker>
+      </defs>
+      <!-- Outer cardiac silhouette -->
+      <rect x="45" y="34" width="285" height="218" rx="44" fill="rgba(56,189,248,0.06)" stroke="#283952" stroke-width="2"/>
+      <!-- Right Atrium + ARV shading -->
+      <path d="M55,75 Q55,42 150,42 L322,42 L${sepX},${slY} L120,${slY} Q55,${slY} 55,110 Z" fill="rgba(251,191,36,0.11)"/>
+      <!-- True Tricuspid Annulus dashed line -->
+      <line x1="78" y1="126" x2="326" y2="126" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <text class="nsub" x="118" y="118">${ru?'Истинное кольцо ТК':'True TV Annulus'}</text>
+
+      <!-- Functional RV (smaller as sh increases) -->
+      <path d="M62,${slY} L${sepX},${slY} L330,242 L135,244 Q62,240 62,${slY} Z" fill="rgba(56,189,248,0.13)" stroke="#38bdf8" stroke-width="1.4"/>
+
+      <!-- Interventricular + Interatrial Septum -->
+      <path d="M328,42 L328,125 Q${sepX+14},185 330,246" fill="none" stroke="#cbd5e1" stroke-width="4.5"/>
+      <!-- ASD gap -->
+      <rect x="322" y="74" width="12" height="16" fill="var(--bg2)"/>
+      <text class="nsub" x="385" y="70">${t.asd}</text>
+      ${d.shuntDir==='RL'
+        ? `<line x1="305" y1="82" x2="365" y2="82" stroke="#f87171" stroke-width="2.6" marker-end="url(#arrR)"/>`
+        : d.shuntDir==='LR'
+          ? `<line x1="365" y1="82" x2="305" y2="82" stroke="#38bdf8" stroke-width="2.6" marker-end="url(#arrB)"/>`
+          : `<line x1="316" y1="82" x2="342" y2="82" stroke="#4ade80" stroke-width="1.8" stroke-dasharray="3,2"/>`}
+
+      <!-- Left Heart -->
+      <path d="M332,42 L455,42 Q492,42 492,115 L485,215 Q475,248 334,246 Q${sepX+16},185 332,125 Z" fill="rgba(248,113,113,0.08)" stroke="#f87171" stroke-width="1.5"/>
+      <text class="ntxt" x="422" y="96">${ru?'ЛП (LA)':'LA'}</text>
+      <text class="ntxt" x="425" y="185">${t.lv}</text>
+      ${t.pancake ? `<text class="nsub" style="fill:#f87171;font-weight:700" x="415" y="218">${t.pancake}</text>` : ''}
+
+      <!-- Anterior Leaflet (attached at true annulus 88,126, curving sail-like) -->
+      <path d="M88,126 Q140,${150+sh*0.35} 188,${slY-6}" fill="none" stroke="#4ade80" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Displaced Septal/Posterior Leaflet -->
+      <path d="M326,${slY} Q255,${slY+14} 205,${slY-2}" fill="none" stroke="#fbbf24" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- Regurgitation arrow -->
+      <path d="M196,${slY+16} Q196,${slY-28} 196,98" fill="none" stroke="#f87171" stroke-width="${sh>55?3.2:2.2}" stroke-dasharray="4,3" marker-end="url(#arrR)"/>
+
+      <!-- RVOT & PA -->
+      <path d="M150,240 Q105,260 55,256" fill="none" stroke="${sh>65?'#f87171':'#38bdf8'}" stroke-width="2.5" marker-end="${sh>65?'url(#arrR)':'url(#arrB)'}"/>
+      <text class="nsub" x="108" y="274">${t.rvot}</text>
+
+      <!-- Labels -->
+      <text class="ntxt" x="200" y="76">${t.ra}</text>
+      <text class="ntxt" style="fill:#fbbf24" x="242" y="${126 + Math.max(18, sh*0.52)}">${t.arv}</text>
+      <text class="ntxt" style="fill:#38bdf8" x="235" y="${Math.min(232, slY+26)}">${t.frv}</text>
+      <text class="nsub" style="fill:#4ade80;font-weight:700" x="128" y="${148+sh*0.3}">${t.al}</text>
+      <text class="nsub" style="fill:#fbbf24;font-weight:700" x="268" y="${slY+18}">${t.sl}</text>
+
+      <!-- Right Side Legend Box -->
+      <rect x="506" y="42" width="122" height="205" rx="9" fill="rgba(15,23,42,0.55)" stroke="#283952"/>
+      <text class="ntxt" x="567" y="64">${ru?'Ключевые метки':'Key Markers'}</text>
+      <text class="nsub" x="567" y="88" style="fill:${d.pda?'#fbbf24':'#4ade80'};font-weight:700">${t.pda}</text>
+      <text class="nsub" x="567" y="112">${ru?'Смещение: ':'Disp.: '}${sh>60?(ru?'тяжёлое':'severe'):sh>30?(ru?'умеренное':'moderate'):(ru?'лёгкое':'mild')}</text>
+      <text class="nsub" x="567" y="136">${ru?'ДМПП/ООО: ~ 90%':'ASD/PFO: ~90%'}</text>
+      <text class="nsub" x="567" y="160">${ru?'WPW: ~ 10%':'WPW: ~10%'}</text>
+      <text class="nsub" x="567" y="184">${ru?'Аритмии: 20–30%':'Arrhythmias: 20–30%'}</text>
+      <text class="nsub" x="567" y="208">${ru?'Атрезия ЛА: ~ 10%':'Pulm. Atresia: ~10%'}</text>
+      <text class="nsub" x="567" y="232">${ru?'Литий: риск ×2–3':'Lithium: 2–3× risk'}</text>
+    </svg>`;
+  }
+
+  function drawTechSVG(mode) {
+    const ru = lang === 'ru';
+    if (mode === 'cone') {
+      return `<svg viewBox="0 0 640 205" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arC" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#38bdf8"/></marker></defs>
+        <rect x="8" y="16" width="144" height="172" rx="9" fill="rgba(56,189,248,0.07)" stroke="#283952"/>
+        <circle cx="80" cy="84" r="38" fill="rgba(248,113,113,0.12)" stroke="#94a3b8" stroke-dasharray="4,3"/>
+        <path d="M52,65 Q80,96 108,65" fill="none" stroke="#4ade80" stroke-width="3"/>
+        <line x1="65" y1="88" x2="72" y2="108" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2,2"/>
+        <line x1="95" y1="88" x2="88" y2="108" stroke="#fbbf24" stroke-width="2" stroke-dasharray="2,2"/>
+        <text class="ntxt" x="80" y="146">${ru?'1. Деламинация':'1. Delamination'}</text>
+        <text class="nsub" x="80" y="162">${ru?'Снять сращения тела,':'Incise body tethers,'}</text>
+        <text class="nsub" x="80" y="176">${ru?'сохранить ведущий край':'keep leading edge'}</text>
+        <line x1="154" y1="102" x2="168" y2="102" stroke="#38bdf8" stroke-width="2" marker-end="url(#arC)"/>
+
+        <rect x="170" y="16" width="144" height="172" rx="9" fill="rgba(74,222,128,0.07)" stroke="#283952"/>
+        <circle cx="242" cy="84" r="38" fill="rgba(74,222,128,0.10)" stroke="#4ade80" stroke-width="2.4"/>
+        <path d="M214,68 A32,32 0 1,1 212,96" fill="none" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arC)"/>
+        <polygon points="242,56 268,108 216,108" fill="rgba(74,222,128,0.2)" stroke="#4ade80" stroke-width="1.8"/>
+        <text class="ntxt" x="242" y="146">${ru?'2. Конус 360°':'2. 360° Cone'}</text>
+        <text class="nsub" x="242" y="162">${ru?'Ротация по час. стрелке':'Clockwise rotation'}</text>
+        <text class="nsub" x="242" y="176">${ru?'к септальной створке':'to septal leaflet'}</text>
+        <line x1="316" y1="102" x2="330" y2="102" stroke="#38bdf8" stroke-width="2" marker-end="url(#arC)"/>
+
+        <rect x="332" y="16" width="144" height="172" rx="9" fill="rgba(251,191,36,0.07)" stroke="#283952"/>
+        <path d="M366,54 L442,54 L430,114 L378,114 Z" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="2"/>
+        <line x1="404" y1="56" x2="404" y2="112" stroke="#f87171" stroke-width="2.2" stroke-dasharray="4,3"/>
+        <text class="nsub" style="fill:#f87171;font-weight:700" x="444" y="88">RCA</text>
+        <text class="ntxt" x="404" y="146">${ru?'3. Пликация АПЖ':'3. ARV Plication'}</text>
+        <text class="nsub" x="404" y="162">${ru?'Продольная пликация,':'Longitudinal plication'}</text>
+        <text class="nsub" x="404" y="176">${ru?'щадить ветви ПКА':'sparing RCA branches'}</text>
+        <line x1="478" y1="102" x2="492" y2="102" stroke="#38bdf8" stroke-width="2" marker-end="url(#arC)"/>
+
+        <rect x="494" y="16" width="138" height="172" rx="9" fill="rgba(167,139,250,0.08)" stroke="#283952"/>
+        <circle cx="563" cy="84" r="30" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="2.8" stroke-dasharray="3,2"/>
+        <path d="M538,84 L588,84" stroke="#cbd5e1" stroke-width="2"/>
+        <circle cx="585" cy="96" r="5" fill="#f87171"/>
+        <text class="nsub" style="fill:#f87171;font-weight:700" x="608" y="100">AV</text>
+        <text class="ntxt" x="563" y="146">${ru?'4. Истинное кольцо':'4. True Annulus'}</text>
+        <text class="nsub" x="563" y="162">${ru?'Шов краниальнее АВ-узла,':'Cephalad to AV node,'}</text>
+        <text class="nsub" x="563" y="176">${ru?'flap-valve ДМПП':'flap-valve ASD'}</text>
+      </svg>`;
+    }
+    const labels = {
+      mono_t: [ru?'Поперечная пликация (Даниельсон)':'Transverse Plication (Danielson)', ru?'Швы верхушка→основание поднимают папиллярную мышцу,':'Apex-to-base sutures elevate papillary muscle,', ru?'но НЕ нормализуют объём ПЖ; риск торсии ПКА.':'but do NOT restore RV volume; RCA torsion risk.'],
+      mono_l: [ru?'Продольная пликация (Карпантье)':'Longitudinal Plication (Carpentier)', ru?'Эндокардиальные швы (без прокола миокарда!)':'Strictly endocardial sutures preserve RCA;', ru?'+ ротация AL + кольцо только взрослым.':'rotated AL + prosthetic ring (adults only).'],
+      sebening: [ru?'Зебенинг–Августин–Диарани (Рис. 85-8)':'Sebening–Augustin–Dearani (Fig. 85-8)', ru?'Шов Зебенинга (ПМ→МЖП) + задняя аннулопластика ± Де Вега.':'Sebening stitch (PM→septum) + post. plasty ± De Vega.', ru?'Без пликации АПЖ: риск ПКА равен нулю.':'No ARV plication: zero RCA supply risk.'],
+      starnes: [ru?'Исключение ПЖ по Старнсу (новорожд.)':'Starnes RV Exclusion (Neonates)', ru?'Перикард. заплата на ТК с фенестрацией 4 мм (КС в ПП)':'4-mm fenestrated TV pericardial patch (CS in RA)', ru?'+ резекция МПП + редукция ПП + мБТШ.':'+ atrial septectomy + RA reduction + mBTS.'],
+      glenn: [ru?'Полуторажелудочковая коррекция (1½Ж)':'One and One-Half Ventricle Repair', ru?'Двунаправленный Гленн разгружает ПЖ, устраняет':'Bidirectional Glenn unloads failing RV & relieves', ru?'«эффект блина» на ЛЖ и улучшает коаптацию ТК.':'LV "pancake effect", improving TV coaptation.'],
+      tvr: [ru?'Протезирование ТК (старшие дети/взрослые)':'Tricuspid Valve Replacement (Older Pts)', ru?'Предпочтителен свиной биопротез; шов краниальнее':'Porcine bioprosthesis preferred; suture cephalad', ru?'АВ-узла (коронарный синус НИЖЕ протеза).':'to AV node (coronary sinus below prosthesis).']
+    }[mode];
+    return `<svg viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg">
+      <rect x="16" y="16" width="608" height="132" rx="12" fill="rgba(56,189,248,0.06)" stroke="#283952"/>
+      <text class="ntxt" style="font-size:14px;fill:#38bdf8" x="320" y="54">${labels[0]}</text>
+      <text class="ntxt" style="font-size:12px" x="320" y="88">${labels[1]}</text>
+      <text class="nsub" style="font-size:11.5px;fill:#94a3b8" x="320" y="114">${labels[2]}</text>
+    </svg>`;
+  }
+
+  function renderMorph() {
+    const d = SEV[st.sev]; const ru = lang==='ru';
+    document.getElementById('morph-kpis').innerHTML = [
+      { l: ru?'Морфология/АПЖ':'Morphology/ARV', v: ru?d.dispRu:d.dispEn, c:d.cls },
+      { l: ru?'Шунт / ОАП':'Shunt / PDA', v: ru?d.shuntRu:d.shuntEn, c:d.cls },
+      { l: ru?'Взаимодействие с ЛЖ':'LV Interdependence', v: ru?d.lvRu:d.lvEn, c:d.cls==='bad'?'bad':'ac' },
+      { l: ru?'Ключевой риск':'Key Risk', v: ru?d.riskRu:d.riskEn, c:d.cls==='ok'?'ok':'warn' }
+    ].map(x=>`<div class="kpi"><div class="kpi-l">${x.l}</div><div class="kpi-v ${x.c}">${x.v}</div></div>`).join('');
+    document.getElementById('morph-svg').innerHTML = drawMorphSVG(d);
+    document.getElementById('morph-rec').className = 'rec ' + d.cls;
+    document.getElementById('morph-rec').innerHTML = `<h3>${ru?d.titRu:d.titEn}</h3><p>${ru?d.bodyRu:d.bodyEn}</p>`;
+    document.getElementById('morph-facts').innerHTML = `<div class="insp-t">${ru?'Клинико-анатомическая справка':'Anatomical & Clinical Note'}</div><div>${ru?d.factsRu:d.factsEn}</div>`;
+  }
+
+  function renderTech() {
+    const d = TECH[st.tech]; const ru = lang==='ru';
+    document.getElementById('tech-kpis').innerHTML = [
+      { l: ru?'Принцип':'Principle', v: ru?d.goalRu:d.goalEn, c:d.cls },
+      { l: ru?'Поток / доступ':'Flow / Valve', v: ru?d.flowRu:d.flowEn, c:'ac' },
+      { l: ru?'Судьба АПЖ / ПЖ':'ARV / RV Handling', v: ru?d.arvRu:d.arvEn, c:d.cls==='bad'?'bad':'warn' },
+      { l: ru?'Ориентир исходов':'Benchmark', v: ru?d.keyRu:d.keyEn, c:'ok' }
+    ].map(x=>`<div class="kpi"><div class="kpi-l">${x.l}</div><div class="kpi-v ${x.c}">${x.v}</div></div>`).join('');
+    document.getElementById('tech-svg').innerHTML = drawTechSVG(d.mode);
+    document.getElementById('tech-rec').className = 'rec ' + d.cls;
+    document.getElementById('tech-rec').innerHTML = `<h3>${ru?d.titRu:d.titEn}</h3><p>${ru?d.bodyRu:d.bodyEn}</p>`;
+    document.getElementById('tech-safety').innerHTML = `<div class="insp-t">${ru?'Хирургическая безопасность':'Operative Safety & Nuances'}</div><div>${ru?d.safetyRu:d.safetyEn}</div>`;
+  }
+
+  function renderInd() {
+    const d = IND[st.ind]; const ru = lang==='ru';
+    document.getElementById('ind-rec').className = 'rec ' + d.cls;
+    document.getElementById('ind-rec').innerHTML = `<h3>${ru?d.titRu:d.titEn}</h3><div>${ru?d.bodyRu:d.bodyEn}</div>`;
+    document.getElementById('ind-pitfalls').innerHTML = `<div class="insp-t">${ru?'Ключевые акценты':'Key Clinical Pearls'}</div><div>${ru?d.pitRu:d.pitEn}</div>`;
+  }
+
+  function renderOutcomes() {
+    const ru = lang==='ru';
+    document.getElementById('out-bars').innerHTML = SERIES.map(s=>`
+      <div class="bar-row">
+        <div class="bar-top">
+          <span>${ru?s.nameRu:s.nameEn} (n=${s.n})</span>
+          <span style="color:${s.col}">${ru?'Ранн. лет.: ':'Early mort.: '}${ru?s.mortRu:s.mortEn} · ${ru?'Выж./исход: ':'Outcome: '}${ru?s.surv20Ru:s.surv20En}</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${s.val}%;background:${s.col}"></div></div>
+        <div style="font-size:11px;color:var(--tx2)">${ru?'Пластика: ':'Plasty: '}<b>${ru?s.plasty:(s.plastyEn||s.plasty)}</b> — ${ru?s.noteRu:s.noteEn}</div>
+      </div>`).join('');
+    document.getElementById('out-summary').innerHTML = ru
+      ? '<div class="insp-t">Сводка по главе 85</div><div>Современная реконструкция выполнима у большинства больных с ранней летальностью <b>&lt; 5%</b> и 20-летней выживаемостью <b>&gt; 80%</b>. Ключ к долговечности — своевременная операция до нарастания <b>КТИ &gt; 0,6</b> и падения ФК (<b>NYHA &gt; II</b>).</div>'
+      : '<div class="insp-t">Chapter 85 Summary</div><div>Contemporary reconstruction is feasible in the vast majority of patients with <b>&lt; 5%</b> early mortality and <b>&gt; 80%</b> 20-year survival. Timely surgery before <b>CTR &gt; 0.6</b> and functional deterioration optimizes long-term survival and freedom from reoperation.</div>';
+  }
+
+  function applyLang() {
+    const ru = lang === 'ru';
+    document.getElementById('nav-back').textContent = ru ? '← К главе' : '← Back to Chapter';
+    document.getElementById('nav-title').textContent = ru ? 'Johns Hopkins Гл. 85 · Аномалия Эбштейна' : 'Johns Hopkins Ch. 85 · Ebstein\'s Anomaly';
+    document.getElementById('hdr-title').textContent = ru ? 'Аномалия Эбштейна: гемодинамика смещения створок и выбор хирургической коррекции' : 'Ebstein\'s Anomaly: Leaflet Displacement Hemodynamics & Surgical Repair';
+    document.getElementById('hdr-sub').textContent = ru ? 'Интерактивный клинический модуль по главе 85 (Hraška, Asfour, Photiadis · Рис. 85-1–85-8 · Таблица 85-1)' : 'Interactive clinical module for Ch. 85 (Hraška, Asfour, Photiadis · Figs. 85-1–85-8 · Table 85-1)';
+    document.getElementById('tab-morph-btn').textContent = ru ? '1. Спектр смещения и постнатальная гемодинамика' : '1. Displacement Spectrum & Hemodynamics';
+    document.getElementById('tab-tech-btn').textContent = ru ? '2. Конусная реконструкция и техники пластики' : '2. Cone Reconstruction & Repair Techniques';
+    document.getElementById('tab-out-btn').textContent = ru ? '3. Показания к операции и исходы (Таблица 85-1)' : '3. Indications & Outcomes (Table 85-1)';
+    document.getElementById('p1-h2').textContent = ru ? 'Степень смещения створок и клинический профиль' : 'Displacement Severity & Clinical Profile';
+    document.getElementById('lbl-sev').textContent = ru ? 'Выберите фенотип аномалии Эбштейна' : 'Select Ebstein Anomaly Phenotype';
+    document.getElementById('s-mild').textContent = ru ? 'Лёгкое смещение' : 'Mild Displacement';
+    document.getElementById('s-moderate').textContent = ru ? 'Умеренное + ОАП' : 'Moderate + PDA';
+    document.getElementById('s-severe').textContent = ru ? 'Тяжёлое (функц. атрезия ЛА)' : 'Severe (Functional PA)';
+    document.getElementById('s-adult').textContent = ru ? 'Подросток / взрослый (WPW)' : 'Adolescent / Adult (WPW)';
+    document.getElementById('p2-h2').textContent = ru ? 'Выбор операции при аномалии Эбштейна' : 'Surgical Procedure Selector';
+    document.getElementById('lbl-tech').textContent = ru ? 'Методика коррекции / паллиации' : 'Repair / Palliation Technique';
+    document.getElementById('t-cone').textContent = ru ? 'Конусная пластика (da Silva)' : 'Cone Repair (da Silva)';
+    document.getElementById('t-danielson').textContent = ru ? 'Даниельсон (поперечная)' : 'Danielson (Transverse)';
+    document.getElementById('t-carpentier').textContent = ru ? 'Карпантье (продольная)' : 'Carpentier (Longitudinal)';
+    document.getElementById('t-sebening').textContent = ru ? 'Зебенинг–Августин–Диарани' : 'Sebening–Augustin–Dearani';
+    document.getElementById('t-starnes').textContent = ru ? 'Исключение ПЖ (Starnes)' : 'Starnes RV Exclusion';
+    document.getElementById('t-glenn').textContent = ru ? '1,5-желудочковая + Гленн' : '1.5-Ventricle + Glenn';
+    document.getElementById('t-tvr').textContent = ru ? 'Протезирование ТК (TVR)' : 'Tricuspid Replacement (TVR)';
+    document.getElementById('p3-ind-h2').textContent = ru ? 'Показания к операции и антиаритмическая тактика' : 'Indications & Arrhythmia Strategy';
+    document.getElementById('lbl-ind').textContent = ru ? 'Клинический сценарий' : 'Clinical Scenario';
+    document.getElementById('i-neonate').textContent = ru ? 'Новорождённый (PGE1 / ИВЛ)' : 'Neonate (PGE1 / Vent.)';
+    document.getElementById('i-child').textContent = ru ? 'Ребёнок/взрослый (КТИ > 0,6)' : 'Child/Adult (CTR > 0.6)';
+    document.getElementById('i-asympt').textContent = ru ? 'Бессимптомный / ранний этап' : 'Asymptomatic / Timely';
+    document.getElementById('i-arrh').textContent = ru ? 'Аритмии (WPW / ФП / ЭКС)' : 'Arrhythmias (WPW / AF / PPM)';
+    document.getElementById('p3-out-h2').textContent = ru ? 'Сравнение хирургических серий (Таблица 85-1 и др.)' : 'Published Surgical Series (Table 85-1 & Beyond)';
+    document.getElementById('btn-theme').textContent = ru ? 'Тема' : 'Theme';
+    document.getElementById('btn-theme-hdr').textContent = ru ? 'Тема' : 'Theme';
+    renderMorph();
+    renderTech();
+    renderInd();
+    renderOutcomes();
+    postHeight();
+  }
+
+  function syncSegs() {
+    document.querySelectorAll('.seg').forEach(g => {
+      const k = g.dataset.k;
+      g.querySelectorAll('button').forEach(b => b.classList.toggle('on', st[k] === b.dataset.v));
+    });
+  }
+
+  document.querySelectorAll('.seg').forEach(g => {
+    const k = g.dataset.k;
+    g.querySelectorAll('button').forEach(b => b.onclick = () => {
+      st[k] = b.dataset.v;
+      syncSegs();
+      if (k === 'sev') renderMorph();
+      else if (k === 'tech') renderTech();
+      else renderInd();
+      postHeight();
+    });
+  });
+
+  function setTheme(t) {
+    curTheme = themes.includes(t) ? t : 'dark';
+    document.documentElement.className = curTheme === 'dark' ? '' : curTheme;
+  }
+  function cycleTheme() { setTheme(themes[(themes.indexOf(curTheme)+1)%themes.length]); }
+  function syncThemeFromParent() {
+    try {
+      const cls = window.parent?.document?.documentElement?.className || '';
+      if (cls.includes('light')) setTheme('light');
+      else if (cls.includes('oled')) setTheme('oled');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try { window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'ebstein-anomaly-simulator' }, '*'); } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['morph','tech','out'].forEach(k => {
+      document.getElementById('tab-'+k+'-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-'+k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-morph-btn').onclick = () => activateTab('morph');
+  document.getElementById('tab-tech-btn').onclick = () => activateTab('tech');
+  document.getElementById('tab-out-btn').onclick = () => activateTab('out');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['morph','tech','out'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>
