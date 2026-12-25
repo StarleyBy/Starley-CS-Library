@@ -443,7 +443,7 @@ async function loadChapter(bookPath, chapterId, edition) {
             area.className = 'content';
         }
         
-        area.innerHTML = marked.parse(md);
+        area.innerHTML = _normalizeInteractiveIframeHtml(marked.parse(md));
 
         // --- Safe Math Rendering (Error Boundary) ---
         try {
@@ -1778,6 +1778,18 @@ function _handleDeepLinkJump() {
     }
 }
 
+/**
+ * Normalizes relative interactive widget iframe src paths (e.g. ../../../../assets/interactive/...)
+ * so they resolve relative to the application root (BASE_URL) under GitHub Pages subpaths.
+ */
+function _normalizeInteractiveIframeHtml(html) {
+    const basePrefix = typeof BASE_URL !== 'undefined' ? BASE_URL : './';
+    return String(html || '').replace(
+        /(<iframe\b[^>]*\bsrc\s*=\s*["'])(?:(?:\.\/|\.\.\/)+)assets\/interactive\//gi,
+        `$1${basePrefix}assets/interactive/`
+    );
+}
+
 // Auto-resize embedded interactive iframes (e.g. IABP Atlas)
 if (typeof window !== 'undefined') {
     window.addEventListener('message', (e) => {
@@ -1795,5 +1807,6 @@ if (typeof window !== 'undefined') {
     window.loadChapter = loadChapter;
     window.cleanupChapterLifecycle = cleanupChapterLifecycle;
     window.safeRenderMath = safeRenderMath;
+    window._normalizeInteractiveIframeHtml = _normalizeInteractiveIframeHtml;
 }
 

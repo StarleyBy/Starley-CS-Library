@@ -237,4 +237,49 @@ const weirdRes = runProgressMapping(weirdCharsMd, weirdBlocks);
 assert.ok(weirdRes._elementLineMap.length >= 1, 'Should handle markdown with tags and formulas');
 console.log('  ✅ PASS: Edge cases (empty input, formulas, custom tags) handled gracefully');
 
+// 6. Test Interactive Iframe Relative Src Normalization (GitHub Pages subpath safety)
+assert.ok(readerCode.includes('function _normalizeInteractiveIframeHtml('), '_normalizeInteractiveIframeHtml must be defined in reader.js');
+const quizCode = fs.readFileSync('assets/js/quiz.js', 'utf8');
+assert.ok(quizCode.includes('function _normalizeInteractiveIframeHtml('), '_normalizeInteractiveIframeHtml must be defined in quiz.js');
+
+const normMatch = readerCode.match(/function _normalizeInteractiveIframeHtml\(html\)\s*\{[\s\S]*?\n\}/);
+assert.ok(normMatch, '_normalizeInteractiveIframeHtml body extracted');
+const _normalize = new Function('BASE_URL', `${normMatch[0]}; return _normalizeInteractiveIframeHtml;` )('./');
+
+const chIframe = '<iframe src="../../../../assets/interactive/sov-alvt-simulator.html?embed=1&lang=ru" loading="lazy"></iframe>';
+const quizIframe = '<iframe src="../../assets/interactive/achd-management-simulator.html?embed=1&lang=en&tab=lesions"></iframe>';
+const rootIframe = '<iframe class="iabp-frame" src="assets/interactive/iabp-atlas.html?embed=1"></iframe>';
+const extIframe = '<iframe src="https://example.com/assets/interactive/demo.html"></iframe>';
+
+assert.strictEqual(
+    _normalize(chIframe),
+    '<iframe src="./assets/interactive/sov-alvt-simulator.html?embed=1&lang=ru" loading="lazy"></iframe>',
+    'Should normalize 4-level relative chapter interactive iframe src to BASE_URL'
+);
+assert.strictEqual(
+    _normalize(quizIframe),
+    '<iframe src="./assets/interactive/achd-management-simulator.html?embed=1&lang=en&tab=lesions"></iframe>',
+    'Should normalize 2-level relative quiz interactive iframe src to BASE_URL'
+);
+assert.strictEqual(_normalize(rootIframe), rootIframe, 'Should preserve already root-relative src');
+assert.strictEqual(_normalize(extIframe), extIframe, 'Should not rewrite external https:// URLs');
+assert.strictEqual(_normalize(null), '', 'Should handle null gracefully');
+
+const qFnStart = quizCode.indexOf('function _normalizeInteractiveIframeHtml(');
+const qFnEnd = quizCode.indexOf('// Auto-resize embedded interactive iframes');
+assert.ok(qFnStart !== -1 && qFnEnd > qFnStart, 'Should extract quiz.js explanation normalizer');
+const qCtx = { BASE_URL: './' };
+const qRunner = new Function('BASE_URL', `${quizCode.slice(qFnStart, qFnEnd)}; return { formatExplanation, _markdownToHtml };`);
+const qFns = qRunner('./');
+const qRawExp = '<h3>Answer</h3>\n\n<iframe src="../../assets/interactive/achd-management-simulator.html?embed=1&lang=ru&tab=lesions"></iframe>\n\n<p>Done</p>';
+assert.ok(
+    qFns.formatExplanation(qRawExp).includes('src="./assets/interactive/achd-management-simulator.html?embed=1&lang=ru&tab=lesions"'),
+    'quiz.js formatExplanation should normalize relative iframe src'
+);
+assert.ok(
+    qFns._markdownToHtml('<iframe src="../../assets/interactive/sov-alvt-simulator.html?embed=1"></iframe>').includes('src="./assets/interactive/sov-alvt-simulator.html?embed=1"'),
+    'quiz.js _markdownToHtml should normalize relative iframe src'
+);
+console.log('  ✅ PASS: Interactive iframe relative path normalization verified');
+
 console.log('\n🎉 ALL READER OPTIMIZATION UNIT TESTS PASSED SUCCESSFULLY!\n');

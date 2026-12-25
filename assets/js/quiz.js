@@ -1098,12 +1098,20 @@ function renderLatexInElement(el) {
     });
 }
 
+function _normalizeInteractiveIframeHtml(html) {
+    const basePrefix = typeof BASE_URL !== 'undefined' ? BASE_URL : './';
+    return String(html || '').replace(
+        /(<iframe\b[^>]*\bsrc\s*=\s*["'])(?:(?:\.\/|\.\.\/)+)assets\/interactive\//gi,
+        `$1${basePrefix}assets/interactive/`
+    );
+}
+
 function _markdownToHtml(txt) {
     if (!txt) return '';
     // Strip newlines inside <table> and <svg> to prevent browser foster parenting of <br>
     let html = txt.replace(/<table[\s\S]*?<\/table>/gi, match => match.replace(/\r?\n\s*/g, ''))
                   .replace(/<svg[\s\S]*?<\/svg>/gi, match => match.replace(/\r?\n\s*/g, ' '))
-                  .replace(/<iframe[\s\S]*?<\/iframe>/gi, match => match.replace(/\r?\n\s*/g, ' '))
+                  .replace(/<iframe[\s\S]*?<\/iframe>/gi, match => _normalizeInteractiveIframeHtml(match.replace(/\r?\n\s*/g, ' ')))
                   .replace(/\$\$[\s\S]*?\$\$/g, match => match.replace(/\r?\n\s*/g, ' '));
     // Strip newlines between adjacent closing and opening tags in HTML blocks to avoid unwanted <br>
     html = html.replace(/(<\/?[a-z0-9_-]+[^>]*>)\r?\n\s*(<\/?[a-z0-9_-]+)/gi, '$1 $2');
@@ -1157,7 +1165,7 @@ function formatExplanation(rawExp) {
                 return '<hr>';
             }
             if (trimmed.startsWith('<iframe') && trimmed.endsWith('</iframe>')) {
-                return trimmed;
+                return _normalizeInteractiveIframeHtml(trimmed);
             }
             // Protect block HTML elements from being wrapped in <p>...</p>
             if (/^<(div|svg|table|ul|ol|h[1-6]|p|figure|blockquote)[\s>]/i.test(trimmed)) {
@@ -4225,7 +4233,7 @@ function showCustomCardExplanation(q) {
 
     const rawExp = q['explanation' + lang] || q['explanationEn'] || q.explanation || '';
     const expTextEl = document.getElementById('exp-text');
-    expTextEl.innerHTML = `<p>${rawExp}</p>`;
+    expTextEl.innerHTML = `<p>${_normalizeInteractiveIframeHtml(rawExp)}</p>`;
     expBox.style.display = 'block';
 
     const mainReaderBtn = document.getElementById('btn-open-reader-main');
