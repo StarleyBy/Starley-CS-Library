@@ -19,8 +19,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
 } else {
 
-  const CACHE_STATIC = 'static-v43';
-  const CACHE_DYNAMIC = 'dynamic-v43';
+  const CACHE_STATIC = 'static-v44';
+  const CACHE_DYNAMIC = 'dynamic-v44';
 
   const APP_SHELL = [
     './',
@@ -107,6 +107,8 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   './assets/interactive/sov-alvt-simulator.html',
   './assets/interactive/pediatric-cardiac-ecmo-simulator.html',
   './assets/interactive/pediatric-vad-simulator.html',
+  './assets/interactive/pediatric-heart-transplant-simulator.html',
+  './assets/interactive/achd-management-simulator.html',
     './slides.html',
     './assets/css/slides.css',
     './assets/js/slides.js',

@@ -1,8 +1,8 @@
 {
   "meta": {
     "totalManifests": 23,
-    "totalQuestions": 3880,
-    "updatedAt": "2026-12-24T12:15:00.000Z"
+    "totalQuestions": 3890,
+    "updatedAt": "2026-12-25T11:30:00.000Z"
   },
   "quizzes": [
     {
@@ -164,7 +164,7 @@
       "id": "quiz-johns-hopkins",
       "title": "Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.)",
       "file": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
-      "totalQuestions": 262
+      "totalQuestions": 272
     }
   ]
 }

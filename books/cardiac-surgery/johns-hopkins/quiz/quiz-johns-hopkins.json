@@ -55,9 +55,11 @@
       "chapter-84",
       "chapter-85",
       "chapter-87",
-      "chapter-88"
+      "chapter-88",
+      "chapter-89",
+      "chapter-90"
     ],
-    "totalQuestions": 262
+    "totalQuestions": 272
   },
   "questions": [
     {
@@ -8673,6 +8675,348 @@
         "failing_fontan",
         "fontan_physiology",
         "pediatric_mechanical_circulatory_support"
+      ]
+    },
+    {
+      "id": 263,
+      "questionEn": "Calcineurin inhibitor (CNI) toxicity profile includes all of the following, except:",
+      "questionRu": "Профиль токсичности ингибиторов кальциневрина (ИКН / CNI) включает всё перечисленное, КРОМЕ:",
+      "optionsEn": {
+        "A": "Diabetes",
+        "B": "Hirsutism",
+        "C": "Leukopenia",
+        "D": "Neurotoxicity",
+        "E": "Nephrotoxicity"
+      },
+      "optionsRu": {
+        "A": "Сахарный диабет",
+        "B": "Гирсутизм",
+        "C": "Лейкопения",
+        "D": "Нейротоксичность",
+        "E": "Нефротоксичность"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Leukopenia</b>.</p><h3>🔬 Why It Is Correct</h3><p>Per Table 89-5, <span style=\"color:#e74c3c\"><b>leukopenia</b></span> (along with anemia and diarrhea) is the classic bone-marrow toxicity of <span style=\"color:#3498db\"><b>antimetabolites</b></span> (azathioprine and mycophenolate mofetil), not calcineurin inhibitors.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, D, E:</b> <b>Neurotoxicity, nephrotoxicity, posttransplant diabetes, and hirsutism</b> (plus gingival hyperplasia with cyclosporine) are all established toxicities of calcineurin inhibitors (cyclosporine and tacrolimus).</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CNI Toxicities = Neurotoxicity, Nephrotoxicity, Diabetes, Hirsutism. Antimetabolites (AZA / MMF) = Leukopenia, Anemia, Diarrhea. mTOR = Hyperlipidemia, Impaired wound healing.</span></p><h3>✅ Take-home Message</h3><p>Leukopenia is an antimetabolite (AZA/MMF) toxicity rather than a calcineurin inhibitor side effect.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Лейкопения</b>.</p><h3>🔬 Почему это верно</h3><p>Согласно Таблице 89-5, <span style=\"color:#e74c3c\"><b>лейкопения</b></span> (наряду с анемией и диареей) является классической токсичностью <span style=\"color:#3498db\"><b>антиметаболитов</b></span> (азатиоприн и микофенолата мофетил), а не ингибиторов кальциневрина.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, D, E:</b> <b>Нейротоксичность, нефротоксичность, посттрансплантационный сахарный диабет и гирсутизм</b> относятся к типичным побочным эффектам ИКН (циклоспорина и такролимуса).</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ИКН (CNI) = нейро-/нефротоксичность, диабет, гирсутизм. Антиметаболиты (АЗА/ММФ) = лейкопения, анемия, диарея. mTOR = гиперлипидемия, замедление заживления ран.</span></p><h3>✅ Итог</h3><p>Лейкопения характерна для антиметаболитов (АЗА/ММФ), а не для ингибиторов кальциневрина.</p>",
+      "disciplines": [
+        "transplant_mcs",
+        "pharmacology"
+      ],
+      "topics": [
+        "heart_transplantation"
+      ],
+      "tags": [
+        "calcineurin_inhibitor_nephrotoxicity",
+        "pediatric_heart_transplant",
+        "azathioprine"
+      ]
+    },
+    {
+      "id": 264,
+      "questionEn": "True or False: Complex congenital heart disease has been the most common indication for heart transplantation in infants who are less than 12 months of age.",
+      "questionRu": "Верно или неверно: сложные врождённые пороки сердца являются самым частым показанием к трансплантации сердца у младенцев в возрасте младше 12 месяцев.",
+      "optionsEn": {
+        "A": "True",
+        "B": "False"
+      },
+      "optionsRu": {
+        "A": "Верно (True)",
+        "B": "Неверно (False)"
+      },
+      "correctAnswer": "A",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>A: True</b>.</p><h3>🔬 Why It Is Correct</h3><p>Per ISHLT Registry data (Table 89-1), <span style=\"color:#3498db\"><b>complex congenital heart disease (CHD) accounts for 63%</b></span> of pediatric heart transplants in infants under 1 year of age (versus 31% for cardiomyopathy). Beyond infancy, cardiomyopathy predominates (55% at 1&ndash;10 years and 64% at 11&ndash;17 years).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>B:</b> False is incorrect because CHD remains the #1 indication during the first year of life, even though primary/secondary cardiomyopathy transplant numbers in infants have increased over the past decade.</li></ul><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Pediatric Transplant Indications by Age: &lt;1 yr = CHD (63% vs 31% CMP); 1–10 yr = CMP (55% vs 36% CHD); 11–17 yr = CMP (64% vs 24% CHD).</span></p><h3>✅ Take-home Message</h3><p>Complex congenital heart disease is the leading indication (63%) for heart transplantation in infants under 12 months old.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>A: Верно (True)</b>.</p><h3>🔬 Почему это верно</h3><p>По данным регистра ISHLT (Таблица 89-1), <span style=\"color:#3498db\"><b>сложные врождённые пороки сердца составляют 63%</b></span> всех трансплантаций сердца у детей до 1 года (кардиомиопатии — 31%). После первого года жизни ведущей причиной становятся кардиомиопатии (55% в 1–10 лет и 64% в 11–17 лет).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>B:</b> Утверждение «Неверно» ошибочно, так как у младенцев первого года жизни ВПС по-прежнему занимают 1-е место среди показаний к ТС.</li></ul><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Возрастная структура показаний к детской ТС: &lt;1 года = ВПС (63% против 31% КМП); 1–10 лет = КМП (55%); 11–17 лет = КМП (64%).</span></p><h3>✅ Итог</h3><p>Сложные ВПС — наиболее частое показание к пересадке сердца у детей до 12 месяцев (63%).</p>",
+      "disciplines": [
+        "transplant_mcs",
+        "congenital"
+      ],
+      "topics": [
+        "heart_transplantation"
+      ],
+      "tags": [
+        "pediatric_heart_transplant",
+        "indications_for_heart_transplantation",
+        "heart_transplant_in_chd"
+      ]
+    },
+    {
+      "id": 265,
+      "questionEn": "Prevention of cardiac allograft vasculopathy (CAV) includes the use of all the following, except:",
+      "questionRu": "Профилактика васкулопатии сердечного аллотрансплантата (ВКА / CAV) включает всё перечисленное, КРОМЕ:",
+      "optionsEn": {
+        "A": "Immunosuppression",
+        "B": "ACE inhibitors",
+        "C": "Calcium channel blocker",
+        "D": "Lipid lowering agents",
+        "E": "Regulatory kinase inhibitors"
+      },
+      "optionsRu": {
+        "A": "Усиление иммуносупрессии",
+        "B": "Ингибиторы АПФ",
+        "C": "Блокаторы кальциевых каналов",
+        "D": "Гиполипидемические препараты",
+        "E": "Ингибиторы регуляторных киназ (mTOR)"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: ACE inhibitors</b>.</p><h3>🔬 Why It Is Correct</h3><p>Because <span style=\"color:#e74c3c\"><b>cardiac allograft vasculopathy (CAV)</b></span> likely represents subclinical chronic rejection (prevalence 25&ndash;45%, leading late death cause), prevention focuses on <span style=\"color:#3498db\"><b>increased immunosuppression, calcium channel blockers, lipid-lowering agents, and regulatory kinase (mTOR) inhibitors</b></span>. ACE inhibitors are not among the listed preventive agents.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, E:</b> Optimizing immunosuppression (including MMF and regulatory kinase/mTOR inhibitors sirolimus/everolimus) decreases rejection-driven intimal thickening and CAV development.</li><li><b>C, D:</b> <b>Calcium channel blockers</b> and <b>lipid-lowering agents</b> are explicitly recommended in CAV prevention protocols.</li></ul><iframe src=\"../../assets/interactive/pediatric-heart-transplant-simulator.html?embed=1&lang=en&tab=out\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CAV Prevention (Ch. 89): Increased Immunosuppression + mTOR Inhibitors (Sirolimus/Everolimus) + Calcium Channel Blockers + Lipid-Lowering Agents (NOT ACE inhibitors).</span></p><h3>✅ Take-home Message</h3><p>ACE inhibitors are not part of standard CAV prevention, which relies on enhanced immunosuppression, mTOR inhibitors, calcium channel blockers, and lipid-lowering therapy.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Ингибиторы АПФ</b>.</p><h3>🔬 Почему это верно</h3><p><span style=\"color:#e74c3c\"><b>Васкулопатия сердечного аллотрансплантата (ВКА)</b></span> представляет собой субклиническое хроническое отторжение (частота 25–45%, главная причина поздней смертности). В перечень средств профилактики по гл. 89 входят <span style=\"color:#3498db\"><b>усиление иммуносупрессии, блокаторы кальциевых каналов, гиполипидемические препараты и ингибиторы регуляторных киназ (mTOR)</b></span>; ингибиторы АПФ к ним не относятся.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, E:</b> Усиленная иммуносупрессия (ММФ) и ингибиторы mTOR (сиролимус/эверолимус) достоверно тормозят прогрессирование ВКА.</li><li><b>C, D:</b> <b>Блокаторы кальциевых каналов</b> и <b>гиполипидемические препараты</b> входят в стандартную профилактику ВКА.</li></ul><iframe src=\"../../assets/interactive/pediatric-heart-transplant-simulator.html?embed=1&lang=ru&tab=out\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Профилактика ВКА: иммуносупрессия + ингибиторы mTOR + БМКК + гиполипидемическая терапия (НЕ ингибиторы АПФ!).</span></p><h3>✅ Итог</h3><p>Ингибиторы АПФ не входят в классический квартет профилактики васкулопатии аллотрансплантата.</p>",
+      "disciplines": [
+        "transplant_mcs"
+      ],
+      "topics": [
+        "heart_transplantation"
+      ],
+      "tags": [
+        "cardiac_allograft_vasculopathy",
+        "cav",
+        "sirolimus",
+        "pediatric_heart_transplant"
+      ]
+    },
+    {
+      "id": 266,
+      "questionEn": "The following pediatric indications for orthotopic cardiac transplantation (CT) are correct, except:",
+      "questionRu": "Все перечисленные ниже педиатрические показания к ортотопической трансплантации сердца (ТС) верны, КРОМЕ:",
+      "optionsEn": {
+        "A": "A child with protein-losing enteropathy following a Fontan operation.",
+        "B": "A 2-month-old infant with multiple large cardiac rhabdomyomas, incessant ventricular tachycardia, and pulmonary hypertension.",
+        "C": "A young adult who had CT during early infancy and now has grade 3–4 CAV.",
+        "D": "A 14-year-old girl whose history includes a Ross-Konno procedure and mitral valve replacement. She now has end-stage cardiomyopathy and pulmonary vascular resistance of 8 Woods units, unresponsive to pulmonary vasodilators."
+      },
+      "optionsRu": {
+        "A": "Ребёнок с энтеропатией, сопровождающейся потерей белка, после операции Фонтена.",
+        "B": "Двухмесячный младенец с множественными крупными рабдомиомами сердца, непрерывно рецидивирующей ЖТ и лёгочной гипертензией.",
+        "C": "Молодой взрослый, перенёсший ТС в раннем младенчестве, у которого развилась ВКА 3–4 степени.",
+        "D": "Девочка 14 лет с операцией Росса–Конно и протезированием митрального клапана в анамнезе, терминальной кардиомиопатией и ЛСС 8 ед. Вуда, рефрактерным к лёгочным вазодилататорам."
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: A 14-year-old girl with fixed pulmonary vascular resistance of 8 Woods units, unresponsive to pulmonary vasodilators</b>.</p><h3>🔬 Why It Is Correct</h3><p>The main contraindication to isolated orthotopic cardiac transplantation is <span style=\"color:#e74c3c\"><b>elevated pulmonary vascular resistance (&gt; 5 Woods units) unresponsive to oxygen, intravenous vasodilators, and inhaled nitric oxide</b></span> (or transpulmonary gradient &gt; 15 mmHg). An unconditioned donor right ventricle cannot pump against fixed high pulmonary resistance and will fail acutely.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Failing Fontan physiology (such as refractory protein-losing enteropathy) is an accepted indication for pediatric CT (Table 89-4 / Timing).</li><li><b>B:</b> Unmanageable primary cardiac tumors (multiple obstructive rhabdomyomas) with malignant arrhythmias are an indication for early listing (Table 89-3).</li><li><b>C:</b> Severe established grade 3&ndash;4 CAV is a standard indication for elective <b>retransplantation</b> (~ 5% of pediatric CT).</li></ul><iframe src=\"../../assets/interactive/pediatric-heart-transplant-simulator.html?embed=1&lang=en&tab=cand\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Main Contraindication to Isolated Heart Transplant: Fixed PVR &gt; 5 Woods units (or TPG &gt; 15 mmHg) unresponsive to O2, IV vasodilators, and iNO.</span></p><h3>✅ Take-home Message</h3><p>Fixed pulmonary vascular resistance above 5 Woods units (8 WU unresponsive to vasodilators) contraindicates isolated orthotopic cardiac transplantation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Девочка 14 лет с фиксированным ЛСС 8 ед. Вуда, не снижающимся на фоне лёгочных вазодилататоров</b>.</p><h3>🔬 Почему это верно</h3><p>Главным противопоказанием к изолированной ортотопической ТС является <span style=\"color:#e74c3c\"><b>фиксированное повышение ЛСС (&gt; 5 ед. Вуда), рефрактерное к кислороду, внутривенным вазодилататорам и ингаляционному NO</b></span> (либо ТПГ &gt; 15 мм рт. ст.), так как донорский правый желудочек не сможет преодолеть необратимую лёгочную гипертензию.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Несостоятельный Фонтен (включая белок-теряющую энтеропатию) — признанное показание к ТС.</li><li><b>B:</b> Неоперабельные первичные опухоли сердца (множественные обструктивные рабдомиомы) со злокачественными аритмиями — показание к ранней постановке в лист ожидания (Табл. 89-3).</li><li><b>C:</b> Выраженная ВКА 3–4 степени — классическое показание к плановой <b>ретрансплантации</b>.</li></ul><iframe src=\"../../assets/interactive/pediatric-heart-transplant-simulator.html?embed=1&lang=ru&tab=cand\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Главное противопоказание к изолированной ТС = фиксированное ЛСС &gt; 5 ед. Вуда (или ТПГ &gt; 15 мм рт. ст.) при отсутствии ответа на O2/NO/вазодилататоры.</span></p><h3>✅ Итог</h3><p>Фиксированное ЛСС 8 ед. Вуда, не отвечающее на вазодилататоры, исключает проведение изолированной ортотопической ТС.</p>",
+      "disciplines": [
+        "transplant_mcs",
+        "congenital",
+        "pulmonology_ph"
+      ],
+      "topics": [
+        "heart_transplantation",
+        "single_ventricle",
+        "pulmonary_hypertension"
+      ],
+      "tags": [
+        "contraindications_to_heart_transplantation",
+        "pvr_assessment_before_transplant",
+        "heart_transplant_after_fontan",
+        "re_transplantation"
+      ]
+    },
+    {
+      "id": 267,
+      "questionEn": "Calcineurin inhibitor (CNI) mechanism of action consists of:",
+      "questionRu": "Механизм действия ингибиторов кальциневрина (ИКН / CNI) заключается в:",
+      "optionsEn": {
+        "A": "Inhibits TOR protein causing arrest of cell cycle in G1 phase",
+        "B": "Inhibits DNA synthesis by interrupting purine synthesis",
+        "C": "Antibodies to IL-2 receptor that block T-cell proliferation",
+        "D": "Blocks IL-2 production via activated T cells",
+        "E": "Blocks cytokine production"
+      },
+      "optionsRu": {
+        "A": "Ингибировании белка TOR с остановкой клеточного цикла в фазе G1",
+        "B": "Ингибировании синтеза ДНК за счёт блокады синтеза пуринов",
+        "C": "Блокаде рецепторов ИЛ-2 антителами с подавлением пролиферации Т-клеток",
+        "D": "Блокаде продукции ИЛ-2 активированными Т-клетками",
+        "E": "Неспецифической блокаде продукции цитокинов"
+      },
+      "correctAnswer": "D",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>D: Blocks IL-2 production via activated T cells</b>.</p><h3>🔬 Why It Is Correct</h3><p>Per Table 89-5, <span style=\"color:#3498db\"><b>calcineurin inhibitors</b></span> (cyclosporine and tacrolimus) suppress alloantigen-driven T-cell activation by <span style=\"color:#3498db\"><b>blocking IL-2 gene expression and IL-2 production via activated T cells</b></span>, thereby decreasing cellular proliferation.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Inhibiting TOR protein to arrest the cell cycle in G1 phase describes <b>regulatory kinase (mTOR) inhibitors</b> (sirolimus, everolimus).</li><li><b>B:</b> Interrupting purine/DNA synthesis describes <b>antimetabolites</b> (azathioprine, mycophenolate mofetil).</li><li><b>C:</b> Antibodies directly blocking the IL-2 receptor describe <b>IL-2R induction agents</b> (basiliximab, daclizumab).</li><li><b>E:</b> Broadly blocking cytokine production describes <b>corticosteroids</b> (prednisone).</li></ul><iframe src=\"../../assets/interactive/pediatric-heart-transplant-simulator.html?embed=1&lang=en&tab=imm\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">CNI (Cyclosporine/Tacrolimus) = Blocks IL-2 Production | IL-2R mAb = Blocks IL-2 Receptor | AZA/MMF = Purine/DNA | mTOR = G1 Arrest | Steroids = Cytokines.</span></p><h3>✅ Take-home Message</h3><p>Calcineurin inhibitors block IL-2 transcription and production by activated T lymphocytes.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>D: Блокаде продукции ИЛ-2 активированными Т-клетками</b>.</p><h3>🔬 Почему это верно</h3><p>Согласно Таблице 89-5, <span style=\"color:#3498db\"><b>ингибиторы кальциневрина</b></span> (циклоспорин и такролимус) подавляют экспрессию гена и <span style=\"color:#3498db\"><b>блокируют продукцию ИЛ-2 активированными Т-лимфоцитами</b></span>, тормозя клеточную пролиферацию.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Блокада белка TOR и остановка в фазе G1 — механизм <b>ингибиторов регуляторных киназ (mTOR)</b> (сиролимус, эверолимус).</li><li><b>B:</b> Блокада синтеза пуринов/ДНК — механизм <b>антиметаболитов</b> (азатиоприн, ММФ).</li><li><b>C:</b> Блокада рецепторов ИЛ-2 антителами — механизм <b>индукционных анти-IL-2R антител</b> (базиликсимаб, даклизумаб).</li><li><b>E:</b> Блокада продукции цитокинов в целом — механизм <b>кортикостероидов</b> (преднизон).</li></ul><iframe src=\"../../assets/interactive/pediatric-heart-transplant-simulator.html?embed=1&lang=ru&tab=imm\" style=\"width:100%;border:none;min-height:560px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ИКН = блокада синтеза ИЛ-2 | анти-ИЛ-2R = блокада рецептора | АЗА/ММФ = пурины/ДНК | mTOR = арест в G1 | Стероиды = цитокины.</span></p><h3>✅ Итог</h3><p>Ингибиторы кальциневрина блокируют выработку интерлейкина-2 активированными Т-клетками.</p>",
+      "disciplines": [
+        "transplant_mcs",
+        "pharmacology"
+      ],
+      "topics": [
+        "heart_transplantation"
+      ],
+      "tags": [
+        "pediatric_heart_transplant",
+        "sirolimus"
+      ]
+    },
+    {
+      "id": 268,
+      "questionEn": "Echocardiography is superior to CMR for which of the following conditions?",
+      "questionRu": "В какой из перечисленных ситуаций эхокардиография превосходит МРТ сердца (CMR)?",
+      "optionsEn": {
+        "A": "Quantification of RV volumes and function in ToF",
+        "B": "Detection of small mobile vegetations",
+        "C": "Evaluation of RVOTO",
+        "D": "Assessment of pulmonary insufficiency",
+        "E": "Evaluation of collaterals and arteriovenous malformations"
+      },
+      "optionsRu": {
+        "A": "Количественная оценка объёмов и функции ПЖ при тетраде Фалло",
+        "B": "Выявление мелких подвижных вегетаций",
+        "C": "Оценка обструкции выходного тракта ПЖ (RVOTO)",
+        "D": "Оценка лёгочной недостаточности",
+        "E": "Оценка коллатералей и артериовенозных мальформаций"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Detection of small mobile vegetations</b>.</p><h3>🔬 Why It Is Correct</h3><p>Per Chapter 90, although CMR is an alternative to echocardiography and superior in many ACHD evaluations, <span style=\"color:#3498db\"><b>echocardiography is superior to CMR in estimating pressure gradients, pulmonary artery (PA) pressure, and detecting small mobile vegetations</b></span> due to its superior temporal resolution for tiny fast-moving valvular structures.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, C, D, E:</b> Chapter 90 specifically lists quantification of <b>RV volume/EF in ToF</b>, evaluation of <b>RVOTO</b> and RV–PA conduits, quantification of <b>pulmonary regurgitation/insufficiency</b>, and evaluation of <b>collaterals and arteriovenous malformations</b> among the nine domains where <b>CMR is superior</b> and preferred over echocardiography.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=en&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Echo &gt; CMR: gradients, PA pressure, small mobile vegetations | CMR &gt; Echo: RV volume/EF (ToF), RVOTO, PR fraction, PA/aorta, collaterals/AVMs, myocardial mass/LGE fibrosis.</span></p><h3>✅ Take-home Message</h3><p>Echocardiography outperforms CMR for hemodynamic Doppler gradients, PA pressure estimation, and detecting small mobile endocarditis vegetations.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Выявление мелких подвижных вегетаций</b>.</p><h3>🔬 Почему это верно</h3><p>Согласно главе 90, хотя МРТ сердца превосходит ЭхоКГ во многих задачах у взрослых с ВПС, <span style=\"color:#3498db\"><b>эхокардиография превосходит МРТ при оценке градиентов давления, давления в лёгочной артерии и выявлении мелких подвижных вегетаций</b></span> за счёт высокого временного разрешения.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, C, D, E:</b> Глава 90 прямо перечисляет квантификацию <b>объёма и ФВ ПЖ при тетраде Фалло</b>, оценку <b>RVOTO</b> и кондуитов ПЖ–ЛА, количественную оценку <b>лёгочной регургитации</b> и визуализацию <b>коллатералей и артериовенозных мальформаций</b> среди 9 показаний, где <b>МРТ сердца превосходит эхокардиографию</b>.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=ru&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ЭхоКГ &gt; МРТ: градиенты, ДЛА, мелкие подвижные вегетации | МРТ &gt; ЭхоКГ: объём/ФВ ПЖ (ТФ), RVOTO, фракция ЛР, коллатерали/АВМ, фиброз (LGE).</span></p><h3>✅ Итог</h3><p>Эхокардиография остаётся методом выбора по сравнению с МРТ для выявления мелких подвижных вегетаций, измерения допплеровских градиентов и ДЛА.</p>",
+      "disciplines": [
+        "congenital",
+        "cardiology_imaging",
+        "echocardiography"
+      ],
+      "topics": [
+        "achd",
+        "echo_congenital_myocardial"
+      ],
+      "tags": [
+        "adult_congenital_heart_disease",
+        "vegetation",
+        "tetralogy_of_fallot"
+      ]
+    },
+    {
+      "id": 269,
+      "questionEn": "Which of the following is NOT a cause of cyanosis in an adult patient with isolated ASD?",
+      "questionRu": "Что из перечисленного НЕ является причиной цианоза у взрослого пациента с изолированным ДМПП?",
+      "optionsEn": {
+        "A": "Eisenmenger syndrome",
+        "B": "Sinus venosus ASD, IVC type",
+        "C": "Directional flow from a large Eustachian valve",
+        "D": "Pulmonary embolism",
+        "E": "Sudden left-to-right shunting"
+      },
+      "optionsRu": {
+        "A": "Синдром Эйзенменгера",
+        "B": "Дефект венозного синуса типа НПВ",
+        "C": "Направленный поток от крупного евстахиева клапана",
+        "D": "Тромбоэмболия лёгочной артерии (ТЭЛА)",
+        "E": "Внезапный лево-правый сброс (шунтирование)"
+      },
+      "correctAnswer": "E",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>E: Sudden left-to-right shunting</b>.</p><h3>🔬 Why It Is Correct</h3><p>Cyanosis in an adult with an isolated ASD occurs only when desaturated blood reaches the left atrium (<span style=\"color:#3498db\"><b>right-to-left shunting or systemic venous streaming</b></span>). <span style=\"color:#e74c3c\"><b>Left-to-right shunting</b></span> sends oxygenated LA blood into the RA and increases pulmonary blood flow—it does not cause arterial desaturation or cyanosis.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; D:</b> Fixed pulmonary hypertension (<b>Eisenmenger syndrome</b>) or acute PAH from <b>pulmonary embolism</b> elevates right-sided pressures and reverses/worsens <b>right-to-left shunting</b> across the ASD, causing cyanosis.</li><li><b>B &amp; C:</b> Anatomic streaming of desaturated IVC blood directly across the defect into the left atrium occurs with a <b>large Eustachian valve</b> or an <b>IVC-type (or SVC-type) sinus venosus ASD</b> even without severe PAH.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=en&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">3 Causes of Cyanosis in Adult ASD: (1) Eisenmenger/PAH (or acute PE), (2) Large Eustachian valve streaming IVC to LA, (3) IVC/SVC sinus venosus ASD.</span></p><h3>✅ Take-home Message</h3><p>Left-to-right shunting does not produce cyanosis; cyanosis in ASD requires right-to-left shunting or streaming of desaturated venous return to the LA.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>E: Внезапный лево-правый сброс (шунтирование)</b>.</p><h3>🔬 Почему это верно</h3><p>Цианоз при изолированном ДМПП развивается при попадании венозной деоксигенированной крови в левое предсердие (<span style=\"color:#3498db\"><b>право-левый шунт или направленный сброс системного венозного возврата</b></span>). <span style=\"color:#e74c3c\"><b>Лево-правый сброс</b></span> направляет артериализированную кровь из ЛП в ПП и не вызывает цианоза.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и D:</b> Фиксированная ЛАГ (<b>синдром Эйзенменгера</b>) или острая ЛГ при <b>ТЭЛА</b> повышают давление в правых камерах и запускают <b>право-левый сброс</b>.</li><li><b>B и C:</b> Сброс (стриминг) деоксигенированной крови из НПВ в ЛП возможен при <b>крупном евстахиевом клапане</b> либо при <b>дефекте венозного синуса типа НПВ</b>.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=ru&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">3 причины цианоза при ДМПП: (1) ЛАГ/Эйзенменгер или ТЭЛА, (2) крупный евстахиев клапан, (3) дефект венозного синуса (НПВ/ВПВ).</span></p><h3>✅ Итог</h3><p>Лево-правое шунтирование не вызывает цианоз; для гипоксемии необходим право-левый сброс венозной крови в левое предсердие.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "achd"
+      ],
+      "tags": [
+        "adult_congenital_heart_disease",
+        "atrial_septal_defect",
+        "sinus_venosus_atrial_septal_defect",
+        "eisenmenger_syndrome"
+      ]
+    },
+    {
+      "id": 270,
+      "questionEn": "Which of the following is NOT an indication for intervention in an adult with previous surgical repair of ToF?",
+      "questionRu": "Что из перечисленного НЕ является показанием к вмешательству у взрослого пациента после ранее выполненной хирургической коррекции тетрады Фалло?",
+      "optionsEn": {
+        "A": "Severe pulmonary insufficiency with RV dysfunction",
+        "B": "Residual VSD with LV dysfunction",
+        "C": "RV outflow tract calcification",
+        "D": "Combined aortic dilation and aortic insufficiency",
+        "E": "Atrial tachycardia"
+      },
+      "optionsRu": {
+        "A": "Тяжёлая лёгочная недостаточность с дисфункцией ПЖ",
+        "B": "Резидуальный ДМЖП с дисфункцией ЛЖ",
+        "C": "Кальцификация выходного тракта ПЖ",
+        "D": "Сочетание дилатации аорты и аортальной недостаточности",
+        "E": "Предсердная тахикардия"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: RV outflow tract calcification</b>.</p><h3>🔬 Why It Is Correct</h3><p>According to Chapter 90, <span style=\"color:#3498db\"><b>isolated calcification of a pulmonary homograft/RVOT conduit is NOT an indication for intervention unless it causes significant stenosis or insufficiency</b></span> (whereas CT calcification mapping is useful to plan percutaneous valve anchorage when hemodynamic criteria exist).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A:</b> Severe chronic pulmonary regurgitation/insufficiency leading to RV dilation/dysfunction is the classic indication for PVR (ideally before RVEDVI exceeds <b>160 mL/m²</b>).</li><li><b>B:</b> Residual VSD causing progressive LV volume overload and LV dysfunction requires closure at reintervention.</li><li><b>D:</b> Progressive aortic root dilation (15% of adults) with aortic regurgitation warrants repair to prevent aortic rupture or dissection.</li><li><b>E:</b> Symptomatic atrial/ventricular tachyarrhythmias warrant EP study/ablation and hemodynamic evaluation of underlying RV/RA dilation.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=en&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ToF PVR Timing: Perform surgical PVR BEFORE RVEDVI &gt; 160 mL/m²; isolated RVOT homograft calcification without significant stenosis/PR needs surveillance only.</span></p><h3>✅ Take-home Message</h3><p>Isolated RVOT conduit/homograft calcification without hemodynamically significant stenosis or regurgitation does not warrant reintervention.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Кальцификация выходного тракта ПЖ</b>.</p><h3>🔬 Почему это верно</h3><p>Согласно главе 90, <span style=\"color:#3498db\"><b>изолированная кальцификация лёгочного гомографта или выходного тракта ПЖ сама по себе НЕ является показанием к вмешательству</b></span> при отсутствии гемодинамически значимого стеноза или недостаточности клапана (при КТ кальцификация оценивается для выбора зоны фиксации при наличии показаний к транскатетерной имплантации).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A:</b> Тяжёлая хроническая ЛР с дилатацией/дисфункцией ПЖ — классическое показание к ПЛК (оптимально до достижения КДО ПЖ <b>160 мл/м²</b>).</li><li><b>B:</b> Резидуальный ДМЖП с перегрузкой и дисфункцией ЛЖ подлежит закрытию.</li><li><b>D:</b> Прогрессирующая дилатация корня аорты (15% взрослых) с АР требует коррекции для профилактики разрыва/расслоения.</li><li><b>E:</b> Симптомные предсердные или желудочковые тахиаритмии требуют ЭФИ/аблации и оценки гемодинамики.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=ru&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ПЛК при ТФ: выполнять ДО превышения КДО ПЖ 160 мл/м²; изолированная кальцификация гомографта без стеноза/ЛР операции не требует.</span></p><h3>✅ Итог</h3><p>Изолированный кальциноз гомографта ВОПЖ без значимого стеноза или регургитации подлежит наблюдению, а не реинтервенции.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tof_fallot",
+        "achd"
+      ],
+      "tags": [
+        "adult_congenital_heart_disease",
+        "tetralogy_of_fallot",
+        "pulmonary_regurgitation_after_tetralogy_repair",
+        "homograft"
+      ]
+    },
+    {
+      "id": 271,
+      "questionEn": "Which of the following is NOT a known long-term complication in an adult patient with prior repair of transposition of the great arteries?",
+      "questionRu": "Что из перечисленного НЕ относится к известным отдалённым осложнениям у взрослого пациента после коррекции транспозиции магистральных артерий?",
+      "optionsEn": {
+        "A": "Right atrial tachyarrhythmias",
+        "B": "Eisenmenger syndrome",
+        "C": "Obstruction to pulmonary venous drainage",
+        "D": "Rastelli conduit stenosis",
+        "E": "Dilation of the ascending aorta"
+      },
+      "optionsRu": {
+        "A": "Правопредсердные тахиаритмии",
+        "B": "Синдром Эйзенменгера",
+        "C": "Обструкция лёгочного венозного возврата",
+        "D": "Стеноз кондуита после операции Растелли",
+        "E": "Дилатация восходящей аорты"
+      },
+      "correctAnswer": "B",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>B: Eisenmenger syndrome</b>.</p><h3>🔬 Why It Is Correct</h3><p>Chapter 90 highlights that repaired TGA adults (via atrial switch, arterial switch, or Rastelli) are <b>not characteristically complicated by Eisenmenger syndrome</b> (<span style=\"color:#3498db\"><b>pulmonary venous baffle obstruction after Mustard/Senning may raise PAP passively/postcapillary</b></span>, whereas Eisenmenger physiology results from untreated large systemic-to-pulmonary shunts causing irreversible shunt reversal).</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A &amp; C:</b> <b>Atrial tachyarrhythmias</b> (flutter/AF with SCD risk) and <b>obstruction of pulmonary (or systemic, up to 25% SVC) venous baffles</b> are classic complications after Mustard/Senning atrial switch.</li><li><b>D:</b> <b>External RV–PA conduit stenosis</b> (plus residual VSDs and arrhythmias) frequently develops with somatic growth after a <b>Rastelli</b> repair.</li><li><b>E:</b> <b>Dilation of the neo-aorta / ascending aorta</b> with AR, coronary inflow issues, and supravalvar/branch PS are known complications after the <b>arterial switch operation</b>.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=en&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Mustard/Senning = Systemic RV failure + TR + AT + Baffle leaks/stenosis | ASO = Coronaries + Neo-Ao dilation/AR + Supravalvar PS | Rastelli = Conduit stenosis.</span></p><h3>✅ Take-home Message</h3><p>Eisenmenger syndrome is not an expected late complication of repaired TGA, unlike baffle obstruction, atrial arrhythmias, Rastelli conduit stenosis, and neo-aortic dilation.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>B: Синдром Эйзенменгера</b>.</p><h3>🔬 Почему это верно</h3><p>После коррекции ТМС (предсердного переключения, артериального переключения или операции Растелли) <span style=\"color:#3498db\"><b>синдром Эйзенменгера не относится к типичным отдалённым осложнениям</b></span> (обструкция лёгочно-венозного тоннеля после Mustard/Senning вызывает венозную ЛГ, но не синдром Эйзенменгера вследствие некорригированного крупного шунта).</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A и C:</b> <b>Предсердные тахиаритмии</b> и <b>обструкция лёгочного (или системного — до 25% ВПВ) венозного возврата</b> — классические осложнения операций Мастарда/Сеннинга.</li><li><b>D:</b> <b>Стеноз наружного кондуита ПЖ–ЛА</b> закономерно возникает по мере роста после операции <b>Растелли</b>.</li><li><b>E:</b> <b>Дилатация восходящей неоаорты</b> с АР, коронарная недостаточность и надклапанный/ветвевой СЛА описаны после <b>артериального переключения</b>.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=ru&tab=lesions\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Mustard/Senning = ПЖ/ТР + ПТ + стеноз баффла | ASO = коронары + неоаорта/АР + СЛА | Растелли = стеноз кондуита.</span></p><h3>✅ Итог</h3><p>Синдром Эйзенменгера не является характерным отдалённым осложнением ранее корригированной ТМС.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "tga_transposition",
+        "achd"
+      ],
+      "tags": [
+        "adult_congenital_heart_disease",
+        "mustard_and_senning_atrial_switch",
+        "arterial_switch_operation",
+        "rastelli_procedure",
+        "neoaortic_root_dilatation_and_regurgitation",
+        "rv_pa_conduit"
+      ]
+    },
+    {
+      "id": 272,
+      "questionEn": "Which of the following is the LEAST common complication encountered during the follow-up of Fontan patients?",
+      "questionRu": "Какое из перечисленных осложнений встречается РЕЖЕ ВСЕГО при длительном наблюдении пациентов после операции Фонтена?",
+      "optionsEn": {
+        "A": "Thromboembolism",
+        "B": "Arrhythmias",
+        "C": "Protein-losing enteropathy",
+        "D": "AV valve regurgitation",
+        "E": "CHF"
+      },
+      "optionsRu": {
+        "A": "Тромбоэмболия",
+        "B": "Аритмии",
+        "C": "Энтеропатия с потерей белка (ЭПБ)",
+        "D": "Регургитация на атриовентрикулярном клапане",
+        "E": "Хроническая сердечная недостаточность (ХСН)"
+      },
+      "correctAnswer": "C",
+      "explanationEn": "<h3>🎯 Correct Answer</h3><p>The correct answer is <b>C: Protein-losing enteropathy</b>.</p><h3>🔬 Why It Is Correct</h3><p>Per Chapter 90, <span style=\"color:#3498db\"><b>protein-losing enteropathy (PLE) is a rare complication</b></span> of Fontan palliation—yet clinically devastating (<span style=\"color:#e74c3c\"><b>5-year survival &lt; 50%</b></span>). It presents with peripheral edema, pleural effusions, and ascites, and is diagnosed by <b>low serum albumin</b> and <b>elevated stool α-1-antitrypsin</b> clearance/levels.</p><h3>❌ Why the Other Options Are Incorrect</h3><ul><li><b>A, B, D, E:</b> <b>Thromboembolism</b> (atrial/PA thrombus from venous stasis), <b>arrhythmias</b> (&gt; 20% supraventricular tachyarrhythmias by 10 yr), <b>AV valve regurgitation</b>, and progressive <b>CHF / Fontan failure</b> are all <i>common</i> long-term sequelae after Fontan palliation.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=en&tab=cyanotic\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Board Pearl</h3><p><span style=\"background-color:#FFFF00;color:#000000\">Fontan PLE: Rare (&lt;50% 5-yr survival) · Low serum albumin + Elevated stool α-1-antitrypsin · Rx: Rule out obstruction first, diet/ACEi/steroids/SC heparin/fenestration/transplant.</span></p><h3>✅ Take-home Message</h3><p>Protein-losing enteropathy is much rarer than thromboembolism, arrhythmias, AV valve regurgitation, and CHF after Fontan repair, though it carries a dismal prognosis.</p>",
+      "explanationRu": "<h3>🎯 Правильный ответ</h3><p>Правильный ответ — <b>C: Энтеропатия с потерей белка (ЭПБ)</b>.</p><h3>🔬 Почему это верно</h3><p>Согласно главе 90, <span style=\"color:#3498db\"><b>энтеропатия с потерей белка (ЭПБ, PLE) является редким осложнением</b></span> после паллиации Фонтена, хотя и обладает крайне неблагоприятным прогнозом (<span style=\"color:#e74c3c\"><b>5-летняя выживаемость &lt; 50%</b></span>). Проявляется периферическими отёками, плевральным выпотом и асцитом; диагностируется по <b>снижению альбумина крови</b> и <b>повышению α-1-антитрипсина в кале</b>.</p><h3>❌ Почему остальные варианты неверны</h3><ul><li><b>A, B, D, E:</b> <b>Тромбоэмболия</b>, <b>аритмии</b> (&gt; 20% НЖТ к 10 годам), <b>регургитация на АВ-клапане</b> и <b>ХСН</b> — всё это <i>частые</i> отдалённые осложнения после операции Фонтена.</li></ul><iframe src=\"../../assets/interactive/achd-management-simulator.html?embed=1&lang=ru&tab=cyanotic\" style=\"width:100%;border:none;min-height:600px;border-radius:12px;margin:12px 0;display:block;\" loading=\"lazy\"></iframe><h3>📚 Экзаменационная жемчужина</h3><p><span style=\"background-color:#FFFF00;color:#000000\">ЭПБ при Фонтене: редкое осложнение (&lt;50% 5-летн. выживаемость) · ↓альбумин + ↑α-1-антитрипсин кала · Первым делом исключить обструкцию пути Фонтена.</span></p><h3>✅ Итог</h3><p>Энтеропатия с потерей белка встречается значительно реже, чем тромбоэмболии, аритмии, недостаточность АВ-клапана и ХСН.</p>",
+      "disciplines": [
+        "congenital"
+      ],
+      "topics": [
+        "single_ventricle",
+        "achd"
+      ],
+      "tags": [
+        "adult_congenital_heart_disease",
+        "fontan_physiology",
+        "protein_losing_enteropathy",
+        "late_arrhythmias_in_adult_congenital_heart_disease"
       ]
     }
   ]

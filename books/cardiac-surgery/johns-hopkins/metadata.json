@@ -751,6 +751,24 @@
               "en": true,
               "ru": true
             }
+          },
+          {
+            "file": "chapter-89.md",
+            "title": "89. Pediatric Cardiac Transplantation",
+            "russian": "89. Трансплантация сердца у детей",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
+          },
+          {
+            "file": "chapter-90.md",
+            "title": "90. Management of Adults with Congenital Heart Disease",
+            "russian": "90. Ведение взрослых пациентов с врождёнными пороками сердца",
+            "versions": {
+              "en": true,
+              "ru": true
+            }
           }
         ]
       }

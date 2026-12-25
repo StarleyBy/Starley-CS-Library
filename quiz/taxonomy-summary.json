@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-26T04:41:17.883Z",
+    "generatedAt": "2026-12-25T10:42:59.083Z",
     "totalDisciplines": 36,
     "totalTopics": 142,
     "totalTags": 4771,
@@ -223,7 +223,7 @@
       "nameRu": "Доказательная медицина: гайдлайны и исследования",
       "nameEn": "Evidence, Guidelines & Trials",
       "icon": "📚",
-      "count": 317
+      "count": 318
     },
     "devices_technology": {
       "id": "devices_technology",
@@ -237,7 +237,7 @@
       "nameRu": "Хирургическая техника",
       "nameEn": "Operative Technique",
       "icon": "✂️",
-      "count": 488
+      "count": 490
     },
     "quality_safety": {
       "id": "quality_safety",
@@ -296,7 +296,7 @@
       "disciplineIcon": "🫀",
       "nameRu": "ИБС и коронарное шунтирование (КШ, OPCAB, миниинвазивное)",
       "nameEn": "Coronary Artery Disease & CABG",
-      "count": 320
+      "count": 322
     },
     "aorta_thoracic": {
       "id": "aorta_thoracic",
@@ -386,7 +386,7 @@
       "disciplineIcon": "🫀",
       "nameRu": "Аневризма ЛЖ и реконструкция желудочка",
       "nameEn": "LV Aneurysm & Ventricular Reconstruction",
-      "count": 23
+      "count": 25
     },
     "redo_mics_hybrid": {
       "id": "redo_mics_hybrid",
@@ -2969,7 +2969,7 @@
         "lv_aneurysm_remodeling",
         "landmark_trials_coronary_valve"
       ],
-      "count": 11
+      "count": 9
     },
     "stiches_trial": {
       "id": "stiches_trial",
@@ -6518,7 +6518,7 @@
         "cad_cabg",
         "landmark_trials_coronary_valve"
       ],
-      "count": 10
+      "count": 12
     },
     "batista_procedure": {
       "id": "batista_procedure",
@@ -27696,7 +27696,7 @@
         "vt_scd_icd",
         "pci_stents"
       ],
-      "count": 106
+      "count": 109
     },
     "phrenic_nerve_injury": {
       "id": "phrenic_nerve_injury",
@@ -30904,7 +30904,7 @@
         "antithrombotic_drugs",
         "cad_cabg"
       ],
-      "count": 2
+      "count": 3
     },
     "act": {
       "id": "act",
@@ -31282,7 +31282,7 @@
         "postop_bleeding_tamponade",
         "risk_scores_frailty"
       ],
-      "count": 15
+      "count": 16
     },
     "antithrombin_iii": {
       "id": "antithrombin_iii",
@@ -35342,7 +35342,7 @@
         "cad_cabg",
         "lv_aneurysm_remodeling"
       ],
-      "count": 3
+      "count": 5
     },
     "lvad": {
       "id": "lvad",
@@ -36158,7 +36158,7 @@
         "antithrombotic_drugs",
         "cad_cabg"
       ],
-      "count": 4
+      "count": 5
     },
     "pacemaker_implantation": {
       "id": "pacemaker_implantation",
@@ -39193,7 +39193,7 @@
         "cad_cabg",
         "lv_aneurysm_remodeling"
       ],
-      "count": 3
+      "count": 5
     },
     "ventricular_septal_defect": {
       "id": "ventricular_septal_defect",

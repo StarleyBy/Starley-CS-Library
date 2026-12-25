@@ -1035,5 +1035,107 @@
         "defaultParams": "embed=1&lang=ru&tab=cri"
       }
     ]
+  },
+  {
+    "id": "pediatric-heart-transplant-simulator",
+    "titleRu": "Интерактивный симулятор педиатрической трансплантации сердца, отторжения и выживаемости",
+    "titleEn": "Pediatric Cardiac Transplantation, Rejection & Survival Simulator",
+    "descriptionRu": "Возрастные показания ISHLT (Табл. 89-1–89-4), оценка ЛСС, хирургические техники (бикавальная/биатриальная, СГЛОС, situs inversus, Фонтен), протокол иммуносупрессии LLU (Рис. 89-5, Табл. 89-5), кривые выживаемости и профилактика ВКА (Рис. 89-6).",
+    "descriptionEn": "ISHLT age-based indications (Tables 89-1–89-4), PVR contraindications, surgical techniques (bicaval/biatrial, HLHS arch, situs inversus, failed Fontan), LLU immunosuppression & rejection algorithm (Fig. 89-5, Table 89-5), actuarial survival curves & CAV prevention (Fig. 89-6).",
+    "path": "assets/interactive/pediatric-heart-transplant-simulator.html",
+    "badge": "🎛️",
+    "category": "transplant_mcs",
+    "tags": [
+      "pediatric_heart_transplant",
+      "bicaval_versus_biatrial_technique",
+      "acute_cellular_rejection",
+      "cardiac_allograft_vasculopathy",
+      "pvr_assessment_before_transplant"
+    ],
+    "sources": [
+      "Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 89: Pediatric Cardiac Transplantation (Rahm AL, Hasaniya NW, Bailey LL, Razzouk AJ, Chinnock RE)"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-89",
+        "section": "OUTCOMES AND THE LOMA LINDA UNIVERSITY EXPERIENCE",
+        "titleRu": "Интерактивный симулятор педиатрической трансплантации сердца, отторжения и выживаемости",
+        "titleEn": "Pediatric Cardiac Transplantation, Rejection & Survival Simulator"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 265,
+        "defaultParams": "embed=1&lang=ru&tab=out"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 266,
+        "defaultParams": "embed=1&lang=ru&tab=cand"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 267,
+        "defaultParams": "embed=1&lang=ru&tab=imm"
+      }
+    ]
+  },
+  {
+    "id": "achd-management-simulator",
+    "titleRu": "Интерактивный симулятор продольного ведения, стратификации риска и физиологии цианоза при ВПС у взрослых",
+    "titleEn": "ACHD Longitudinal Management, Risk & Cyanotic Physiology Simulator",
+    "descriptionRu": "Интерактивный клинический тренажёр по ведению взрослых с врождёнными пороками сердца: показания к МРТ vs ЭхоКГ, матрица профилактики ВСС/ИКД (IB–IIIC), пороги вмешательств (ДМПП, ДМЖП, ОАП, КоА, ТФ, ТМС), стратификация риска беременности/контрацепции и профилактики ИЭ, а также алгоритм кровопускания vs терапии железом при цианозе (MCV < 80 фл), физиологии Фонтена/ЭПБ и синдроме Эйзенменгера.",
+    "descriptionEn": "Interactive clinical simulator for adults with congenital heart disease (ACHD): CMR vs echocardiography selection, SCD/ICD guideline matrix (IB–IIIC), lesion intervention thresholds (ASD, VSD, PDA, LVOTO/CoA, ToF, TGA), pregnancy/contraception/sports & dental IE prophylaxis stratification, and cyanotic phlebotomy vs oral iron (MCV < 80 fL), Fontan/PLE, and Eisenmenger management.",
+    "path": "assets/interactive/achd-management-simulator.html",
+    "badge": "🎛️",
+    "category": "congenital",
+    "tags": ["adult_congenital_heart_disease", "tetralogy_of_fallot", "fontan_physiology", "eisenmenger_syndrome"],
+    "sources": [
+      "Mandal K, Weerasena NA. Management of Adults with Congenital Heart Disease. In: Johns Hopkins Textbook of Cardiothoracic Surgery, 2nd ed., Ch. 90"
+    ],
+    "embeddings": [
+      {
+        "type": "chapter",
+        "book": "books/cardiac-surgery/johns-hopkins",
+        "chapter": "chapter-90",
+        "section": "SPECIFIC ADULTS WITH CONGENITAL HEART DISEASE LESIONS",
+        "titleRu": "Интерактивный симулятор продольного ведения, стратификации риска и физиологии цианоза при ВПС у взрослых",
+        "titleEn": "ACHD Longitudinal Management, Risk & Cyanotic Physiology Simulator"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 268,
+        "defaultParams": "embed=1&lang=ru&tab=lesions"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 269,
+        "defaultParams": "embed=1&lang=ru&tab=lesions"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 270,
+        "defaultParams": "embed=1&lang=ru&tab=lesions"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 271,
+        "defaultParams": "embed=1&lang=ru&tab=lesions"
+      },
+      {
+        "type": "quiz",
+        "manifest": "books/cardiac-surgery/johns-hopkins/quiz/quiz-johns-hopkins.json",
+        "questionId": 272,
+        "defaultParams": "embed=1&lang=ru&tab=cyanotic"
+      }
+    ]
   }
 ]

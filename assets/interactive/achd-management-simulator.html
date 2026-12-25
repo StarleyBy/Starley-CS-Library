@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>ACHD Longitudinal Management, Risk &amp; Cyanotic Physiology Simulator (Ch. 90)</title>
+<style>
+:root{
+  --bg:#0d1520;--bg2:#141e2e;--card:#1a2538;--bd:#283952;
+  --tx:#f1f5f9;--tx2:#94a3b8;--tx3:#64748b;
+  --ac:#38bdf8;--ac2:#0284c7;--red:#f87171;--grn:#4ade80;--amb:#fbbf24;--pur:#a78bfa;
+  --mono:'JetBrains Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html.light{
+  --bg:#f8fafc;--bg2:#f1f5f9;--card:#ffffff;--bd:#cbd5e1;
+  --tx:#0f172a;--tx2:#475569;--tx3:#64748b;--ac:#0284c7;--ac2:#0369a1;
+  --red:#dc2626;--grn:#16a34a;--amb:#d97706;--pur:#7c3aed;
+}
+html.oled{--bg:#000000;--bg2:#090d14;--card:#111827;--bd:#1f2937}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh}
+body.embed{min-height:auto;background:transparent}
+.nm{background:var(--bg2);border-bottom:1px solid var(--bd);padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.embed .nm{display:none!important}
+.nm-l{display:flex;align-items:center;gap:12px}
+.bk{color:var(--ac);text-decoration:none;font-size:13px;font-weight:600;padding:5px 11px;border:1px solid var(--bd);border-radius:7px;background:var(--card)}
+.bk:hover{border-color:var(--ac)}
+.nm-t{font-size:14px;font-weight:700}
+.ctls{display:flex;gap:6px;align-items:center}
+.bt{background:var(--card);border:1px solid var(--bd);color:var(--tx);padding:5px 11px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .15s}
+.bt:hover{border-color:var(--ac);color:var(--ac)}
+@media(pointer:coarse){.bt,.tab-btn,.seg button,.chk-row{min-height:44px}}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+body.embed .wrap{padding:8px 4px}
+.hdr{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.hdr h1{font-size:17px;font-weight:700;margin-bottom:2px}
+.hdr p{font-size:12.5px;color:var(--tx2)}
+.embed-ctls{display:none;gap:6px}
+body.embed .embed-ctls{display:flex}
+
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{background:var(--card);border:1px solid var(--bd);color:var(--tx2);padding:8px 14px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.tab-btn:hover{border-color:var(--ac);color:var(--tx)}
+.tab-btn.on{background:rgba(56,189,248,.14);border-color:var(--ac);color:var(--ac)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.grid{display:grid;grid-template-columns:345px 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:1fr}}
+.pnl{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:11px}
+.pnl h2{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx2);border-bottom:1px solid var(--bd);padding-bottom:6px;margin-bottom:1px}
+
+.ctl-grp{display:flex;flex-direction:column;gap:5px}
+.ctl-lbl{font-size:11.5px;font-weight:700;color:var(--tx2);display:flex;justify-content:space-between;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:5px}
+.seg button{flex:1 1 auto;min-width:100px;background:var(--bg2);border:1px solid var(--bd);color:var(--tx2);padding:7px 9px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center;transition:all .15s;line-height:1.25}
+.seg button:hover{border-color:var(--ac);color:var(--tx)}
+.seg button.on{background:rgba(56,189,248,.16);border-color:var(--ac);color:var(--ac)}
+.seg button.warn.on{background:rgba(251,191,36,.16);border-color:var(--amb);color:var(--amb)}
+.seg button.bad.on{background:rgba(248,113,113,.16);border-color:var(--red);color:var(--red)}
+.seg button.ok.on{background:rgba(74,222,128,.15);border-color:var(--grn);color:var(--grn)}
+.seg button.pur.on{background:rgba(167,139,250,.15);border-color:var(--pur);color:var(--pur)}
+
+.chk-list{display:flex;flex-direction:column;gap:6px}
+.chk-row{display:flex;align-items:flex-start;gap:8px;background:var(--bg2);border:1px solid var(--bd);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:12px;transition:all .15s}
+.chk-row:hover{border-color:var(--ac)}
+.chk-row.on{border-color:var(--red);background:rgba(248,113,113,.08)}
+.chk-row input{margin-top:3px;accent-color:var(--red);cursor:pointer}
+
+.rng{width:100%;accent-color:var(--ac);cursor:pointer}
+.rng-val{font-family:var(--mono);font-size:12px;font-weight:800;color:var(--ac)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 11px}
+.kpi-l{font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.04em}
+.kpi-v{font-size:12.5px;font-weight:800;margin-top:2px;font-family:var(--mono)}
+.kpi-v.ok{color:var(--grn)}.kpi-v.warn{color:var(--amb)}.kpi-v.bad{color:var(--red)}.kpi-v.ac{color:var(--ac)}.kpi-v.pur{color:var(--pur)}
+
+.rec{border-radius:10px;padding:12px 14px;border:1px solid var(--bd);background:var(--bg2);font-size:12.5px;line-height:1.55}
+.rec.ok{border-color:rgba(74,222,128,.45);background:rgba(74,222,128,.07)}
+.rec.warn{border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+.rec.bad{border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.08)}
+.rec.pur{border-color:rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
+.rec.ac{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.07)}
+.rec h3{font-size:13.5px;margin-bottom:4px}
+
+.svg-wrap{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto}
+.svg-wrap svg{width:100%;height:auto;display:block;min-width:560px}
+.ntxt{font-family:var(--sans);font-size:11px;font-weight:700;fill:var(--tx);text-anchor:middle}
+.nsub{font-family:var(--sans);font-size:9.5px;font-weight:500;fill:var(--tx2);text-anchor:middle}
+
+.tbl-wrap{overflow-x:auto;border:1px solid var(--bd);border-radius:9px}
+table.dtbl{width:100%;border-collapse:collapse;font-size:12px}
+table.dtbl th,table.dtbl td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}
+table.dtbl th{background:var(--bg2);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--tx2)}
+table.dtbl tr:last-child td{border-bottom:none}
+.badge{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10.5px;font-weight:800;font-family:var(--mono)}
+.b-ok{background:rgba(74,222,128,.16);color:var(--grn)}
+.b-warn{background:rgba(251,191,36,.16);color:var(--amb)}
+.b-bad{background:rgba(248,113,113,.16);color:var(--red)}
+.b-ac{background:rgba(56,189,248,.16);color:var(--ac)}
+.b-pur{background:rgba(167,139,250,.16);color:var(--pur)}
+
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:flex;flex-direction:column;gap:3px}
+.bar-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;gap:8px;flex-wrap:wrap}
+.bar-trk{height:9px;background:var(--bg2);border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .3s ease}
+.bar-sub{font-size:11.5px;color:var(--tx2)}
+
+.ftr{margin-top:12px;font-size:11.5px;color:var(--tx3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+
+<div class="nm">
+  <div class="nm-l">
+    <a class="bk" id="lnk-back" href="../../index.html">Back to Library</a>
+    <span class="nm-t" id="nav-title">ACHD Management, Risk &amp; Cyanotic Simulator</span>
+  </div>
+  <div class="ctls">
+    <button class="bt" id="btn-lang">RU / EN</button>
+    <button class="bt" id="btn-theme">Theme</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hdr">
+    <div>
+      <h1 id="hdr-title">ACHD Longitudinal Management, Risk &amp; Cyanotic Physiology Simulator</h1>
+      <p id="hdr-sub">Adults with Congenital Heart Disease: CMR vs Echo, ICD SCD Rules, Lesion Thresholds, Pregnancy &amp; Cyanotic Hematology</p>
+    </div>
+    <div class="embed-ctls">
+      <button class="bt" id="btn-lang-hdr">RU</button>
+      <button class="bt" id="btn-theme-hdr">Theme</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn on" id="tab-lesions-btn">1. Lesion Thresholds, Imaging &amp; SCD</button>
+    <button class="tab-btn" id="tab-risk-btn">2. Pregnancy, Sports &amp; IE Calculator</button>
+    <button class="tab-btn" id="tab-cyanotic-btn">3. Fontan, Eisenmenger &amp; Phlebotomy</button>
+  </div>
+
+  <!-- TAB 1: LESIONS, IMAGING & SCD -->
+  <div class="tab-pane on" id="pane-lesions">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="t1-h-les">Lesion &amp; Scenario Selector</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl"><span id="t1-l-les">ACHD Defect</span></div>
+          <div class="seg" id="seg-lesion">
+            <button data-v="asd" class="on">ASD</button>
+            <button data-v="vsd">VSD</button>
+            <button data-v="pda">PDA</button>
+            <button data-v="lvoto">LVOTO / CoA</button>
+            <button data-v="tof">ToF</button>
+            <button data-v="tga">TGA</button>
+          </div>
+        </div>
+
+        <h2 id="t1-h-scd">SCD / ICD Indication Matrix (ACHD)</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl"><span id="t1-l-scd">Arrhythmia / Syncope Profile</span></div>
+          <div class="seg" id="seg-scd">
+            <button data-v="arrest" class="bad on">Cardiac Arrest Survivor</button>
+            <button data-v="sust_vt" class="bad">Spontaneous Sustained VT</button>
+            <button data-v="syncope" class="warn">Unexplained Syncope + Dysfunction</button>
+            <button data-v="nsvt" class="pur">Recurrent Couplets / NSVT</button>
+            <button data-v="pvc" class="ok">Asymptomatic Isolated PVCs</button>
+          </div>
+        </div>
+
+        <div class="rec ac" id="t1-imaging-note" style="font-size:12px"></div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="t1-h-out">Diagnostic &amp; Surgical Decision Summary</h2>
+        <div class="kpis" id="t1-kpis"></div>
+        <div class="rec" id="t1-rec"></div>
+        <div class="rec" id="t1-scd-box"></div>
+
+        <h2 id="t1-h-cmp" style="margin-top:4px">Echo vs CMR vs CT Selection (Ch. 90 &amp; Board Q1)</h2>
+        <div class="tbl-wrap">
+          <table class="dtbl" id="t1-img-tbl"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: PREGNANCY, SPORTS & IE -->
+  <div class="tab-pane" id="pane-risk">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="t2-h-in">Maternal &amp; Clinical Risk Factors</h2>
+        <div class="chk-list" id="t2-chks"></div>
+
+        <h2 id="t2-h-ie">Endocarditis Prophylaxis Cohort</h2>
+        <div class="ctl-grp">
+          <div class="seg" id="seg-ie">
+            <button data-v="high_prosthetic" class="bad on">Prosthetic Valve / Repair Material</button>
+            <button data-v="high_prior_ie" class="bad">Previous Infective Endocarditis</button>
+            <button data-v="high_cyan_shunt" class="warn">Unrepaired Cyanotic / Residual Shunt</button>
+            <button data-v="low_repaired" class="ok">Complete Repair (&gt;6 mo, No Residual)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="t2-h-out">Stratified Guidance &amp; Contraception</h2>
+        <div class="kpis" id="t2-kpis"></div>
+        <div class="rec" id="t2-preg-rec"></div>
+        <div class="rec" id="t2-contra-rec"></div>
+        <div class="rec" id="t2-ie-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: FONTAN, EISENMENGER & CYANOTIC PHLEBOTOMY -->
+  <div class="tab-pane" id="pane-cyanotic">
+    <div class="grid">
+      <div class="pnl">
+        <h2 id="t3-h-in">Cyanotic Hematology Parameters</h2>
+        <div class="ctl-grp">
+          <div class="ctl-lbl"><span id="t3-l-hct">Hematocrit (Ht)</span><span class="rng-val" id="v-hct">62%</span></div>
+          <input class="rng" id="rng-hct" type="range" min="45" max="76" step="1" value="62">
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl"><span id="t3-l-mcv">Mean Corpuscular Volume (MCV)</span><span class="rng-val" id="v-mcv">86 fL</span></div>
+          <input class="rng" id="rng-mcv" type="range" min="66" max="96" step="1" value="86">
+        </div>
+        <div class="ctl-grp">
+          <div class="ctl-lbl"><span id="t3-l-sym">Hyperviscosity Symptoms / Hydration</span></div>
+          <div class="seg" id="seg-sym">
+            <button data-v="none" class="ok on">Asymptomatic</button>
+            <button data-v="dehyd" class="warn">Dehydrated + Symptoms</button>
+            <button data-v="sev_hydrated" class="bad">Moderate/Severe (Hydrated)</button>
+          </div>
+        </div>
+
+        <h2 id="t3-h-synd">Complex Pathway Comparison</h2>
+        <div class="ctl-grp">
+          <div class="seg" id="seg-synd">
+            <button data-v="fontan" class="pur on">Fontan / PLE</button>
+            <button data-v="eisenmenger" class="bad">Eisenmenger / PAH</button>
+            <button data-v="hemoptysis" class="warn">Cyanotic Hemoptysis</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pnl">
+        <h2 id="t3-h-out">Phlebotomy vs Iron Supplementation Decision</h2>
+        <div class="kpis" id="t3-kpis"></div>
+        <div class="rec" id="t3-hem-rec"></div>
+
+        <div class="svg-wrap">
+          <svg id="svg-cyan" viewBox="0 0 640 168" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <h2 id="t3-h-synd-out" style="margin-top:4px">Pathway Management &amp; Prognostic Metrics</h2>
+        <div class="bars" id="t3-bars"></div>
+        <div class="rec" id="t3-synd-rec"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ftr">
+    <span id="ftr-src">Source: Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 90 (Mandal &amp; Weerasena); ESC-2010 &amp; ACC/AHA-2008 ACHD Guidelines.</span>
+    <span id="ftr-note">Educational reference only; verify individual hemodynamic cath data before intervention.</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  const Q = new URLSearchParams(window.location.search);
+  let lang = Q.get('lang') === 'ru' ? 'ru' : 'en';
+
+  let state = {
+    lesion: 'asd',
+    scd: 'arrest',
+    risks: { pah: false, ef40: false, nyha2: false, sao285: false, lho: false, event: false, mech_aorta: false, syndrome50: false },
+    ie: 'high_prosthetic',
+    hct: 62,
+    mcv: 86,
+    sym: 'none',
+    synd: 'fontan'
+  };
+
+  const T = {
+    en: {
+      back: 'Back to Library',
+      nav: 'ACHD Management, Risk & Cyanotic Simulator',
+      hdr: 'ACHD Longitudinal Management, Risk & Cyanotic Physiology Simulator',
+      sub: 'Adults with Congenital Heart Disease: CMR vs Echo, ICD SCD Rules, Lesion Thresholds, Pregnancy & Cyanotic Hematology',
+      tabs: ['1. Lesion Thresholds, Imaging & SCD', '2. Pregnancy, Sports & IE Calculator', '3. Fontan, Eisenmenger & Phlebotomy'],
+      t1hLes: 'Lesion & Scenario Selector',
+      t1lLes: 'ACHD Defect',
+      t1hScd: 'SCD / ICD Indication Matrix (ACHD)',
+      t1lScd: 'Arrhythmia / Syncope Profile',
+      t1hOut: 'Diagnostic & Surgical Decision Summary',
+      t1hCmp: 'Echo vs CMR vs CT Selection (Ch. 90 & Board Q1)',
+      t2hIn: 'Maternal & Clinical Risk Factors',
+      t2hIe: 'Endocarditis Prophylaxis Cohort',
+      t2hOut: 'Stratified Guidance & Contraception',
+      t3hIn: 'Cyanotic Hematology Parameters',
+      t3lHct: 'Hematocrit (Ht)',
+      t3lMcv: 'Mean Corpuscular Volume (MCV)',
+      t3lSym: 'Hyperviscosity Symptoms / Hydration',
+      t3hSynd: 'Complex Pathway Comparison',
+      t3hOut: 'Phlebotomy vs Iron Supplementation Decision',
+      t3hSyndOut: 'Pathway Management & Prognostic Metrics',
+      src: 'Source: Johns Hopkins Textbook of Cardiothoracic Surgery (2nd ed.), Ch. 90; ESC-2010 & ACC/AHA-2008 ACHD Guidelines.',
+      note: 'Educational reference only; correlate with center ACHD specialist evaluation.',
+      lesionBtns: { asd:'ASD', vsd:'VSD', pda:'PDA', lvoto:'LVOTO / CoA', tof:'ToF', tga:'TGA' },
+      scdBtns: {
+        arrest:'Cardiac Arrest Survivor',
+        sust_vt:'Spontaneous Sustained VT',
+        syncope:'Unexplained Syncope + Dysfunction',
+        nsvt:'Recurrent Couplets / NSVT',
+        pvc:'Asymptomatic Isolated PVCs'
+      },
+      ieBtns: {
+        high_prosthetic:'Prosthetic Valve / Repair Material',
+        high_prior_ie:'Previous Infective Endocarditis',
+        high_cyan_shunt:'Unrepaired Cyanotic / Residual Shunt',
+        low_repaired:'Complete Repair (>6 mo, No Residual)'
+      },
+      symBtns: { none:'Asymptomatic', dehyd:'Dehydrated + Symptoms', sev_hydrated:'Mod/Severe Hyperviscosity (Hydrated)' },
+      syndBtns: { fontan:'Fontan / PLE', eisenmenger:'Eisenmenger / PAH', hemoptysis:'Cyanotic Hemoptysis' },
+      imgNote: '<b>Preop Coronary Angiography Rule:</b> Perform preoperatively in men >40 yr, postmenopausal women, and patients with CAD risk factors/family history. High-risk SCD lesions: <b>ToF, TGA, ccTGA, AS, and single ventricle</b>.'
+    },
+    ru: {
+      back: 'В библиотеку',
+      nav: 'Симулятор ведения взрослых с ВПС, рисков и цианоза',
+      hdr: 'Интерактивный симулятор продольного ведения, стратификации риска и физиологии цианоза при ВПС у взрослых',
+      sub: 'МРТ сердца vs ЭхоКГ, правила ИКД при ВСС, пороги вмешательств, беременность и гематология цианотических пороков',
+      tabs: ['1. Пороки, визуализация и ВСС/ИКД', '2. Беременность, спорт и ИЭ', '3. Фонтен, Эйзенменгер и кровопускание'],
+      t1hLes: 'Выбор порока и сценария',
+      t1lLes: 'ВПС у взрослых',
+      t1hScd: 'Матрица показаний к ИКД / ЭФИ при ВСС',
+      t1lScd: 'Аритмия / обморок',
+      t1hOut: 'Диагностическая и хирургическая тактика',
+      t1hCmp: 'Выбор ЭхоКГ vs МРТ vs КТ (Гл. 90 и вопрос 1)',
+      t2hIn: 'Факторы материнского и клинического риска',
+      t2hIe: 'Группа риска инфекционного эндокардита',
+      t2hOut: 'Стратификация риска и контрацепция',
+      t3hIn: 'Гематологические параметры при цианозе',
+      t3lHct: 'Гематокрит (Ht)',
+      t3lMcv: 'Средний объём эритроцита (MCV)',
+      t3lSym: 'Симптомы гипервязкости и гидратация',
+      t3hSynd: 'Сравнение сложных состояний',
+      t3hOut: 'Выбор: флеботомия vs препараты железа',
+      t3hSyndOut: 'Тактика ведения и прогностические ориентиры',
+      src: 'Источник: Руководство Johns Hopkins по кардиоторакальной хирургии (2-е изд.), гл. 90; рекомендации ESC-2010 и ACC/AHA-2008.',
+      note: 'Справочный симулятор; сопоставляйте данные с консилиумом специализированного центра ВПС.',
+      lesionBtns: { asd:'ДМПП', vsd:'ДМЖП', pda:'ОАП', lvoto:'ВОЛЖ / КоА', tof:'Тетрада Фалло', tga:'ТМС' },
+      scdBtns: {
+        arrest:'Остановка сердца (реанимация)',
+        sust_vt:'Спонтанная устойчивая ЖТ',
+        syncope:'Необъяснимые синкопе + дисфункция',
+        nsvt:'Рецидив. куплеты / неуст. ЖТ',
+        pvc:'Бессимптомная изолированная ЖЭ'
+      },
+      ieBtns: {
+        high_prosthetic:'Протез клапана / материал пластики',
+        high_prior_ie:'Перенесённый ИЭ в анамнезе',
+        high_cyan_shunt:'Цианоз до коррекции / резид. шунт',
+        low_repaired:'Полная коррекция (>6 мес, без шунта)'
+      },
+      symBtns: { none:'Без симптомов', dehyd:'Обезвоживание + симптомы', sev_hydrated:'Умеренная/тяж. гипервязкость (гидратир.)' },
+      syndBtns: { fontan:'Фонтен / ЭПБ', eisenmenger:'Эйзенменгер / ЛАГ', hemoptysis:'Кровохарканье' },
+      imgNote: '<b>Правило предоперационной КАГ:</b> выполнять мужчинам &gt;40 лет, женщинам в постменопаузе и при факторах риска/наследственности ИБС. Топ-5 пороков по риску поздней ВСС: <b>ТФ, ТМС, ктТМС, АС, единственный желудочек</b>.'
+    }
+  };
+
+  const LESIONS = {
+    asd: {
+      kpisEn: [['Device Criteria', '<38 mm & >=5 mm rim', 'ac'], ['Surgery Mortality', '<1% (<25 yr normal)', 'ok'], ['Aspirin Post-Dev', '>=6 months', 'warn'], ['Cyanosis Clues', 'IVC SV / Eustachian / PAH', 'pur']],
+      kpisRu: [['Критерии окклюдера', '<38 мм, край >=5 мм', 'ac'], ['Летальность опер.', '<1% (<25 лет норма)', 'ok'], ['Аспирин после устр.', '>=6 месяцев', 'warn'], ['Причины цианоза', 'НПВ ВС / Евст. / ЛАГ', 'pur']],
+      recEn: '<h3>Atrial Septal Defect (Secundum / Sinus Venosus / Primum)</h3>Secundum ASDs (<38 mm stretched, >=5 mm rim except aortic; ~80% of cases) are closed preferentially via catheter device (aspirin >=6 mo; erosion/thromboembolism <1%). Repaired <25 yr without sequelae or PAH yields normal life expectancy and no regular follow-up; repaired >40 yr needs specialized ACHD follow-up due to persistent AF risk. <b>Cyanosis in isolated ASD</b> signals right-to-left shunting from severe/acute PAH (Eisenmenger or PE), large Eustachian valve streaming IVC flow, or IVC-type sinus venosus ASD (NOT sudden left-to-right shunting). Avoid closure in Eisenmenger syndrome.',
+      recRu: '<h3>Дефект межпредсердной перегородки</h3>Вторичный ДМПП (<38 мм, край >=5 мм кроме аортального; ~80% случаев) предпочтительно закрывается окклюдером (аспирин >=6 мес; эрозия/эмболия <1%). Коррекция до 25 лет без резидуальных изменений и ЛАГ обеспечивает нормальную продолжительность жизни; при закрытии >40 лет требуется регулярное наблюдение (риск ФП). <b>Цианоз при изолированном ДМПП</b> вызывается ЛАГ/ТЭЛА (синдром Эйзенменгера), крупным евстахиевым клапаном или дефектом венозного синуса типа НПВ (но НЕ внезапным лево-правым сбросом). При Эйзенменгере закрытие противопоказано.',
+      cls: 'ac'
+    },
+    vsd: {
+      kpisEn: [['Birth Prevalence', '30–40% (excl. BAV)', 'ac'], ['IE Incidence', '2 / 1000 pt-yr (6x)', 'warn'], ['Patch Mortality', '1–2%', 'ok'], ['Recurrence Risk', '6–10%', 'pur']],
+      kpisRu: [['Доля среди ВПС', '30–40% (без ДАК)', 'ac'], ['Риск ИЭ', '2 / 1000 пац-лет (x6)', 'warn'], ['Летальность пластики', '1–2%', 'ok'], ['Риск у потомства', '6–10%', 'pur']],
+      recEn: '<h3>Ventricular Septal Defect</h3>Surgical pericardial patch closure (mortality 1–2%) remains the treatment of choice for large defects, LV volume overload, and reversible PAH. Muscular central VSDs may be suited to device closure. Watch for <b>DCRV</b>, discrete sub-AS, and aortic cusp prolapse/AR in supracristal or high perimembranous VSDs. Bifascicular/transient trifascicular block postrepair predicts late complete heart block. Asymptomatic small non-overload VSDs: review every 3–5 yr.',
+      recRu: '<h3>Дефект межжелудочковой перегородки</h3>Хирургическое закрытие перикардиальной заплатой (летальность 1–2%) — метод выбора при крупных дефектах, объёмной перегрузке ЛЖ и обратимой ЛАГ. Центральные мышечные ДМЖП подходят для окклюдера. Исключайте <b>двухкамерный ПЖ (ДКПЖ)</b>, дискретный субаортальный стеноз и пролапс створки АоК (АР) при супракристальных/высоких перимембранозных дефектах. Бессимптомные малые ДМЖП без перегрузки — осмотр раз в 3–5 лет.',
+      cls: 'ok'
+    },
+    pda: {
+      kpisEn: [['Preferred Rx', 'Amplatzer Device', 'ok'], ['Adult Feature', 'Duct Calcification', 'warn'], ['Follow-up (No Res.)', 'Stop >6 months', 'ac'], ['Eisenmenger Sign', 'Diff. Cyanosis', 'bad']],
+      kpisRu: [['Метод выбора', 'Окклюдер Amplatzer', 'ok'], ['Особенность взр.', 'Кальцификация ОАП', 'warn'], ['Без резид. шунта', 'Снять через >6 мес', 'ac'], ['При Эйзенменгере', 'Дифференц. цианоз', 'bad']],
+      recEn: '<h3>Patent Ductus Arteriosus (Fig. 90-2)</h3>Duct calcification is very common in adults, making <b>transcatheter Amplatzer device closure</b> preferred over surgical ligation even when concomitant open heart lesions require repair. Reserve surgery for rare large aneurysmal ducts with unsuitable anatomy. All symptomatic PDAs with LV volume overload should be closed unless Eisenmenger physiology is present (differential cyanosis: cyanotic feet and left arm vs pink right arm).',
+      recRu: '<h3>Открытый артериальный проток (Рис. 90-2)</h3>Кальцификация протока у взрослых встречается очень часто, поэтому <b>эндоваскулярное закрытие окклюдером Amplatzer</b> предпочтительнее хирургии даже при необходимости открытой коррекции сопутствующих пороков. Операция резервируется для крупных аневризматических протоков. Симптомный ОАП с объёмной перегрузкой ЛЖ закрывают при отсутствии синдрома Эйзенменгера (дифференциальный цианоз нижних конечностей и левой руки).',
+      cls: 'ac'
+    },
+    lvoto: {
+      kpisEn: [['Supra/Sub-AS Gr.', '>50 mm Hg Surgery', 'bad'], ['Sub-AS + AR', 'LVEF <50% / ESD >50', 'warn'], ['CoA Gradient', '>20 mm Hg / >50% Nar.', 'bad'], ['CoA Adult Rx', 'Angioplasty / Stent', 'ac']],
+      kpisRu: [['Градиент Над/Под-АС', '>50 мм рт. ст.', 'bad'], ['Под-АС + АР', 'ФВ <50% / КСР >50', 'warn'], ['Градиент КоА', '>20 мм рт. ст. / >50%', 'bad'], ['КоА у взрослых', 'Ангиопластика / стент', 'ac']],
+      recEn: '<h3>LVOTO (Valvar / Supra-AS / Sub-AS) &amp; Coarctation of Aorta (Fig. 90-1)</h3><b>Supra-AS</b> (Williams–Beuren syndrome; 10-yr survival 90–95%) and <b>Sub-AS</b> (6.5% ACHD; Konno if diffuse) warrant surgery if symptomatic or Doppler gradient >50 mm Hg (or severe AR + LVEF <50% / LVESD >50 mm). <b>CoA</b> (85% bicuspid AV; rib notching 3rd–8th; "3" sign; diastolic run-off): CMR/CT is investigation of choice (Fig. 90-1); catheterization verifies >20 mm Hg peak gradient; angioplasty/stenting is preferred in adults (watch patch repair aneurysms &amp; circle of Willis berry aneurysms).',
+      recRu: '<h3>Обструкция ВОЛЖ и Коарктация аорты (Рис. 90-1)</h3>При <b>надклапанном АС</b> (синдром Вильямса–Бойрена) и <b>подклапанном АС</b> (6,5% ВПС) операция показана при симптомах или градиенте >50 мм рт. ст. (или тяжёлой АР с ФВ ЛЖ <50% / КСР ЛЖ >50 мм). При <b>КоА</b> (85% ДАК; узурация III–VIII рёбер; симптом «тройки»; диастолический антеградный шлейф): МРТ/КТ — методы выбора; в лечении взрослых предпочтительны баллонная ангиопластика и стентирование (контроль аневризм зоны заплаты и виллизиева круга).',
+      cls: 'warn'
+    },
+    tof: {
+      kpisEn: [['35-yr Survival', '~85% (Pri. <1% mort)', 'ok'], ['QRS VT/SCD Cutoff', '>180 ms', 'bad'], ['PVR Cutoff (RVEDVI)', '<160 mL/m²', 'warn'], ['Percut. Valve Size', '16–22 mm only', 'ac']],
+      kpisRu: [['35-летн. выжив.', '~85% (летальн. <1%)', 'ok'], ['Порог QRS (ЖТ/ВСС)', '>180 мс', 'bad'], ['Порог ПЛК (КДО ПЖ)', '<160 мл/м²', 'warn'], ['Транскат. клапаны', 'Только 16–22 мм', 'ac']],
+      recEn: '<h3>Tetralogy of Fallot (Board Q3)</h3>Reintervention indications include severe PR with RV dilation/dysfunction, residual RVOTO, residual VSD with LV volume overload, aortic root dilation (15%) with AR, and atrial/ventricular tachyarrhythmias. <b>Isolated RVOT homograft calcification without significant stenosis or insufficiency is NOT an indication for intervention.</b> Perform surgical PVR (mortality <1%; bioprosthesis 10–15 yr) <b>BEFORE RVEDVI exceeds 160 mL/m²</b>. QRS >180 ms, LV dysfunction, and LGE fibrosis predict VT/SCD (1–6% SCD; 1/3–1/2 of late deaths).',
+      recRu: '<h3>Тетрада Фалло (вопрос 3)</h3>Показания к вмешательству: тяжёлая ЛР с дисфункцией/дилатацией ПЖ, резидуальная обструкция ВОПЖ, резидуальный ДМЖП с перегрузкой ЛЖ, дилатация корня аорты (15%) с АР и тахиаритмии. <b>Изолированная кальцификация гомографта ВОПЖ без значимого стеноза или недостаточности НЕ является показанием к реоперации.</b> Протезирование клапана ЛА проводят <b>ДО превышения КДО ПЖ 160 мл/м²</b> (биопротезы 10–15 лет). QRS >180 мс и позднее накопление гадолиния — предикторы ЖТ/ВСС.',
+      cls: 'warn'
+    },
+    tga: {
+      kpisEn: [['Proportion CHD', '~5% of CHD', 'ac'], ['Mustard SVC Stenosis', 'Up to 25%', 'warn'], ['Atrial Switch ICD', 'AT + ↓RV + QRS >140', 'bad'], ['ASO Gr. Threshold', 'RVOTO >60 mm Hg', 'pur']],
+      kpisRu: [['Доля среди ВПС', '~5% всех ВПС', 'ac'], ['Стеноз ВПВ (Mustard)', 'До 25% пациентов', 'warn'], ['ИКД (Mustard/Senn.)', 'ПТ + ↓ПЖ + QRS >140', 'bad'], ['Градиент после ASO', 'ВОПЖ >60 мм рт. ст.', 'pur']],
+      recEn: '<h3>Transposition of the Great Arteries (Board Q4)</h3><b>Atrial switch (Mustard/Senning):</b> systemic RV failure, progressive TR, atrial flutter/AF/SND, baffle leaks (L–R/R–L), and SVC stenosis (up to 25%; TEE > TTE; decompressed via azygos). <b>Arterial switch (ASO):</b> NYHA I, coronary malperfusion, neoaortic dilation/AR, supravalvar PS/branch PA stenosis (intervene RVOTO >60 mm Hg). <b>Rastelli:</b> RV–PA conduit stenosis, residual VSDs, arrhythmias. <b>Note: Eisenmenger syndrome / PAH is NOT a typical complication of repaired TGA.</b> ICD risk: atrial tachyarrhythmias + impaired systemic RV + QRS >140 ms (prefer epicardial leads).',
+      recRu: '<h3>Транспозиция магистральных артерий (вопрос 4)</h3><b>Предсердное переключение (Mustard/Senning):</b> недостаточность системного ПЖ, ТР, предсердные аритмии/СССУ, несостоятельность и стеноз тоннелей (ВПВ до 25%; ЧПЭхоКГ > ТТЭхоКГ). <b>Артериальное переключение (ASO):</b> ишемия миокарда, дилатация неоаорты/АР, надклапанный стеноз ЛА (>60 мм рт. ст.). <b>Растелли:</b> стеноз кондуита ПЖ–ЛА, резидуальный ДМЖП. <b>Важно: синдром Эйзенменгера НЕ относится к типичным поздним осложнениям оперированной ТМС.</b> ИКД показан при сочетании предсердных аритмий, дисфункции ПЖ и QRS >140 мс.',
+      cls: 'pur'
+    }
+  };
+
+  const SCD_MAP = {
+    arrest: {
+      cls: 'bad',
+      en: '<h3>Class IB — AICD Indicated</h3>AICD implantation is indicated in survivors of cardiac arrest after exclusion of reversible causes (<b>Level of Evidence IB</b>).',
+      ru: '<h3>Класс IB — показана имплантация АИКД</h3>Имплантация АИКД показана пациентам, пережившим остановку сердца, после исключения обратимых причин (<b>уровень доказательности IB</b>).'
+    },
+    sust_vt: {
+      cls: 'bad',
+      en: '<h3>Class IC — Hemodynamic + EP Study &amp; Ablation → ICD</h3>Undergo invasive hemodynamic and EP evaluation; treat with catheter/surgical ablation as appropriate, and if unsuccessful, consider ICD implantation (<b>Level of Evidence IC</b>).',
+      ru: '<h3>Класс IC — инвазивное ЭФИ и аблация → ИКД</h3>Показано инвазивное гемодинамическое и ЭФИ; выполняют катетерную/хирургическую аблацию, а при неэффективности — имплантацию ИКД (<b>уровень доказательности IC</b>).'
+    },
+    syncope: {
+      cls: 'warn',
+      en: '<h3>Class IIaB — Hemodynamic/EP Evaluation &amp; Reasonable ICD</h3>Invasive hemodynamic and EP evaluation is reasonable in unexplained syncope with impaired ventricular function; if no reversible cause is identified, ICD implantation is reasonable (<b>Level of Evidence IIaB</b>).',
+      ru: '<h3>Класс IIaB — гемодинамика/ЭФИ и ИКД целесообразны</h3>При необъяснимых синкопе и сниженной функции желудочков целесообразны ЭФИ и гемодинамическая оценка; при отсутствии обратимой причины целесообразна имплантация ИКД (<b>уровень доказательности IIaB</b>).'
+    },
+    nsvt: {
+      cls: 'pur',
+      en: '<h3>Class IIbC — Consider EP Testing</h3>EP testing may be considered in patients with recurring ventricular couplets or nonsustained VT to stratify sustained VT risk (<b>Level of Evidence IIbC</b>).',
+      ru: '<h3>Класс IIbC — возможно проведение ЭФИ</h3>Проведение ЭФИ может рассматриваться при рецидивирующих желудочковых куплетах или неустойчивой ЖТ для оценки риска устойчивой ЖТ (<b>уровень доказательности IIbC</b>).'
+    },
+    pvc: {
+      cls: 'ok',
+      en: '<h3>Class IIIC — Prophylactic Antiarrhythmics Contraindicated</h3>Prophylactic antiarrhythmic therapy is <b>NOT indicated</b> in asymptomatic patients with isolated PVCs (negative inotropic risk without benefit; <b>Level of Evidence IIIC</b>).',
+      ru: '<h3>Класс IIIC — антиаритмики не показаны</h3>Профилактическая антиаритмическая терапия <b>противопоказана</b> бессимптомным пациентам с изолированной ЖЭ (риск отрицательного инотропного эффекта; <b>уровень доказательности IIIC</b>).'
+    }
+  };
+
+  function renderTab1() {
+    const L = LESIONS[state.lesion];
+    const kpis = lang === 'ru' ? L.kpisRu : L.kpisEn;
+    document.getElementById('t1-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k[0]}</div><div class="kpi-v ${k[2]}">${k[1]}</div></div>`
+    ).join('');
+    const rec = document.getElementById('t1-rec');
+    rec.className = 'rec ' + L.cls;
+    rec.innerHTML = lang === 'ru' ? L.recRu : L.recEn;
+
+    const sc = SCD_MAP[state.scd];
+    const scdBox = document.getElementById('t1-scd-box');
+    scdBox.className = 'rec ' + sc.cls;
+    scdBox.innerHTML = lang === 'ru' ? sc.ru : sc.en;
+    document.getElementById('t1-imaging-note').innerHTML = T[lang].imgNote;
+
+    const rows = lang === 'ru'
+      ? [
+          ['ЭхоКГ (2D / ЧПЭхоКГ)', '<span class="badge b-ok">Превосходит МРТ</span> Оценка градиентов давления, ДЛА и мелких подвижных вегетаций; интраоперац. контроль; диагностика стеноза ВПВ (ЧПЭхоКГ &gt; ТТЭхоКГ).'],
+          ['МРТ сердца (CMR)', '<span class="badge b-ac">Золотой стандарт</span> Объём/ФВ ПЖ (ТФ), обструкция ВОПЖ и кондуиты ПЖ–ЛА, регургитация ЛА, КоА/аорта (Рис. 90-1), вены/коллатерали, масса миокарда, позднее контрастирование (фиброз).'],
+          ['Спиральная КТ', '<span class="badge b-pur">Лучше МРТ</span> Эпикардиальные коронарные артерии, паренхима лёгких, кальцификация кондуитов перед ТКИК ЛА, альтернатива при ЭКС/ИКД или клаустрофобии.']
+        ]
+      : [
+          ['Echocardiography (TTE/TEE)', '<span class="badge b-ok">Superior to CMR</span> Estimating pressure gradients, PA pressure, and detecting small mobile vegetations; intraoperative guidance; SVC obstruction (TEE &gt; TTE).'],
+          ['Cardiac MRI (CMR)', '<span class="badge b-ac">Gold Standard</span> RV volume/EF in ToF, RVOTO &amp; RV–PA conduits, PR quantification, PA/aorta (Fig. 90-1), venous anomalies, collaterals/AVMs, LGE fibrosis &amp; iron/fat.'],
+          ['High-Res Spiral CT', '<span class="badge b-pur">Superior to CMR</span> Epicardial coronary arteries, collaterals, lung parenchyma, conduit calcification prior to percutaneous valve, alternative when PM/ICD or severe claustrophobia present.']
+        ];
+    const hdr = lang === 'ru' ? ['Метод', 'Ключевые преимущества и показания (Гл. 90)'] : ['Modality', 'Preferred ACHD Indications (Ch. 90)'];
+    document.getElementById('t1-img-tbl').innerHTML =
+      `<thead><tr><th>${hdr[0]}</th><th>${hdr[1]}</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('') +
+      `</tbody>`;
+  }
+
+  const PREG_ITEMS = [
+    { id:'pah', cls:'bad', en:'Severe PAH / Eisenmenger Syndrome', ru:'Тяжёлая ЛАГ / Синдром Эйзенменгера' },
+    { id:'ef40', cls:'bad', en:'Systemic Ventricular EF < 40%', ru:'ФВ системного желудочка < 40%' },
+    { id:'nyha2', cls:'warn', en:'Baseline NYHA Class >= II', ru:'Исходный ФК >= II по NYHA' },
+    { id:'sao285', cls:'bad', en:'Maternal Cyanosis (SaO2 < 85%)', ru:'Цианоз у матери (SaO2 < 85%)' },
+    { id:'lho', cls:'warn', en:'Left Heart Obstruction (AVA <1.5 cm², >30 mm Hg or MVA <2.0 cm²)', ru:'Обструкция левых отделов (AVA <1,5 см² / >30 мм рт. ст. или MVA <2,0 см²)' },
+    { id:'event', cls:'warn', en:'Prior Cardiac Event (CHF, Stroke, Arrhythmia)', ru:'Предшествующее событие (ХСН, ОНМК, аритмия)' },
+    { id:'mech_aorta', cls:'warn', en:'Mechanical Valve or Marfan Aortic Dilation', ru:'Механический протез клапана или дилатация аорты (Марфан)' },
+    { id:'syndrome50', cls:'pur', en:'Single-Gene / Chromosomal Syndrome (Marfan, Noonan, 22q11, Holt–Oram)', ru:'Моногенный / хромосомный синдром (Марфан, Нунан, 22q11, Холт–Орам)' }
+  ];
+
+  function buildRiskCheckboxes() {
+    const el = document.getElementById('t2-chks');
+    el.innerHTML = PREG_ITEMS.map(it => {
+      const checked = !!state.risks[it.id];
+      return `<label class="chk-row ${checked ? 'on' : ''}"><input type="checkbox" data-rid="${it.id}" ${checked ? 'checked' : ''}><span>${lang === 'ru' ? it.ru : it.en}</span></label>`;
+    }).join('');
+    el.querySelectorAll('input[type=checkbox]').forEach(cb => {
+      cb.onchange = () => {
+        state.risks[cb.getAttribute('data-rid')] = cb.checked;
+        buildRiskCheckboxes();
+        renderTab2();
+        postHeight();
+      };
+    });
+  }
+
+  function renderTab2() {
+    const r = state.risks;
+    const riskCount = ['ef40','nyha2','sao285','lho','event'].filter(k => r[k]).length;
+    const contra = r.pah || r.ef40 || r.sao285 || r.lho;
+    let tier = 'ok', tierLblEn = 'LOW RISK', tierLblRu = 'НИЗКИЙ РИСК';
+    if (r.pah || r.sao285) { tier = 'bad'; tierLblEn = 'CONTRAINDICATED'; tierLblRu = 'ПРОТИВОПОКАЗАНА'; }
+    else if (contra || riskCount >= 2 || r.mech_aorta) { tier = 'bad'; tierLblEn = 'HIGH RISK'; tierLblRu = 'ВЫСОКИЙ РИСК'; }
+    else if (riskCount === 1) { tier = 'warn'; tierLblEn = 'ELEVATED RISK'; tierLblRu = 'ПОВЫШЕННЫЙ РИСК'; }
+
+    const recPct = r.syndrome50 ? '50%' : '2–18%';
+    const fetalPct = r.pah ? '30–40% loss' : (r.sao285 ? '<12% live birth' : (tier === 'ok' ? 'Low' : 'Elevated'));
+    const fetalRu = r.pah ? '30–40% гибель' : (r.sao285 ? '<12% живорожд.' : (tier === 'ok' ? 'Низкий' : 'Повышенный'));
+
+    const kpis = lang === 'ru'
+      ? [
+          ['Риск беременности', tierLblRu, tier],
+          ['Плод / исход', fetalRu, (r.pah || r.sao285) ? 'bad' : 'ac'],
+          ['Фетальная ЭхоКГ', '16–18 недель', 'ac'],
+          ['Рецидив ВПС у плода', recPct, r.syndrome50 ? 'pur' : 'ok']
+        ]
+      : [
+          ['Pregnancy Risk', tierLblEn, tier],
+          ['Fetal Outlook', fetalPct, (r.pah || r.sao285) ? 'bad' : 'ac'],
+          ['Fetal Echo Window', '16–18 weeks', 'ac'],
+          ['Offspring Recurrence', recPct, r.syndrome50 ? 'pur' : 'ok']
+        ];
+    document.getElementById('t2-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k[0]}</div><div class="kpi-v ${k[2]}">${k[1]}</div></div>`
+    ).join('');
+
+    const pr = document.getElementById('t2-preg-rec');
+    pr.className = 'rec ' + tier;
+    if (lang === 'ru') {
+      pr.innerHTML = r.pah
+        ? '<h3>Беременность противопоказана (Синдром Эйзенменгера / Тяжёлая ЛАГ)</h3>Материнская летальность составляет ~50%, плодовая 30–40%. При материнской SaO2 &lt;85% живорождение маловероятно (&lt;12%). Обязательна мультидисциплинарная консультация.'
+        : (tier === 'bad'
+          ? '<h3>Высокий материнский и/или плодовый риск</h3>Требуется прегравидарная коррекция (обструкций/клапанов) и ведение командой: ВПС-кардиолог, акушер, анестезиолог, гематолог, неонатолог, генетик. Тератогены к отмене/пересмотру: <b>варфарин, амиодарон, иАПФ, БРА</b> (при Эбштейне избегать лития/бензодиазепинов).'
+          : '<h3>Низкий или умеренный риск при отсутствии ЛАГ и сохранной ФВ</h3>Пациентки без перечисленных предикторов, без ЛАГ, механических протезов и дилатации аорты хорошо переносят беременность. Оптимальна фетальная ЭхоКГ на 16–18 неделе.');
+    } else {
+      pr.innerHTML = r.pah
+        ? '<h3>Pregnancy Contraindicated (Severe PAH / Eisenmenger)</h3>High maternal (~50%) and fetal (30–40%) mortality; maternal SaO2 &lt;85% carries &lt;12% live birth likelihood. Multidisciplinary pre-conception counseling is mandatory.'
+        : (tier === 'bad'
+          ? '<h3>High Maternal / Fetal Risk</h3>Pre-conception lesion repair should be considered when severe obstruction exists. Care requires ACHD cardiology, obstetrics, anesthesia, hematology, neonatology, and genetics. Teratogens to review: <b>warfarin, amiodarone, ACE inhibitors, ARBs</b> (plus lithium/benzodiazepines in Ebstein).'
+          : '<h3>Low to Elevated Risk (No PAH / Preserved EF)</h3>Patients without CARPREG-type predictors, PAH, mechanical valves, or aortic dilation are low-risk. Perform fetal echocardiography screening at 16–18 weeks.');
+    }
+
+    const cr = document.getElementById('t2-contra-rec');
+    const thromboticRisk = r.ef40 || r.sao285 || r.pah || r.event;
+    cr.className = 'rec ' + (thromboticRisk ? 'warn' : 'ac');
+    cr.innerHTML = lang === 'ru'
+      ? (thromboticRisk
+        ? '<h3>Контрацепция и спорт (Тромботический / Аритмический профиль)</h3><b>Избегайте комбинированных оральных контрацептивов</b> (риск тромбозов при Фонтене, цианозе, низкой ФВ). Предпочтительны <b>внутриматочная спираль с прогестероном</b> (&gt;95% эффективности), прогестагены или барьерные методы. <b>Спорт:</b> динамические нагрузки безопаснее статических; соревновательный спорт противопоказан при Эйзенменгере, ЛАГ, Фонтене, некорригированных аномалиях КА, Эбштейне, ТМС после предсердного переключения/Растелли и ктТМС.'
+        : '<h3>Контрацепция и физическая активность</h3>Барьерные методы безопасны и защищают от ИППП; ВМС с прогестероном (&gt;95% эффективности) и прогестаген-содержащие средства несут меньший тромботический риск, чем комбинированные эстрогенные препараты. Динамические нагрузки (бег) безопаснее статических силовых (тяжёлая атлетика).')
+      : (thromboticRisk
+        ? '<h3>Contraception &amp; Sports (High Thrombotic / Arrhythmic Profile)</h3><b>Avoid combined oral contraceptives</b> (Fontan, cyanotic lesions, poor systemic EF). Use <b>progesterone-coated IUD (&gt;95% efficacy)</b>, progesterone-only methods, or barrier methods. <b>Sports:</b> competitive sports contraindicated in Eisenmenger, PAH, Fontan, unoperated coronary anomalies, Ebstein, atrial-switch/Rastelli TGA, and ccTGA.'
+        : '<h3>Contraception &amp; Exercise</h3>Barrier methods are safe and STI-protective; progesterone-coated IUDs (&gt;95% efficacy) and progesterone-only pills carry lower thrombotic risk than combined pills. Dynamic exercise (running) is generally safer than static weight lifting.');
+
+    const ieEl = document.getElementById('t2-ie-rec');
+    const isHighIe = state.ie !== 'low_repaired';
+    ieEl.className = 'rec ' + (isHighIe ? 'warn' : 'ok');
+    ieEl.innerHTML = lang === 'ru'
+      ? (isHighIe
+        ? '<h3>Антибиотикопрофилактика ИЭ показана (СТОМАТОЛОГИЧЕСКИЕ процедуры)</h3>Назначается пациентам с протезированными клапанами/материалом пластики (вкл. первые 6 мес после окклюдера ДМПП или заплаты ДМЖП), перенесённым ИЭ и цианотическими ВПС/резидуальными шунтами. <b>Не требуется</b> рутинно для респираторных, ЖКТ и мочеполовых процедур при отсутствии инфекции. Отговаривать от пирсинга и татуировок.'
+        : '<h3>Рутинная антибиотикопрофилактика ИЭ НЕ требуется</h3>После полной радикальной коррекции без резидуального шунта и без протезного материала (>6 мес) профилактика не показана. Основа профилактики — гигиена полости рта, регулярный стоматолог и асептика.')
+      : (isHighIe
+        ? '<h3>Antibiotic IE Prophylaxis Indicated (DENTAL Procedures Only)</h3>Advocated exclusively for: (1) prosthetic valve/repair material (including first 6 mo after ASD device / prosthetic VSD patch), (2) prior IE, and (3) unrepaired cyanotic CHD or postrepair residual shunts. <b>Not</b> routinely advocated for respiratory, GI, GU, dermatological, or musculoskeletal procedures without infection. Discourage piercings/tattoos.'
+        : '<h3>Routine Antibiotic IE Prophylaxis NOT Required</h3>Once >6 mo post-complete repair without residual shunts or prosthetic valve material, antibiotic prophylaxis is not recommended. Emphasize meticulous oral hygiene and regular dental care.');
+  }
+
+  function renderTab3() {
+    document.getElementById('v-hct').textContent = state.hct + '%';
+    document.getElementById('v-mcv').textContent = state.mcv + (lang === 'ru' ? ' фл' : ' fL');
+
+    const ironDef = state.mcv < 80;
+    const hctHigh = state.hct > 65;
+    const canPhleb = !ironDef && hctHigh && state.sym === 'sev_hydrated';
+
+    let decCls = 'ok', decEn = 'OBSERVE & HYDRATE', decRu = 'НАБЛЮДЕНИЕ И ГИДРАТАЦИЯ';
+    if (ironDef) {
+      decCls = 'bad'; decEn = 'GIVE IRON (AVOID PHLEBOTOMY)'; decRu = 'ЖЕЛЕЗО (БЕЗ КРОВОПУСКАНИЯ!)';
+    } else if (state.sym === 'dehyd') {
+      decCls = 'warn'; decEn = 'REHYDRATE FIRST (NO PHLEB.)'; decRu = 'РЕГИДРАТАЦИЯ (НЕ КРОВОПУСКАТЬ)';
+    } else if (canPhleb) {
+      decCls = 'warn'; decEn = 'THERAPEUTIC PHLEBOTOMY OK'; decRu = 'ЛЕЧЕБНОЕ КРОВОПУСКАНИЕ';
+    }
+
+    const strokeRisk = ironDef ? 'VERY HIGH (Microcytosis)' : 'Baseline Cyanotic';
+    const strokeRu = ironDef ? 'ОЧЕНЬ ВЫСОКИЙ (Микроцитоз)' : 'Базовый при цианозе';
+
+    const kpis = lang === 'ru'
+      ? [
+          ['Тактика', decRu, decCls],
+          ['Запасы железа (MCV)', ironDef ? 'ДЕФИЦИТ (<80 фл)' : 'НОРМА (>=80 фл)', ironDef ? 'bad' : 'ok'],
+          ['Предиктор инсульта', strokeRu, ironDef ? 'bad' : 'ac'],
+          ['Пульсоксиметрия / тест', 'Покой >=5 мин + 6-МХТ', 'ac']
+        ]
+      : [
+          ['Action', decEn, decCls],
+          ['Iron Status (MCV)', ironDef ? 'DEFICIENT (<80 fL)' : 'REPLETE (>=80 fL)', ironDef ? 'bad' : 'ok'],
+          ['Stroke Risk Driver', strokeRisk, ironDef ? 'bad' : 'ac'],
+          ['Baseline Screening', 'SpO2 >=5 min + 6-MWT', 'ac']
+        ];
+    document.getElementById('t3-kpis').innerHTML = kpis.map(k =>
+      `<div class="kpi"><div class="kpi-l">${k[0]}</div><div class="kpi-v ${k[2]}">${k[1]}</div></div>`
+    ).join('');
+
+    const hr = document.getElementById('t3-hem-rec');
+    hr.className = 'rec ' + decCls;
+    if (lang === 'ru') {
+      hr.innerHTML = ironDef
+        ? '<h3>Стоп флеботомия: дефицит железа (MCV &lt; 80 фл)</h3>Необоснованные кровопускания вызывают дефицит железа и микроцитоз — <b>сильнейший независимый предиктор инсульта</b> у цианотических пациентов. Назначьте препараты железа под тщательным контролем возможного эффекта «отдачи» (чрезмерного роста Ht). При достаточных запасах железа и показаниях может потребоваться гемотрансфузия.'
+        : (state.sym === 'dehyd'
+          ? '<h3>Сначала восполните объём (дегидратация имитирует гипервязкость)</h3>Кровопускание противопоказано при обезвоживании. Обеспечьте адекватную гидратацию (особенно перед перелётами) и перепроверьте симптоматику и гематокрит.'
+          : (canPhleb
+            ? '<h3>Лечебное кровопускание допустимо (Ht &gt; 65%, гидратация и железо в норме)</h3>Умеренные или выраженные симптомы гипервязкости (головная боль, дурнота, головокружение, шум в ушах, парестезии, миалгии) при Ht &gt; 65% без дегидратации и дефицита железа являются единственным показанием к осторожной флеботомии.'
+            : '<h3>Компенсированный эритроцитоз — кровопускание не требуется</h3>При нормальных запасах железа симптомы гипервязкости маловероятны при Ht &lt; 65%. Бессимптомная гиперурикемия лечения не требует. Рутинные антикоагулянты/антиагреганты без ФП или тромбоэмболий не показаны.'));
+    } else {
+      hr.innerHTML = ironDef
+        ? '<h3>Avoid Phlebotomy: Iron Deficiency Detected (MCV &lt; 80 fL)</h3>Microcytosis from iron deficiency due to inappropriate phlebotomies is the <b>strongest independent predictor of stroke</b> in cyanotic ACHD (secondary erythrocytosis severity alone was not a risk factor). Give iron supplementation and monitor closely for rebound erythrocytosis.'
+        : (state.sym === 'dehyd'
+          ? '<h3>Rehydrate First (Never Phlebotomize During Dehydration)</h3>Dehydration mimics or worsens hyperviscosity. Maintain hydration (including flights) before reassessing hematocrit.'
+          : (canPhleb
+            ? '<h3>Therapeutic Phlebotomy Criteria Met (Ht &gt; 65% + Hydrated + Iron-Replete)</h3>Moderate/severe hyperviscosity symptoms (headache, dizziness, fatigue, tinnitus, blurred vision, paresthesias) with hematocrit &gt;65% in the absence of dehydration and iron deficiency permit careful therapeutic phlebotomy.'
+            : '<h3>Compensated Erythrocytosis — No Phlebotomy Needed</h3>Hyperviscosity symptoms are unlikely in iron-replete patients with hematocrit &lt;65%. Asymptomatic hyperuricemia needs no treatment; routine anticoagulation without AF/thromboembolism has no supporting data.'));
+    }
+
+    // Draw clean SVG decision diagram for Cyanotic Hematology
+    const svg = document.getElementById('svg-cyan');
+    const c_mcv = ironDef ? '#f87171' : '#4ade80';
+    const c_ph = canPhleb ? '#fbbf24' : (ironDef ? '#64748b' : '#38bdf8');
+    const lbls = lang === 'ru'
+      ? ['Оценка цианоза', 'MCV < 80 фл (Дефицит Fe)?', 'ДА -> Железо (НЕ флеботомия!)', 'Риск инсульта МАКС', 'НЕТ -> Ht > 65% + Гидратир. + Симпт.?', 'ДА -> Флеботомия | НЕТ -> Наблюдение']
+      : ['Cyanotic Evaluation', 'MCV < 80 fL (Iron Def.)?', 'YES -> Oral Iron (NO Phlebotomy!)', 'Highest Stroke Risk', 'NO -> Ht > 65% + Hydrated + Symp.?', 'YES -> Phlebotomy | NO -> Observe'];
+    svg.innerHTML = `
+      <rect x="20" y="18" width="150" height="46" rx="8" fill="rgba(56,189,248,.12)" stroke="#38bdf8" stroke-width="1.6"/>
+      <text x="95" y="38" class="ntxt">${lbls[0]}</text>
+      <text x="95" y="53" class="nsub">Ht ${state.hct}% | MCV ${state.mcv}</text>
+
+      <line x1="170" y1="41" x2="215" y2="41" stroke="#94a3b8" stroke-width="1.8"/>
+      <rect x="215" y="18" width="180" height="46" rx="8" fill="rgba(148,163,184,.08)" stroke="${c_mcv}" stroke-width="1.8"/>
+      <text x="305" y="45" class="ntxt">${lbls[1]}</text>
+
+      <line x1="395" y1="41" x2="435" y2="41" stroke="${ironDef ? '#f87171' : '#475569'}" stroke-width="1.8"/>
+      <rect x="435" y="14" width="188" height="54" rx="8" fill="${ironDef ? 'rgba(248,113,113,.16)' : 'rgba(148,163,184,.05)'}" stroke="${ironDef ? '#f87171' : '#334155'}" stroke-width="1.6"/>
+      <text x="529" y="36" class="ntxt">${lbls[2]}</text>
+      <text x="529" y="52" class="nsub">${lbls[3]}</text>
+
+      <line x1="305" y1="64" x2="305" y2="98" stroke="${!ironDef ? '#4ade80' : '#475569'}" stroke-width="1.8"/>
+      <rect x="175" y="98" width="235" height="50" rx="8" fill="${!ironDef ? 'rgba(74,222,128,.09)' : 'rgba(148,163,184,.05)'}" stroke="${!ironDef ? '#4ade80' : '#334155'}" stroke-width="1.6"/>
+      <text x="292" y="126" class="ntxt">${lbls[4]}</text>
+
+      <line x1="410" y1="123" x2="435" y2="123" stroke="${c_ph}" stroke-width="1.8"/>
+      <rect x="435" y="98" width="188" height="50" rx="8" fill="${canPhleb ? 'rgba(251,191,36,.16)' : 'rgba(56,189,248,.10)'}" stroke="${c_ph}" stroke-width="1.6"/>
+      <text x="529" y="126" class="nsub" style="font-weight:700;fill:var(--tx)">${lbls[5]}</text>
+    `;
+
+    // Pathway comparison bars & box
+    const syndData = {
+      fontan: {
+        cls: 'pur',
+        barsEn: [['Fontan 10-Yr Survival', 90, '#4ade80', '~90% (Op. mort <5% if PAP <15 mm Hg)'], ['SVT Risk by 10 Yr', 20, '#fbbf24', '>20% (TCPC lower arrhythmia than APC)'], ['PLE 5-Yr Survival', 45, '#f87171', '<50% dismal prognosis (low albumin + ↑stool α-1-antitrypsin)']],
+        barsRu: [['10-летн. выжив. Фонтен', 90, '#4ade80', '~90% (опер. летальность <5% при ДЛА <15 мм рт. ст.)'], ['Риск НЖТ к 10 годам', 20, '#fbbf24', '>20% (при ТКПС ниже, чем при АПА)'], ['5-летн. выжив. при ЭПБ', 45, '#f87171', '<50% неблагопр. прогноз (↓альбумин, ↑α-1-антитрипсин кала)']],
+        recEn: '<h3>Fontan Physiology &amp; PLE (Board Q5: PLE is relatively rare)</h3>Loss of sinus rhythm is an emergency requiring immediate hemodynamic assessment &amp; electrical cardioversion. <b>PLE workup/Rx:</b> rule out Fontan pathway/PV obstruction (TEE/CMR/cath), then salt-restricted high-protein diet, diuretics, ACEi, steroids, albumin, SC heparin, catheter fenestration, APC→TCPC conversion + ablation, or transplant.',
+        recRu: '<h3>Физиология Фонтена и ЭПБ (вопрос 5: ЭПБ — относительно редкое осложнение)</h3>Утрата синусового ритма — неотложное состояние (оценка гемодинамики + электроимпульсная кардиоверсия). <b>При ЭПБ:</b> исключить обструкцию пути Фонтена/лёгочных вен, далее бессолевая высокобелковая диета, диуретики, иАПФ, стероиды, альбумин, п/к гепарин, фенестрация или конверсия АПА→ТКПС / трансплантация.'
+      },
+      eisenmenger: {
+        cls: 'bad',
+        barsEn: [['PAH Prevalence (Dutch Septal Registry, n=1824)', 6.1, '#fbbf24', '6.1% overall echo PAH'], ['Eisenmenger Prevalence (Dutch Registry)', 3.5, '#f87171', '3.5% with shunt reversal'], ['Proximal PA Thrombosis', 20, '#a78bfa', 'Up to 20% (recurrent PE/infarction risk)']],
+        barsRu: [['Распростр. ЛАГ (голл. регистр, n=1824)', 6.1, '#fbbf24', '6,1% с септальными дефектами'], ['Распростр. синдрома Эйзенменгера', 3.5, '#f87171', '3,5% с реверсией шунта'], ['Тромбоз проксимальных ЛА', 20, '#a78bfa', 'До 20% (риск эмболии/инфаркта лёгких)']],
+        recEn: '<h3>Eisenmenger Syndrome &amp; Severe PAH</h3>Plexiform arteriopathy marks irreversible pulmonary vascular disease. Survival exceeds comparable functional class idiopathic PAH. Targeted vasodilators improve symptoms/exercise capacity (uncontrolled studies; survival benefit unproven): <b>prostanoids (epoprostenol), endothelin antagonists (bosentan), PDE-5 inhibitors (sildenafil)</b>. Final option: lung transplant + defect repair or heart–lung transplant.',
+        recRu: '<h3>Синдром Эйзенменгера и тяжёлая ЛАГ</h3>Плексиформная артериопатия отражает необратимость процесса. Выживаемость выше, чем при идиопатической ЛАГ аналогичного ФК. Одобрены три класса препаратов: <b>простаноиды (эпопростенол), антагонисты рецепторов эндотелина (бозентан), ингибиторы ФДЭ-5 (силденафил)</b> — улучшают симптомы и переносимость нагрузок. Крайняя опция: трансплантация лёгких с коррекцией порока или сердце–лёгкие.'
+      },
+      hemoptysis: {
+        cls: 'warn',
+        barsEn: [['Mortality Risk', 75, '#f87171', 'Most common major bleeding (intrapulmonary hemorrhage)'], ['Bronchoscopy Utility', 15, '#64748b', 'Usually NOT helpful'], ['Coagulation Factor / Platelet Defects', 80, '#fbbf24', '↓II, VII, IX, X, V, vWF + thrombocytopenia/thrombasthenia']],
+        barsRu: [['Клиническая значимость', 75, '#f87171', 'Самое частое крупное кровотечение (лёгочное кровоизлияние)'], ['Информативность бронхоскопии', 15, '#64748b', 'Обычно НЕ информативна'], ['Нарушения гемостаза', 80, '#fbbf24', '↓II, VII, IX, X, V, vWF + тромбоцитопения/тромбастения']],
+        recEn: '<h3>Cyanotic Hemoptysis Management Protocol</h3>Represents intrapulmonary hemorrhage. <b>Steps:</b> obtain <b>CXR / CT scan</b> (bronchoscopy is usually NOT helpful), provide supportive care, <b>discontinue all anticoagulants/antiplatelets</b>, and consider <b>selective bronchial artery embolization</b>.',
+        recRu: '<h3>Протокол при кровохарканье у цианотического пациента</h3>Отражает внутрилёгочное кровоизлияние. <b>Действия:</b> выполнить <b>рентгенографию/КТ грудной клетки</b> (бронхоскопия обычно НЕ информативна), поддерживающая терапия, <b>отменить антикоагулянты и антиагреганты</b>, рассмотреть <b>селективную эмболизацию бронхиальных артерий</b>.'
+      }
+    };
+    const sd = syndData[state.synd];
+    const bars = lang === 'ru' ? sd.barsRu : sd.barsEn;
+    document.getElementById('t3-bars').innerHTML = bars.map(b =>
+      `<div class="bar-row"><div class="bar-top"><span>${b[0]}</span><span style="color:${b[2]};font-family:var(--mono)">${b[1]}%</span></div><div class="bar-trk"><div class="bar-fill" style="width:${Math.min(100, Math.max(4, b[1]))}%;background:${b[2]}"></div></div><div class="bar-sub">${b[3]}</div></div>`
+    ).join('');
+    const sr = document.getElementById('t3-synd-rec');
+    sr.className = 'rec ' + sd.cls;
+    sr.innerHTML = lang === 'ru' ? sd.recRu : sd.recEn;
+  }
+
+  function applyLang() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.getElementById('lnk-back').textContent = t.back;
+    document.getElementById('nav-title').textContent = t.nav;
+    document.getElementById('hdr-title').textContent = t.hdr;
+    document.getElementById('hdr-sub').textContent = t.sub;
+    document.getElementById('btn-lang').textContent = lang === 'ru' ? 'EN' : 'RU';
+    document.getElementById('btn-lang-hdr').textContent = lang === 'ru' ? 'EN' : 'RU';
+    ['lesions', 'risk', 'cyanotic'].forEach((k, i) => {
+      document.getElementById('tab-' + k + '-btn').textContent = t.tabs[i];
+    });
+    document.getElementById('t1-h-les').textContent = t.t1hLes;
+    document.getElementById('t1-l-les').textContent = t.t1lLes;
+    document.getElementById('t1-h-scd').textContent = t.t1hScd;
+    document.getElementById('t1-l-scd').textContent = t.t1lScd;
+    document.getElementById('t1-h-out').textContent = t.t1hOut;
+    document.getElementById('t1-h-cmp').textContent = t.t1hCmp;
+    document.getElementById('t2-h-in').textContent = t.t2hIn;
+    document.getElementById('t2-h-ie').textContent = t.t2hIe;
+    document.getElementById('t2-h-out').textContent = t.t2hOut;
+    document.getElementById('t3-h-in').textContent = t.t3hIn;
+    document.getElementById('t3-l-hct').textContent = t.t3lHct;
+    document.getElementById('t3-l-mcv').textContent = t.t3lMcv;
+    document.getElementById('t3-l-sym').textContent = t.t3lSym;
+    document.getElementById('t3-h-synd').textContent = t.t3hSynd;
+    document.getElementById('t3-h-out').textContent = t.t3hOut;
+    document.getElementById('t3-h-synd-out').textContent = t.t3hSyndOut;
+    document.getElementById('ftr-src').textContent = t.src;
+    document.getElementById('ftr-note').textContent = t.note;
+
+    const mapSeg = (id, dict) => {
+      document.querySelectorAll('#' + id + ' button').forEach(b => {
+        const k = b.getAttribute('data-v');
+        if (dict[k]) b.textContent = dict[k];
+      });
+    };
+    mapSeg('seg-lesion', t.lesionBtns);
+    mapSeg('seg-scd', t.scdBtns);
+    mapSeg('seg-ie', t.ieBtns);
+    mapSeg('seg-sym', t.symBtns);
+    mapSeg('seg-synd', t.syndBtns);
+
+    buildRiskCheckboxes();
+    renderTab1();
+    renderTab2();
+    renderTab3();
+    postHeight();
+  }
+
+  function bindSeg(id, key, fn) {
+    const el = document.getElementById(id);
+    el.querySelectorAll('button').forEach(b => b.onclick = () => {
+      el.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on');
+      state[key] = b.getAttribute('data-v');
+      fn();
+      postHeight();
+    });
+  }
+  bindSeg('seg-lesion', 'lesion', renderTab1);
+  bindSeg('seg-scd', 'scd', renderTab1);
+  bindSeg('seg-ie', 'ie', renderTab2);
+  bindSeg('seg-sym', 'sym', renderTab3);
+  bindSeg('seg-synd', 'synd', renderTab3);
+
+  document.getElementById('rng-hct').oninput = e => { state.hct = +e.target.value; renderTab3(); postHeight(); };
+  document.getElementById('rng-mcv').oninput = e => { state.mcv = +e.target.value; renderTab3(); postHeight(); };
+
+  function setTheme(theme) {
+    document.documentElement.classList.remove('light', 'oled');
+    if (theme === 'light' || theme === 'oled') document.documentElement.classList.add(theme);
+    try { document.documentElement.setAttribute('data-theme', theme || 'dark'); } catch (_) {}
+  }
+  function cycleTheme() {
+    const cur = document.documentElement.classList.contains('light') ? 'light' : (document.documentElement.classList.contains('oled') ? 'oled' : 'dark');
+    setTheme(cur === 'dark' ? 'light' : cur === 'light' ? 'oled' : 'dark');
+  }
+  function syncThemeFromParent() {
+    try {
+      const pe = window.parent.document.documentElement;
+      if (pe.classList.contains('oled')) setTheme('oled');
+      else if (pe.classList.contains('light')) setTheme('light');
+      else setTheme('dark');
+    } catch (_) {}
+  }
+
+  let lastH = 0;
+  function postHeight() {
+    const h = Math.ceil(document.documentElement.scrollHeight || document.body.scrollHeight || 600);
+    if (Math.abs(h - lastH) > 4) {
+      lastH = h;
+      try { window.parent.postMessage({ interactiveHeight: h, iabpHeight: h, id: 'achd-management-simulator' }, '*'); } catch (_) {}
+    }
+  }
+
+  function activateTab(tab) {
+    ['lesions', 'risk', 'cyanotic'].forEach(k => {
+      document.getElementById('tab-' + k + '-btn').classList.toggle('on', k === tab);
+      document.getElementById('pane-' + k).classList.toggle('on', k === tab);
+    });
+    postHeight();
+  }
+  document.getElementById('tab-lesions-btn').onclick = () => activateTab('lesions');
+  document.getElementById('tab-risk-btn').onclick = () => activateTab('risk');
+  document.getElementById('tab-cyanotic-btn').onclick = () => activateTab('cyanotic');
+
+  const togLang = () => { lang = lang === 'ru' ? 'en' : 'ru'; applyLang(); };
+  document.getElementById('btn-lang').onclick = togLang;
+  document.getElementById('btn-lang-hdr').onclick = togLang;
+  document.getElementById('btn-theme').onclick = cycleTheme;
+  document.getElementById('btn-theme-hdr').onclick = cycleTheme;
+
+  window.addEventListener('message', e => {
+    const d = e.data || {};
+    if ('theme' in d) setTheme(d.theme);
+    if (d.lang) { lang = d.lang === 'ru' ? 'ru' : 'en'; applyLang(); }
+  });
+
+  if (Q.get('embed') === '1') document.body.classList.add('embed');
+  if (Q.get('tab') && ['lesions', 'risk', 'cyanotic'].includes(Q.get('tab'))) activateTab(Q.get('tab'));
+  syncThemeFromParent();
+  applyLang();
+
+  window.addEventListener('load', () => {
+    postHeight();
+    if (window.ResizeObserver) new ResizeObserver(postHeight).observe(document.body);
+  });
+})();
+</script>
+</body>
+</html>
